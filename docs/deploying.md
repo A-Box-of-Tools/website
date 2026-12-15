@@ -783,7 +783,7 @@ optional `limit` accepts 1-20, defaulting to 10. It makes no network request,
 opens no tool, processes no file and reads no saved favourites or private
 input. The ordinary hub and its controls remain available without WebMCP.
 
-The tool title and descriptions come from the three `ui.hub_agent_*` strings
+The tool title and descriptions come from the four `ui.hub_agent_*` strings
 in each maintained language. The hub renders them as escaped attributes on
 the hidden `#hub-agent-phrases` element, separately from the page's visible
 copy. Registration and an invocation against the built page are the useful

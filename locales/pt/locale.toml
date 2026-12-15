@@ -448,6 +448,7 @@ hub_filter_none = "Nenhuma ferramenta corresponde. Tente menos palavras ou um fo
 hub_agent_title = "Encontrar uma ferramenta para o navegador"
 hub_agent_description = "Busca as ferramentas listadas nesta página por tarefa, nome ou formato de arquivo. Retorna nomes, descrições e links públicos; não abre ferramentas nem processa arquivos. Aceita palavras-chave curtas no idioma desta página."
 hub_agent_query_description = "Palavras-chave como PNG para WebP ou JSON. Uma consulta vazia mostra uma lista de ferramentas."
+hub_agent_limit_description = "Quantas ferramentas retornar, de 1 a 20. O padrão é 10."
 
 hub_guides_note = """
     Não sabe em qual ajuste mexer, nem o que ele custa?
