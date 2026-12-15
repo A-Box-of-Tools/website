@@ -9,7 +9,7 @@ import {
   clampDelay, boundDelay, frameDelays, DEFAULT_DELAY, MIN_DELAY, MAX_DELAY,
 } from './images.js';
 import { drawFrame, resolveOutputSize, MAX_SIDE } from './compose.js';
-import { encodeGif, loopValue } from './encode.js';
+import { encodeGif, loopValue, playCount } from './encode.js';
 import { makeExample } from './example.js';
 
 const $ = (id) => document.getElementById(id);
@@ -502,6 +502,7 @@ function currentSettings() {
     transparent: el.transparent.value === 'on',
     loop: loopValue(mode, el.loopTimes.value),
     loopMode: mode,
+    plays: playCount(el.loopTimes.value),
   };
 }
 
@@ -574,8 +575,8 @@ function updateSummary() {
     ? phrase('loop.forever')
     : (settings.loopMode === 'once'
       ? phrase('loop.once')
-      : phrase(settings.loop === 1 ? 'loop.times.one' : 'loop.times.many',
-        { n: settings.loop }));
+      : phrase(settings.plays === 1 ? 'loop.times.one' : 'loop.times.many',
+        { n: settings.plays }));
 
   const each = total / items.length;
   el.bulkNote.textContent = phrase('bulk.note',

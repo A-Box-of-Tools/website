@@ -93,10 +93,17 @@ test('looping is on by default and can be turned off', async () => {
   const forever = await writeGif((writer) => writer.addFrame(new Uint8Array(12), { delay: 1 }));
   assert.equal(forever.loop, 0, 'zero means forever');
 
+  // A count of one is one repeat, which is two plays. Playing once is the
+  // block not being there.
   const once = await writeGif(
     (writer) => writer.addFrame(new Uint8Array(12), { delay: 1 }),
+    { loop: null });
+  assert.equal(once.loop, null);
+
+  const twice = await writeGif(
+    (writer) => writer.addFrame(new Uint8Array(12), { delay: 1 }),
     { loop: 1 });
-  assert.equal(once.loop, 1);
+  assert.equal(twice.loop, 1);
 });
 
 test('the file ends with the trailer and nothing else', async () => {

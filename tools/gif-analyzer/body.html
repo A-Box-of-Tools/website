@@ -227,8 +227,6 @@
     <span data-phrase="n.entry.many">{n} entries</span>
     <span data-phrase="n.localtable.one">{n} per-frame table</span>
     <span data-phrase="n.localtable.many">{n} per-frame tables</span>
-    <span data-phrase="n.time.one">{n} time</span>
-    <span data-phrase="n.time.many">{n} times</span>
     <span data-phrase="size.exactbytes">{n} bytes</span>
     <span data-phrase="clock.minutes">{minutes}m {seconds}s</span>
     <span data-phrase="unit.seconds">{n}s</span>
@@ -236,7 +234,7 @@
     <span data-phrase="clamped.note">{n} frames ask for less than 0.02s and every browser holds them for 0.10s instead.</span>
     <span data-phrase="loops.none">once &mdash; no loop block</span>
     <span data-phrase="loops.forever">forever</span>
-    <span data-phrase="loops.times">{n} times</span>
+    <span data-phrase="loops.times">plays {n} times</span>
     <span data-phrase="level.bad">Problem</span>
     <span data-phrase="level.warn">Worth knowing</span>
     <span data-phrase="level.note">Note</span>
@@ -281,7 +279,8 @@
     <span data-phrase="block.comment">A comment. No viewer shows it, and every copy of the file carries it.</span>
     <span data-phrase="block.loop.forever">The loop block, saying to play forever. It is not part of the GIF specification:
       Netscape invented it in 1995 and everything implemented it anyway.</span>
-    <span data-phrase="block.loop.times">The loop block, saying to play {times}.</span>
+    <span data-phrase="block.loop.times">The loop block, holding a count of {stored}. The count is of repeats after the
+      first play, so this plays {n} times.</span>
     <span data-phrase="block.xmp">An XMP packet: the XML an image editor writes to record what it did. Nothing draws
       it.</span>
     <span data-phrase="block.icc">An ICC colour profile, saying what the palette&rsquo;s numbers mean as colours.
@@ -388,9 +387,8 @@
     <span data-phrase="find.uneven.body">A held final frame is deliberate and common. A scatter of delays through the middle is usually a converter dropping frames from a video and stretching the neighbours to cover the gap.</span>
     <span data-phrase="find.noloop.title">There is no loop block, so this plays once and stops.</span>
     <span data-phrase="find.noloop.body">Looping is not part of the GIF specification. It is a block Netscape invented in 1995 that everything implemented anyway, and a file without one is a file every browser shows exactly once. If this was meant to loop, whatever wrote it left the block out.</span>
-    <span data-phrase="find.loopcount.title.one">This plays once and then stops.</span>
-    <span data-phrase="find.loopcount.title.many">This plays {count} times and then stops.</span>
-    <span data-phrase="find.loopcount.body">The loop block names a count rather than the usual zero, which means forever. Some older viewers ignore the count and loop anyway.</span>
+    <span data-phrase="find.loopcount.title">This plays {count} times and then stops.</span>
+    <span data-phrase="find.loopcount.body">The loop block holds a count of {stored} rather than the usual zero, which means forever. A GIF counts the repeats after the first play, so the total is one more. Animated PNG and WebP store the total itself, so the same number copied into one of those plays one time fewer. Some older viewers ignore the count and loop anyway.</span>
     <span data-phrase="find.allfull.title">Every frame redraws the whole canvas.</span>
     <span data-phrase="find.allfull.body">A GIF may store a frame as only the rectangle that changed since the last one, which is why a screen recording of a mostly-still window can be small. Nothing here does: every frame is the full &#x2066;{width}&times;{height}&#x2069;. That is correct for frames made from unrelated pictures, and is money left on the table for anything filmed or recorded, where most of the picture does not move between frames.</span>
     <span data-phrase="find.somefull.title.one">One frame of {total} redraws the whole canvas; the rest store only the part that changed.</span>

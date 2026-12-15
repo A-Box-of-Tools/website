@@ -37,6 +37,7 @@
  */
 
 import { isFullCanvas, duration } from './frames.js';
+import { timesPlayed } from './gif.js';
 
 const LEVELS = { bad: 0, warn: 1, note: 2 };
 
@@ -108,8 +109,12 @@ export function findings(gif, stats = {}) {
     if (gif.loop === null) {
       add('warn', 'find.noloop.title', 'find.noloop.body');
     } else if (gif.loop > 0) {
-      add('note', count(gif.loop, 'find.loopcount.title'), 'find.loopcount.body',
-        { count: gif.loop.toLocaleString() });
+      // One sentence and no `.one`: a count that is there at all is a repeat, so
+      // the total never comes to less than two.
+      add('note', 'find.loopcount.title', 'find.loopcount.body', {
+        count: timesPlayed(gif.loop).toLocaleString(),
+        stored: gif.loop.toLocaleString(),
+      });
     }
   }
 

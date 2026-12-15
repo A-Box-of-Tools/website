@@ -250,7 +250,8 @@ export class GifWriter {
    * @param {number} options.width
    * @param {number} options.height
    * @param {Uint8Array} options.palette  RGB triples, at most 256 of them
-   * @param {number} [options.loop]  0 for forever, or a repeat count
+   * @param {number|null} [options.loop]  0 for forever, n to repeat n times
+   *   after the first play, or null to write no loop block and play once
    * @param {number|null} [options.transparentIndex]  an index held back for the
    *   pixels a frame does not redraw. It is not a colour, so it needs no entry
    *   in the palette - only room for one, which is why it is named here: the
@@ -300,7 +301,8 @@ export class GifWriter {
 
     // The looping extension is Netscape's, from 1995, and is still the only way
     // to say "play this again" - it never made it into the specification, and
-    // every browser implements it anyway.
+    // every browser implements it anyway. A file without it plays once.
+    if (loop === null) return;
     const netscape = new Uint8Array([
       0x21, 0xff, 0x0b,
       ...ascii('NETSCAPE2.0'),

@@ -143,11 +143,12 @@ Three things in there are worth knowing:
   from Netscape Navigator 2.0 that everything has implemented since, which is
   why it is written with a name and a version inside it.
 
-- **"Play once" writes no loop block at all.** The count is the one field
-  decoders have never fully agreed on — some play a count of *n* exactly *n*
-  times, some play it *n*+1 — and a file with no loop block is played once by
-  every one of them. A count is only written when somebody asks for a specific
-  number, and the page says what it means.
+- **The loop block counts repeats, not plays.** A stored *n* is played *n*+1
+  times by every browser measured (Chrome, Edge and WebKit in December 2026, and
+  Firefox by its source), so "play 3 times" is written as 2. "Play once" writes
+  no block at all, because a count of zero is taken: it means forever. APNG and
+  WebP store the total instead, so a count cannot be carried between them as it
+  is.
 
 - **Disposal depends on transparency.** Opaque frames covering the whole canvas
   use "keep": the next frame paints over this one and nothing needs clearing.

@@ -216,8 +216,6 @@
     <span data-phrase="n.entry.many">{n} entradas</span>
     <span data-phrase="n.localtable.one">{n} tabela por quadro</span>
     <span data-phrase="n.localtable.many">{n} tabelas por quadro</span>
-    <span data-phrase="n.time.one">{n} vez</span>
-    <span data-phrase="n.time.many">{n} vezes</span>
     <span data-phrase="size.exactbytes">{n} bytes</span>
     <span data-phrase="clock.minutes">{minutes} min {seconds} s</span>
     <span data-phrase="unit.seconds">{n} s</span>
@@ -226,7 +224,7 @@
       disso.</span>
     <span data-phrase="loops.none">uma vez &mdash; sem bloco de repetição</span>
     <span data-phrase="loops.forever">para sempre</span>
-    <span data-phrase="loops.times">{n} vezes</span>
+    <span data-phrase="loops.times">toca {n} vezes</span>
     <span data-phrase="level.bad">Problema</span>
     <span data-phrase="level.warn">Vale saber</span>
     <span data-phrase="level.note">Nota</span>
@@ -271,7 +269,8 @@
     <span data-phrase="block.comment">Um comentário. Nenhum visualizador o mostra, e toda cópia do arquivo o carrega.</span>
     <span data-phrase="block.loop.forever">O bloco de repetição, dizendo para tocar para sempre. Não faz parte da especificação
       do GIF: a Netscape o inventou em 1995 e todo mundo implementou assim mesmo.</span>
-    <span data-phrase="block.loop.times">O bloco de repetição, dizendo para tocar {times}.</span>
+    <span data-phrase="block.loop.times">O bloco de repetição, com uma contagem de {stored}. Ela conta as repetições depois da
+      primeira vez, então isto toca {n} vezes.</span>
     <span data-phrase="block.xmp">Um pacote XMP: o XML que um editor de imagens escreve para registrar o que fez. Nada
       o desenha.</span>
     <span data-phrase="block.icc">Um perfil de cor ICC, dizendo o que os números da paleta significam como cores.
@@ -401,10 +400,12 @@
       1995 e que todo mundo implementou assim mesmo; um arquivo sem ele é um arquivo que
       todo navegador mostra exatamente uma vez. Se a ideia era repetir, quem escreveu
       deixou o bloco de fora.</span>
-    <span data-phrase="find.loopcount.title.one">Isto toca uma vez e então para.</span>
-    <span data-phrase="find.loopcount.title.many">Isto toca {count} vezes e então para.</span>
-    <span data-phrase="find.loopcount.body">O bloco de repetição nomeia uma contagem em vez do zero de sempre, que quer dizer
-      para sempre. Alguns visualizadores antigos ignoram a contagem e repetem assim mesmo.</span>
+    <span data-phrase="find.loopcount.title">Isto toca {count} vezes e então para.</span>
+    <span data-phrase="find.loopcount.body">O bloco de repetição guarda uma contagem de {stored} em vez do zero de sempre, que quer
+      dizer para sempre. Um GIF conta as repetições depois da primeira vez, então o total é
+      uma a mais. PNG e WebP animados guardam o próprio total: o mesmo número copiado para
+      um deles toca uma vez a menos. Alguns visualizadores antigos ignoram a contagem e
+      repetem assim mesmo.</span>
     <span data-phrase="find.allfull.title">Todo quadro redesenha a tela inteira.</span>
     <span data-phrase="find.allfull.body">Um GIF pode guardar de um quadro só o retângulo que mudou desde o anterior, e é por
       isso que a gravação de uma janela quase parada pode ser pequena. Aqui nenhum faz
