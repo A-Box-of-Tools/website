@@ -18,6 +18,8 @@
     -->
     {% include "partials/file-picker.html" %}
 
+    <p id="load-error" class="error" role="alert" hidden></p>
+
     <div class="preview-wrap" id="preview-wrap" hidden>
       <video id="preview" aria-label="元の動画" playsinline controls muted></video>
       <canvas id="still" hidden aria-hidden="true"></canvas>

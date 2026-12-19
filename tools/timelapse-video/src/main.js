@@ -69,6 +69,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   resultVideo: $('result-video'),
   resultInfo: $('result-info'),
@@ -78,6 +79,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step, beside the button that saves, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase, { hours: 'time.hours' });
 
@@ -210,6 +216,7 @@ async function loadFile(picked) {
   }
 
   clearError();
+  clearLoadError();
   releaseFile();
   const mine = loadId;
   const controller = new AbortController();
@@ -245,7 +252,10 @@ async function loadFile(picked) {
     let found = null;
     let refused = null;
     try {
-      found = await demux(picked);
+      // A time-lapse is written without sound, so the sound track is never
+      // read and how it is edited cannot turn the file away. See `audio` on
+      // demux().
+      found = await demux(picked, { audio: false });
       throwIfAborted(signal);
     } catch (error) {
       throwIfAborted(signal);
@@ -326,7 +336,7 @@ async function loadFile(picked) {
   } catch (error) {
     if (!current()) return;
     console.error(error);
-    showError(error?.message
+    showLoadError(error?.message
       ? phrase(error.message, fill(error.values)) : phrase('open.notopened'));
   } finally {
     signal.removeEventListener('abort', dispose);

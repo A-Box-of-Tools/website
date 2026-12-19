@@ -37,10 +37,14 @@
  * Scope, and what it deliberately does not do:
  *   - Encrypted tracks are refused: nothing here can decrypt them, and a
  *     garbled result is worse than an honest refusal.
- *   - Incoming edit lists must describe a full-span identity. Trims, gaps,
- *     repeats and encoder-priming edits are refused because exposing their raw
- *     samples can reveal hidden media. Explicit media inspection is reserved
- *     for generated-output checks, and does not interpret the movie timeline.
+ *   - An incoming edit list must show the whole track, once, at its own
+ *     speed. Trims, gaps, repeats and encoder-priming edits are refused because
+ *     exposing their raw samples can reveal hidden media. Two edits hide
+ *     nothing and are read: one that starts where the track's first picture
+ *     does, which is how every file with B-frames says "begin at zero", and
+ *     one whose length was rounded up to a coarser movie clock. See
+ *     requireIdentity. Explicit media inspection is reserved for
+ *     generated-output checks, and does not interpret the movie timeline.
  *
  * Nothing in this file can reach the network. It is handed a File and returns a
  * description of what is in it.
@@ -771,8 +775,9 @@ function readEdits(view, trak) {
     throw new UnsupportedTimeline('read.editinvalid');
   }
 
-  // The one supported incoming layout is a single identity. Multiple entries
-  // can repeat or reorder media, so do not allocate their table to ignore it.
+  // The one supported incoming layout is a single entry that plays the media
+  // through. Multiple entries can repeat or reorder media, so do not allocate
+  // their table to ignore it.
   if (count !== 1) return { identity: false };
   const entry = at + 4;
   const duration = version === 1 ? view.getBigUint64(entry) : BigInt(view.getUint32(entry));
@@ -782,7 +787,10 @@ function readEdits(view, trak) {
     throw new UnsupportedTimeline('read.editinvalid');
   }
   const rate = view.getInt32(entry + (version === 1 ? 16 : 8));
-  return { duration, identity: mediaTime === 0n && rate === 0x00010000 };
+  // A media time of -1 is an empty edit: a gap, and not a place in the media.
+  // Whether a start later than zero hides anything depends on where the
+  // samples are, which only requireIdentity can say.
+  return { duration, start: Number(mediaTime), identity: mediaTime >= 0n && rate === 0x00010000 };
 }
 
 function movieTimescale(view, moov) {
@@ -848,38 +856,73 @@ function plainBounds(view, trak, track) {
   return bounds;
 }
 
-function requireIdentity(track, editDuration, movieScale, fragmented, bounds) {
+/**
+ * Prove that an edit hides nothing, and put the track on the clock it asks
+ * for.
+ *
+ * The strict form of this - media time zero, and a length equal to the
+ * track's to the tick - refused most of the MP4s there are, for two things an
+ * ordinary encoder writes and neither of which hides a sample:
+ *
+ *   - A start later than zero. A file with B-frames decodes its first picture
+ *     before it shows it, so that picture's presentation time is a frame or
+ *     two after zero, and the edit names that time as where playback begins.
+ *     ffmpeg writes this for everything x264 and x265 produce by default. It
+ *     is a shift of the whole track, and it is accepted when no sample is
+ *     presented before the edit starts: a sample that is would be the hidden
+ *     preroll this check exists for.
+ *   - A length rounded up. The edit's length is on the movie clock, and a
+ *     movie clock in milliseconds - what ffmpeg wrote for years - cannot say
+ *     3.3367 seconds of 29.97 fps video. Writers round up, so the edit runs
+ *     past the last sample by less than one movie tick. An edit that covers
+ *     the media and a fraction of a tick more cuts nothing. One that is
+ *     shorter, by a single tick or by rounding the other way, is still a cut.
+ *
+ * An accepted start is then taken off every presentation time, so the first
+ * picture is at zero here as it is in a player, and a caller that compares the
+ * two never has to know there was an edit.
+ */
+function requireIdentity(track, editDuration, editStart, movieScale, fragmented, bounds) {
   if (!Number.isSafeInteger(track.duration) || !(track.duration > 0)
     || !Number.isSafeInteger(track.timescale) || !(track.timescale > 0)
     || !bounds || !Number.isSafeInteger(bounds.start) || !Number.isSafeInteger(bounds.end)
     || !Number.isSafeInteger(bounds.decodeEnd)) {
     throw new UnsupportedTimeline('read.editinvalid');
   }
-  if (bounds.start < 0 || bounds.end > track.duration || bounds.decodeEnd !== track.duration) {
+  if (bounds.start < editStart || bounds.end - editStart > track.duration
+    || bounds.decodeEnd !== track.duration) {
     throw new UnsupportedTimeline();
   }
-  // Duration is on the movie clock, media time on the track clock. Rounding
-  // would turn a one-tick-short cut into a full-span identity.
-  if (!(fragmented && editDuration === 0n)
-    && editDuration * BigInt(track.timescale) !== BigInt(track.duration) * movieScale) {
+  // Duration is on the movie clock, media time on the track clock. Compared
+  // as whole numbers on the product of the two, where one movie tick is
+  // `track.timescale`: rounding to the nearest would turn a one-tick-short cut
+  // into a full span.
+  const over = editDuration * BigInt(track.timescale) - BigInt(track.duration) * movieScale;
+  if (!(fragmented && editDuration === 0n) && (over < 0n || over >= BigInt(track.timescale))) {
     throw new UnsupportedTimeline();
   }
+  if (editStart) for (const sample of track.samples) sample.pts -= editStart;
 }
 
 /* -------------------------------------------------------------------- read */
 
 /**
  * @param {File} file
- * @param {{timeline?: 'incoming'|'media'}} [options]  Incoming reads require an
- *   unmodified timeline. 'media' is explicit raw-sample inspection for trusted
- *   generated-output checks, and makes no claim about an edited movie timeline.
+ * @param {{timeline?: 'incoming'|'media', audio?: boolean}} [options]  Incoming
+ *   reads require an unmodified timeline. 'media' is explicit raw-sample
+ *   inspection for trusted generated-output checks, and makes no claim about an
+ *   edited movie timeline. `audio: false` is for a caller that makes pictures
+ *   and never opens the sound: the sound track is not read, `audio` comes back
+ *   null, and how that track is edited is no reason to refuse the file. Nearly
+ *   every AAC track carries a priming edit, so without this a tool that saves
+ *   stills turned away most videos over sound it would never have touched.
  * @returns {Promise<{video: object, audio: object|null, duration: number}>}
  * @throws {UnsupportedTimeline} when incoming edits cannot be preserved. This
  *   refusal must be reported without a playback fallback.
  * @throws {UnsupportedFile} for other out-of-scope files. A consumer may retain
  *   its ordinary playback fallback and say why it did.
  */
-export async function demux(file, { timeline = 'incoming' } = {}) {
+export async function demux(file, { timeline = 'incoming', audio: wantAudio = true } = {}) {
   if (timeline !== 'incoming' && timeline !== 'media') throw new TypeError('read.timeline');
   const top = await topLevel(file);
   if (!top.some((box) => box.type === 'ftyp' || box.type === 'moov')) {
@@ -932,7 +975,7 @@ export async function demux(file, { timeline = 'incoming' } = {}) {
       if (edits !== null) throw new UnsupportedTimeline('read.editinvalid');
       throw error;
     }
-    if (!((kind === 'vide' && !triedVideo) || (kind === 'soun' && !audio))) continue;
+    if (!((kind === 'vide' && !triedVideo) || (kind === 'soun' && !audio && wantAudio))) continue;
     if (edits && !edits.identity) throw new UnsupportedTimeline();
     const editDuration = edits?.duration ?? null;
     if (edits) {
@@ -966,7 +1009,7 @@ export async function demux(file, { timeline = 'incoming' } = {}) {
           || readFailure.reason === 'read.sampletables');
         throw new UnsupportedTimeline(invalid ? 'read.editinvalid' : 'read.edits');
       }
-      timelines.push({ track: selected, trak, editDuration });
+      timelines.push({ track: selected, trak, editDuration, editStart: edits.start });
       fragmentBounds.set(selected.trackId, { start: Infinity, end: -Infinity, decodeEnd: 0 });
     }
   }
@@ -1008,8 +1051,8 @@ export async function demux(file, { timeline = 'incoming' } = {}) {
 
   if (timelines.length) {
     const movieScale = movieTimescale(view, moov);
-    for (const { track, trak, editDuration } of timelines) {
-      requireIdentity(track, editDuration, movieScale, fragmented,
+    for (const { track, trak, editDuration, editStart } of timelines) {
+      requireIdentity(track, editDuration, editStart, movieScale, fragmented,
         fragmented ? fragmentBounds.get(track.trackId) : plainBounds(view, trak, track));
     }
   }
