@@ -90,6 +90,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   resultVideo: $('result-video'),
   resultInfo: $('result-info'),
@@ -99,6 +100,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step, beside the button that saves, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -204,6 +210,7 @@ async function addFiles(files) {
   loading = true;
   discardSelection();
   clearError();
+  clearLoadError();
   picker.busy(readingLabel(files.length));
 
   try {
@@ -305,7 +312,7 @@ async function addClip(file, generation) {
     const canRecord = played.ok && hasMediaRecorder();
 
     if (!media && !canRecord) {
-      showError(played.ok
+      showLoadError(played.ok
         ? phrase('open.norecord', { name: file.name })
         : phrase('open.failed', { name: file.name, reason: why(fallbackReason, 'read.notplayed') }));
       return false;
@@ -346,7 +353,7 @@ async function addClip(file, generation) {
   } catch (error) {
     if (generation !== batch) return false;
     console.error(error);
-    showError(phrase('open.failed', {
+    showLoadError(phrase('open.failed', {
       name: file.name,
       reason: error?.message ? phrase(error.message) : String(error),
     }));

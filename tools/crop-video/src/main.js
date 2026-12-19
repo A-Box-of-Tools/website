@@ -74,6 +74,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   resultVideo: $('result-video'),
   resultInfo: $('result-info'),
@@ -83,6 +84,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step, beside the button that saves, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -147,6 +153,7 @@ async function loadFile(picked) {
   if (!picked || exporting) return;
 
   clearError();
+  clearLoadError();
   releaseFile();
   const mine = loadId;
   loading = true;
@@ -192,7 +199,7 @@ async function loadFile(picked) {
 
     const recordable = played.ok && hasMediaRecorder();
     if (!decodable && !recordable) {
-      showError(played.ok
+      showLoadError(played.ok
         ? phrase('open.norecord')
         : phrase('open.failed', { reason: why(refused, 'read.notplayed') }));
       resetView();
@@ -228,11 +235,9 @@ async function loadFile(picked) {
     if (mine !== loadId) return;
     console.error(error);
     // The leaf modules throw keys; browser failures can be their own sentence.
-    showError(error?.message
+    showLoadError(error?.message
       ? phrase(error.message, fill(error.values)) : phrase('open.notopened'));
     resetView();
-    // The disabled export is still a gate, but its refusal alert must be heard.
-    el.exportCard.inert = false;
   } finally {
     if (mine === loadId) picker.done();
   }

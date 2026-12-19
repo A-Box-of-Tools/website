@@ -994,3 +994,100 @@ test('edited fragment proofs cannot lose malformed records or count an empty-dur
   const missing = renameBox(bytes, 'tfhd', 'free');
   await refusesTimeline(missing, 'read.editinvalid');
 });
+
+/* ------------------------------------------- edits that hide nothing at all */
+
+/**
+ * Six frames stored I P B B P B and shown I B B P B P, the way x264 writes
+ * them. A version-zero `ctts` cannot hold a negative offset, so every frame is
+ * shown two frames late and the first picture is at 40, not at zero.
+ */
+const REORDERED = { ...VIDEO, compositions: [[1, 40], [1, 80], [2, 20], [1, 60], [1, 20]] };
+
+test('an edit that starts at the first picture is a shift, and the pictures are put back on zero', async () => {
+  // What ffmpeg writes for every file with B-frames: begin at the first
+  // picture's own time and run the track's whole length. Refusing it refused
+  // most of the MP4s there are.
+  for (const version of [0, 1]) {
+    const { bytes, layout } = plainFile({ tracks: [{ ...REORDERED, cttsVersion: version,
+      editBoxes: editList([{ duration: 200, mediaTime: 40 }], { version }) }] });
+    const { video, duration } = await demux(asFile(bytes));
+    assert.equal(duration, 0.2);
+    assert.deepEqual(video.samples.map((sample) => sample.dts), [0, 20, 40, 60, 80, 100]);
+    assert.deepEqual(video.samples.map((sample) => sample.pts), [0, 60, 20, 40, 100, 80]);
+    assert.deepEqual(video.samples.map((sample) => sample.offset), layout[0].offsets);
+    // Raw inspection is still raw: it reads the tables and not the movie.
+    const raw = await demux(asFile(bytes), { timeline: 'media' });
+    assert.deepEqual(raw.video.samples.map((sample) => sample.pts), [40, 100, 60, 80, 140, 120]);
+  }
+});
+
+test('a start that is not the first picture still hides or cuts something, and is refused', async () => {
+  for (const entries of [
+    [{ duration: 200, mediaTime: 60 }],  // begins a frame late: the first picture is hidden
+    [{ duration: 200, mediaTime: 41 }],  // begins a tick late: the first picture is clipped
+    [{ duration: 200, mediaTime: 20 }],  // begins early, so the same length ends before the last picture does
+    [{ duration: 180, mediaTime: 40 }],  // begins in the right place and stops short
+    [{ duration: 200, mediaTime: 40, rate: 0x00008000 }],
+  ]) {
+    await refusesTimeline(plainFile({ tracks: [{ ...REORDERED, editBoxes: editList(entries) }] }).bytes);
+  }
+});
+
+test('a shifted start is proved against the fragments too', async () => {
+  // I P B in decode order, shown I B P, each two frames late.
+  const fragments = [{ runs: [{ trackId: 1, baseDecodeTime: 0, samples: [
+    { size: 30, composition: 40 }, { size: 20, composition: 60 }, { size: 10, composition: 20 }] }] }];
+  for (const duration of [0, 100]) {
+    const bytes = fragmentedFile({ tracks: [{ ...FRAGMENTED_VIDEO,
+      editBoxes: editList([{ duration, mediaTime: 40 }]) }], fragments });
+    const { video } = await demux(asFile(bytes));
+    assert.deepEqual(video.samples.map((sample) => sample.pts), [0, 40, 20]);
+    assert.deepEqual(video.samples.map((sample) => sample.dts), [0, 20, 40]);
+  }
+  await refusesTimeline(fragmentedFile({ tracks: [{ ...FRAGMENTED_VIDEO,
+    editBoxes: editList([{ duration: 0, mediaTime: 60 }]) }], fragments }));
+});
+
+test('a length rounded up to the movie clock covers the track, and one rounded down cuts it', async () => {
+  // Six frames of 29.97 fps are 200.2 ms, which a movie clock in milliseconds
+  // cannot say. ffmpeg wrote that clock for years and rounds up.
+  const ntsc = { ...VIDEO, timescale: 30000, duration: 6006, deltas: [[6, 1001]] };
+  const accepted = await demux(asFile(plainFile({ tracks: [{ ...ntsc,
+    editBoxes: editList([{ duration: 201 }]) }] }).bytes));
+  assert.equal(accepted.video.samples.length, 6);
+  assert.equal(accepted.video.samples[0].pts, 0);
+  for (const duration of [200, 202]) {
+    await refusesTimeline(plainFile({ tracks: [{ ...ntsc, editBoxes: editList([{ duration }]) }] }).bytes);
+  }
+  // Both at once, which is the ordinary case: B-frames at 29.97 fps.
+  const both = await demux(asFile(plainFile({ tracks: [{ ...ntsc,
+    compositions: [[1, 2002], [1, 4004], [2, 1001], [1, 3003], [1, 1001]],
+    editBoxes: editList([{ duration: 201, mediaTime: 2002 }]) }] }).bytes));
+  assert.deepEqual(both.video.samples.map((sample) => sample.pts), [0, 3003, 1001, 2002, 5005, 4004]);
+});
+
+test('a caller that reads no sound is not refused for how the sound is edited', async () => {
+  // An AAC track's priming edit: start one frame in, and stop short by the
+  // same amount. It hides real samples, so a tool that carries sound refuses
+  // it. A tool that saves stills never opens the track at all.
+  const sound = {
+    id: 2, handler: 'soun', entry: audioEntry('mp4a'), timescale: 48000,
+    duration: 9600, sizes: [20, 20], deltas: [[2, 4800]],
+    editBoxes: editList([{ duration: 100, mediaTime: 4800 }]),
+  };
+  const { bytes, layout } = plainFile({ tracks: [VIDEO, sound] });
+  await refusesTimeline(bytes);
+  const pictures = await demux(asFile(bytes), { audio: false });
+  assert.equal(pictures.audio, null);
+  assert.equal(pictures.duration, 0.2);
+  assert.deepEqual(pictures.video.samples.map((sample) => sample.offset), layout[0].offsets);
+  // The picture's own timeline is held to the same rule as ever.
+  await assert.rejects(() => demux(asFile(plainFile({ tracks: [
+    { ...VIDEO, editBoxes: editList([{ duration: 100, mediaTime: 20 }]) }, sound] }).bytes), { audio: false }),
+  (error) => error instanceof UnsupportedTimeline && error.reason === 'read.edits');
+  // And a sound track whose edit box is broken is still a broken file.
+  await assert.rejects(() => demux(asFile(plainFile({ tracks: [VIDEO,
+    { ...sound, editBoxes: box('edts') }] }).bytes), { audio: false }),
+  (error) => error instanceof UnsupportedTimeline && error.reason === 'read.editinvalid');
+});

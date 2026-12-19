@@ -11,6 +11,12 @@
     -->
     {% include "partials/file-picker.html" %}
 
+    <!-- A file this tool turns away is said here, under the drop zone it was
+         dropped on. The line in the last step is for what goes wrong while
+         saving, and a refusal written there was below the fold on a laptop:
+         the page looked as though nothing had been chosen. -->
+    <p id="load-error" class="error" role="alert" hidden></p>
+
     <div class="preview-wrap" id="preview-wrap" hidden>
       <video id="preview" aria-label="Source video" playsinline controls muted></video>
       <canvas id="still" hidden aria-hidden="true"></canvas>
