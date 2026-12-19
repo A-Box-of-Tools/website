@@ -216,8 +216,6 @@
     <span data-phrase="n.entry.many">{n} entrées</span>
     <span data-phrase="n.localtable.one">{n} table par image</span>
     <span data-phrase="n.localtable.many">{n} tables par image</span>
-    <span data-phrase="n.time.one">{n} fois</span>
-    <span data-phrase="n.time.many">{n} fois</span>
     <span data-phrase="size.exactbytes">{n} octets</span>
     <span data-phrase="clock.minutes">{minutes} min {seconds} s</span>
     <span data-phrase="unit.seconds">{n} s</span>
@@ -226,7 +224,7 @@
       la place.</span>
     <span data-phrase="loops.none">une fois &mdash; pas de bloc de boucle</span>
     <span data-phrase="loops.forever">indéfiniment</span>
-    <span data-phrase="loops.times">{n} fois</span>
+    <span data-phrase="loops.times">joue {n} fois</span>
     <span data-phrase="level.bad">Problème</span>
     <span data-phrase="level.warn">Bon à savoir</span>
     <span data-phrase="level.note">Remarque</span>
@@ -272,7 +270,8 @@
     <span data-phrase="block.loop.forever">Le bloc de boucle, qui demande de jouer indéfiniment. Il ne fait pas partie de la
       spécification GIF&nbsp;: Netscape l&rsquo;a inventé en 1995 et tout le monde
       l&rsquo;a implémenté quand même.</span>
-    <span data-phrase="block.loop.times">Le bloc de boucle, qui demande de jouer {times}.</span>
+    <span data-phrase="block.loop.times">Le bloc de boucle, avec un compteur de {stored}. Il compte les répétitions après la
+      première lecture&nbsp;: ceci se lit donc {n} fois.</span>
     <span data-phrase="block.xmp">Un paquet XMP&nbsp;: le XML qu&rsquo;un éditeur d&rsquo;images écrit pour consigner
       ce qu&rsquo;il a fait. Rien ne le dessine.</span>
     <span data-phrase="block.icc">Un profil de couleurs ICC, qui dit ce que les nombres de la palette valent comme
@@ -414,10 +413,12 @@
       par Netscape en 1995 que tout le monde a implémenté quand même, et un fichier qui en
       est dépourvu est un fichier que tout navigateur montre exactement une fois. Si une
       boucle était voulue, le logiciel qui a écrit ceci a omis le bloc.</span>
-    <span data-phrase="find.loopcount.title.one">Ceci se lit une fois puis s&rsquo;arrête.</span>
-    <span data-phrase="find.loopcount.title.many">Ceci se lit {count} fois puis s&rsquo;arrête.</span>
-    <span data-phrase="find.loopcount.body">Le bloc de boucle indique un nombre plutôt que le zéro habituel, qui veut dire
-      indéfiniment. Certains lecteurs anciens ignorent le nombre et bouclent quand même.</span>
+    <span data-phrase="find.loopcount.title">Ceci se lit {count} fois puis s&rsquo;arrête.</span>
+    <span data-phrase="find.loopcount.body">Le bloc de boucle indique {stored} plutôt que le zéro habituel, qui veut dire
+      indéfiniment. Un GIF compte les répétitions après la première lecture&nbsp;: le total
+      en compte donc une de plus. Les PNG et WebP animés enregistrent le total
+      lui-même&nbsp;: le même nombre recopié dans l&rsquo;un d&rsquo;eux donne une lecture de
+      moins. Certains lecteurs anciens ignorent le nombre et bouclent quand même.</span>
     <span data-phrase="find.allfull.title">Chaque image redessine toute la toile.</span>
     <span data-phrase="find.allfull.body">Un GIF peut ne stocker d&rsquo;une image que le rectangle qui a changé depuis la
       précédente&nbsp;: c&rsquo;est pourquoi la capture d&rsquo;une fenêtre presque

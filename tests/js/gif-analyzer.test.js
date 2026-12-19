@@ -472,6 +472,14 @@ test('a file with no loop block is told it will only play once', () => {
   assert.equal(found.level, 'warn');
 });
 
+test('a stored count is reported as the plays it makes, one more than itself', () => {
+  for (const [stored, plays] of [[1, '2'], [4, '5']]) {
+    const found = findings(parseGif(simple({ loop: stored, frames: 3 })))
+      .find((finding) => finding.title === 'find.loopcount.title');
+    assert.deepEqual(found.values, { count: plays, stored: String(stored) });
+  }
+});
+
 test('a well-formed looping animation raises nothing alarming', () => {
   const writer = new GifWriter({ width: 8, height: 8, palette: PALETTE, loop: 0 });
   for (let index = 0; index < 4; index += 1) {

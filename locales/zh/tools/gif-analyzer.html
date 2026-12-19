@@ -211,8 +211,6 @@
     <span data-phrase="n.entry.many">{n} 项</span>
     <span data-phrase="n.localtable.one">{n} 张逐帧色表</span>
     <span data-phrase="n.localtable.many">{n} 张逐帧色表</span>
-    <span data-phrase="n.time.one">{n} 次</span>
-    <span data-phrase="n.time.many">{n} 次</span>
     <span data-phrase="size.exactbytes">{n} 字节</span>
     <span data-phrase="clock.minutes">{minutes} 分 {seconds} 秒</span>
     <span data-phrase="unit.seconds">{n} 秒</span>
@@ -220,7 +218,7 @@
     <span data-phrase="clamped.note">有 {n} 帧要求短于 0.02 秒，而所有浏览器都改成按 0.10 秒停留。</span>
     <span data-phrase="loops.none">一次——没有循环块</span>
     <span data-phrase="loops.forever">一直循环</span>
-    <span data-phrase="loops.times">{n} 次</span>
+    <span data-phrase="loops.times">共播 {n} 次</span>
     <span data-phrase="level.bad">问题</span>
     <span data-phrase="level.warn">值得知道</span>
     <span data-phrase="level.note">备注</span>
@@ -262,7 +260,7 @@
     <span data-phrase="extension.unknown">扩展块 {code}</span>
     <span data-phrase="block.comment">一段注释。没有哪个看图程序会显示它，而文件的每一份副本都带着它。</span>
     <span data-phrase="block.loop.forever">循环块，说要一直播下去。它不是 GIF 规范的一部分：网景 1995 年造了出来，结果所有人还是都实现了。</span>
-    <span data-phrase="block.loop.times">循环块，说要播 {times}。</span>
+    <span data-phrase="block.loop.times">循环块，写的次数是 {stored}。这个次数指第一遍之后再重复几遍，所以一共播 {n} 次。</span>
     <span data-phrase="block.xmp">一个 XMP 数据包：图像编辑器写来记录自己做过什么的 XML。没有任何东西会把它画出来。</span>
     <span data-phrase="block.icc">一份 ICC 色彩配置，说明调色板里的数字作为颜色是什么意思。几乎没有什么会从 GIF 里把它读出来。</span>
     <span data-phrase="block.plaintext">一个纯文本块，要求看图程序在画面上写字。它在 1989 年的规范里，而从来没有任何东西实现过。</span>
@@ -358,9 +356,8 @@
     <span data-phrase="find.uneven.body">最后一帧停得久一些是有意为之，也很常见。中间散落着各种延迟，通常是某个转换器从视频里丢掉了一些帧，又把相邻的帧拉长去补这个空。</span>
     <span data-phrase="find.noloop.title">没有循环块，所以这个只播一次就停。</span>
     <span data-phrase="find.noloop.body">循环并不属于 GIF 规范。它是 Netscape 在 1995 年发明、而大家照做的一个块；没有它的文件，在任何浏览器里都只会显示一次。如果本意是要循环的，那写它的程序把这个块漏掉了。</span>
-    <span data-phrase="find.loopcount.title.one">这个播一次就停。</span>
-    <span data-phrase="find.loopcount.title.many">这个播 {count} 次就停。</span>
-    <span data-phrase="find.loopcount.body">循环块写的是一个次数，而不是通常的零——零表示一直循环。有些旧查看器会忽略这个次数，照样无限循环。</span>
+    <span data-phrase="find.loopcount.title">这个播 {count} 次就停。</span>
+    <span data-phrase="find.loopcount.body">循环块写的次数是 {stored}，而不是通常的零——零表示一直循环。GIF 数的是第一遍之后再重复几遍，所以总次数要多一次。动态 PNG 和动态 WebP 存的就是总次数，把同一个数字照搬过去会少播一次。有些旧查看器会忽略这个次数，照样无限循环。</span>
     <span data-phrase="find.allfull.title">每一帧都重画了整块画布。</span>
     <span data-phrase="find.allfull.body">GIF 允许一帧只存下相对上一帧变化了的那个矩形，所以录一个几乎不动的窗口，文件可以很小。这里没有一帧这么做：每一帧都是整块画布，&#x2066;{width}&times;{height}&#x2069;。如果这些帧本来就是互不相干的图片，那是对的；可要是拍摄或录制来的东西——画面大部分在帧与帧之间根本不动——那就是白扔的体积。</span>
     <span data-phrase="find.somefull.title.one">{total} 帧里有 1 帧重画了整块画布，其余的只存变化的部分。</span>
