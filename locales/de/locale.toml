@@ -81,6 +81,7 @@ complete = true
 "guides/broadcast-voice-on-a-local-network" = "ratgeber/stimme-im-lokalen-netzwerk-senden"
 "guides/arrange-images" = "ratgeber/bilder-anordnen"
 "guides/watch-camera-from-another-device" = "ratgeber/kamera-von-anderem-geraet-ansehen"
+"guides/sync-a-folder-between-two-computers" = "ratgeber/ordner-zwischen-zwei-computern-synchronisieren"
 # The tools.
 "receipt-invoice-extractor" = "belege-rechnungen-auslesen"
 "protect-pdf" = "pdf-schuetzen"
@@ -151,6 +152,8 @@ complete = true
 # was das Bild am Ende zeigt.
 "compare-heights" = "groessenvergleich-erstellen"
 "number-explorer" = "zahlen-veranschaulichen"
+"magnification-calculator" = "vergroesserung-berechnen"
+"folder-sync" = "ordner-synchronisieren"
 
 # The indexes and the legal pages. "Ratgeber" rather than a literal
 # "Anleitungen": it is the word German publishers use for exactly this kind of
@@ -217,11 +220,13 @@ complete = true
 # gelaeufige Verb und steht deshalb da statt "stapeln".
 "dicom-viewer" = "dicom-viewer"
 "document-scanner" = "dokumente-scannen"
+"id-card-copy" = "ausweis-kopieren"
 "redact-pdf" = "pdf-schwaerzen"
 "stack-images" = "bilder-stacken"
 "guides/open-a-dicom-file" = "ratgeber/dicom-datei-oeffnen"
 "guides/redact-a-pdf" = "ratgeber/pdf-schwaerzen"
 "guides/scan-a-document-with-your-phone" = "ratgeber/dokument-mit-handy-scannen"
+"guides/copy-both-sides-of-an-id-card" = "ratgeber/ausweis-beidseitig-kopieren"
 "guides/stack-photos-to-reduce-noise" = "ratgeber/fotos-stacken-gegen-bildrauschen"
 "guides/make-a-gif-from-part-of-a-video" = "ratgeber/gif-aus-videoausschnitt"
 "guides/make-a-boomerang-video" = "ratgeber/boomerang-video-erstellen"
@@ -235,6 +240,7 @@ complete = true
 "guides/clean-up-a-voice-memo" = "ratgeber/sprachmemo-aufraeumen"
 "guides/make-a-height-comparison-chart" = "ratgeber/groessenvergleich-diagramm-erstellen"
 "guides/understand-big-numbers" = "ratgeber/grosse-zahlen-verstehen"
+"guides/understand-magnification" = "ratgeber/vergroesserung-verstehen"
 "guides/is-it-safe-to-scan-a-qr-code" = "ratgeber/ist-das-scannen-von-qr-codes-sicher"
 "guides/is-it-safe-to-upload-a-photo-of-your-id" = "ratgeber/ist-das-hochladen-eines-ausweisfotos-sicher"
 "guides/can-blacked-out-text-be-recovered" = "ratgeber/kann-geschwaerzter-text-wiederhergestellt-werden"
@@ -320,7 +326,7 @@ note = "Lesen, prüfen oder hier erzeugen. Kein Token, keine Konfigurationsdatei
 id = "connect-devices"
 name = "Geräte verbinden"
 short_name = "Geräte verbinden"
-note = "Teilen Sie Text und Dateien, sprechen Sie live oder sehen Sie eine Kamera oder einen Browser-Tab auf einem anderen Gerät. Jedes Tool erklärt, was es überträgt und wie sich die Browser verbinden."
+note = "Teilen Sie Text und Dateien, gleichen Sie einen Ordner ab, sprechen Sie live oder sehen Sie eine Kamera oder einen Browser-Tab auf einem anderen Gerät. Jedes Tool erklärt, was es überträgt und wie sich die Browser verbinden."
 
 #
 # ---------------------------------------------------------------------------
@@ -501,6 +507,7 @@ hub_filter_none = "Kein Werkzeug passt dazu. Versuchen Sie es mit weniger Wörte
 hub_agent_title = "Browserwerkzeug finden"
 hub_agent_description = "Durchsucht die auf dieser Seite aufgeführten Werkzeuge nach Aufgabe, Name oder Dateiformat. Gibt öffentliche Werkzeugnamen, Beschreibungen und Links zurück; öffnet keine Werkzeuge und verarbeitet keine Dateien. Sucht nach kurzen Stichwörtern in der Sprache dieser Seite."
 hub_agent_query_description = "Stichwörter wie PNG zu WebP oder JSON. Eine leere Suche listet Werkzeuge auf."
+hub_agent_limit_description = "Wie viele Werkzeuge zurückgegeben werden, von 1 bis 20. Ohne Angabe sind es 10."
 
 hub_guides_note = """
     Unsicher, welche Einstellung Sie bewegen sollen oder was sie kostet?
@@ -524,11 +531,13 @@ approval_pending = "Beitrittsanfragen"
 approval_session = "Genehmigen Sie Personen, die Sie kennen. Diese können sich erneut verbinden, bis Sie diese Host-Sitzung beenden."
 approval_limit = "Diese Sitzung kann keine weitere Genehmigung speichern. Beenden Sie sie und starten Sie eine neue Sitzung, um ein weiteres Gerät zu genehmigen."
 approval_required = "Genehmigung erforderlich"
+approval_sound = "Ton abspielen, wenn jemand beitreten möchte"
 transport_label = "Verbindung"
 transport_direct = "Direkt"
 transport_relay = "Cloud-Relais"
 transport_note_direct = "Inhalte werden direkt zwischen Ihren Geräten übertragen. Diese Auswahl wechselt niemals automatisch zu einem Relais."
 transport_note_relay = "Verschlüsselte Inhalte werden über das Relais von Cloudflare übertragen. Beide Geräte benötigen Internet. Wählen Sie dies, wenn eine direkte Verbindung das andere Gerät nicht erreicht."
+transport_note_invitation = "Der zum Zuschauen eingegebene Code legt diese Verbindungsart fest. Löschen Sie den Code, um eine andere zu wählen."
 transport_route_direct = "Direkt verbunden"
 transport_route_relay = "Über das Cloud-Relais verbunden"
 transport_route_unknown = "Der Verbindungsweg wird geprüft."
@@ -546,7 +555,7 @@ group_scope = "In diesem Bereich suchen:"
 group_network = "Lokales Netzwerk"
 group_private = "Private Gruppe"
 group_heading = "Private Gruppe verwenden"
-group_help = "Erstellen Sie einen Gruppencode und teilen Sie ihn mit Ihren anderen Geräten, oder geben Sie einen erhaltenen Code ein. Derselbe Code funktioniert in allen fünf Werkzeugen zum Verbinden von Geräten; jede Seite zeigt ihre eigene Verbindungsart."
+group_help = "Erstellen Sie einen Gruppencode und teilen Sie ihn mit Ihren anderen Geräten, oder geben Sie einen erhaltenen Code ein. Derselbe Code funktioniert in allen sechs Werkzeugen zum Verbinden von Geräten; jede Seite zeigt ihre eigene Verbindungsart."
 group_code = "Code der privaten Gruppe"
 group_join = "Gruppe beitreten"
 group_create = "Gruppe erstellen"
@@ -571,7 +580,7 @@ pairing_cached = "Seite gespeichert. Zum Koppeln oder erneuten Verbinden der Ger
 pairing_hotspot_heading = "WLAN oder einen Handy-Hotspot verwenden"
 pairing_hotspot_enable = "Aktivieren Sie in den Einstellungen des Handys den persönlichen Hotspot auf einem iPhone oder den WLAN-Hotspot auf einem Android-Handy."
 pairing_hotspot_join = "Verbinden Sie das andere Gerät über seine WLAN-Einstellungen mit diesem Hotspot. Lassen Sie auf beiden Geräten Internet für die Suche in der Nähe und die Kopplung verfügbar."
-pairing_hotspot_connect = "Öffnen Sie dieses Tool auf beiden Geräten und wählen Sie Join neben der gewünschten Verbindung. Geben Sie bei Bedarf das Passwort ein oder warten Sie auf die Genehmigung des Hosts. Fehlt der Eintrag, nutzen Sie den Link oder Code des Hosts."
+pairing_hotspot_connect = "Öffnen Sie dieses Tool auf beiden Geräten und wählen Sie „Beitreten“ neben der gewünschten Verbindung. Geben Sie bei Bedarf das Passwort ein oder warten Sie auf die Genehmigung des Hosts. Fehlt der Eintrag, nutzen Sie den Link oder Code des Hosts."
 pairing_hotspot_limits = "Das Netzwerk muss direkte Verbindungen zwischen Geräten erlauben. Manche Hotspots, Gastnetze, VPNs und verwalteten Geräte blockieren sie. Ein Eintrag in der Nähe beweist weder Erreichbarkeit noch Vertrauenswürdigkeit. Diese Seite kann keinen Hotspot einschalten."
 pairing_version_help = "Über die Werkzeugversion"
 pairing_version_hint = "Vergleichen Sie diesen Wert auf beiden Geräten. Wenn er unterschiedlich ist, laden Sie beide Seiten neu, bevor Sie eine neue Freigabe starten."
@@ -620,6 +629,12 @@ error_broke = "Etwas ist schiefgegangen: {detail}. Laden Sie die Seite neu, um v
 
 reading_one = "{count} Datei wird gelesen&hellip;"
 reading_many = "{count} Dateien werden gelesen&hellip;"
+# The browser's own word for it, which is the point: Chrome and Firefox both
+# say "hochladen" in the prompt this answers. See folder_upload in
+# config/site.toml.
+folder_choose = "Ordner auswählen"
+folder_upload = "Ihr Browser spricht dabei womöglich von „Hochladen“. Die Auswahl eines Ordners sendet nichts, denn die Dateien werden auf diesem Gerät gelesen."
+folder_none = "In diesem Ordner liegt keine Datei, die dieses Werkzeug öffnet."
 text_encoding = "Sie ist nicht als UTF-8-Text gespeichert. Speichern Sie sie als UTF-8 und versuchen Sie es erneut, oder fügen Sie den Text direkt ein."
 
 check_yourself = """

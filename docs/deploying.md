@@ -183,6 +183,84 @@ succeeded. Tagging an older commit or adding changes afterwards can produce
 `2.0.1`, or `2.1.0` if those changes add a tool. Pushing the tag after the workflow
 has calculated its version cannot change the saved decision for that run.
 
+## The Workers
+
+The three Workers under [`workers/`](../workers/) go out with the release.
+Before the pages are published, the push to `main` runs
+[`scripts/deploy_workers.py`](../scripts/deploy_workers.py), which deploys
+`rendezvous`, `abox-feedback` and `catalogue-mcp` wherever their bundle or
+production configuration differs from what production runs. If that fails,
+nothing is published. A rerun deploys only the Workers that are still behind.
+
+They used to be deployed by hand, and that went wrong in exactly the way the
+branches above were meant to prevent. Pull request previews and the release's
+QA run use `rendezvous-dev`, which runs whatever Worker code is being tried. So
+a release could pass every check against Worker code that production did not
+have. 2.1.0 went out on 11 November that way. Production's rendezvous stayed on
+its 21 October deploy for twelve more days, the feedback and catalogue Workers
+were a release behind, and Share Text's local shares stopped being listed.
+Nothing failed, because nothing compared the two.
+
+**"Differs" is decided by bytes, not by paths.** The script bundles each Worker
+with `wrangler deploy --dry-run` and hashes what would be uploaded together
+with the parsed production configuration. It writes twelve digits of that hash
+into the deployment's message, as `worker <digits>`, and the next release reads
+them back. A comment, a README or a change to `env.dev` therefore deploys
+nothing. A deployment without those digits, such as one made by hand, counts as
+different, so not knowing what production runs costs one redeploy and can never
+skip one. The catalogue Worker carries the built tool catalogue and the commit
+it came from, so it is deployed with every release.
+
+**The release pull request says what will happen.** On the pull request from
+`dev` to `main`, the `workers` job runs the same script in `plan` mode. It lists
+each Worker as unchanged or about to deploy, and it fails if the credential is
+missing or refused. That is the time to fix it, while the release can still
+wait. Nothing else depends on that job, so the preview and QA run go ahead
+regardless. Starting the Build workflow by hand, on any branch, runs the same
+job. That is how to check the token after changing it.
+
+**The credential is the token the previews already use.** The release deploys
+with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, the secrets that
+upload the Pages previews. So besides Cloudflare Pages edit, that token needs
+Workers Scripts edit on the account and Workers Routes edit on the `abox.tools`
+zone. Those two are what the "Edit Cloudflare Workers" template grants. They
+cover deploying a Worker that already exists, with its bindings and migrations,
+and the custom domains and routes the three configurations declare. Creating a
+new Worker needs more, so a Worker added to the script's list is deployed by
+hand once before its first release.
+
+One token for both means every pull request's preview job holds a credential
+that can deploy Workers. Previews already ran that way before the release
+deployed anything, so sharing the token adds no exposure. If that ever
+changes, give the deploy steps a secret of their own.
+
+The `plan` check reads deployments but deploys nothing, so a token that can
+read but not write first shows up as a failure in the deploy itself. That still
+happens before anything is published, and Cloudflare's error names the missing
+permission.
+
+**A deploy of `rendezvous` restarts its objects.** Open shares reconnect in
+about five seconds and discovery lists recover within thirty. A release that
+leaves its bundle alone does not touch it.
+
+**The development Workers stay manual.** `rendezvous-dev` and
+`catalogue-mcp-dev` are deployed by hand while a change is being tried, often
+from a pull request's own head ahead of `dev`. Deploying them from `dev`
+automatically would undo exactly that. Their instructions are in each Worker's
+README.
+
+To see what the next release would deploy, from a checkout with the site built
+into `_plain` and `npm ci` run in `workers/catalogue-mcp`:
+
+```bash
+python scripts/deploy_workers.py plan
+```
+
+`deploy` runs the same way and uses your own Wrangler login. Give it
+`--only <name>` to deploy one Worker between releases, for example a fix that
+cannot wait. It refuses a checkout whose `workers/` or `shared/` has
+uncommitted changes, because the message it writes names a commit.
+
 ## GitHub Pages
 
 *Settings → Pages → Deploy from a branch → `dist` → `/ (root)`.* The
@@ -571,11 +649,19 @@ Two things are said in it out loud rather than left to be inferred:
 
 - **These need a browser.** There is no API and there will not be one: a promise
   that nothing leaves the machine and a server to send files to are not the same
-  repository. Something reading this from a terminal cannot call any of it, and
-  saying so up front is worth more than letting it find out.
+  repository. Something reading this from a terminal cannot call any of these
+  pages, and saying so up front is worth more than letting it find out. What it
+  can use is the [local adapter](#the-local-adapter), which the file names under
+  "Agent access" for exactly that reader.
 - **The code is MIT and worth copying.** That is the other half of the answer,
   and the more useful half for anything writing code rather than answering a
-  person — see [Licence](licence.md).
+  person — see [Licence](licence.md). "Building on abox.tools" asks one thing
+  of whatever takes it up: a link back from the tool it builds, and a word
+  about how that went. It is `building` in `[llms]`, rendered into the skill
+  as well, and it is worded as a request because keeping the notice is the
+  whole of what the licence asks. An agent usually builds for somebody else,
+  so the paragraph tells it to put the request to that person and not to add
+  a link on its own.
 
 Two departures from every other generated file here. It carries no GENERATED FILE
 banner, because the format begins with an H1 and its readers are strict about
@@ -625,9 +711,10 @@ canonical HTTPS `/mcp/server-card` address on the configured site's `mcp`
 subdomain, without credentials, a port, a query or a fragment. It does not
 fetch that address or establish availability. Deploy and verify the separate
 [catalogue Worker](../workers/catalogue-mcp/README.md), its real protocol calls
-and App rendering before releasing discovery that advertises it. Its manual
-deployment and Free-plan checks are separate from the static site workflow;
-publishing the site does not deploy or update the Worker.
+and App rendering before releasing discovery that advertises it. The release
+deploys it with every version, carrying that version's catalogue, before the
+pages are published (see "The Workers" above). Its Free-plan checks are still
+separate from the static site workflow.
 
 The A2A entry comes from `[agents.a2a]` and points to the canonical HTTPS
 `/.well-known/agent-card.json` address on that same `mcp` subdomain. It uses
@@ -696,7 +783,7 @@ optional `limit` accepts 1-20, defaulting to 10. It makes no network request,
 opens no tool, processes no file and reads no saved favourites or private
 input. The ordinary hub and its controls remain available without WebMCP.
 
-The tool title and descriptions come from the three `ui.hub_agent_*` strings
+The tool title and descriptions come from the four `ui.hub_agent_*` strings
 in each maintained language. The hub renders them as escaped attributes on
 the hidden `#hub-agent-phrases` element, separately from the page's visible
 copy. Registration and an invocation against the built page are the useful
@@ -708,6 +795,54 @@ The discovery files are ordinary static JSON and Markdown. Serve the JSON as
 and HEAD support. They are intentionally outside the page sitemap and page
 service workers. Existing `.md` response `noindex` rules also cover the
 skill: clients discover it through links and the index.
+
+`/llms.txt` gives the command that installs the skill, `npx skills add
+https://abox.tools`. The [skills CLI](https://github.com/vercel-labs/skills)
+takes a bare site address, reads `/.well-known/agent-skills/index.json` in the
+v0.2.0 form this build writes, and refuses a skill whose bytes do not match
+the index's digest — which is the digest the build computes, so the command
+needs nothing published beyond what is already there. That is read from the
+CLI's source and checked by repeating its steps against the built files; it is
+not a record of the CLI having been run. [skills.sh](https://www.skills.sh/)
+lists a skill from the installations that CLI reports, and names a site-hosted
+one by its hostname. Nothing is submitted, so a listing there is a count of
+installations rather than something to arrange.
+
+### The local adapter
+
+The site's processing code also exists as a
+[local adapter](https://github.com/A-Box-of-Tools/abox-tools-plugin): a
+separate repository, with its own releases, that an agent runs on a person's
+own computer over MCP stdio or a command line. It is the answer for an agent
+that works with local files and has no browser to drive, and it leaves the
+promise where it was — there is still no endpoint to send a file to.
+
+`/llms.txt` and the skill both name it, under "Agent access" and "When there
+is no browser to drive". Before they did, the site said only that it had no
+processing API or CLI, which was true of the site and hid the one route such
+an agent has; and a crawler looking for this publisher's skills, with no
+address to follow, credited the site with an unrelated listing whose owner's
+name resembled it.
+
+`[agents.adapter]` in [`config/site.toml`](../config/site.toml) holds three
+facts — the repository, its name in the
+[Official MCP Registry](https://registry.modelcontextprotocol.io/) and the
+name of its skill — and `routes` in
+[`buildlib/agents.py`](../buildlib/agents.py) works out the registry record,
+the skills.sh listing and the install command from them, for both files at
+once. The build refuses a repository outside the organisation `source_url`
+names and a registry name outside that organisation's `io.github.` namespace,
+because a link from these files is the site saying the code is its own.
+
+The adapter's version, its operations and what each one needs are deliberately
+absent: they change with its releases, and the registry link ends in `latest`
+so that it does not have to be told. Nothing here establishes that a given
+release works; that evidence is the adapter repository's to keep. The sentences
+about it in `[llms]` and in
+[`templates/agent-skill.md`](../templates/agent-skill.md) are limited to what
+its README says of every release, including the one exception to "offline":
+its opt-in sharing, camera and voice sessions use this site's rendezvous once
+a person starts them. If the adapter changes any of that, change the sentences.
 
 ## Every page as Markdown
 

@@ -103,8 +103,12 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/css/panes.css` | `css_parts = ["panes"]` | the two text panes of a formatter page and the head above each |
 | `shared/css/modes.css` | `css_parts = ["modes"]` | a choice between two ways of working, as radio rows with a title and an explanation |
 | `shared/css/cropper.css` | `css_parts = ["cropper"]` | the crop box `cropper.js` draws: the box, the dimmed surround, the handles, the size label |
+| `shared/css/corner-handles.css` | `css_parts = ["corner-handles"]` | the stage a photograph is drawn on and the four corner grips and outline `corner-handles.js` puts over it |
+| `shared/js/corner-handles.js` | `js_parts = ["corner-handles"]` | four corners over a photograph, dragged or moved from the keyboard, reported in the photograph's own pixels; the caller holds the corners |
+| `shared/js/document-warp.js` | `js_parts = ["document-warp", "document-geometry"]` | a quadrilateral taken out of a photograph and resampled flat at a given size; imports `document-geometry` |
 | `shared/js/connection-diagnostics.js` | `js_parts = ["connection-diagnostics"]` | bounded, redacted connection reports shared by text sharing and Remote Camera; captures states and counters without addresses, credentials or content |
 | `shared/js/peer-pairing.js` | `js_parts = ["peer-pairing"]` | owned signaling sockets, guarded sends, deadlines, heartbeats and probes; [paired tool adapters](paired-tools.md) keep their own protocol and permissions |
+| `shared/js/peer-request-signal.js` | `js_parts = ["peer-request-signal"]` | what a host is told about a join request while the popup is not in front: a count in the tab's title, a mark on the list on returning, and a sound with its switch for a tool that also names `chime` and includes `paired-request-sound.html`; fed by `peer-approval-ui` or by a tool's own approval controller |
 | `shared/js/peer-greeting.js` | `js_parts = ["peer-greeting"]` | bounded initial and reply greetings for Camera and Tab control channels; adapters retain validation, approval and media decisions |
 | `shared/js/discovery-group.js` | `js_parts = ["discovery-group"]` | random private-group codes, normalization and public identifiers shared by pages and the rendezvous |
 | `shared/js/peer-discovery-ui.js` | `js_parts = ["peer-discovery-ui", "discovery-group"]` | private-group controls and accessible route/access icons; use with `paired-discovery-group.html`, `paired-tools` CSS and the authenticated `peer-discovery` observer |
@@ -164,6 +168,7 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/download.js` | `js_parts = ["download"]` | a download that starts now, or a link that follows the latest result |
 | `shared/js/media.js` | `js_parts = ["media"]` | what the browser makes of a file: a video's size and length, a picture's size |
 | `shared/js/cropper.js` | `js_parts = ["cropper"]` | the crop box dragged over a preview, in the picture's own pixels; the tool names its smallest crop and whether sides must be even |
+| `shared/js/chime.js` | `js_parts = ["chime"]` | a sound the page makes itself, and the buzz that goes with it: notes from an oscillator, so there is no audio file and no request. Armed inside a tap; a tool that is not saying "yes" passes notes of its own |
 | `shared/js/info-tip.js` | `js_parts = ["info-tip"]`; a paired tool has it already | the information mark, an i that opens a sentence or two in a bubble over the page; see [An information mark](#an-information-mark) |
 | `shared/js/phrases.js` | nothing — every tool gets it | the words, read off the page |
 | `shared/js/trust.js` | nothing — every tool gets it | the live network check and the offline line |
@@ -257,6 +262,44 @@ const picker = wireFilePicker({
 `picker.busy(readingLabel(files.length))` while reading, `picker.done()` after.
 The resting label is read off the markup, so it is written once, in `tool.toml`,
 rather than there and in the JavaScript as well.
+
+**A dropped folder is opened before `onFiles` is called.** The tool is handed
+the files in it and in the folders inside it: a folder's own files first, in
+the order a file manager shows them (`page2` before `page10`), then each
+subfolder the same way. What comes out of a folder is held to the tool's
+`accept`, which is the test the file dialog applies when the same folder is
+opened by clicking, so the `Thumbs.db` beside the photographs never reaches the
+tool. A file dropped by itself is still handed over whatever it is. A folder
+with nothing in it for the tool arrives as the one unreadable entry the browser
+makes of it, and is turned away by whatever the tool already says about a file
+it cannot read. A picker without `multiple` gets the first file it asks for.
+None of this needs anything from the tool.
+
+One limit: a drop of more than a hundred things at once is taken to be loose
+files and handed over as it always was, folders and all. Finding out which of
+them are folders is a synchronous question to the browser for each one, and on
+five thousand loose slices it froze the page for 1.3 s.
+
+**`multiple = true` also puts a "Choose a folder" control under the drop
+zone.** A drop is the one way of handing something over that a keyboard cannot
+use and a phone does not have, and the file dialog offers files or a folder,
+never both, so the partial renders a second input for the folder behind a label
+of its own. A chosen folder reaches `onFiles` as a dropped one does: the same
+files, held to the same `accept`, in the same order. Two things differ, and
+neither needs anything from the tool:
+
+- a chosen folder with nothing in it for the tool never reaches the tool. There
+  is no unreadable entry to hand over, so the picker says so itself, in a line
+  beside the control;
+- the browser asks first. Chrome and Firefox make the visitor confirm an
+  "upload", in that word, before the page is given a folder, and on a site
+  whose claim is that nothing is uploaded the answer has to be on the page
+  already. It is the sentence beside the control, `folder_upload` in
+  `config/site.toml`, where the comment gives both browsers' wording and says
+  why the sentence promises no more than it does.
+
+A tool that takes one file has no folder control. The control stays hidden in a
+browser that cannot choose a folder, which no current one is.
 
 **Shared JavaScript is copied, not linked.** It lands in the tool's own
 `src/shared/`, so every tool folder in `dist/` is still complete on its own,

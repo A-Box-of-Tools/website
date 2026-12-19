@@ -78,6 +78,7 @@ function run({ definitions = DEFAULTS, value = '', hash = '',
     'data-title': 'Find a browser tool',
     'data-description': 'Search the public tool catalogue.',
     'data-query-description': 'The task or formats to find.',
+    'data-limit-description': 'How many tools to return.',
   }, favorites = [] } = {}) {
   const context = {};
   const box = element(context, { hidden: true });
@@ -436,6 +437,7 @@ test('agent discovery registers once with localized metadata and a bounded read-
     'data-title': 'Trouver un outil',
     'data-description': 'Chercher dans les outils publics.',
     'data-query-description': 'La tâche ou les formats recherchés.',
+    'data-limit-description': "Le nombre d'outils à renvoyer.",
   } });
   assert.equal(page.tool.name, 'find_browser_tools');
   assert.equal(page.tool.title, 'Trouver un outil');
@@ -445,7 +447,8 @@ test('agent discovery registers once with localized metadata and a bounded read-
   assert.equal(page.tool.inputSchema.properties.query.type, 'string');
   assert.equal(page.tool.inputSchema.properties.query.maxLength, 200);
   assert.deepEqual(page.tool.inputSchema.properties.limit,
-    { type: 'integer', minimum: 1, maximum: 20, default: 10 });
+    { type: 'integer', minimum: 1, maximum: 20, default: 10,
+      description: "Le nombre d'outils à renvoyer." });
   assert.deepEqual(page.tool.inputSchema.required, ['query']);
   assert.equal(page.tool.inputSchema.additionalProperties, false);
   assert.deepEqual(page.tool.annotations,

@@ -139,6 +139,30 @@ representative_queries = [
   "Get public abox.tools catalogue links for PDF compression.",
 ]
 
+# The local adapter: this site's processing code packaged for an agent that
+# works with files on a person's own computer and has no browser to drive. It
+# is a separate repository with its own releases, installed by whoever wants
+# it, and it is not a service - nothing here gained an endpoint.
+#
+# Why the site names it. For as long as /llms.txt said only that there was no
+# processing API or CLI, that was true of the site and left out the one route a
+# terminal agent has, which sends it off to write its own EXIF parser after
+# all - the failure that file exists to stop. And a crawler looking for this
+# publisher's skills, given no address to follow, credited the site with a
+# stranger's listing whose name resembled its own. Saying where ours is costs
+# four lines.
+#
+# Three facts and no more. The registry record and the skills.sh listing are
+# this repository under two other naming schemes, and buildlib/agents.py works
+# them out, so a rename is one edit. The adapter's version, its count of
+# operations and what each one needs are deliberately not here: they change
+# with its releases, and a copy kept in this file would be wrong by the next.
+[agents.adapter]
+name = "abox.tools local adapter"
+repository = "https://github.com/A-Box-of-Tools/abox-tools-plugin"
+registry_name = "io.github.A-Box-of-Tools/abox-tools"
+skill = "abox-local-files"
+
 [bmc]
 # Buy Me a Coffee: where the donate link goes and what it says. It is a plain
 # link the frame draws itself; its colours are in shared/css/tool-frame.css.
@@ -421,7 +445,7 @@ id = "documents-and-audio"
 name = "Documents &amp; audio"
 short_name = "PDF &amp; audio"
 note = "Rearrange a document or trim a recording without sending either away for processing."
-order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "pdf-to-csv", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "extract-audio-from-video", "trim-audio", "edit-audio"]
+order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "pdf-to-csv", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
 
 # Everything that is not a file being edited. What goes in is something you
 # typed, something you want read back, or something you want checked, and what
@@ -435,14 +459,14 @@ id = "text-codes-and-passwords"
 name = "Text, codes &amp; passwords"
 short_name = "Text &amp; codes"
 note = "Read it, check it, or make it here - no token, no config file and no password on somebody else's server."
-order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "number-explorer"]
+order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "number-explorer", "magnification-calculator"]
 
 [[hub.categories]]
 id = "connect-devices"
 name = "Connect devices"
 short_name = "Connect devices"
-note = "Share text and files, talk live, or watch a camera or browser tab on another device. Each tool explains what it sends and how the browsers connect."
-order = ["share-text", "walkie-talkie", "voice-oncall", "remote-camera", "share-tab"]
+note = "Share text and files, keep a folder in step, talk live, or watch a camera or browser tab on another device. Each tool explains what it sends and how the browsers connect."
+order = ["share-text", "folder-sync", "walkie-talkie", "voice-oncall", "remote-camera", "share-tab"]
 
 # Addresses that moved. Each key is a slug a tool used to answer at, each
 # value the slug of the tool that answers now; build.py writes a stub at the
@@ -596,6 +620,7 @@ order = [
   "check-a-bank-statement-csv",
   "combine-images-into-a-pdf",
   "scan-a-document-with-your-phone",
+  "copy-both-sides-of-an-id-card",
   "extract-receipts-and-invoices",
   "turn-images-into-a-video",
   "make-a-gif-from-images",
@@ -619,6 +644,7 @@ order = [
   "format-json-without-uploading-it",
   "stitch-two-tables",
   "share-text-between-devices",
+  "sync-a-folder-between-two-computers",
   "watch-camera-from-another-device",
   "share-a-browser-tab",
   "broadcast-voice-on-a-local-network",
@@ -627,6 +653,7 @@ order = [
   "trace-an-image-into-an-svg",
   "preview-a-google-business-profile",
   "understand-big-numbers",
+  "understand-magnification",
 ]
 
 [[guides.groups]]
@@ -797,6 +824,7 @@ hub_filter_none = "No tool matches that. Try fewer words or a file format, such 
 hub_agent_title = "Find a browser tool"
 hub_agent_description = "Search the tools listed on this page by task, name or file format. Returns public tool names, descriptions and links; does not open tools or process files. Matches short keywords in this page's language."
 hub_agent_query_description = "Keywords such as PNG to WebP or JSON. An empty query lists tools."
+hub_agent_limit_description = "How many tools to return, from 1 to 20. The default is 10."
 
 hub_guides_note = """
     Not sure which setting to move, or what it costs?
@@ -824,11 +852,13 @@ approval_pending = "Join requests"
 approval_session = "Approve people you recognise. They can reconnect until you end this host session."
 approval_limit = "This session cannot remember another approval. End it and start a new session to approve another device."
 approval_required = "Require approval"
+approval_sound = "Play a sound when someone asks to join"
 transport_label = "Connection"
 transport_direct = "Direct"
 transport_relay = "Cloud relay"
 transport_note_direct = "Content travels directly between your devices. This choice never switches to a relay automatically."
 transport_note_relay = "Encrypted content passes through Cloudflare’s relay. Internet is required on both devices. Choose this when a direct connection cannot reach the other device."
+transport_note_invitation = "The code entered to watch sets this connection choice. Clear that code to choose a different one."
 transport_route_direct = "Connected directly"
 transport_route_relay = "Connected through Cloud relay"
 transport_route_unknown = "Connection route is being checked."
@@ -846,7 +876,7 @@ group_scope = "Discovering in:"
 group_network = "Local network"
 group_private = "Private group"
 group_heading = "Use a private group"
-group_help = "Create a group code and share it with your other devices, or enter a code you received. The same code works across all five Connect Devices tools; each page lists its own kind of connection."
+group_help = "Create a group code and share it with your other devices, or enter a code you received. The same code works across all six Connect Devices tools; each page lists its own kind of connection."
 group_code = "Private group code"
 group_join = "Join group"
 group_create = "Create group"
@@ -999,6 +1029,44 @@ error_broke = "Something broke: {detail}. Reload the page to start over."
 # for the same reason `guide_one` and `guide_many` are two keys.
 reading_one = "Reading {count} file&hellip;"
 reading_many = "Reading {count} files&hellip;"
+
+# The way in for a whole folder by clicking: a second control under the drop
+# zone, on every tool that takes several files. Dropping a folder needs none of
+# it - shared/js/file-picker.js opens one - but a drop is the one thing a
+# keyboard cannot do, and a phone has nothing to drag from.
+#
+# `folder_upload` answers what the browser says next, and the sentence it
+# answers is the browser's and not ours. Asked for a folder, Chrome puts up
+# "Upload 148 files to this site? This will upload all files from "disc". Only
+# do this if you trust the site." over a button marked Upload, and Firefox asks
+# "Are you sure you want to upload all files from "disc"?" under the title
+# Confirm Upload. Both were read out of the browsers' own sources in November
+# 2026. That is their word for handing files to a page, it is the same prompt
+# on every site there is, and on this one it lands on the claim the whole page
+# makes. So the answer stands beside the button, where it is read before the
+# question is put. "May", because Safari asks nothing.
+#
+# It says what choosing a folder does and stops there. "None of them leaves
+# this device" would be the stronger sentence and is not this one's to say: the
+# frame says it on every tool that takes several files, and one of those, the
+# receipt extractor, lets a visitor hand its files to their own email app
+# afterwards. That tool words its promise round that on purpose - see the note
+# above `pledge_line` in its tool.toml - and a line from the frame must not
+# make it absolute again from underneath.
+#
+# A translation names the word its own readers will be shown, which is not
+# always the one this site uses for an upload: Chrome says "hochladen",
+# "subir", "fazer upload" and, in French, "télécharger", where Firefox says
+# "enviar" and "envoyer".
+folder_choose = "Choose a folder"
+folder_upload = "Your browser may call this an upload. Choosing a folder sends nothing anywhere: the files are read on this device."
+
+# Said beside that control when the folder held nothing this tool takes. A
+# dropped folder gets the tool's own refusal instead, because the browser hands
+# over something for the tool to refuse. A chosen one arrives as its files and
+# nothing else, so with none of them left there is nobody but the picker to
+# answer.
+folder_none = "Nothing in that folder is a file this tool opens."
 # Why a file was refused, for the tools that begin "That file could not be read:".
 text_encoding = "It is not saved as UTF-8 text. Save it as UTF-8 and try again, or paste its text instead."
 
@@ -1145,8 +1213,11 @@ licence = """
 #   * the fact that they need a BROWSER. There is no API here and never will be
 #     - a promise that no file leaves the machine and an endpoint to send files
 #     to are the same repository. An assistant working in a terminal cannot call
-#     any of this, and telling it so up front is worth more than letting it find
-#     out. What it CAN do is read the code, which is why the licence is named.
+#     any of these pages, and telling it so up front is worth more than letting
+#     it find out. What it CAN do is read the code, which is why the licence is
+#     named - and, since the local adapter exists, run that code on the
+#     person's own computer, which keeps the promise the way the pages do:
+#     there is still nowhere to send a file. "Agent access" says where it is.
 #
 # THIS IS THE ONE TABLE HERE THAT IS NOT HTML. Everything else in this file is a
 # fragment destined for a page, written with &mdash; and <code>. llms.txt is
@@ -1163,11 +1234,50 @@ summary = "Free single-purpose browser tools for local file processing: compress
 intro = """
 Files are processed on the device running the browser, without processing uploads. Device sharing and live voice/video tools deliberately transmit content between browsers. Optional image imports, receipt exchange-rate lookups and email-app handoffs have their own boundaries. Read the selected tool's page and [Privacy](https://abox.tools/privacy/) for connection modes, relay metadata and optional requests.
 
-The tools need a browser; there is no processing API, CLI or file-upload endpoint. An agent's cloud browser means the file has already left the person's device. The agent provider's access to files, screenshots and instructions is separate from this site's processing. [Can an AI agent use these tools?](https://abox.tools/guides/can-an-ai-agent-use-these-tools/) explains the distinction.
+The tools on this site need a browser; the site has no processing API and no file-upload endpoint. An agent's cloud browser means the file has already left the person's device. The agent provider's access to files, screenshots and instructions is separate from this site's processing. [Can an AI agent use these tools?](https://abox.tools/guides/can-an-ai-agent-use-these-tools/) explains the distinction. An agent with no browser to drive has the route under Agent access.
 
 Tools and guides have a Markdown copy: append `index.md` to the page URL, for example https://abox.tools/compress-image/index.md. These copies contain explanations and limitations without the interface. Code is MIT licensed; prose is CC BY 4.0.
 
 This index is generated from the site's configuration and page metadata. It describes available tools; it does not measure whether an AI search system has indexed or cited them."""
+
+# "Agent access": the two routes, and then one line for each address. The
+# addresses themselves come from [agents] and [agents.adapter]; these are only
+# the words around them, and the template puts each command after its note.
+#
+# Every claim about the adapter here is one its own README makes, kept to what
+# does not move between its releases. The last sentence is there because this
+# file says "offline" about it: its sharing, camera and voice sessions are the
+# exception, they reach this site's rendezvous, and a reader told only half of
+# that has been told something untrue.
+agents_note = """
+An agent that drives a browser uses the pages listed below. An agent working with files on the person's own computer, with no browser session, can use the same publisher's local adapter instead: it runs this site's processing code there over MCP stdio or a command line, from local paths to new local files. It is a separate installation, covers a documented set of operations rather than every tool here, and is not a service this site hosts. Its file operations are offline; its opt-in sharing, camera and voice sessions use this site's pairing service once the person starts them."""
+
+skill_note = "How to choose one of these tools and operate it in a browser. Install it from this site's skill index:"
+adapter_note = "Source, releases, supported operations and their limits."
+adapter_registry_note = "The adapter's current release, listed as"
+adapter_skill_note = "The adapter's own skill. Install it with"
+
+# "Building on abox.tools": a request to whatever builds its own tool on this
+# code - link back, and say how it went. It is here, in the two files an agent
+# reads, because that is where the builder is: the note at the top of this
+# table says the licence is named so that an assistant takes a parser instead
+# of writing one, and this is what the site asks of the one that does.
+#
+# It is a request and has to go on reading as one. docs/licence.md says that
+# keeping the MIT notice is the whole condition, and that is the point of the
+# code half: something careful can take it without stopping to ask. A link
+# worded as a term would put the hesitation back. The prose half already asks
+# for credit, and LICENSE-CONTENT's attribution line already carries this
+# address.
+#
+# "Put it to them" is there because an agent seldom builds for itself. Whether
+# somebody's tool carries a link is that person's to decide, and a file that
+# told an agent to add one unasked would be turning it on the person it works
+# for.
+building = """
+First-party code here is MIT licensed and meant to be reused: copy a parser, port a tool, or build on the local adapter. Keep the MIT notice with what you copy and that licence is met; reused prose needs its CC BY 4.0 credit. One request beyond the licences: if you build a tool on any of this, please link https://abox.tools/, or the page of the tool you started from, wherever you say what yours is built on, such as its README or about page. When you are building for someone else, that is theirs to decide, so put it to them.
+
+Feedback is welcome too: what you built, what was missing and what got in the way. The route is below."""
 
 # Shared by the one-fetch index and the published browser-workflow skill so
 # agents get the same submission route whichever discovery path they follow.
