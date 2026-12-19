@@ -182,6 +182,13 @@ test('a long differenced hold retains its prior picture before the next colour',
   for (let i = 0; i < expected.length; i++) assert.deepEqual([...canvas.next().pixels.slice(0, 4)], [...expected[i], 255]);
 });
 
+test('looping off leaves the loop block out, which is the only way to play once', async () => {
+  const once = await encode([RED, BLUE], [5, 5], { loop: false });
+  assert.equal(decodeGif(await blobBytes(once.result.blob)).loopCount, null);
+  const forever = await encode([RED, BLUE], [5, 5], { loop: true });
+  assert.equal(decodeGif(await blobBytes(forever.result.blob)).loopCount, 0);
+});
+
 test('identical frames keep progress cooperative and Cancel rejects before the rest are quantized', async () => {
   const controller = new AbortController();
   const frames = Array.from({ length: 200 }, () => flatFrame(W, H, RED));

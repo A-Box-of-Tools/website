@@ -30,7 +30,7 @@ lede = """
 
 updated = "23 October 2026"
 published = "2026-08-22"
-lastmod = "2026-10-23"
+lastmod = "2026-12-15"
 
 og_title = "What is actually inside a GIF file"
 og_description = "Frames, delays, disposal and palettes - what each one does, why your GIF plays slower than it says, and where its file size went."

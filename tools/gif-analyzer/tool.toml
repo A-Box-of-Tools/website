@@ -38,7 +38,7 @@ css_parts = ["notes"]
 # the same reason: a component more than one tool needs and no tool should own.
 # file-picker brings in the drop zone.
 js_parts = ["file-picker", "message-box", "example-gif", "example-photo", "gif-working-budget", "cooperative-work", "errors"]
-lastmod = "2026-11-03"
+lastmod = "2026-12-15"
 
 # --- what search engines and chat apps are told ------------------------------
 

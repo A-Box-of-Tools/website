@@ -63,8 +63,10 @@ export async function encodeGif({
   // the format writes and outside the colours anything can quantize to.
   const transparent = palette.size;
 
+  // Playing once is no loop block, not a count of one: the count is of repeats
+  // after the first play, so a one in there plays the animation twice.
   const writer = new GifWriter({
-    width, height, palette: palette.rgb, transparentIndex: transparent, loop: loop ? 0 : 1,
+    width, height, palette: palette.rgb, transparentIndex: transparent, loop: loop ? 0 : null,
   });
 
   const pixels = width * height;

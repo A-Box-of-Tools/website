@@ -12,7 +12,7 @@
  * is not derived: it is the GIF's own name with `.txt` on the end.
  */
 
-import { DISPOSALS, extensionName } from './gif.js';
+import { DISPOSALS, extensionName, timesPlayed } from './gif.js';
 import { duration, isFullCanvas } from './frames.js';
 import { clock, count, delay, exact, fileSize, hex, percent, rate } from './format.js';
 
@@ -68,7 +68,7 @@ export function report(gif, view, t) {
   const fps = rate(gif.frames.length, timing.real);
   if (fps) table.push([t('report.rate'), t('report.persecond', { fps: fps.toFixed(1) })]);
   table.push([t('report.loops'), gif.loop === null ? t('report.noloop')
-    : gif.loop === 0 ? t('loops.forever') : t('loops.times', { n: count(gif.loop) })]);
+    : gif.loop === 0 ? t('loops.forever') : t('loops.times', { n: count(timesPlayed(gif.loop)) })]);
   table.push([t('report.globalpal'), gif.globalPalette
     ? t('report.colours', { n: count(gif.globalPalette.count) }) : t('report.nopalette')]);
   if (view.drawing?.reason) table.push([t('report.drawing'), t('report.partial', {
