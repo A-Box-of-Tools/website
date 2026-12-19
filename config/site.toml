@@ -824,6 +824,7 @@ hub_filter_none = "No tool matches that. Try fewer words or a file format, such 
 hub_agent_title = "Find a browser tool"
 hub_agent_description = "Search the tools listed on this page by task, name or file format. Returns public tool names, descriptions and links; does not open tools or process files. Matches short keywords in this page's language."
 hub_agent_query_description = "Keywords such as PNG to WebP or JSON. An empty query lists tools."
+hub_agent_limit_description = "How many tools to return, from 1 to 20. The default is 10."
 
 hub_guides_note = """
     Not sure which setting to move, or what it costs?

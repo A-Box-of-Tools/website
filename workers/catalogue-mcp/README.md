@@ -271,6 +271,41 @@ integrity and host interaction, text fallback, and rate/security boundaries
 before advertising the endpoint. A deploy between releases does not release
 the static website; the authorized `dev` to `main` release remains separate.
 
+## Registry record
+
+The service's card has always been named `tools.abox/catalogue`, which is the
+name the [Official MCP Registry](https://registry.modelcontextprotocol.io/)
+gives to whoever proves control of `abox.tools`. The record published from the
+[local adapter](https://github.com/A-Box-of-Tools/abox-tools-plugin) is a
+different server under `io.github.A-Box-of-Tools/`, so it says nothing about
+this one. Publishing is by hand and belongs to the domain's owner: it needs a
+signing key, and a published version can be superseded but not edited.
+
+The first time, make the key and keep it outside the repository. In Git Bash,
+which has OpenSSL 3:
+
+```bash
+openssl genpkey -algorithm Ed25519 -out ~/abox-mcp-registry.pem
+echo "v=MCPv1; k=ed25519; p=$(openssl pkey -in ~/abox-mcp-registry.pem -pubout -outform DER | tail -c 32 | base64)"
+```
+
+Add the printed line as a TXT record on `abox.tools` itself, not on a
+subdomain, beside whatever TXT records are already there. Then, with
+[`mcp-publisher`](https://github.com/modelcontextprotocol/registry/releases)
+on the path, from this folder:
+
+```bash
+node scripts/registry-record.mjs
+MCP_PRIVATE_KEY="$(openssl pkey -in ~/abox-mcp-registry.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" \
+  mcp-publisher login dns --domain abox.tools
+mcp-publisher publish generated/server.json
+```
+
+The script reads production's own card and refuses a development address or an
+uncommitted build, so the record describes the service a client will reach. It
+needs publishing again only when the name, description, icon or address
+changes, not with each release: the catalogue's contents are not in it.
+
 ## References
 
 - [MCP Apps overview](https://modelcontextprotocol.io/extensions/apps/overview)

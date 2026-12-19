@@ -286,17 +286,14 @@
      requirement for the ordinary filter. */
   function registerDiscovery() {
     var words = document.getElementById('hub-agent-phrases');
-    var context = document.modelContext;
-    if (!context || typeof context.registerTool !== 'function') {
-      context = window.navigator && window.navigator.modelContext;
-    }
-    if (!words || !context || typeof context.registerTool !== 'function') return;
+    if (!words) return;
     var title = words.getAttribute('data-title');
     var description = words.getAttribute('data-description');
     var queryDescription = words.getAttribute('data-query-description');
-    if (!title || !description || !queryDescription) return;
+    var limitDescription = words.getAttribute('data-limit-description');
+    if (!title || !description || !queryDescription || !limitDescription) return;
 
-    Promise.resolve(context.registerTool({
+    var tool = {
       name: 'find_browser_tools',
       title: title,
       description: description,
@@ -304,7 +301,8 @@
         type: 'object',
         properties: {
           query: { type: 'string', maxLength: 200, description: queryDescription },
-          limit: { type: 'integer', minimum: 1, maximum: 20, default: 10 }
+          limit: { type: 'integer', minimum: 1, maximum: 20, default: 10,
+            description: limitDescription }
         },
         required: ['query'],
         additionalProperties: false
@@ -344,7 +342,21 @@
           })
         };
       }
-    })).catch(function () {});
+    };
+
+    /* The draft puts the API on document; navigator is its deprecated
+       spelling, for a browser that has nothing else. Each is named where it is
+       called because some of what reads this file never runs it, and one
+       variable that could hold either was taken for the deprecated one. */
+    var current = document.modelContext;
+    var older = window.navigator && window.navigator.modelContext;
+    var registration;
+    if (current && typeof current.registerTool === 'function') {
+      registration = document.modelContext.registerTool(tool);
+    } else if (older && typeof older.registerTool === 'function') {
+      registration = window.navigator.modelContext.registerTool(tool);
+    }
+    Promise.resolve(registration).catch(function () {});
   }
 
   try {
