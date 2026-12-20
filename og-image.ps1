@@ -26,9 +26,10 @@
   adds its card and nothing here has to be kept in step by hand.
 
 .PARAMETER Icons
-  Draw the app icons and no cards: the four the site installs as, and two per
-  tool. What to run after a change to logo.svg or to the palette. Combine with
-  -Only for one tool's icons and nothing else.
+  Draw the icons and no cards: the four the site installs as, favicon.ico, and
+  two per tool. What to run after a change to logo.svg or to the palette.
+  Combine with -Only for one tool's icons and nothing else, or with -Only site
+  for the site's own.
 
 .PARAMETER Only
   Draw one tool's card and icons instead of every tool's. Worth knowing about: the mark on
@@ -52,6 +53,9 @@
 
 .EXAMPLE
   .\og-image.ps1 -Icons
+
+.EXAMPLE
+  .\og-image.ps1 -Icons -Only site
 #>
 
 param(
@@ -357,6 +361,81 @@ function New-OgImage {
 
 <#
 .SYNOPSIS
+  Draws the site mark into an .ico holding one picture per size.
+
+.DESCRIPTION
+  No page links to this file. It is for whatever asks for /favicon.ico by that
+  name without reading a page first - feed readers, link previewers, crawlers -
+  and it got a 404 until this existed.
+
+  The ground is transparent, unlike New-IconPng's, because this stands in for
+  logo.svg in the places logo.svg goes: a tab strip or a list of links, not a
+  launcher. The palette is the light one, which is what logo.svg wears when
+  nothing says otherwise, and an .ico has no way to say otherwise.
+
+  Each size is rasterised at eight times and brought down, rather than
+  photographed at 16 pixels, so the edges are averaged from real detail.
+
+  System.Drawing can read an .ico and cannot write one, so the container is
+  written here: a six-byte header, a sixteen-byte entry per picture, and then
+  the pictures, which the format allows to be whole PNG files.
+#>
+function New-IconIco {
+  param(
+    [Parameter(Mandatory)][string]$Path,
+    [Parameter(Mandatory)][int[]]$Sizes
+  )
+
+  $pictures = foreach ($size in $Sizes) {
+    $mark = Get-MarkImage -Size ($size * 8) -Palette light
+    $bmp  = New-Object System.Drawing.Bitmap $size, $size
+    $g    = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.InterpolationMode = 'HighQualityBicubic'
+    $g.PixelOffsetMode   = 'HighQuality'
+    $g.DrawImage($mark, 0, 0, $size, $size)
+
+    $png = New-Object System.IO.MemoryStream
+    $bmp.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
+    # The comma keeps the bytes together as one item; without it the pipeline
+    # would hand back every byte of every picture in one long list.
+    , $png.ToArray()
+
+    $png.Dispose()
+    $g.Dispose()
+    $bmp.Dispose()
+    $mark.Dispose()
+  }
+
+  $ico = New-Object System.IO.MemoryStream
+  $out = New-Object System.IO.BinaryWriter $ico
+  $out.Write([uint16]0)                # reserved
+  $out.Write([uint16]1)                # 1 is an icon, 2 a cursor
+  $out.Write([uint16]$Sizes.Count)
+
+  $offset = 6 + (16 * $Sizes.Count)
+  for ($i = 0; $i -lt $Sizes.Count; $i++) {
+    $out.Write([byte]$Sizes[$i])       # width
+    $out.Write([byte]$Sizes[$i])       # height
+    $out.Write([byte]0)                # no palette
+    $out.Write([byte]0)                # reserved
+    $out.Write([uint16]1)              # colour planes
+    $out.Write([uint16]32)             # bits per pixel
+    $out.Write([uint32]$pictures[$i].Length)
+    $out.Write([uint32]$offset)
+    $offset += $pictures[$i].Length
+  }
+  foreach ($picture in $pictures) { $out.Write([byte[]]$picture) }
+  $out.Flush()
+
+  $full = Join-Path $PSScriptRoot $Path
+  [System.IO.File]::WriteAllBytes($full, $ico.ToArray())
+  $out.Dispose()
+
+  Write-Host "wrote $full"
+}
+
+<#
+.SYNOPSIS
   Draws the site mark on an opaque tile, $Size pixels square, as a PNG.
 
 .DESCRIPTION
@@ -466,13 +545,17 @@ function New-ToolIconPng {
 }
 
 # The icons the SITE installs as, drawn from the mark. They belong to no tool, so
-# -Only skips them along with the other tools' files.
+# -Only skips them along with the other tools' files, unless it is
+# `-Icons -Only site` asking for exactly these.
 #
 # 180 is what iOS asks for; 192 and 512 are what the front page's manifest lists,
 # and the maskable copy is the 512 again with the margin Android's crop needs.
 # The insets are about a tenth of the size for the first three and 22% for the
 # last, which is what keeps the mark inside the circle a launcher may cut it to.
-if (-not $Only -and -not $CardsOnly) {
+#
+# favicon.ico is not one a launcher asks for; see New-IconIco.
+if ((-not $Only -and -not $CardsOnly) -or ($Only -eq 'site' -and $Icons)) {
+  New-IconIco -Path 'shared\favicon.ico'           -Sizes 16, 32, 48
   New-IconPng -Path 'shared\icon-180.png'          -Size 180 -Inset 18
   New-IconPng -Path 'shared\icon-192.png'          -Size 192 -Inset 19
   New-IconPng -Path 'shared\icon-512.png'          -Size 512 -Inset 51

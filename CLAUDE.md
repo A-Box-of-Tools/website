@@ -165,8 +165,9 @@ around 20 files, a locale around 66.
 **`og-image.ps1` without `-Only <slug>` redraws every share card**, and the
 redraws are not byte-identical because it rasterises the logo through headless
 Edge and that flakes. Name the tool you changed. `-Icons` is the other narrow
-form: it draws every app icon — the site's four and each tool's two — and no
-cards at all. The two combine, so `-Icons -Only <slug>` is one tool's icons.
+form: it draws every icon — the site's five, `favicon.ico` among them, and each
+tool's two — and no cards at all. The two combine, so `-Icons -Only <slug>` is
+one tool's icons and `-Icons -Only site` is the site's own.
 
 **A service worker's cache name must stay prefixed with its scope.** The cache
 store is one per origin and every tool and every front page is a separate

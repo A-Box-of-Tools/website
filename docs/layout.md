@@ -45,7 +45,9 @@ shared/
                          the pages by buildlib/icons.py, never served from here
   site.css               the stylesheet for the hub and the legal pages
   logo.svg               the site mark; also the favicon, and inlined in the pages
-  icon-180.png           the same mark as a PNG, for iOS home screens
+  favicon.ico            the same mark for whatever asks for that name without
+                         reading a page; no page links to it
+  icon-180.png           and as a PNG, for iOS home screens
   icon-192.png           and again, for an installed app's icon
   icon-512.png           and again, larger
   icon-512-maskable.png  and again, with the margin Android's crop needs
