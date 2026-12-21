@@ -44,6 +44,12 @@
     -->
     {% include "partials/file-picker.html" %}
 
+    <!-- A file that cannot be read as text is said here, under the drop zone
+         it was dropped on. The line in the last step is for what is wrong with
+         the text in the box, and a refused file reported there was below the
+         fold: the page looked as though nothing had been dropped. -->
+    <p id="load-error" class="error" role="alert" hidden></p>
+
     <div class="panes">
       <div class="pane">
         <div class="pane-head">

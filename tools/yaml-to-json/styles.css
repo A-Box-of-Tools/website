@@ -76,6 +76,10 @@ textarea:focus-visible, .output:focus-visible {
 .output:empty { display: none; }
 
 .error { margin: 0 0 1rem; }
+/* That rule is for the line at the top of the last step. The one under the
+   drop zone keeps the frame's own spacing: a gap above it, and the boxes
+   below bring theirs. */
+#load-error { margin: 1rem 0 0; }
 
 @media (max-width: 620px) {
   textarea { min-height: 170px; font-size: 0.8rem; }

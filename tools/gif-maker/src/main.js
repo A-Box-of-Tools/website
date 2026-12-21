@@ -56,6 +56,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   resultImage: $('result-image'),
   resultInfo: $('result-info'),
@@ -65,6 +66,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is skipped is named under the drop zone it was given to.
+// `error` is in the last step, beside the button that makes the GIF, and a
+// name put there was off the bottom of the screen: the visitor saw the drop
+// zone go back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1 });
 const formatDuration = (seconds) => durationText(seconds, phrase, { decimals: 2 });
 
@@ -134,6 +140,8 @@ async function addFiles(files) {
     if (loaded.length) {
       items = items.concat(loaded);
       changedPlan();
+      // What the last step said was about a list that has just changed.
+      clearError();
     }
 
     if (skipped.length) {
@@ -141,12 +149,16 @@ async function addFiles(files) {
       // language puts a comma and a space between two of them.
       const names = skipped.slice(0, 3)
         .reduce((a, b) => phrase('join.comma', { a, b }));
-      showError(phrase(skipped.length === 1 ? 'read.skipped.one' : 'read.skipped.many', {
+      showLoadError(phrase(skipped.length === 1 ? 'read.skipped.one' : 'read.skipped.many', {
         n: skipped.length,
         names: skipped.length > 3 ? phrase('list.more', { names }) : names,
       }));
+      // The picker woke the last step when the files were handed over. With
+      // no frame in the list there is nothing for that step to act on, so it
+      // goes back to waiting and says so, as it did before the drop.
+      if (!items.length) picker.waiting();
     } else {
-      clearError();
+      clearLoadError();
     }
   } finally {
     picker.done();

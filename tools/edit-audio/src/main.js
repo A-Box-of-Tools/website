@@ -56,6 +56,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   outWave: $('out-wave'),
   resultAudio: $('result-audio'),
@@ -66,6 +67,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step, beside the button that saves, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { under: 'size.b', kb: 1, mb: 1, gb: 'size.gb' });
 
 /** @type {File|null} */
@@ -119,6 +125,7 @@ async function loadFile(picked) {
   loading = true;
   el.exportBtn.disabled = true;
   clearError();
+  clearLoadError();
   clearResult();
   clearExcerpt();
   updateSummary();
@@ -140,11 +147,15 @@ async function loadFile(picked) {
     if (generation !== loadGeneration) return;
     // Only known reader keys are resolved. Native sentences remain text so
     // quotes in a refusal cannot become part of a phrase selector.
-    if (error instanceof UnreadableFile) showError(leafReason(error));
+    if (error instanceof UnreadableFile) showLoadError(leafReason(error));
     else {
-      showError(phrase('read.failed', { why: leafReason(error) }));
+      showLoadError(phrase('read.failed', { why: leafReason(error) }));
       console.error(error);
     }
+    // The picker woke the last step when the file was handed over. With
+    // nothing open there is nothing for that step to act on, so it goes back
+    // to waiting and says so, as it did before the file was dropped.
+    if (!source) picker.waiting();
   } finally {
     if (generation === loadGeneration) {
       loading = false;

@@ -25,6 +25,7 @@ const el = {
   sample: $('sample'),
   clear: $('clear'),
   error: $('error'),
+  loadError: $('load-error'),
   goError: $('go-error'),
   feedback: $('conversion-feedback'),
   output: $('output'),
@@ -38,6 +39,11 @@ const el = {
 const { show: showError, clear: clearError } = messageBox(el.error, {
   onShow: () => { el.resultNote.textContent = phrase('out.empty'); },
 });
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step and speaks for the text in the box; a refused
+// file reported there was off the bottom of the screen, so the visitor saw the
+// drop zone go back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const download = downloadLink(el.download);
 const feedback = editorFeedback({ input: el.input, go: el.goError, notes: el.feedback, phrase,
   context: () => el.conversion.value });
@@ -85,7 +91,11 @@ async function loadFiles(files) {
       run();
     },
     failed(error) {
-      showError(phrase('read.failed', { reason: say(error) }));
+      // The box holds what it held before, so the last step is worked out
+      // from that again - run() also takes down this line - and then the
+      // refusal is written where the file was dropped.
+      run();
+      showLoadError(phrase('read.failed', { reason: say(error) }));
     },
   });
 }
@@ -152,6 +162,7 @@ const byteLength = (text) => new TextEncoder().encode(text).length;
 function run() {
   clearTimeout(timer);
   clearError();
+  clearLoadError();
   clearResult();
   updateOptionVisibility();
 
