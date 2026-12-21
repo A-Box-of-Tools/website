@@ -821,6 +821,7 @@ test('selected audio edits are checked independently, including codec fallback i
   }).bytes));
   assert.equal(identity.audio.samples.length, 2);
   for (const picture of [VIDEO, { ...VIDEO, entry: visualEntry('zzzz') }]) {
+    // 1024 is partway through this track's first packet, which is 4800 long.
     for (const entries of [[{ duration: 200, mediaTime: 1024 }], [{ duration: 199 }]]) {
       const bytes = plainFile({ tracks: [picture, { ...sound, editBoxes: editList(entries) }] }).bytes;
       await refusesTimeline(bytes, 'read.edits');
@@ -1067,14 +1068,104 @@ test('a length rounded up to the movie clock covers the track, and one rounded d
   assert.deepEqual(both.video.samples.map((sample) => sample.pts), [0, 3003, 1001, 2002, 5005, 4004]);
 });
 
+/** Three packets of sound, a tenth of a second each, beside the six pictures. */
+const SOUND = {
+  id: 2, handler: 'soun', entry: audioEntry('mp4a'), timescale: 48000,
+  duration: 14400, sizes: [20, 30, 40], deltas: [[3, 4800]],
+};
+
+test('a sound edit that starts on a packet is read without the packets in front of it', async () => {
+  // What ffmpeg writes for all the AAC it encodes: the first packet primes
+  // the decoder, and the edit starts after it and plays the rest. Refusing
+  // that turned away most MP4s that have sound.
+  for (const version of [0, 1]) {
+    for (const [mediaTime, duration, kept] of [[4800, 200, 2], [9600, 100, 1]]) {
+      const { bytes, layout } = plainFile({ tracks: [VIDEO,
+        { ...SOUND, editBoxes: editList([{ duration, mediaTime }], { version }) }] });
+      const { video, audio } = await demux(asFile(bytes));
+      // The hidden packets are not handed over at all, so no caller can
+      // decode them or write them into a new file.
+      assert.equal(audio.samples.length, kept);
+      assert.deepEqual(audio.samples.map((sample) => sample.offset), layout[1].offsets.slice(3 - kept));
+      assert.deepEqual(audio.samples.map((sample) => sample.size), SOUND.sizes.slice(3 - kept));
+      // What is left starts at zero and is as long as the edit says, so it is
+      // in step with a picture that was never moved.
+      assert.deepEqual(audio.samples.map((sample) => sample.dts), [0, 4800].slice(0, kept));
+      assert.deepEqual(audio.samples.map((sample) => sample.pts), [0, 4800].slice(0, kept));
+      assert.equal(audio.duration, kept * 4800);
+      assert.deepEqual(video.samples.map((sample) => sample.offset), layout[0].offsets);
+    }
+  }
+  // A last packet cut short by its own duration, as an encoder writes one
+  // when the sound does not end on a packet: 0.25 s is two packets and a half.
+  const short = { ...SOUND, duration: 16800, sizes: [20, 30, 40, 50], deltas: [[3, 4800], [1, 2400]] };
+  const { audio } = await demux(asFile(plainFile({ tracks: [VIDEO,
+    { ...short, editBoxes: editList([{ duration: 250, mediaTime: 4800 }]) }] }).bytes));
+  assert.deepEqual(audio.samples.map((sample) => sample.dts), [0, 4800, 9600]);
+  assert.equal(audio.duration, 12000);
+  // Raw inspection still sees the track as it is stored.
+  const stored = await demux(asFile(plainFile({ tracks: [VIDEO,
+    { ...SOUND, editBoxes: editList([{ duration: 200, mediaTime: 4800 }]) }] }).bytes), { timeline: 'media' });
+  assert.equal(stored.audio.samples.length, 3);
+  assert.equal(stored.audio.duration, 14400);
+});
+
+test('a sound edit that hides part of a packet, or anything but the start, is still refused', async () => {
+  for (const entries of [
+    [{ duration: 200, mediaTime: 1024 }],   // partway through the first packet
+    [{ duration: 180, mediaTime: 5760 }],   // partway through the second
+    [{ duration: 200, mediaTime: 14400 }],  // where the track ends, on no packet
+    [{ duration: 199, mediaTime: 4800 }],   // the start skipped and the end cut as well
+    [{ duration: 100, mediaTime: 4800 }],   // the same, by a whole packet
+    [{ duration: 202, mediaTime: 4800 }],   // longer than what is left to play
+    [{ duration: 200, mediaTime: 4800, rate: 0x00008000 }],
+    [{ duration: 50, mediaTime: -1 }, { duration: 200, mediaTime: 4800 }], // and starting late
+  ]) {
+    await refusesTimeline(plainFile({ tracks: [VIDEO, { ...SOUND, editBoxes: editList(entries) }] }).bytes);
+  }
+  // A picture is never read this way: the frames in front of an edit are the
+  // ones the first frame shown is decoded from. Every frame here is a
+  // keyframe on a frame boundary, and it is refused all the same.
+  await refusesTimeline(plainFile({ tracks: [
+    { ...VIDEO, keyframes: [1, 2, 3, 4, 5, 6], editBoxes: editList([{ duration: 167, mediaTime: 20 }]) }] }).bytes);
+});
+
+test('a sound edit that starts on a packet is read from fragments too', async () => {
+  const sound = {
+    id: 2, handler: 'soun', entry: audioEntry('mp4a'), timescale: 48000, duration: 0,
+    defaultDuration: 4800, defaultSize: 50, defaultFlags: 0,
+  };
+  const fragments = [{ runs: [
+    { trackId: 1, baseDecodeTime: 0, samples: [{ size: 100 }, { size: 40 }] },
+    { trackId: 2, baseDecodeTime: 0, samples: [{ size: 50 }, { size: 60 }, { size: 70 }] },
+  ] }];
+  const plain = fragmentedFile({ tracks: [FRAGMENTED_VIDEO, sound], fragments });
+  const whole = await demux(asFile(plain));
+  for (const duration of [0, 200]) {
+    const edited = fragmentedFile({ tracks: [FRAGMENTED_VIDEO,
+      { ...sound, editBoxes: editList([{ duration, mediaTime: 4800 }]) }], fragments });
+    const { audio } = await demux(asFile(edited));
+    assert.deepEqual(audio.samples.map((sample) => sample.dts), [0, 4800]);
+    assert.deepEqual(audio.samples.map((sample) => sample.size), [60, 70]);
+    // The same bytes as the second and third packets of the file with no
+    // edit, further along by the size of the edit box in front of them.
+    assert.deepEqual(audio.samples.map((sample) => sample.offset),
+      whole.audio.samples.slice(1).map((sample) => sample.offset + edited.length - plain.length));
+    assert.equal(audio.duration, 9600);
+  }
+  await refusesTimeline(fragmentedFile({ tracks: [FRAGMENTED_VIDEO,
+    { ...sound, editBoxes: editList([{ duration: 0, mediaTime: 1024 }]) }], fragments }));
+});
+
 test('a caller that reads no sound is not refused for how the sound is edited', async () => {
-  // An AAC track's priming edit: start one frame in, and stop short by the
-  // same amount. It hides real samples, so a tool that carries sound refuses
-  // it. A tool that saves stills never opens the track at all.
+  // A sound track that starts a twentieth of a second after the picture: an
+  // empty edit, then the track. A tool that carries sound would have to carry
+  // that wait into what it writes, and refuses the file. A tool that saves
+  // stills never opens the track at all.
   const sound = {
     id: 2, handler: 'soun', entry: audioEntry('mp4a'), timescale: 48000,
     duration: 9600, sizes: [20, 20], deltas: [[2, 4800]],
-    editBoxes: editList([{ duration: 100, mediaTime: 4800 }]),
+    editBoxes: editList([{ duration: 50, mediaTime: -1 }, { duration: 200 }]),
   };
   const { bytes, layout } = plainFile({ tracks: [VIDEO, sound] });
   await refusesTimeline(bytes);
