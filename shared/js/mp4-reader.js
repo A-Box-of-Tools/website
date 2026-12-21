@@ -38,13 +38,16 @@
  *   - Encrypted tracks are refused: nothing here can decrypt them, and a
  *     garbled result is worse than an honest refusal.
  *   - An incoming edit list must show the whole track, once, at its own
- *     speed. Trims, gaps, repeats and encoder-priming edits are refused because
- *     exposing their raw samples can reveal hidden media. Two edits hide
- *     nothing and are read: one that starts where the track's first picture
- *     does, which is how every file with B-frames says "begin at zero", and
- *     one whose length was rounded up to a coarser movie clock. See
- *     requireIdentity. Explicit media inspection is reserved for
- *     generated-output checks, and does not interpret the movie timeline.
+ *     speed. Trims, gaps and repeats are refused because exposing their raw
+ *     samples can reveal hidden media. Three edits are read. Two hide
+ *     nothing: one that starts where the track's first picture does, which is
+ *     how every file with B-frames says "begin at zero", and one whose length
+ *     was rounded up to a coarser movie clock. The third hides whole packets
+ *     at the start of a sound track, which is how an encoder keeps its
+ *     priming from being played, and those packets are left out of what this
+ *     returns rather than handed over. See requireIdentity and skipPriming.
+ *     Explicit media inspection is reserved for generated-output checks, and
+ *     does not interpret the movie timeline.
  *
  * Nothing in this file can reach the network. It is handed a File and returns a
  * description of what is in it.
@@ -857,6 +860,58 @@ function plainBounds(view, trak, track) {
 }
 
 /**
+ * Leave out the packets a sound track's edit starts after.
+ *
+ * An AAC encoder begins every track with a packet made to prime its decoder,
+ * and the file says not to play it with an edit that starts one packet in.
+ * ffmpeg writes that for all the AAC it encodes, which is the sound in most
+ * of the MP4s there are, and refusing it turned those files away from every
+ * tool that carries sound: an ordinary video with ordinary sound was told it
+ * used "a playback edit list that this tool cannot preserve".
+ *
+ * A picture cannot be treated this way, because the frames an edit hides are
+ * the ones the first frame shown is decoded from. A sound packet is decoded
+ * on its own, so the ones in front of the edit can simply not be handed over.
+ * Nothing the edit hides is then decoded, copied or written by any caller,
+ * which is the promise the edit check exists to keep, and what is left is a
+ * track that starts at zero like any other.
+ *
+ * What that costs is the first hundredth of a second of sound. A packet
+ * overlaps the one before it, so the first one kept is decoded with nothing
+ * to overlap: in a copy of a 44.1 kHz track ffmpeg played 10 ms of silence
+ * and was sample for sample the original from 13 ms on. The sound stays in
+ * step with the picture throughout, because every packet keeps its time.
+ *
+ * Only when the edit starts exactly where a packet does. A start inside a
+ * packet hides part of it, and a packet cannot be handed over in part: that
+ * is left as it was found, and requireIdentity refuses it as it refuses any
+ * other start with media in front of it.
+ *
+ * @returns {number} where the edit starts on the track as it now is
+ */
+function skipPriming(track, editStart, bounds) {
+  if (!(editStart > 0)) return editStart;
+  const { samples } = track;
+  const first = samples.findIndex((sample) => sample.dts === editStart);
+  if (first < 1) return editStart;
+  // Counting packets off the front is only a cut when the packets are played
+  // in the order they are stored, each at the time it is decoded.
+  for (let i = 0; i < samples.length; i++) {
+    if (samples[i].pts !== samples[i].dts || (i && samples[i].dts <= samples[i - 1].dts)) return editStart;
+  }
+  samples.splice(0, first);
+  for (const sample of samples) {
+    sample.dts -= editStart;
+    sample.pts -= editStart;
+  }
+  track.duration -= editStart;
+  bounds.start = samples[0].pts;
+  bounds.end -= editStart;
+  bounds.decodeEnd -= editStart;
+  return 0;
+}
+
+/**
  * Prove that an edit hides nothing, and put the track on the clock it asks
  * for.
  *
@@ -881,14 +936,19 @@ function plainBounds(view, trak, track) {
  * An accepted start is then taken off every presentation time, so the first
  * picture is at zero here as it is in a player, and a caller that compares the
  * two never has to know there was an edit.
+ *
+ * A sound track is held to the same proof after skipPriming has left out the
+ * packets its edit starts after, which is the one thing a sound track's edit
+ * may hide.
  */
-function requireIdentity(track, editDuration, editStart, movieScale, fragmented, bounds) {
+function requireIdentity(track, editDuration, editStart, movieScale, fragmented, bounds, sound) {
   if (!Number.isSafeInteger(track.duration) || !(track.duration > 0)
     || !Number.isSafeInteger(track.timescale) || !(track.timescale > 0)
     || !bounds || !Number.isSafeInteger(bounds.start) || !Number.isSafeInteger(bounds.end)
     || !Number.isSafeInteger(bounds.decodeEnd)) {
     throw new UnsupportedTimeline('read.editinvalid');
   }
+  if (sound) editStart = skipPriming(track, editStart, bounds);
   if (bounds.start < editStart || bounds.end - editStart > track.duration
     || bounds.decodeEnd !== track.duration) {
     throw new UnsupportedTimeline();
@@ -913,9 +973,11 @@ function requireIdentity(track, editDuration, editStart, movieScale, fragmented,
  *   inspection for trusted generated-output checks, and makes no claim about an
  *   edited movie timeline. `audio: false` is for a caller that makes pictures
  *   and never opens the sound: the sound track is not read, `audio` comes back
- *   null, and how that track is edited is no reason to refuse the file. Nearly
- *   every AAC track carries a priming edit, so without this a tool that saves
- *   stills turned away most videos over sound it would never have touched.
+ *   null, and how that track is edited is no reason to refuse the file. A
+ *   sound track can be edited in ways this still refuses - one that starts
+ *   later than the picture, or partway through a packet - and a tool that
+ *   saves stills has no reason to turn a video away over sound it would never
+ *   have touched.
  * @returns {Promise<{video: object, audio: object|null, duration: number}>}
  * @throws {UnsupportedTimeline} when incoming edits cannot be preserved. This
  *   refusal must be reported without a playback fallback.
@@ -1009,7 +1071,7 @@ export async function demux(file, { timeline = 'incoming', audio: wantAudio = tr
           || readFailure.reason === 'read.sampletables');
         throw new UnsupportedTimeline(invalid ? 'read.editinvalid' : 'read.edits');
       }
-      timelines.push({ track: selected, trak, editDuration, editStart: edits.start });
+      timelines.push({ track: selected, trak, editDuration, editStart: edits.start, sound: kind === 'soun' });
       fragmentBounds.set(selected.trackId, { start: Infinity, end: -Infinity, decodeEnd: 0 });
     }
   }
@@ -1051,9 +1113,9 @@ export async function demux(file, { timeline = 'incoming', audio: wantAudio = tr
 
   if (timelines.length) {
     const movieScale = movieTimescale(view, moov);
-    for (const { track, trak, editDuration, editStart } of timelines) {
+    for (const { track, trak, editDuration, editStart, sound } of timelines) {
       requireIdentity(track, editDuration, editStart, movieScale, fragmented,
-        fragmented ? fragmentBounds.get(track.trackId) : plainBounds(view, trak, track));
+        fragmented ? fragmentBounds.get(track.trackId) : plainBounds(view, trak, track), sound);
     }
   }
   return { video, audio, duration: video.duration / video.timescale };
