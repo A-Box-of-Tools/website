@@ -9,6 +9,10 @@
         <div class="source-head"><h3>Table A</h3><button type="button" id="clear-a" class="btn small">Clear A</button></div>
         <label for="file-a">Open table A</label>
         <input id="file-a" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+        <!-- A file that is turned away is said here, under the control it was
+             given to. The line at the foot of this card is below the fold on a
+             laptop, and the control goes back to "No file chosen" either way. -->
+        <p id="file-error-a" class="error" role="alert" hidden></p>
         <label for="input-a">Or paste table A</label>
         <textarea id="input-a" data-language-text spellcheck="false" wrap="off" placeholder="ID,Name&#10;001,Ada&#10;002,Sam"></textarea>
         <div class="source-settings">
@@ -22,6 +26,7 @@
         <div class="source-head"><h3>Table B</h3><button type="button" id="clear-b" class="btn small">Clear B</button></div>
         <label for="file-b">Open table B</label>
         <input id="file-b" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+        <p id="file-error-b" class="error" role="alert" hidden></p>
         <label for="input-b">Or paste table B</label>
         <textarea id="input-b" data-language-text spellcheck="false" wrap="off" placeholder="Reference,Team&#10;paid/002,Blue&#10;paid/001,Green"></textarea>
         <div class="source-settings">
