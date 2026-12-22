@@ -231,9 +231,9 @@ offsets and no edit always did.
 
 This tool writes no sound, so it asks the reader for pictures only, with
 `demux(file, { audio: false })`. The sound track is never read, and how it is
-edited is no reason to refuse the file. Nearly every AAC track carries a
-priming edit, and checking it turned away most videos over sound this tool
-never opens.
+edited is no reason to refuse the file. A sound track can be edited in ways
+the reader still refuses, one that starts later than the picture among them,
+and checking it would turn videos away over sound this tool never opens.
 
 Everything else is refused, deliberately: an edit that starts after a track's
 first sample, a tail cut, a gap, a repeat, a reorder, a changed rate, and a cut

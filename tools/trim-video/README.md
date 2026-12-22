@@ -437,13 +437,18 @@ read this way gives them the sample times a file with signed composition
 offsets and no edit always did.
 
 Both picture and sound tracks are checked, even when the sound is left out of
-the result. An AAC track's priming edit starts after that track's first sample,
-so it is still refused here, and that turns away a large share of MP4s with
-sound: honouring it means carrying the edit into what this tool writes, which
-it does not do yet.
+the result. A sound track's edit may also start a whole number of packets in.
+That is how an encoder keeps its priming from being played, and it is what
+ffmpeg writes for all the AAC it encodes, so refusing it turned away most MP4s
+that have sound. The reader leaves those packets out of what it hands over:
+nothing the edit hides is decoded or written here, and the sound stays in step
+with the picture because every packet keeps its time. The cost is the first
+hundredth of a second of sound, which is decoded without the packet in front
+of it and can come out as silence. A sound edit that starts partway through a
+packet, and a track that starts later than the film does, are still refused.
 
-Everything else is refused, deliberately: an edit that starts after a track's
-first sample, a tail cut, a gap, a repeat, a reorder, a changed rate, and a cut
+Everything else is refused, deliberately: any other edit that starts after a
+track's first sample, a tail cut, a gap, a repeat, a reorder, a changed rate, and a cut
 saved here that keeps hidden preroll through an edit list. Reading those
 samples again could show media the file hides. Save the visible edited clip as
 a new video with its edits applied before processing it here. This guard does
