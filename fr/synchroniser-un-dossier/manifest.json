@@ -1,0 +1,26 @@
+{
+  "id": "/fr/synchroniser-un-dossier/",
+  "name": "Synchroniser un dossier",
+  "short_name": "Synchroniser un dossier",
+  "description": "Choisissez un dossier sur chaque appareil, voyez toutes les diff\u00e9rences et copiez ce qui manque ou est plus r\u00e9cent directement entre les deux navigateurs de votre r\u00e9seau. Rien n'est envoy\u00e9 sur un serveur, et rien n'est jamais supprim\u00e9.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

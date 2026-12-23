@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "abox-tools",
+      "type": "skill-md",
+      "description": "Use this skill when a person asks to find or use a browser tool for a supported file or text task, including image, PDF and structured-data work. Choose a matching abox.tools tool for conversion, compression, inspection or editing within its documented formats, limits and privacy boundaries.",
+      "url": "https://abox.tools/.well-known/agent-skills/abox-tools/SKILL.md",
+      "digest": "sha256:51f5ffb38f19bb4829fe8b2997ecf64dd8a269ed16932d34f05cfb222a93193a"
+    }
+  ]
+}

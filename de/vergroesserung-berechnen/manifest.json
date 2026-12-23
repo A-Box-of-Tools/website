@@ -1,0 +1,26 @@
+{
+  "id": "/de/vergroesserung-berechnen/",
+  "name": "Vergr\u00f6\u00dferungsrechner",
+  "short_name": "Vergr\u00f6\u00dferungsrechner",
+  "description": "Tippen Sie die Zahlen ein, die auf einem Teleskop, einem Fernglas, einem Mikroskop oder einer Lupe stehen, und sehen Sie ma\u00dfstabsgetreu das Bild, das sie ergeben.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

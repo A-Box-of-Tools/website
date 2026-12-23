@@ -1,0 +1,26 @@
+{
+  "id": "/zh/id-card-copy/",
+  "name": "\u8eab\u4efd\u8bc1\u590d\u5370\u4ef6",
+  "short_name": "\u8eab\u4efd\u8bc1\u590d\u5370\u4ef6",
+  "description": "\u8bc1\u4ef6\u7684\u6b63\u53cd\u4e24\u9762\uff0c\u653e\u5728\u540c\u4e00\u5f20\u7eb8\u4e0a\uff0c\u548c\u539f\u4ef6\u4e00\u6837\u5927\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

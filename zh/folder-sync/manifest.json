@@ -1,0 +1,26 @@
+{
+  "id": "/zh/folder-sync/",
+  "name": "\u6587\u4ef6\u5939\u540c\u6b65",
+  "short_name": "\u6587\u4ef6\u5939\u540c\u6b65",
+  "description": "\u5728\u4e24\u53f0\u8bbe\u5907\u4e0a\u5404\u9009\u4e00\u4e2a\u6587\u4ef6\u5939\uff0c\u67e5\u770b\u6bcf\u4e00\u5904\u5dee\u5f02\u3002\u7f3a\u5c11\u6216\u8f83\u65b0\u7684\u6587\u4ef6\uff0c\u4f1a\u5728\u540c\u4e00\u7f51\u7edc\u7684\u4e24\u4e2a\u6d4f\u89c8\u5668\u4e4b\u95f4\u76f4\u63a5\u590d\u5236\u3002\u4e0d\u4e0a\u4f20\u4efb\u4f55\u6587\u4ef6\uff0c\u4e5f\u7edd\u4e0d\u5220\u9664\u4efb\u4f55\u6587\u4ef6\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

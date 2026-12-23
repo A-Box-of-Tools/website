@@ -1,0 +1,26 @@
+{
+  "id": "/fr/calculer-le-grossissement/",
+  "name": "Calculateur de grossissement",
+  "short_name": "Calculateur de grossissement",
+  "description": "Tapez les nombres inscrits sur un t\u00e9lescope, des jumelles, un microscope ou une loupe, et voyez ce qu'ils montrent, \u00e0 l'\u00e9chelle.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

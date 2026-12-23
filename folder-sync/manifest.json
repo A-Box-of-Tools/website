@@ -1,0 +1,26 @@
+{
+  "id": "/folder-sync/",
+  "name": "Folder Sync",
+  "short_name": "Folder Sync",
+  "description": "Choose a folder on each device, see every difference, and copy what is missing or newer straight between the two browsers on your network. Nothing is uploaded, and nothing is ever deleted.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

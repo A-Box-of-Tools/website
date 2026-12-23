@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">Kostenlose Bildkomprimierung und Tools für PDF, Video, Audio und Text von abox.tools (A Box of Tools). Verarbeitung im Browser, ohne Upload.</subtitle>
+  <id>https://abox.tools/de/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/de/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/de/"/>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/de/</uri>
+  </author>
+  <entry>
+    <title type="html">Aus Bildern ein animiertes GIF machen</title>
+    <id>https://abox.tools/de/ratgeber/aus-bildern-ein-gif-machen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/aus-bildern-ein-gif-machen/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Aus einer Reihe Bilder ein animiertes GIF: wie schnell ein GIF wirklich laufen kann, was die Paletteneinstellung ändert, und die drei Dinge, die die Datei tatsächlich kleiner machen.</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF-Analyse</title>
+    <id>https://abox.tools/de/gif-analysieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/gif-analysieren/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">GIF-Einzelbilder, Anzeigedauern, Farbpaletten und eine Byte-für-Byte-Aufstellung der Größe im Browser prüfen. Große oder langsame Animationen untersuchen, ohne die Datei hochzuladen oder zu verändern.</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF-Ersteller</title>
+    <id>https://abox.tools/de/gif-erstellen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/gif-erstellen/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">JPG-, PNG-, WebP- oder AVIF-Bilder in ein animiertes GIF verwandeln, kostenlos und vollständig im Browser. Reihenfolge, Tempo und Größe bestimmen Sie. Es wird nichts hochgeladen, und es geht auch offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">Video zu GIF</title>
+    <id>https://abox.tools/de/video-in-gif-umwandeln/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/video-in-gif-umwandeln/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Einen Teil eines MP4, MOV oder WebM in ein animiertes GIF verwandeln. Wählen Sie Abschnitt, Breite und Bildrate; die Einzelbilder werden in Ihrem Browser gelesen und das GIF dort geschrieben. Kein Upload.</summary>
+  </entry>
+  <entry>
+    <title type="html">Was wirklich in einem GIF steckt</title>
+    <id>https://abox.tools/de/ratgeber/was-steckt-in-einem-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/was-steckt-in-einem-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">GIF-Bilder, Timing, Aufräumregeln und Paletten prüfen, um eine große oder langsame Animation zu verstehen. Die Größenverteilung lesen und dann Bilder extrahieren, bearbeiten oder MP4 wählen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Ausweiskopie</title>
+    <id>https://abox.tools/de/ausweis-kopieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ausweis-kopieren/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Kopieren Sie Vorder- und Rückseite eines Personalausweises oder Führerscheins in Originalgröße auf ein Blatt A4 oder Letter oder in ein einziges Bild. Die Karte wird in Ihrem Browser gefunden, geradegerückt und zugeschnitten; hochgeladen wird nichts.</summary>
+  </entry>
+  <entry>
+    <title type="html">So kopieren Sie Vorder- und Rückseite eines Ausweises auf ein Blatt</title>
+    <id>https://abox.tools/de/ratgeber/ausweis-beidseitig-kopieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/ausweis-beidseitig-kopieren/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Jemand möchte eine Kopie Ihres Ausweises, Vorder- und Rückseite auf einem Blatt. Wie Sie die beiden Seiten fotografieren, in Originalgröße auf A4 oder Letter bringen, ohne Schrumpfen drucken und vermerken, wofür die Kopie ist.</summary>
+  </entry>
+  <entry>
+    <title type="html">Ordner synchronisieren</title>
+    <id>https://abox.tools/de/ordner-synchronisieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ordner-synchronisieren/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Halten Sie einen Ordner auf zwei Computern auf demselben Stand. Vergleichen Sie beide Ordner, prüfen Sie jede Änderung und kopieren Sie Dateien direkt zwischen den Browsern in Ihrem Netzwerk. Kein Upload, kein Konto, nichts wird gelöscht.</summary>
+  </entry>
+  <entry>
+    <title type="html">So synchronisieren Sie einen Ordner ohne Cloud zwischen zwei Computern</title>
+    <id>https://abox.tools/de/ratgeber/ordner-zwischen-zwei-computern-synchronisieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/ordner-zwischen-zwei-computern-synchronisieren/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Halten Sie einen Ordner auf zwei Computern auf demselben Stand, indem Sie beide im Browser vergleichen und Dateien direkt über Ihr Netzwerk kopieren. Kein Upload, kein Konto, und nichts wird gelöscht.</summary>
+  </entry>
+  <entry>
+    <title type="html">Vergrößerungsrechner</title>
+    <id>https://abox.tools/de/vergroesserung-berechnen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/vergroesserung-berechnen/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">Sehen Sie, was eine Vergrößerung wirklich zeigt. Tippen Sie die Zahlen von Teleskop, Fernglas, Mikroskop oder Lupe ein und erhalten Sie das maßstabsgetreue Bild, das Sehfeld, die Austrittspupille und den Punkt, ab dem mehr Vergrößerung nichts mehr bringt. Kostenlos und offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">Was eine Vergrößerungszahl verrät und was sie verschweigt</title>
+    <id>https://abox.tools/de/ratgeber/vergroesserung-verstehen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/vergroesserung-verstehen/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">Was 8×42, 40×/0.65 und 675× wirklich sagen: wie groß die Dinge aussehen, wie viel ins Sehfeld passt und warum der Durchmesser der Linse über das Detail entscheidet. Mit den Grenzen, ausgerechnet für Ihr eigenes Instrument.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bilder in Video</title>
+    <id>https://abox.tools/de/bilder-in-video-umwandeln/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bilder-in-video-umwandeln/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Eine Bildsequenz im Browser in MP4 umwandeln. Ein Einzelbild pro Bild für Renderings und Zeitraffer oder Sekunden pro Foto für eine Diashow. Kein Upload, kein Konto.</summary>
+  </entry>
+  <entry>
+    <title type="html">Text &amp; Dateien teilen</title>
+    <id>https://abox.tools/de/text-teilen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/text-teilen/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Teilen Sie Text und Dateien verschlüsselt aus Ihrem offenen Browser. Direkt ist der Standard; ein Cloud-Relais ist optional. Sie entscheiden, welche Leser Zugang erhalten.</summary>
+  </entry>
+  <entry>
+    <title type="html">QR- &amp; Barcode-Scanner</title>
+    <id>https://abox.tools/de/qr-code-scannen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/qr-code-scannen/"/>
+    <updated>2026-11-11T00:00:00Z</updated>
+    <summary type="html">Einen QR-Code aus einem Foto, einem Screenshot oder mit der Kamera scannen und sehen, wohin der Link wirklich führt, bevor Sie ihn öffnen. Auch EAN, UPC, Code 128, Code 39 und ITF. Nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">So empfangen Sie Live-Sprache von Personen in der Nähe</title>
+    <id>https://abox.tools/de/ratgeber/sprache-von-geraeten-in-der-naehe-empfangen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/sprache-von-geraeten-in-der-naehe-empfangen/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Öffnen Sie einen Sprachpager im Browser mit Passwortzulassung und einzelnen Sprecherkontrollen. Wählen Sie vor dem Start Direct oder ein optionales verschlüsseltes Cloud relay.</summary>
+  </entry>
+  <entry>
+    <title type="html">Stimme im lokalen Netzwerk übertragen</title>
+    <id>https://abox.tools/de/ratgeber/stimme-im-lokalen-netzwerk-senden/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/ratgeber/stimme-im-lokalen-netzwerk-senden/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Einen Sprachkanal im Browser starten und Zuhörer per Link oder Umgebungssuche einladen. Direkt ist der Standard; Cloud-Relay leitet Sprache nach ausdrücklicher Bestätigung verschlüsselt über Cloudflare weiter.</summary>
+  </entry>
+  <entry>
+    <title type="html">AVIF zu JPG</title>
+    <id>https://abox.tools/de/avif-in-jpg-umwandeln/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/avif-in-jpg-umwandeln/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Wandeln Sie AVIF-Bilder im Browser in JPG um. Ihr Browser dekodiert AVIF bereits: ohne Upload, ohne Konto und auch offline. Transparente Bereiche werden mit einer Farbe Ihrer Wahl gefüllt.</summary>
+  </entry>
+  <entry>
+    <title type="html">Audio-Editor</title>
+    <id>https://abox.tools/de/audio-bearbeiten/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/audio-bearbeiten/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Eine Aufnahme rückwärts abspielen, schneller oder langsamer machen und eine leise Aufnahme anheben. Holt auch den Ton aus einem Video. Läuft im Browser: nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Audio-Schneider</title>
+    <id>https://abox.tools/de/audio-schneiden/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/audio-schneiden/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Eine Aufnahme abspielen und im Vorbeigehen jeden Teil markieren, der bleiben soll, und diese Teile dann als eine Datei speichern. Samplegenaue Schnitte, kein Knacken an den Übergängen, kein Upload.</summary>
+  </entry>
+  <entry>
+    <title type="html">Base64-Kodierer &amp; -Dekodierer</title>
+    <id>https://abox.tools/de/base64-kodieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/base64-kodieren/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Base64 in beiden Alphabeten kodieren und dekodieren, URLs prozentkodieren, HTML-Entities maskieren und Hex und Backslash-Escapes lesen. Alles läuft in Ihrem Browser, hochgeladen wird nichts - ein Token verlässt Ihr Gerät also nie.</summary>
+  </entry>
+  <entry>
+    <title type="html">Belege und Rechnungen auslesen</title>
+    <id>https://abox.tools/de/belege-rechnungen-auslesen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/belege-rechnungen-auslesen/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Beleg- und Rechnungsfotos lokal auslesen, Beträge prüfen und mit manuellen oder optionalen historischen Kursen umrechnen. Komprimierte Anhänge und Summen für Teilen-Menü oder E-Mail-Datei vorbereiten; Sie prüfen und versenden.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bild als Data-URI</title>
+    <id>https://abox.tools/de/bild-als-base64/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bild-als-base64/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Ein PNG, JPEG, SVG oder WebP in eine Data-URI verwandeln, die Sie in CSS oder HTML einfügen können. UTF-8-SVGs werden prozentkodiert statt base64-kodiert, bleiben also lesbar und kürzer. Läuft im Browser, nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bild zu ICO</title>
+    <id>https://abox.tools/de/favicon-erstellen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/favicon-erstellen/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Ein PNG, JPEG oder SVG im Browser in eine echte .ico mit mehreren Größen oder eine macOS-.icns umwandeln. Favicon, Windows-App-Symbol, Mac-App-Symbol, dazu die Apple- und Android-Dateien, die eine Website braucht. Nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bild zu SVG</title>
+    <id>https://abox.tools/de/bild-in-svg-umwandeln/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bild-in-svg-umwandeln/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Ein Schwarz-Weiß-Bild im Browser in eine echte SVG-Kontur nachzeichnen. Logos, Schablonen, Unterschriften, Strichzeichnungen und Silhouetten werden zu Kurven, die sich in jede Größe skalieren lassen. Ein Klick entfernt, was der Tracer falsch verstanden hat. Nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bild-Schwärzer</title>
+    <id>https://abox.tools/de/bild-schwaerzen/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bild-schwaerzen/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Namen, Adressen oder Kontonummern in einem Foto oder Screenshot abdecken und das Bild neu speichern, sodass die verdeckten Pixel wirklich weg sind und nicht unter einem Rechteck liegen. Läuft komplett im Browser.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bild-Stacker</title>
+    <id>https://abox.tools/de/bilder-stacken/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bilder-stacken/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Fotos stacken, um Rauschen zu senken, bewegte Personen zu entfernen oder Sternspuren zu erzeugen. Aufnahmen ausrichten und im Browser als PNG oder JPEG speichern. RAW-Dateien nutzen eingebettete JPEG-Vorschauen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bilder in PDF</title>
+    <id>https://abox.tools/de/bilder-in-pdf-umwandeln/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bilder-in-pdf-umwandeln/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">JPG-, PNG-, WebP- oder AVIF-Bilder zu einem PDF zusammenfügen, kostenlos und vollständig in Ihrem Browser. JPEG-Fotos kommen hinein, ohne neu kodiert zu werden, und nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bildkompressor</title>
+    <id>https://abox.tools/de/bild-komprimieren/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bild-komprimieren/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">JPEG, PNG, WebP oder AVIF unter eine Dateigrößengrenze wie 100 KB oder 2 MB bringen. Das Ergebnis soll höchstens die Zielgröße haben, nicht eine exakte Bytezahl. Kein Upload, auch offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">Bildskalierer</title>
+    <id>https://abox.tools/de/bildgroesse-aendern/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/bildgroesse-aendern/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">JPEG-, PNG- und WebP-Bilder im Browser skalieren, zuschneiden und umwandeln. Exakte Pixel, ein Prozentwert oder die lange Kante, für ein Bild oder einen ganzen Ordner. Nichts wird hochgeladen.</summary>
+  </entry>
+  <entry>
+    <title type="html">DICOM-Viewer</title>
+    <id>https://abox.tools/de/dicom-viewer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/de/dicom-viewer/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">DCM-Datei öffnen, kostenlos und ohne Installation: CT-, MRT-, Röntgen- und Ultraschallaufnahmen (.dcm) direkt im Browser. Fenster und Zentrum, eine ganze Serie durchblättern, in Millimetern messen, jeden DICOM-Tag lesen und genau sehen, was in der Datei die Patientin oder den Patienten benennt. Nichts wird hochgeladen.</summary>
+  </entry>
+</feed>

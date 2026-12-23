@@ -1,0 +1,26 @@
+{
+  "id": "/ja/id-card-copy/",
+  "name": "\u8eab\u5206\u8a3c\u30b3\u30d4\u30fc",
+  "short_name": "\u8eab\u5206\u8a3c\u30b3\u30d4\u30fc",
+  "description": "\u30ab\u30fc\u30c9\u306e\u8868\u3068\u88cf\u3092\u30011\u679a\u306e\u7d19\u306b\u3001\u5b9f\u7269\u306e\u5927\u304d\u3055\u3067\u3002",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">Free image compression, PDF, video, audio and text tools from abox.tools (A Box of Tools). Process files in your browser without processing uploads.</subtitle>
+  <id>https://abox.tools/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/"/>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/</uri>
+  </author>
+  <entry>
+    <title type="html">GIF Analyzer</title>
+    <id>https://abox.tools/gif-analyzer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/gif-analyzer/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Inspect GIF frames, delays, palettes and a byte-by-byte size breakdown in your browser. Check large or slow animations without uploading or changing the file.</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF Maker</title>
+    <id>https://abox.tools/gif-maker/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/gif-maker/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Turn JPG, PNG, WebP or AVIF images into an animated GIF, free and entirely in your browser. Set the order, the speed and the size. Nothing is uploaded, and it works offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">How to make an animated GIF from images</title>
+    <id>https://abox.tools/guides/make-a-gif-from-images/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/make-a-gif-from-images/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Turn a set of pictures into one animated GIF: how fast a GIF can really play, what the palette setting changes, and the three things that actually make the file smaller.</summary>
+  </entry>
+  <entry>
+    <title type="html">Video to GIF</title>
+    <id>https://abox.tools/video-to-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/video-to-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Turn part of an MP4, MOV or WebM into an animated GIF. Choose the section, the width and the frame rate; the frames are read and the GIF is written in your browser. Nothing uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">What is actually inside a GIF</title>
+    <id>https://abox.tools/guides/whats-inside-a-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/whats-inside-a-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Inspect GIF frames, timing, disposal and palettes to explain a large or slow animation. Read the size breakdown, then choose frame extraction, editing or MP4.</summary>
+  </entry>
+  <entry>
+    <title type="html">How to copy both sides of an ID card onto one page</title>
+    <id>https://abox.tools/guides/copy-both-sides-of-an-id-card/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/copy-both-sides-of-an-id-card/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Somebody wants a copy of your ID card, front and back, on one page. How to photograph the two sides, get them onto A4 or Letter at the card's real size, print it without it shrinking, and mark what the copy is for.</summary>
+  </entry>
+  <entry>
+    <title type="html">ID Card Copy</title>
+    <id>https://abox.tools/id-card-copy/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/id-card-copy/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Put both sides of an ID card or driving licence on one A4 or Letter page at its real size, or in one image. The card is found, straightened and cropped in your browser: nothing is uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">Folder Sync</title>
+    <id>https://abox.tools/folder-sync/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/folder-sync/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Keep a folder the same on two computers. Compare both folders, review every change, and copy files directly between the browsers on your network. No upload, no account, nothing deleted.</summary>
+  </entry>
+  <entry>
+    <title type="html">How to sync a folder between two computers without the cloud</title>
+    <id>https://abox.tools/guides/sync-a-folder-between-two-computers/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/sync-a-folder-between-two-computers/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Keep a folder the same on two computers by comparing them in the browser and copying files directly across your network. No upload, no account, and nothing deleted.</summary>
+  </entry>
+  <entry>
+    <title type="html">Magnification Calculator</title>
+    <id>https://abox.tools/magnification-calculator/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/magnification-calculator/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">See what a magnification really shows. Type the numbers on a telescope, binoculars, a microscope or a magnifying glass and get the view to scale, the field of view, the exit pupil and the point where more magnification adds nothing. Free and offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">What a magnification number tells you, and what it leaves out</title>
+    <id>https://abox.tools/guides/understand-magnification/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/understand-magnification/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">What 8×42, 40×/0.65 and 675× really tell you: how big things look, how much fits in the view, and why the width of the lens decides the detail. With the limits worked out for your own instrument.</summary>
+  </entry>
+  <entry>
+    <title type="html">Images to Video</title>
+    <id>https://abox.tools/images-to-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/images-to-video/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Convert an image sequence to MP4 in your browser. Use one frame per image for renders and timelapses, or seconds per photo for a slideshow. No upload or account.</summary>
+  </entry>
+  <entry>
+    <title type="html">Local Walkie-Talkie</title>
+    <id>https://abox.tools/walkie-talkie/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/walkie-talkie/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Broadcast voice to up to ten receive-only browsers. Direct local connections or optional Cloud relay, with push to talk, hands-free speech and private group discovery.</summary>
+  </entry>
+  <entry>
+    <title type="html">Remote Camera</title>
+    <id>https://abox.tools/remote-camera/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/remote-camera/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Watch a camera with Direct or optional Cloud relay, multiple viewers, shared video bandwidth, optional audio, viewer approval, camera switching and activity notifications.</summary>
+  </entry>
+  <entry>
+    <title type="html">Share Text &amp; Files</title>
+    <id>https://abox.tools/share-text/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/share-text/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Send text or files between browsers with Direct or optional Cloud relay. Live updates, per-reader approval, no server content storage and no account.</summary>
+  </entry>
+  <entry>
+    <title type="html">Share a Browser Tab</title>
+    <id>https://abox.tools/share-tab/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/share-tab/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Share a browser tab with one approved viewer using Direct or optional Cloud relay. Invite by link, network discovery or a private group. No extension, audio or remote control.</summary>
+  </entry>
+  <entry>
+    <title type="html">Voice Oncall</title>
+    <id>https://abox.tools/voice-oncall/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/voice-oncall/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Let up to ten people send live voice to one host browser. Direct local connections or optional Cloud relay, with a pager password, push to talk and moderation.</summary>
+  </entry>
+  <entry>
+    <title type="html">QR &amp; Barcode Reader</title>
+    <id>https://abox.tools/qr-barcode-reader/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/qr-barcode-reader/"/>
+    <updated>2026-11-11T00:00:00Z</updated>
+    <summary type="html">Read a QR code from a photo, a screenshot or your camera, and see exactly where the link goes before you open it. EAN, UPC, Code 128, Code 39 and ITF barcodes too. Nothing is uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">How to broadcast voice on a local network</title>
+    <id>https://abox.tools/guides/broadcast-voice-on-a-local-network/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/broadcast-voice-on-a-local-network/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Start a browser voice channel and invite listeners by link or nearby discovery. Direct is the default; an encrypted Cloud relay is available with explicit confirmation.</summary>
+  </entry>
+  <entry>
+    <title type="html">How to receive live voice from nearby people</title>
+    <id>https://abox.tools/guides/receive-voice-from-nearby-devices/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/guides/receive-voice-from-nearby-devices/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Open a browser voice pager with password admission and individual speaker controls. Choose Direct or an optional encrypted Cloud relay before hosting.</summary>
+  </entry>
+  <entry>
+    <title type="html">AVIF to JPG</title>
+    <id>https://abox.tools/avif-to-jpg/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/avif-to-jpg/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Convert AVIF images to JPG in your browser. Your browser already decodes AVIF, so nothing is uploaded, there is no account, and it works offline. Transparency is filled with a colour you choose.</summary>
+  </entry>
+  <entry>
+    <title type="html">Audio Editor</title>
+    <id>https://abox.tools/edit-audio/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/edit-audio/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Play a track backwards, speed it up or slow it down, and make a quiet recording louder. Takes the sound out of a video too. Runs in your browser: nothing uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">Audio Trimmer</title>
+    <id>https://abox.tools/trim-audio/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/trim-audio/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Play a recording and mark every part worth keeping as it goes past, then save those parts as one file. Sample-exact cuts, no clicks at the joins, nothing uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">Base64 Encoder &amp; Decoder</title>
+    <id>https://abox.tools/base64/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/base64/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Encode and decode Base64 in both alphabets, percent-encode URLs, escape HTML entities, and read hex and backslash escapes. It all runs in your browser - nothing is uploaded, so a token never leaves your machine.</summary>
+  </entry>
+  <entry>
+    <title type="html">Business Profile Preview</title>
+    <id>https://abox.tools/business-profile-preview/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/business-profile-preview/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">See how your Google Business Profile will look before it goes live: the knowledge panel, the phone card and the search result, drawn from the name, category, hours, rating and photo you type. Import an existing listing by pasting it. Download as PNG or SVG. It all happens in your browser.</summary>
+  </entry>
+  <entry>
+    <title type="html">DICOM Viewer</title>
+    <id>https://abox.tools/dicom-viewer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/dicom-viewer/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">A free DCM file opener: open .dcm scans &amp;mdash; CT, MR, X-ray and ultrasound &amp;mdash; in your browser, with nothing to install. Window and level, scroll a whole series, measure in millimetres, read every DICOM tag, and see exactly what in the file identifies the patient. Nothing is uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">Document Scanner</title>
+    <id>https://abox.tools/document-scanner/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/document-scanner/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Turn a phone photo of a page into a straightened, evenly lit PDF. The corners are found for you, the perspective is undone, the shadow is divided out. Runs entirely in your browser: nothing is uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">EXIF Viewer &amp; Remover</title>
+    <id>https://abox.tools/exif-editor/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/exif-editor/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">See the EXIF and GPS data hidden in a photo, edit it, or strip the lot in one click. JPEG, PNG and WebP stay unencoded; AVIF cleaning converts to a new PNG. Nothing uploaded.</summary>
+  </entry>
+  <entry>
+    <title type="html">Extract Audio from Video</title>
+    <id>https://abox.tools/extract-audio-from-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/extract-audio-from-video/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Get the sound out of an MP4, MOV or WebM and save it as a WAV. The video never leaves your machine and its picture is never decoded - the whole job runs in your own browser.</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF Splitter</title>
+    <id>https://abox.tools/split-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/split-gif/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Extract GIF frames as PNGs, a ZIP or one sprite sheet in your browser. Keep transparency and save frame delays in a separate timing list. No upload.</summary>
+  </entry>
+</feed>

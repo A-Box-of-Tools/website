@@ -1,0 +1,26 @@
+{
+  "id": "/pt/sincronizar-pasta/",
+  "name": "Sincronizar pasta",
+  "short_name": "Sincronizar pasta",
+  "description": "Escolha uma pasta em cada dispositivo, veja todas as diferen\u00e7as e copie o que estiver faltando ou for mais recente direto entre os dois navegadores, na sua rede. Nada \u00e9 enviado a um servidor, e nada jamais \u00e9 exclu\u00eddo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

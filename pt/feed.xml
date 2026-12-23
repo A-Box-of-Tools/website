@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">Compressão de imagens e ferramentas grátis para PDF, vídeo, áudio e texto do abox.tools (A Box of Tools). Processamento local sem envio de arquivos.</subtitle>
+  <id>https://abox.tools/pt/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/pt/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/pt/"/>
+  <updated>2026-12-15T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/pt/</uri>
+  </author>
+  <entry>
+    <title type="html">Analisador de GIF</title>
+    <id>https://abox.tools/pt/analisar-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/analisar-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Inspecione quadros, atrasos, paletas e uma divisão do tamanho byte a byte de um GIF no navegador. Verifique animações grandes ou lentas sem enviar nem alterar o arquivo.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como fazer um GIF animado com imagens</title>
+    <id>https://abox.tools/pt/guias/fazer-um-gif-com-imagens/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/fazer-um-gif-com-imagens/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Transforme um conjunto de fotos num GIF animado: a que velocidade um GIF realmente toca, o que a opção de paleta muda, e as três coisas que de fato deixam o arquivo menor.</summary>
+  </entry>
+  <entry>
+    <title type="html">Criador de GIF</title>
+    <id>https://abox.tools/pt/criar-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/criar-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Transforme imagens JPG, PNG, WebP ou AVIF em um GIF animado, de graça e inteiramente no navegador. A ordem, a velocidade e o tamanho são você que decide. Nada é enviado, e funciona offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">O que tem de verdade dentro de um GIF</title>
+    <id>https://abox.tools/pt/guias/o-que-tem-dentro-de-um-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/o-que-tem-dentro-de-um-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Examine quadros, tempos, descarte e paletas para explicar uma animação GIF grande ou lenta. Leia a distribuição do tamanho e escolha entre extrair quadros, editar ou converter em MP4.</summary>
+  </entry>
+  <entry>
+    <title type="html">Vídeo para GIF</title>
+    <id>https://abox.tools/pt/video-para-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/video-para-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Transforme um trecho de um MP4, MOV ou WebM num GIF animado. Escolha o trecho, a largura e a taxa de quadros; os quadros são lidos e o GIF é escrito no seu navegador. Nada é enviado.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como copiar a frente e o verso de um documento de identidade numa página</title>
+    <id>https://abox.tools/pt/guias/copiar-documento-frente-e-verso-em-uma-folha/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/copiar-documento-frente-e-verso-em-uma-folha/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Alguém quer uma cópia do seu documento de identidade, frente e verso, numa página. Como fotografar os dois lados, levá-los a uma folha A4 ou Letter no tamanho real do cartão, imprimir sem que encolha, e marcar para que serve a cópia.</summary>
+  </entry>
+  <entry>
+    <title type="html">Cópia de documento</title>
+    <id>https://abox.tools/pt/copia-documento-frente-e-verso/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/copia-documento-frente-e-verso/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Ponha os dois lados de um RG, uma CNH ou outro documento de identidade numa página A4 ou Letter no tamanho real, ou numa só imagem. O cartão é encontrado, endireitado e recortado no seu navegador: nada é enviado.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como sincronizar uma pasta entre dois computadores sem a nuvem</title>
+    <id>https://abox.tools/pt/guias/sincronizar-uma-pasta-entre-dois-computadores/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/sincronizar-uma-pasta-entre-dois-computadores/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Mantenha uma pasta igual em dois computadores comparando as duas no navegador e copiando os arquivos direto pela sua rede. Sem upload, sem conta e sem excluir nada.</summary>
+  </entry>
+  <entry>
+    <title type="html">Sincronizar pasta</title>
+    <id>https://abox.tools/pt/sincronizar-pasta/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/sincronizar-pasta/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Mantenha uma pasta igual em dois computadores. Compare as duas pastas, revise cada mudança e copie os arquivos direto entre os navegadores, na sua rede. Sem upload, sem conta, sem excluir nada.</summary>
+  </entry>
+  <entry>
+    <title type="html">Calculadora de aumento</title>
+    <id>https://abox.tools/pt/calcular-aumento/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/calcular-aumento/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">Veja o que um aumento (ou ampliação) mostra de verdade. Digite os números de um telescópio, binóculo, microscópio ou lupa e obtenha a vista em escala, o campo de visão, a pupila de saída e o ponto em que mais aumento não acrescenta nada. Grátis e offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">O que um número de aumento diz, e o que ele deixa de fora</title>
+    <id>https://abox.tools/pt/guias/entender-o-aumento/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/entender-o-aumento/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">O que 8×42, 40×/0.65 e 675× dizem de verdade: de que tamanho as coisas aparecem, quanto cabe na vista e por que é a largura da lente que decide o detalhe. Com os limites calculados para o seu próprio instrumento.</summary>
+  </entry>
+  <entry>
+    <title type="html">Compartilhar texto e arquivos</title>
+    <id>https://abox.tools/pt/compartilhar-texto/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/compartilhar-texto/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Compartilhe texto e arquivos criptografados a partir do navegador aberto. A conexão direta é o padrão; a retransmissão na nuvem é opcional. Você aprova cada leitor.</summary>
+  </entry>
+  <entry>
+    <title type="html">Imagens para vídeo</title>
+    <id>https://abox.tools/pt/imagens-para-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/imagens-para-video/"/>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <summary type="html">Converta uma sequência de imagens para MP4 no navegador. Use um quadro por imagem para renderizações e timelapses, ou segundos por foto para uma apresentação. Sem upload nem conta.</summary>
+  </entry>
+  <entry>
+    <title type="html">Leitor de QR Code e código de barras</title>
+    <id>https://abox.tools/pt/ler-qr-code/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/ler-qr-code/"/>
+    <updated>2026-11-11T00:00:00Z</updated>
+    <summary type="html">Leia um QR Code de uma foto, de um print ou pela câmera, e veja exatamente para onde o link leva antes de abrir. EAN, UPC, Code 128, Code 39 e ITF também. Nada é enviado.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como receber voz ao vivo de pessoas próximas</title>
+    <id>https://abox.tools/pt/guias/receber-voz-de-dispositivos-proximos/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/receber-voz-de-dispositivos-proximos/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Abra um receptor de voz no navegador com admissão por senha e controles individuais de fala. Escolha Direct ou o retransmissor criptografado opcional Cloud relay antes de hospedar.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como transmitir voz em uma rede local</title>
+    <id>https://abox.tools/pt/guias/transmitir-voz-na-rede-local/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/transmitir-voz-na-rede-local/"/>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <summary type="html">Abra um canal de voz no navegador e convide por link ou descoberta de dispositivos próximos. A conexão direta é o padrão; a retransmissão criptografada pela Cloudflare exige confirmação explícita.</summary>
+  </entry>
+  <entry>
+    <title type="html">AVIF para JPG</title>
+    <id>https://abox.tools/pt/avif-para-jpg/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/avif-para-jpg/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Converta imagens AVIF em JPG no seu navegador. O navegador já decodifica AVIF: nenhum arquivo é enviado, não há conta e funciona offline. A transparência é preenchida com a cor que você escolher.</summary>
+  </entry>
+  <entry>
+    <title type="html">Aparador de vídeo</title>
+    <id>https://abox.tools/pt/aparar-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/aparar-video/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Marque os trechos que deseja manter e salve-os como um vídeo no navegador. A cópia preserva os quadros codificados; cortes exatos e gravação recodificam. Sem upload, funciona offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">Censor de imagens</title>
+    <id>https://abox.tools/pt/tarjar-imagem/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/tarjar-imagem/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Cubra um nome, um endereço ou um número de conta em uma foto ou print e salve a imagem de novo, de modo que os pixels ocultos somem do arquivo em vez de ficarem embaixo de um retângulo. Tudo acontece no navegador.</summary>
+  </entry>
+  <entry>
+    <title type="html">Codificador e decodificador Base64</title>
+    <id>https://abox.tools/pt/codificar-base64/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/codificar-base64/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Codifique e decodifique Base64 nos dois alfabetos, codifique URL em porcentagem, escape entidades HTML e leia hexadecimal e escapes com barra invertida. Tudo roda no seu navegador e nada é enviado: um token nunca sai do seu computador.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como compartilhar uma aba do navegador ao vivo sem extensão</title>
+    <id>https://abox.tools/pt/guias/compartilhar-aba-do-navegador/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/compartilhar-aba-do-navegador/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Mostre uma aba do navegador a um espectador aprovado. Escolha Direct em uma rede local acessível ou o retransmissor criptografado opcional Cloud relay. Sem extensão nem controle remoto.</summary>
+  </entry>
+  <entry>
+    <title type="html">Como fazer um número grande parecer familiar</title>
+    <id>https://abox.tools/pt/guias/entender-numeros-grandes/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/guias/entender-numeros-grandes/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Torne compreensível um número enorme com livros, água, estrelas, areia e tempo de contagem. Escolha marcos familiares, mantenha as suposições à vista e veja o número crescer.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comparador de alturas</title>
+    <id>https://abox.tools/pt/comparar-alturas/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/comparar-alturas/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Compare alturas lado a lado. Acrescente um homem, uma mulher, um menino, uma menina e objetos &amp;mdash; uma porta, uma janela, um quadro branco, uma máquina de venda automática &amp;mdash; em centímetros ou em pés e polegadas, e baixe o gráfico como PNG ou SVG. Ele é desenhado no seu navegador.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comparador de textos</title>
+    <id>https://abox.tools/pt/comparar-textos/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/comparar-textos/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Compare dois textos e veja cada diferença, linha a linha e palavra por palavra, lado a lado ou numa coluna só. A comparação roda no seu navegador e nada é enviado: código ainda não lançado nunca sai do seu computador.</summary>
+  </entry>
+  <entry>
+    <title type="html">Compressor de PDF</title>
+    <id>https://abox.tools/pt/comprimir-pdf/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/comprimir-pdf/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Deixe um PDF menor sem enviá-lo. Quem lê, recomprime e reescreve o arquivo é o seu próprio navegador, e a ferramenta mostra onde o tamanho dele realmente está antes de mexer em qualquer coisa.</summary>
+  </entry>
+  <entry>
+    <title type="html">Compressor de imagens</title>
+    <id>https://abox.tools/pt/comprimir-imagem/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/comprimir-imagem/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Comprima JPEG, PNG, WebP ou AVIF para um limite como 100 KB ou 2 MB. O resultado busca ficar no máximo no alvo, não ter uma quantidade exata de bytes. Sem upload, funciona offline.</summary>
+  </entry>
+  <entry>
+    <title type="html">Compressor de vídeo</title>
+    <id>https://abox.tools/pt/comprimir-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/comprimir-video/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Reduza um vídeo para menos de 8, 16, 25 ou quantos megabytes precisar, no navegador. Calcula dimensões e taxa de bits, codifica e mede. Nada é enviado e o áudio é copiado sem alterações.</summary>
+  </entry>
+  <entry>
+    <title type="html">Conversor de YAML para JSON</title>
+    <id>https://abox.tools/pt/converter-yaml-para-json/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/converter-yaml-para-json/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Converta um subconjunto compatível de YAML 1.2 para JSON e de JSON para YAML no navegador. Âncoras, aliases, tags e vários documentos são recusados; JSON perde comentários. Sem upload.</summary>
+  </entry>
+  <entry>
+    <title type="html">Conversor para MP4</title>
+    <id>https://abox.tools/pt/converter-para-mp4/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/converter-para-mp4/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Converta WebM, MKV, MOV ou MP4 para um MP4 com H.264 e AAC, compatível com celulares, navegadores e formulários de envio. H.264 e AAC são copiados intactos; as outras faixas são recodificadas no seu computador. Nada é enviado.</summary>
+  </entry>
+  <entry>
+    <title type="html">Cortador de vídeo</title>
+    <id>https://abox.tools/pt/cortar-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/pt/cortar-video/"/>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary type="html">Corte um MP4, MOV ou WebM para qualquer formato: quadrado, 9:16, ou uma caixa exata em pixels. Roda no navegador, não envia nada, mantém o som e funciona offline.</summary>
+  </entry>
+</feed>
