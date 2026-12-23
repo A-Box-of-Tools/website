@@ -31,18 +31,31 @@ import { throwIfAborted } from './shared/errors.js';
 const yieldToPage = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 /**
+ * The number of plays somebody typed, kept to what a GIF can be asked for.
+ *
+ * The ceiling is one more than the sixteen bits hold, because the first play is
+ * not in the count - see loopValue.
+ */
+export function playCount(times) {
+  const value = Math.round(Number(times));
+  return Number.isFinite(value) ? Math.max(1, Math.min(65536, value)) : 1;
+}
+
+/**
  * How many times the animation is played, as the loop block wants it.
  *
- * 'once' writes no block at all rather than a count of one. The count is the
- * one field in a GIF that decoders have never fully agreed on - some play a
- * count of n exactly n times and some play it n+1 - and a file with no loop
- * block is played once by every one of them.
+ * The block counts the repeats after the first play, so three plays are written
+ * as two. This used to write the number as typed, and every browser played the
+ * file once more than the page had promised.
+ *
+ * One play is therefore no block at all, whether it was chosen as 'once' or
+ * typed as 1. It cannot be written as a count of nothing: zero is the value
+ * that means forever.
  */
 export function loopValue(mode, times) {
-  if (mode === 'once') return null;
   if (mode === 'forever') return 0;
-  const value = Math.round(Number(times));
-  return Number.isFinite(value) ? Math.max(1, Math.min(65535, value)) : 0;
+  const plays = mode === 'once' ? 1 : playCount(times);
+  return plays === 1 ? null : plays - 1;
 }
 
 /**

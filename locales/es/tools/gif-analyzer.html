@@ -216,8 +216,6 @@
     <span data-phrase="n.entry.many">{n} entradas</span>
     <span data-phrase="n.localtable.one">{n} tabla por fotograma</span>
     <span data-phrase="n.localtable.many">{n} tablas por fotograma</span>
-    <span data-phrase="n.time.one">{n} vez</span>
-    <span data-phrase="n.time.many">{n} veces</span>
     <span data-phrase="size.exactbytes">{n} bytes</span>
     <span data-phrase="clock.minutes">{minutes} min {seconds} s</span>
     <span data-phrase="unit.seconds">{n} s</span>
@@ -226,7 +224,7 @@
       en su lugar.</span>
     <span data-phrase="loops.none">una vez &mdash; sin bloque de bucle</span>
     <span data-phrase="loops.forever">sin parar</span>
-    <span data-phrase="loops.times">{n} veces</span>
+    <span data-phrase="loops.times">se reproduce {n} veces</span>
     <span data-phrase="level.bad">Problema</span>
     <span data-phrase="level.warn">Conviene saberlo</span>
     <span data-phrase="level.note">Nota</span>
@@ -272,7 +270,8 @@
     <span data-phrase="block.loop.forever">El bloque de bucle, que dice que se reproduzca sin parar. No forma parte de la
       especificación GIF: Netscape se lo inventó en 1995 y todo el mundo lo implementó
       igualmente.</span>
-    <span data-phrase="block.loop.times">El bloque de bucle, que dice que se reproduzca {times}.</span>
+    <span data-phrase="block.loop.times">El bloque de bucle, con una cuenta de {stored}. Cuenta las repeticiones después de la
+      primera reproducción, así que esto se reproduce {n} veces.</span>
     <span data-phrase="block.xmp">Un paquete XMP: el XML que un editor de imágenes escribe para dejar constancia de lo
       que hizo. No lo dibuja nada.</span>
     <span data-phrase="block.icc">Un perfil de color ICC, que dice qué significan como colores los números de la
@@ -405,10 +404,12 @@
       en 1995 y que todo el mundo implementó igualmente; un archivo sin él es un archivo
       que todo navegador muestra exactamente una vez. Si esto debía repetirse, el programa
       que lo escribió se dejó el bloque fuera.</span>
-    <span data-phrase="find.loopcount.title.one">Esto se reproduce una vez y luego para.</span>
-    <span data-phrase="find.loopcount.title.many">Esto se reproduce {count} veces y luego para.</span>
-    <span data-phrase="find.loopcount.body">El bloque de bucle nombra una cuenta en lugar del cero habitual, que significa para
-      siempre. Algunos visores antiguos ignoran la cuenta y repiten igualmente.</span>
+    <span data-phrase="find.loopcount.title">Esto se reproduce {count} veces y luego para.</span>
+    <span data-phrase="find.loopcount.body">El bloque de bucle guarda una cuenta de {stored} en lugar del cero habitual, que
+      significa para siempre. Un GIF cuenta las repeticiones después de la primera
+      reproducción, así que el total es una más. Los PNG y WebP animados guardan el total
+      mismo: el mismo número copiado en uno de ellos se reproduce una vez menos. Algunos
+      visores antiguos ignoran la cuenta y repiten igualmente.</span>
     <span data-phrase="find.allfull.title">Todos los fotogramas redibujan el lienzo entero.</span>
     <span data-phrase="find.allfull.body">Un GIF puede guardar de un fotograma solo el rectángulo que cambió desde el
       anterior, y por eso la grabación de una ventana casi quieta puede ser pequeña. Aquí

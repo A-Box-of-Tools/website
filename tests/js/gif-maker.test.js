@@ -22,7 +22,7 @@ import assert from 'node:assert/strict';
 
 import { lzwEncode } from '../../tools/gif-maker/src/lzw.js';
 import { GifWriter, padPalette } from '../../tools/gif-maker/src/gif.js';
-import { encodeGif, loopValue } from '../../tools/gif-maker/src/encode.js';
+import { encodeGif, loopValue, playCount } from '../../tools/gif-maker/src/encode.js';
 import { concat } from './helpers.js';
 
 /* ------------------------------------------------------------- the decoder */
@@ -409,9 +409,9 @@ test('a count is written as itself', () => {
 });
 
 test('playing once writes no loop block at all', () => {
-  // Rather than a count of one, which decoders disagree about. readGif leaves
-  // `loop` null when it never sees the block, and would throw on an unexpected
-  // one, so this asserts both halves.
+  // Rather than a count of one, which is one repeat and so two plays. readGif
+  // leaves `loop` null when it never sees the block, and would throw on an
+  // unexpected one, so this asserts both halves.
   const writer = new GifWriter({ width: 2, height: 2, palette: greyPalette(2), loop: null });
   writer.addFrame({ indices: solid(4, 0), delay: 10 });
   assert.equal(readGif(writer.finalize()).loop, null);
@@ -420,9 +420,18 @@ test('playing once writes no loop block at all', () => {
 test('loopValue turns the page\'s three choices into that', () => {
   assert.equal(loopValue('forever', 3), 0);
   assert.equal(loopValue('once', 3), null);
-  assert.equal(loopValue('times', 4), 4);
-  assert.equal(loopValue('times', 0), 1, 'a count below one is not a count');
+  assert.equal(loopValue('times', 4), 3, 'the block counts the repeats after the first play');
+  assert.equal(loopValue('times', 2), 1);
   assert.equal(loopValue('times', 1e9), 65535, 'and the field is sixteen bits');
+});
+
+test('asking for one play never writes the zero that means forever', () => {
+  // One play is no repeats, and a count of no repeats is the value the format
+  // gave to looping for ever. So is anything that is clamped up to one play.
+  for (const typed of [1, '1', 0, -3, '', 'x']) {
+    assert.equal(playCount(typed), 1, `${JSON.stringify(typed)} is one play`);
+    assert.equal(loopValue('times', typed), null, `${JSON.stringify(typed)} writes no block`);
+  }
 });
 
 test('an opaque frame keeps what it drew; a transparent one clears it', () => {

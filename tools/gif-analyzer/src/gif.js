@@ -393,7 +393,7 @@ function readExtension(reader, gif, label, at) {
   // private block from Navigator 2.0 that everything implemented anyway, which
   // is why the loop count of every animated GIF on the internet is carried in a
   // vendor extension rather than in a field. Sub-block id 1 is the counter, and
-  // 0 there means forever.
+  // 0 there means forever. It is kept as stored; timesPlayed() is what it means.
   if (block.kind === 'application' && (block.name === 'NETSCAPE' || block.name === 'ANIMEXTS1.0')) {
     const first = runs[0];
     if (first && first.length >= 3 && first[0] === 1) {
@@ -408,6 +408,15 @@ function readExtension(reader, gif, label, at) {
 
   return block;
 }
+
+/**
+ * How many times a stored loop count plays, for any count but zero.
+ *
+ * The block counts the repeats after the first play, so the answer is one more
+ * than the file says. This page used to print the stored number as the total.
+ * APNG and WebP do store the total, which is where the confusion comes from.
+ */
+export const timesPlayed = (stored) => stored + 1;
 
 /** Adobe's XMP packet, which rides in an application extension of its own. */
 const isXmp = (block) => block.kind === 'application' && block.name.startsWith('XMP');

@@ -217,8 +217,6 @@
     <span data-phrase="n.entry.many">{n} Einträge</span>
     <span data-phrase="n.localtable.one">{n} Tabelle je Einzelbild</span>
     <span data-phrase="n.localtable.many">{n} Tabellen je Einzelbild</span>
-    <span data-phrase="n.time.one">{n} Mal</span>
-    <span data-phrase="n.time.many">{n} Mal</span>
     <span data-phrase="size.exactbytes">{n} Bytes</span>
     <span data-phrase="clock.minutes">{minutes} min {seconds} s</span>
     <span data-phrase="unit.seconds">{n} s</span>
@@ -227,7 +225,7 @@
       s lang.</span>
     <span data-phrase="loops.none">einmal &mdash; kein Schleifenblock</span>
     <span data-phrase="loops.forever">endlos</span>
-    <span data-phrase="loops.times">{n} Mal</span>
+    <span data-phrase="loops.times">spielt {n} Mal</span>
     <span data-phrase="level.bad">Problem</span>
     <span data-phrase="level.warn">Wissenswert</span>
     <span data-phrase="level.note">Hinweis</span>
@@ -273,7 +271,8 @@
     <span data-phrase="block.loop.forever">Der Schleifenblock, der endloses Abspielen verlangt. Er gehört nicht zur
       GIF-Spezifikation: Netscape hat ihn 1995 erfunden, und alles hat ihn trotzdem
       umgesetzt.</span>
-    <span data-phrase="block.loop.times">Der Schleifenblock, der {times} Abspielen verlangt.</span>
+    <span data-phrase="block.loop.times">Der Schleifenblock mit der Anzahl {stored}. Gezählt werden die Wiederholungen nach
+      dem ersten Durchlauf, also läuft das {n}-mal.</span>
     <span data-phrase="block.xmp">Ein XMP-Paket: das XML, das ein Bildbearbeitungsprogramm schreibt, um festzuhalten,
       was es getan hat. Gezeichnet wird davon nichts.</span>
     <span data-phrase="block.icc">Ein ICC-Farbprofil, das angibt, was die Zahlen der Palette als Farben bedeuten. Fast
@@ -407,11 +406,12 @@
       erfand und den alle trotzdem umsetzten; eine Datei ohne ihn zeigt jeder Browser
       genau einmal. War hier eine Schleife gemeint, hat das schreibende Programm den Block
       weggelassen.</span>
-    <span data-phrase="find.loopcount.title.one">Das läuft einmal und hört dann auf.</span>
-    <span data-phrase="find.loopcount.title.many">Das läuft {count}-mal und hört dann auf.</span>
-    <span data-phrase="find.loopcount.body">Der Schleifenblock nennt eine Anzahl statt der üblichen Null, die für immer
-      bedeutet. Manche älteren Betrachter übergehen die Anzahl und wiederholen trotzdem
-      endlos.</span>
+    <span data-phrase="find.loopcount.title">Das läuft {count}-mal und hört dann auf.</span>
+    <span data-phrase="find.loopcount.body">Der Schleifenblock nennt die Anzahl {stored} statt der üblichen Null, die für immer
+      bedeutet. Ein GIF zählt die Wiederholungen nach dem ersten Durchlauf, insgesamt ist
+      es also einer mehr. Animierte PNG- und WebP-Dateien speichern die Gesamtzahl selbst;
+      dieselbe Zahl dorthin übernommen ergibt einen Durchlauf weniger. Manche älteren
+      Betrachter übergehen die Anzahl und wiederholen trotzdem endlos.</span>
     <span data-phrase="find.allfull.title">Jedes Einzelbild zeichnet die ganze Leinwand neu.</span>
     <span data-phrase="find.allfull.body">Ein GIF darf ein Einzelbild als nur das Rechteck speichern, das sich seit dem
       letzten geändert hat &mdash; darum kann die Aufnahme eines weitgehend stillstehenden

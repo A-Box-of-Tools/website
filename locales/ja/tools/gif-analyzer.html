@@ -211,8 +211,6 @@
     <span data-phrase="n.entry.many">{n}項目</span>
     <span data-phrase="n.localtable.one">フレームごとのテーブル{n}個</span>
     <span data-phrase="n.localtable.many">フレームごとのテーブル{n}個</span>
-    <span data-phrase="n.time.one">{n}回</span>
-    <span data-phrase="n.time.many">{n}回</span>
     <span data-phrase="size.exactbytes">{n}バイト</span>
     <span data-phrase="clock.minutes">{minutes}分{seconds}秒</span>
     <span data-phrase="unit.seconds">{n}秒</span>
@@ -220,7 +218,7 @@
     <span data-phrase="clamped.note">{n}枚のフレームが0.02秒未満を要求していますが、どのブラウザーも代わりに0.10秒保持します。</span>
     <span data-phrase="loops.none">1回——ループブロックなし</span>
     <span data-phrase="loops.forever">無限</span>
-    <span data-phrase="loops.times">{n}回</span>
+    <span data-phrase="loops.times">全部で{n}回再生</span>
     <span data-phrase="level.bad">問題</span>
     <span data-phrase="level.warn">知っておきたいこと</span>
     <span data-phrase="level.note">メモ</span>
@@ -259,7 +257,7 @@
     <span data-phrase="palette.capped">{n}のうち最初の24件を表示しています。残りはダウンロードできるレポートにあります。</span>
     <span data-phrase="block.comment">コメントです。表示する閲覧ソフトはなく、ファイルのどのコピーもこれを運びます。</span>
     <span data-phrase="block.loop.forever">無限に再生するよう指示するループブロックです。GIFの仕様には含まれておらず、1995年にNetscapeが考え出したものを、結局すべてが実装しました。</span>
-    <span data-phrase="block.loop.times">{times}再生するよう指示するループブロックです。</span>
+    <span data-phrase="block.loop.times">回数として{stored}を書いたループブロックです。これは最初の1回のあとに繰り返す回数なので、全部で{n}回再生します。</span>
     <span data-phrase="block.xmp">XMPパケットです。画像編集ソフトが自分のした作業を記録するために書くXMLで、描画されることはありません。</span>
     <span data-phrase="block.icc">ICCカラープロファイルです。パレットの数値が色として何を意味するかを示しますが、GIFの中からこれを読むものはほとんどありません。</span>
     <span data-phrase="block.plaintext">プレーンテキストブロックです。画像の上に文字を描くよう閲覧ソフトに求めるもので、1989年の仕様にありましたが、実装したものは一つもありませんでした。</span>
@@ -355,9 +353,8 @@
     <span data-phrase="find.uneven.body">最後のコマを長く置くのは意図的でよくあることです。途中に待ち時間が散らばっているのは、たいてい変換ソフトが動画からコマを落とし、その穴を埋めるために隣を引き伸ばした跡です。</span>
     <span data-phrase="find.noloop.title">ループブロックがないので、これは一度再生して止まります。</span>
     <span data-phrase="find.noloop.body">ループはGIFの仕様には入っていません。1995年にNetscapeが考え出し、それでも皆が実装したブロックで、それがないファイルはどのブラウザーでもちょうど一度だけ表示されます。ループさせるつもりだったなら、書いたソフトがブロックを入れ忘れたのです。</span>
-    <span data-phrase="find.loopcount.title.one">これは一度再生して止まります。</span>
-    <span data-phrase="find.loopcount.title.many">これは{count}回再生して止まります。</span>
-    <span data-phrase="find.loopcount.body">ループブロックが、いつもの0 &mdash; 無限を意味します——ではなく回数を書いています。古いビューアーの中には回数を無視して回り続けるものもあります。</span>
+    <span data-phrase="find.loopcount.title">これは{count}回再生して止まります。</span>
+    <span data-phrase="find.loopcount.body">ループブロックには、いつもの0（無限という意味です）ではなく{stored}と書かれています。GIFが数えるのは最初の1回のあとに繰り返す回数なので、合計はそれより1回多くなります。アニメーションPNGとアニメーションWebPは合計の回数をそのまま保存するので、同じ数字を写すと再生が1回少なくなります。古いビューアーの中には回数を無視して回り続けるものもあります。</span>
     <span data-phrase="find.allfull.title">どのコマもキャンバス全体を描き直しています。</span>
     <span data-phrase="find.allfull.body">GIFはコマを、前のコマから変わった長方形だけとして保存できます。ほとんど動かない窓の画面録画が小さくなりうるのはそのためです。ここではどのコマもそうしていません。すべてのコマが&#x2066;{width}&times;{height}&#x2069;のキャンバス全体です。互いに関係のない絵から作ったコマならそれで正しく、撮影や録画したもの——絵の大部分がコマ間で動かないもの——では捨てている容量です。</span>
     <span data-phrase="find.somefull.title.one">{total}コマのうち1コマがキャンバス全体を描き直し、残りは変わった部分だけを保存しています。</span>

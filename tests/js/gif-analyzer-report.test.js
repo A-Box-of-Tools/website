@@ -222,7 +222,8 @@ test('a share too small to draw still draws one block', () => {
 
 test('a loop count is said three different ways', () => {
   assert.ok(build(gifOf({ frames: 2, loop: 0 })).includes('loops.forever'));
-  assert.ok(build(gifOf({ frames: 2, loop: 3 })).includes('loops.times n=3'));
+  assert.ok(build(gifOf({ frames: 2, loop: 3 })).includes('loops.times n=4'),
+    'three repeats after the first play are four plays');
 
   // No Netscape block at all is not the same as looping zero times. The writer
   // next door always writes one, so the field is cleared here instead of by

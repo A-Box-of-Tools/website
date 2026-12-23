@@ -57,6 +57,7 @@ browser and uploads nothing; how the site around them is built is in the
 | [Receipt & Invoice Extractor](receipt-invoice-extractor/) | `/receipt-invoice-extractor/` | Read photos, review fields and crops, then prepare compressed attachments and totals for your email app. |
 | [Images to PDF](images-to-pdf/) | `/images-to-pdf/` | Put your pictures into one document. |
 | [Document Scanner](document-scanner/) | `/document-scanner/` | Photograph the page. Get back something that looks scanned. |
+| [ID Card Copy](id-card-copy/) | `/id-card-copy/` | Both sides of the card, on one sheet, at its real size. |
 | [Extract Audio from Video](extract-audio-from-video/) | `/extract-audio-from-video/` | Drop a video in and take the sound out of it. The picture is never decoded, and nothing is uploaded. |
 | [Audio Trimmer](trim-audio/) | `/trim-audio/` | Mark the parts worth keeping as it plays. Get them back as one file, cut where you said. |
 | [Audio Editor](edit-audio/) | `/edit-audio/` | Play it backwards, change the speed, lift a quiet recording — all of it here, on your machine. |
@@ -71,7 +72,9 @@ browser and uploads nothing; how the site around them is built is in the
 | [Hash & Checksum](hash-checksum/) | `/hash-checksum/` | Check a download against the number the publisher printed, without sending it to anyone. |
 | [Password & Passphrase Generator](password-generator/) | `/password-generator/` | Made here, by your own browser, and never sent anywhere. Nothing is stored and there is no history. |
 | [Number Explorer](number-explorer/) | `/number-explorer/` | Type any number and watch it grow: a stack of books, a pour of water, a sky of stars, a pile of sand, a very long count. |
+| [Magnification Calculator](magnification-calculator/) | `/magnification-calculator/` | Type the numbers printed on a telescope, binoculars, a microscope or a magnifying glass, and see the view they give, to scale. |
 | [Share Text & Files](share-text/) | `/share-text/` | Share text and files from your open browser, encrypted. Direct is the default; Cloud relay is an optional route when devices cannot connect directly. |
+| [Folder Sync](folder-sync/) | `/folder-sync/` | Choose a folder on each device, see every difference, and copy what is missing or newer straight between the two browsers on your network. Nothing is uploaded, and nothing is ever deleted. |
 | [Local Walkie-Talkie](walkie-talkie/) | `/walkie-talkie/` | Start a named channel, then hold to talk or speak hands-free. Connect directly on your local network, or choose Cloud relay for listeners over the internet. |
 | [Voice Oncall](voice-oncall/) | `/voice-oncall/` | Open a pager and hear live voice from people who connect. Use Direct on your local network or choose Cloud relay over the internet, with a password and individual mute or remove controls. |
 | [Remote Camera](remote-camera/) | `/remote-camera/` | Open a camera on one device and watch it in another browser, with optional viewer approval. Choose Direct or Cloud relay for encrypted live video. |

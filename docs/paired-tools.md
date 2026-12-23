@@ -1,7 +1,7 @@
 # Pairing tools through shared parts
 
-Share Text & Files, Share a Browser Tab, Local Walkie-Talkie, Voice Oncall and Remote Camera use the
-same pairing primitives. They live under `shared/js/`, have no dependencies,
+Share Text & Files, Folder Sync, Share a Browser Tab, Local Walkie-Talkie, Voice Oncall and Remote
+Camera use the same pairing primitives. They live under `shared/js/`, have no dependencies,
 and are copied into each tool by `js_parts`, so every built tool remains a
 complete folder with versioned imports and its own service-worker cache.
 
@@ -22,13 +22,14 @@ Ordinary copied invitations keep their existing consent flow. Joining does not
 bypass host approval, passwords or explicit microphone transmission. An active
 session cannot be replaced by joining another entry.
 
-The visual order does not alter when discovery is permitted: Share Tab still
-requires Find connections or an explicit private-group selection; the other
-four tools retain their automatic directory browsing. Host discoverability
+The visual order does not alter when discovery is permitted: Share Tab and
+Folder Sync still require Find connections or an explicit private-group
+selection; the other four tools retain their automatic directory browsing. Host discoverability
 defaults and approval rules remain tool-specific and are stated on each page.
-All five tools use internet introductions for pairing. Direct is the default;
+All six tools use internet introductions for pairing. Direct is the default;
 Cloud relay is an explicit alternative chosen before hosting and carried by
-the invitation. The joining browser displays the host's route before its explicit
+the invitation, in every tool but Folder Sync, which offers Direct alone: a
+relay there would forward whole folders through a metered service. The joining browser displays the host's route before its explicit
 Connect, Join or Request action. Direct Walkie-Talkie invitations retain their
 existing automatic receive-only join. Changing a live route requires ending that
 session and creating a new invitation. A saved
@@ -39,7 +40,7 @@ password and media boundaries remain separate requirements.
 
 ## Connection choices
 
-Tools declare `supports_relay = true`, include `partials/paired-transport.html`
+Tools that offer the relay declare `supports_relay = true`, include `partials/paired-transport.html`
 beside their host Start action and ship `peer-transport` and `peer-transport-ui`.
 What each choice means sits behind an
 [information mark](adding-a-tool.md#an-information-mark) beside the switch, which
@@ -90,7 +91,7 @@ password admission or microphone transmission.
 
 ## Private groups and discovery icons
 
-All five tools use `partials/paired-discovery-group.html` with
+All six tools use `partials/paired-discovery-group.html` with
 `peer-discovery-ui.js`, `peer-discovery.js` and the pure
 `discovery-group.js` protocol. The shared UI offers a generated group code,
 entry of an existing code, copying and return to local-network discovery.
@@ -248,6 +249,30 @@ before invitations and video previews. Share Text puts it above the editor so
 the host can keep writing while reviewing requests. Empty lists take no space;
 long lists stay in normal page flow rather than covering Stop controls.
 
+`peer-request-signal.js` says a request has arrived where the popup cannot. The
+popup opens only on a page that is in front, so a request received by a page in
+the background used to add a row to the list and nothing else. The signal is
+handed the ids still waiting each time the list changes, by the shared popup or
+by Camera's own controller, and keeps three things. The tab's title carries the
+count, in the words of the list's heading, for as long as anything waits. A list
+that received a request while its page was hidden is brought into view and
+marked once when the host returns, without taking focus. And in Tab,
+Walkie-Talkie and Oncall a new request plays two falling notes from the shared
+`chime`, armed in the click that starts hosting, at most once every few seconds
+and once for each request. `partials/paired-request-sound.html` is the switch
+for that sound: it is on the page only during a session that requires approval,
+and only "off" is remembered. Text and Camera hand the signal no chime. A camera
+is often left beside what it watches, and with its microphone on the notes would
+reach the viewers. None of this needs a permission or opens a connection, and no
+system notification is sent. A request received while hidden still opens no
+popup on return.
+
+One browser rule changes what "in front" means for Tab. While a tab capture is
+running, Chrome and Edge report the capturing page as visible even from a
+background tab, so Tab's popup does open there, unseen, and is waiting when the
+host returns. The title and the sound are what reach that host meanwhile; the
+mark on return is for the pages a browser really hides.
+
 Approval belongs to a host session, not one transport connection. For Text,
 Tab and Camera, `peer-admission.js` issues unguessable receipts from the live
 host and remembers them in the joining browser, scoped to tool, room and route.
@@ -285,6 +310,7 @@ recovery; remembering an identity does not reconnect by itself.
 | Local Walkie-Talkie | Host/listener credentials, room generations, receive-only listeners, pinned Direct/Cloud relay, default-on host approval and explicit Talk. |
 | Voice Oncall | Host/caller credentials, password checks, default-on host approval before capture, generations, moderation, a receive-only host and explicit Talk. |
 | Remote Camera | Per-viewer approval and acknowledgement, media readiness, viewer limits, same-link recovery, admitted-pong checks and atomic camera/microphone replacement. |
+| Folder Sync | Mandatory approval before either folder is described, Direct only with host candidates, opt-in code-only discovery like Share a Browser Tab, and one partner at a time. Listings, fingerprints and files use the admitted peer connection: a control channel, plus one `folder-sync-files:<run>` lane per run and direction, so a cancelled run's frames die with its lane. Either side may start a run; the other checks every action against its own listing and mode. A lost partner aborts the run, and the host keeps waiting for the next. |
 | Share a Browser Tab | A click and browser-tab-only capture, internet introductions with opt-in code/mode discovery, Direct or explicit Cloud relay, and mandatory approval and acknowledgement before video. Discovery opens only after an opted-in host starts or a viewer chooses Find nearby tabs; Join on a result starts the viewer request without an extra selection. One viewer can watch. An ended track requires a new picker choice; returning cannot recapture. |
 
 Recovery must not widen a transport policy, re-enable a microphone, lose an

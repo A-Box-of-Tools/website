@@ -129,7 +129,7 @@ note = "看一看、核一核，或者就在这里生成。令牌、配置文件
 id = "connect-devices"
 name = "连接设备"
 short_name = "连接设备"
-note = "分享文本和文件、实时通话，或在另一台设备上观看摄像头或浏览器标签页。每个工具都会说明发送哪些内容，以及浏览器如何连接。"
+note = "分享文本和文件、同步文件夹、实时通话，或在另一台设备上观看摄像头或浏览器标签页。每个工具都会说明发送哪些内容，以及浏览器如何连接。"
 
 #
 # ---------------------------------------------------------------------------
@@ -281,6 +281,7 @@ hub_filter_none = "没有匹配的工具。试试减少关键词，或输入 PDF
 hub_agent_title = "查找浏览器工具"
 hub_agent_description = "按任务、名称或文件格式搜索本页列出的工具。返回公开的工具名称、说明和链接，不打开工具，也不处理文件。匹配本页语言的简短关键词。"
 hub_agent_query_description = "PNG、WebP 或 JSON 等关键词。查询为空时列出工具。"
+hub_agent_limit_description = "返回的工具数量，可填 1 到 20，默认为 10。"
 
 hub_guides_note = """
     不知道该动哪个设置，也不清楚代价？\
@@ -303,11 +304,13 @@ approval_pending = "待处理请求"
 approval_session = "请只批准你认识的人。在你结束本次主持会话前，他们可以重新连接，无需再次批准。"
 approval_limit = "本次会话无法再保存新的批准。请结束会话并重新开始，以批准其他设备。"
 approval_required = "需要批准"
+approval_sound = "有人请求加入时播放提示音"
 transport_label = "连接"
 transport_direct = "直连"
 transport_relay = "云中转"
 transport_note_direct = "内容直接在你的设备之间传输。此选项绝不会自动切换到中转。"
 transport_note_relay = "加密内容通过 Cloudflare 中转传输。两台设备都需要互联网。直连无法到达另一台设备时，可选择此选项。"
+transport_note_invitation = "用于观看的代码已决定此连接选项。清除该代码即可选择其他选项。"
 transport_route_direct = "已直接连接"
 transport_route_relay = "已通过云中转连接"
 transport_route_unknown = "正在检查连接路径。"
@@ -325,7 +328,7 @@ group_scope = "发现范围："
 group_network = "本地网络"
 group_private = "私密群组"
 group_heading = "使用私密群组"
-group_help = "创建群组代码并分享给其他设备，或输入收到的代码。同一个代码适用于全部五种连接设备工具；每个页面只列出本工具支持的连接。"
+group_help = "创建群组代码并分享给其他设备，或输入收到的代码。同一个代码适用于全部六种连接设备工具；每个页面只列出本工具支持的连接。"
 group_code = "私密群组代码"
 group_join = "加入群组"
 group_create = "创建群组"
@@ -350,7 +353,7 @@ pairing_cached = "页面已保存。设备配对或重新连接仍需互联网�
 pairing_hotspot_heading = "使用 Wi-Fi 或手机热点"
 pairing_hotspot_enable = "在手机设置中开启 iPhone 的“个人热点”或 Android 的 Wi-Fi 热点。"
 pairing_hotspot_join = "在另一台设备的 Wi-Fi 设置中连接这个热点。两台设备都需保留互联网连接，以便发现附近设备和配对。"
-pairing_hotspot_connect = "在两台设备上打开此工具，选择目标连接旁的“Join”。如有要求，请输入密码或等待主机批准。列表中没有目标时，请使用主机的链接或代码。"
+pairing_hotspot_connect = "在两台设备上打开此工具，选择目标连接旁的“加入”。如有要求，请输入密码或等待主机批准。列表中没有目标时，请使用主机的链接或代码。"
 pairing_hotspot_limits = "网络必须允许设备之间互通。有些热点、访客网络、VPN 和受管理设备会阻止直连。附近列表中出现条目，不代表它一定可连接或可信。此页面无法开启手机热点。"
 pairing_version_help = "关于工具版本"
 pairing_version_hint = "请比较两台设备上的这个值。如果不同，请重新加载两边的页面，然后开始新的分享。"
@@ -399,6 +402,11 @@ error_broke = "出错了：{detail}。重新加载页面即可从头开始。"
 # 语言里它们不一样，不是这里漏了什么。
 reading_one = "正在读取 {count} 个文件&hellip;"
 reading_many = "正在读取 {count} 个文件&hellip;"
+# The browser's own word for it, which is the point: Chrome and Firefox both
+# say 上传 in the prompt this answers. See folder_upload in config/site.toml.
+folder_choose = "选择文件夹"
+folder_upload = "浏览器可能把这一步叫作“上传”。选择文件夹不会发送任何东西，文件只在这台设备上读取。"
+folder_none = "文件夹里没有这个工具能打开的文件。"
 text_encoding = "它不是以 UTF-8 保存的文本。请另存为 UTF-8 后重试，或直接粘贴其中的文本。"
 
 check_yourself = """

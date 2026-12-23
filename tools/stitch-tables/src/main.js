@@ -304,6 +304,8 @@ for (const side of sources) {
     fileVersions[side] += 1;
     pendingFiles.delete(side);
     $('load').disabled = pendingFiles.size > 0;
+    // What was said about a file is not about what has been typed since.
+    sayError('file-error-' + side);
     invalidateInputs();
   });
   for (const prefix of ['delimiter-', 'header-']) $(prefix + side).addEventListener('change', invalidateInputs);
@@ -313,6 +315,7 @@ for (const side of sources) {
     pendingFiles.delete(side);
     $('load').disabled = pendingFiles.size > 0;
     $('input-' + side).value = '';
+    sayError('file-error-' + side);
     invalidateInputs();
   });
   $('file-' + side).addEventListener('change', () => {
@@ -332,6 +335,7 @@ async function loadFile(side, file) {
   pendingFiles.add(side);
   $('load').disabled = true;
   $('input-' + side).value = '';
+  sayError('file-error-' + side);
   invalidateInputs();
   $('status-' + side).textContent = phrase('stitch.reading');
   try {
@@ -344,7 +348,11 @@ async function loadFile(side, file) {
   } catch (error) {
     if (owner !== fileVersions[side]) return;
     failed = true;
-    sayError('input-error', phrase('stitch.side-error', { side: side.toUpperCase(), reason: error?.key ? errorText(error) : phrase('stitch.read-error') }));
+    // Under the control the file was given to, which names the table itself.
+    // The line beside "Read tables" is a screen further down, and a refusal
+    // written there left this control back at "No file chosen" and nothing
+    // else in view to say why.
+    sayError('file-error-' + side, error?.key ? errorText(error) : phrase('stitch.read-error'));
   } finally {
     if (owner === fileVersions[side]) {
       pendingFiles.delete(side);

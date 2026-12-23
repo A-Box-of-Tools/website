@@ -3,7 +3,7 @@
 import { phrase, fill, ltr } from './shared/phrases.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
-import { DISPOSALS, NotAGif, extensionName, parseGif } from './gif.js';
+import { DISPOSALS, NotAGif, extensionName, parseGif, timesPlayed } from './gif.js';
 import { duration, isFullCanvas } from './frames.js';
 import { budget, distinctColors, paletteWaste } from './budget.js';
 import { findings } from './findings.js';
@@ -285,7 +285,9 @@ function renderSummary(gif, view) {
 
   el.factLoops.textContent = gif.loop === null
     ? phrase('loops.none')
-    : gif.loop === 0 ? phrase('loops.forever') : phrase('loops.times', { n: count(gif.loop) });
+    : gif.loop === 0
+      ? phrase('loops.forever')
+      : phrase('loops.times', { n: count(timesPlayed(gif.loop)) });
   el.factColors.textContent = view.colors === undefined ? phrase('colours.unknown') : plural(view.colors, 'n.colour', phrase);
 }
 
@@ -585,7 +587,9 @@ function describe(extension) {
   if (extension.loop !== undefined) {
     return extension.loop === 0
       ? phrase('block.loop.forever')
-      : phrase('block.loop.times', { times: plural(extension.loop, 'n.time', phrase) });
+      : phrase('block.loop.times', {
+        stored: count(extension.loop), n: count(timesPlayed(extension.loop)),
+      });
   }
   if (extension.kind === 'application' && extension.name.startsWith('XMP')) return phrase('block.xmp');
   if (extension.kind === 'application' && extension.name.startsWith('ICCRGBG1')) return phrase('block.icc');

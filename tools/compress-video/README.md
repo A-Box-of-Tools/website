@@ -139,23 +139,49 @@ during the finished-file check to confirm that download is withheld.
 
 ## Incoming MP4 edit lists
 
-The shared reader now refuses incoming playback edit lists unless a selected
-track has one rate-1 edit starting at media time zero and spanning the full
-media exactly. Both picture and sound tracks are checked, even when this tool
-will omit sound. A fragmented file may also have a single unbounded rate-1
-identity edit. The raw sample times and processing engines are unchanged.
+The shared reader refuses an incoming playback edit list unless it shows the
+whole of a selected track, once, at rate 1. Two edits that hide nothing are
+read, because between them they are what an ordinary encoder writes:
 
-This is deliberately conservative: ordinary camera files can use edits for
-composition shifts or AAC encoder priming, and cuts saved here can keep hidden
-preroll through an edit list. Those inputs are refused too. Save the visible
-edited clip as a new video with its edits applied before processing it here.
-This guard does not implement general trim, gap, repeat, reorder or rate edits,
-and does not silently send an unknown timeline through the playback fallback.
+- one that starts at the track's first presentation time instead of at zero.
+  A file with B-frames shows its first picture a frame or two after it decodes
+  it, and names that time as where playback begins. No sample is presented
+  before such an edit starts, so there is nothing for it to hide. The reader
+  takes the start off every presentation time, so the first picture is at
+  zero here as it is in a player;
+- one whose length was rounded up to the movie clock. A movie clock in
+  milliseconds cannot say the length of 29.97 fps video, so the edit runs past
+  the last sample by less than one movie tick. An edit shorter than the media,
+  by rounding or by a single tick, is still a cut.
+
+A fragmented file may also have a single unbounded rate-1 edit, held to the
+same rule about where it starts. The processing engines are unchanged: a file
+read this way gives them the sample times a file with signed composition
+offsets and no edit always did.
+
+Both picture and sound tracks are checked, even when the sound is left out of
+the result. A sound track's edit may also start a whole number of packets in.
+That is how an encoder keeps its priming from being played, and it is what
+ffmpeg writes for all the AAC it encodes, so refusing it turned away most MP4s
+that have sound. The reader leaves those packets out of what it hands over:
+nothing the edit hides is decoded or written here, and the sound stays in step
+with the picture because every packet keeps its time. The cost is the first
+hundredth of a second of sound, which is decoded without the packet in front
+of it and can come out as silence. A sound edit that starts partway through a
+packet, and a track that starts later than the film does, are still refused.
+
+Everything else is refused, deliberately: any other edit that starts after a
+track's first sample, a tail cut, a gap, a repeat, a reorder, a changed rate, and a cut
+saved here that keeps hidden preroll through an edit list. Reading those
+samples again could show media the file hides. Save the visible edited clip as
+a new video with its edits applied before processing it here. This guard does
+not implement those edits, and does not silently send an unknown timeline
+through the playback fallback.
 
 `UnsupportedTimeline` is distinct from an ordinary reader failure that can use
 the tool's existing fallback. Independent binary fixtures cover the movie and
 media clocks, version widths, signed fields, malformed lists, hidden samples,
-audio-only edits and fragmented identities. Browser checks also compare actual
+shifted starts, rounded lengths, audio-only edits and fragmented identities. Browser checks also compare actual
 picture and sound content; a plausible raw duration alone does not prove the
 visible movie timeline survived.
 

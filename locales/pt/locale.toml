@@ -46,6 +46,7 @@ complete = true
 "guides/broadcast-voice-on-a-local-network" = "guias/transmitir-voz-na-rede-local"
 "guides/arrange-images" = "guias/organizar-imagens"
 "guides/watch-camera-from-another-device" = "guias/ver-camera-de-outro-dispositivo"
+"guides/sync-a-folder-between-two-computers" = "guias/sincronizar-uma-pasta-entre-dois-computadores"
 "guides/extract-receipts-and-invoices" = "guias/extrair-recibos-e-faturas"
 "receipt-invoice-extractor" = "extrair-recibos-faturas"
 "avif-to-jpg" = "avif-para-jpg"
@@ -132,14 +133,17 @@ complete = true
 # titulo.
 "compare-heights" = "comparar-alturas"
 "number-explorer" = "visualizar-numeros"
+"magnification-calculator" = "calcular-aumento"
 # DICOM continua DICOM: e a sigla que vem escrita no disco que o hospital
 # entrega, e ninguem a procura traduzida.
 "dicom-viewer" = "visualizador-dicom"
 "document-scanner" = "digitalizar-documentos"
+"id-card-copy" = "copia-documento-frente-e-verso"
 # O mesmo verbo de tarjar-imagem, porque e a mesma promessa: o texto sai do
 # arquivo, nao fica coberto por um retangulo.
 "redact-pdf" = "tarjar-pdf"
 "stack-images" = "empilhar-imagens"
+"folder-sync" = "sincronizar-pasta"
 
 "guides" = "guias"
 "roadmap" = "roteiro"
@@ -179,6 +183,7 @@ complete = true
 "guides/open-a-dicom-file" = "guias/abrir-um-arquivo-dicom"
 "guides/redact-a-pdf" = "guias/tarjar-um-pdf"
 "guides/scan-a-document-with-your-phone" = "guias/digitalizar-um-documento-com-o-celular"
+"guides/copy-both-sides-of-an-id-card" = "guias/copiar-documento-frente-e-verso-em-uma-folha"
 # Quem empilha nao procura "empilhar": procura o ruido, que e o problema.
 "guides/stack-photos-to-reduce-noise" = "guias/empilhar-fotos-para-reduzir-ruido"
 "guides/make-a-gif-from-part-of-a-video" = "guias/gif-de-um-trecho-de-video"
@@ -193,6 +198,7 @@ complete = true
 "guides/clean-up-a-voice-memo" = "guias/limpar-uma-nota-de-voz"
 "guides/make-a-height-comparison-chart" = "guias/fazer-um-grafico-de-alturas"
 "guides/understand-big-numbers" = "guias/entender-numeros-grandes"
+"guides/understand-magnification" = "guias/entender-o-aumento"
 "guides/is-it-safe-to-scan-a-qr-code" = "guias/e-seguro-escanear-um-qr-code"
 "guides/is-it-safe-to-upload-a-photo-of-your-id" = "guias/e-seguro-enviar-foto-do-documento"
 "guides/can-blacked-out-text-be-recovered" = "guias/da-para-recuperar-texto-tarjado"
@@ -278,7 +284,7 @@ note = "Leia, confira ou crie aqui. Nenhum token, nenhum arquivo de configuraç�
 id = "connect-devices"
 name = "Conectar dispositivos"
 short_name = "Conectar dispositivos"
-note = "Compartilhe texto e arquivos, converse ao vivo ou veja uma câmera ou uma aba do navegador em outro dispositivo. Cada ferramenta explica o que envia e como os navegadores se conectam."
+note = "Compartilhe texto e arquivos, sincronize uma pasta, converse ao vivo ou veja uma câmera ou uma aba do navegador em outro dispositivo. Cada ferramenta explica o que envia e como os navegadores se conectam."
 
 #
 # ---------------------------------------------------------------------------
@@ -442,6 +448,7 @@ hub_filter_none = "Nenhuma ferramenta corresponde. Tente menos palavras ou um fo
 hub_agent_title = "Encontrar uma ferramenta para o navegador"
 hub_agent_description = "Busca as ferramentas listadas nesta página por tarefa, nome ou formato de arquivo. Retorna nomes, descrições e links públicos; não abre ferramentas nem processa arquivos. Aceita palavras-chave curtas no idioma desta página."
 hub_agent_query_description = "Palavras-chave como PNG para WebP ou JSON. Uma consulta vazia mostra uma lista de ferramentas."
+hub_agent_limit_description = "Quantas ferramentas retornar, de 1 a 20. O padrão é 10."
 
 hub_guides_note = """
     Não sabe em qual ajuste mexer, nem o que ele custa?
@@ -465,11 +472,13 @@ approval_pending = "Solicitações para entrar"
 approval_session = "Aprove pessoas que você reconhece. Elas poderão se reconectar até você encerrar esta sessão."
 approval_limit = "Esta sessão não pode guardar outra aprovação. Encerre-a e inicie uma nova sessão para aprovar outro dispositivo."
 approval_required = "Exigir aprovação"
+approval_sound = "Tocar um som quando alguém pedir para entrar"
 transport_label = "Conexão"
 transport_direct = "Direta"
 transport_relay = "Retransmissão na nuvem"
 transport_note_direct = "O conteúdo passa diretamente entre seus dispositivos. Esta opção nunca muda automaticamente para uma retransmissão."
 transport_note_relay = "O conteúdo criptografado passa pelo servidor de retransmissão da Cloudflare. Os dois dispositivos precisam de internet. Escolha esta opção quando a conexão direta não alcançar o outro dispositivo."
+transport_note_invitation = "O código inserido para assistir define esta opção de conexão. Apague-o para escolher outra."
 transport_route_direct = "Conectado diretamente"
 transport_route_relay = "Conectado por retransmissão na nuvem"
 transport_route_unknown = "Verificando o caminho da conexão."
@@ -487,7 +496,7 @@ group_scope = "Buscar em:"
 group_network = "Rede local"
 group_private = "Grupo privado"
 group_heading = "Usar um grupo privado"
-group_help = "Crie um código de grupo e compartilhe com seus outros dispositivos, ou digite um código que recebeu. O mesmo código funciona nas cinco ferramentas para conectar dispositivos; cada página mostra seu próprio tipo de conexão."
+group_help = "Crie um código de grupo e compartilhe com seus outros dispositivos, ou digite um código que recebeu. O mesmo código funciona nas seis ferramentas para conectar dispositivos; cada página mostra seu próprio tipo de conexão."
 group_code = "Código do grupo privado"
 group_join = "Entrar no grupo"
 group_create = "Criar grupo"
@@ -512,7 +521,7 @@ pairing_cached = "Página salva. Internet continua necessária para parear ou re
 pairing_hotspot_heading = "Usar Wi-Fi ou um ponto de acesso do celular"
 pairing_hotspot_enable = "Ative o Acesso Pessoal no iPhone ou o ponto de acesso Wi-Fi no Android, nas configurações do celular."
 pairing_hotspot_join = "Conecte o outro dispositivo a esse ponto de acesso pelas configurações de Wi-Fi. Mantenha internet disponível nos dois dispositivos para a busca por dispositivos próximos e o pareamento."
-pairing_hotspot_connect = "Abra esta ferramenta nos dois dispositivos e escolha Join ao lado da conexão desejada. Digite a senha ou aguarde a aprovação do anfitrião, se necessário. Se ela não aparecer, use o link ou código do anfitrião."
+pairing_hotspot_connect = "Abra esta ferramenta nos dois dispositivos e escolha Entrar ao lado da conexão desejada. Digite a senha ou aguarde a aprovação do anfitrião, se necessário. Se ela não aparecer, use o link ou código do anfitrião."
 pairing_hotspot_limits = "A rede precisa permitir a comunicação entre os dispositivos. Alguns pontos de acesso, redes de convidados, VPNs e dispositivos gerenciados bloqueiam conexões diretas. Encontrar uma entrada próxima não comprova que ela é acessível ou confiável. Esta página não pode ativar um ponto de acesso."
 pairing_version_help = "Sobre a versão da ferramenta"
 pairing_version_hint = "Compare este valor nos dois dispositivos. Se for diferente, recarregue as duas páginas antes de iniciar um novo compartilhamento."
@@ -564,6 +573,12 @@ error_broke = "Algo deu errado: {detail}. Recarregue a página para começar de 
 
 reading_one = "Lendo {count} arquivo&hellip;"
 reading_many = "Lendo {count} arquivos&hellip;"
+# Two words on purpose, and neither is this site's choice: in the prompt this
+# answers Chrome says "fazer upload" and Firefox says "enviar". See
+# folder_upload in config/site.toml.
+folder_choose = "Escolher uma pasta"
+folder_upload = "O navegador pode chamar isso de upload ou de envio. Escolher uma pasta não envia nada a lugar nenhum. Os arquivos são lidos neste dispositivo."
+folder_none = "Nessa pasta não há nenhum arquivo que esta ferramenta abra."
 text_encoding = "Ele não está salvo como texto UTF-8. Salve-o como UTF-8 e tente novamente, ou cole o texto diretamente."
 
 check_yourself = """

@@ -88,6 +88,10 @@ BASELINE = {
     'edit-audio': 2,
     'exif-editor': 20,
     'extract-audio-from-video': 0,
+    # None is a sentence: the prefix of a file lane's channel name, the random
+    # invitation-code template and a fingerprint cache key. Every word the
+    # page shows comes from #phrases.
+    'folder-sync': 3,
     # Two key templates, a CSS pixel value and two lines of table layout.
     'gif-analyzer': 5,
     'gif-to-mp4': 0,
@@ -99,6 +103,11 @@ BASELINE = {
     'hash-checksum': 3,
     # A CSS class name and the two halves of one internal state name.
     'heic-to-jpg': 3,
+    # Not one of these is shown on the page. Two canvas font shorthands, two
+    # lines of PDF syntax, a phrase key template, the output filename, and a
+    # field label printed on the made-up example card, which is part of a
+    # picture of a specimen rather than a sentence anybody is asked to read.
+    'id-card-copy': 7,
     # A filename template, a dimension pair, a CSS percentage, a phrase key
     # and the note written into a padded JPEG. It was thirteen until the eight
     # published citations moved to src/sources.js, which is exempt below - a
@@ -118,6 +127,7 @@ BASELINE = {
     # A CSS class name the list builds.
     'images-to-video': 1,
     'json-formatter': 3,
+    'magnification-calculator': 0,
     'merge-pdf': 2,
     # A canvas font shorthand and a colour template, both in paint.js. Neither
     # is a word: everything the scenes draw is handed in from #phrases.

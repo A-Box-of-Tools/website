@@ -11,6 +11,13 @@
     -->
     {% include "partials/file-picker.html" %}
 
+    <!-- A file that could not be read as an image is named here, under the
+         drop zone it was dropped on. The line in the last step is for what
+         goes wrong while the GIF is made, and a skipped file named there was
+         two screens down: dropping one unreadable picture looked as though
+         nothing had been chosen. -->
+    <p id="load-error" class="error" role="alert" hidden></p>
+
     <div id="list-toolbar" class="toolbar" hidden>
       <span id="count-label" class="count"></span>
       <div class="toolbar-actions">

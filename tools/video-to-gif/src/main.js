@@ -70,6 +70,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   result: $('result'),
   resultImage: $('result-image'),
   resultInfo: $('result-info'),
@@ -79,6 +80,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is in the last step, beside the button that saves, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to its resting label and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const phraseKeys = new Set(['phrases', 'frame-phrases']
   .flatMap(id => [...($(id)?.querySelectorAll('[data-phrase]') ?? [])])
@@ -158,6 +164,7 @@ async function loadFile(picked) {
   el.exportBtn.disabled = true;
 
   clearError();
+  clearLoadError();
   releaseFile();
 
   file = picked;
@@ -170,7 +177,9 @@ async function loadFile(picked) {
     let inputMedia = null;
     let inputFallback = null;
     try {
-      inputMedia = await demux(picked);
+      // A GIF has no sound, so the sound track is never read and how it is
+      // edited cannot turn the file away. See `audio` on demux().
+      inputMedia = await demux(picked, { audio: false });
     } catch (error) {
       if (error instanceof UnsupportedTimeline) throw error;
       inputFallback = error instanceof UnsupportedFile
@@ -207,7 +216,7 @@ async function loadFile(picked) {
     canPlay = played.ok;
 
     if (!canRead && !canPlay) {
-      showError(phrase('open.failed', { reason: why(fallbackReason, 'read.notplayed') }));
+      showLoadError(phrase('open.failed', { reason: why(fallbackReason, 'read.notplayed') }));
       resetView();
       return;
     }
@@ -232,7 +241,7 @@ async function loadFile(picked) {
     console.error(error);
     // Only declared leaf keys are translated; native prose is a value in
     // a fixed template, so quotes in an exception cannot become a selector.
-    showError(error?.message ? phrase('open.notopened.detail', { why: knownReason(error.message) }) : phrase('open.notopened'));
+    showLoadError(error?.message ? phrase('open.notopened.detail', { why: knownReason(error.message) }) : phrase('open.notopened'));
     resetView();
   } finally {
     if (generation === loadGeneration) {

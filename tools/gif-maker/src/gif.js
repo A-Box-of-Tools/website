@@ -93,9 +93,9 @@ export class GifWriter {
    * @param {number} options.width
    * @param {number} options.height
    * @param {Uint8Array} [options.palette]  a table shared by every frame
-   * @param {number|null} [options.loop]  0 for forever, n to play n times, or
-   *   null to write no loop block at all - which is how you say "play once" in
-   *   a way every decoder agrees about
+   * @param {number|null} [options.loop]  0 for forever, n to repeat n times
+   *   after the first play, or null to write no loop block at all - which is
+   *   the only way to say "play once", zero being taken
    */
   constructor({ width, height, palette = null, loop = 0 }) {
     if (!(width >= 1 && width <= MAX_SIDE) || !(height >= 1 && height <= MAX_SIDE)) {

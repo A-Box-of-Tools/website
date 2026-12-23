@@ -67,6 +67,7 @@ const el = {
   progressBar: $('progress-bar'),
   progressLabel: $('progress-label'),
   error: $('error'),
+  loadError: $('load-error'),
   shotsCard: $('shots-card'),
   shotsCount: $('shots-count'),
   shots: $('shots'),
@@ -77,6 +78,11 @@ const el = {
 };
 
 const { show: showError, clear: clearError } = messageBox(el.error);
+// A file that is turned away is said under the drop zone it was given to.
+// `error` is two cards down, beside the buttons that save, and a refusal put
+// there was off the bottom of the screen: the visitor saw the drop zone go
+// back to "Drop a video here" and nothing else.
+const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -153,6 +159,7 @@ async function loadFile(picked) {
   const current = () => version === sourceVersion;
   cancelJob();
   clearError();
+  clearLoadError();
   resetView();
   loading = true;
   file = picked;
@@ -165,7 +172,9 @@ async function loadFile(picked) {
     let found = null;
     let fallback = null;
     try {
-      found = await demux(picked);
+      // A still has no sound in it, so the sound track is never read and how
+      // it is edited cannot turn the file away. See `audio` on demux().
+      found = await demux(picked, { audio: false });
     } catch (error) {
       if (!current()) return;
       if (error instanceof UnsupportedTimeline) throw error;
@@ -196,7 +205,7 @@ async function loadFile(picked) {
       fallback = { key: 'read.turned' };
     }
     if (!decodable && !played.ok) {
-      showError(phrase('open.failed', { reason: why(fallback, 'read.notplayed') }));
+      showLoadError(phrase('open.failed', { reason: why(fallback, 'read.notplayed') }));
       resetView();
       return;
     }
@@ -219,7 +228,7 @@ async function loadFile(picked) {
     await goTo(0);
   } catch (error) {
     if (current()) {
-      showError(errorText(error, 'open.notopened'));
+      showLoadError(errorText(error, 'open.notopened'));
       resetView();
     }
   } finally {
