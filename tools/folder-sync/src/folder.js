@@ -88,7 +88,11 @@ export function readFileList(list) {
   for (const file of list) {
     const names = (file.webkitRelativePath || file.name).split('/').filter(Boolean);
     // The first part is the chosen folder itself, which the other side names its own way.
-    if (names.length > 1) name ||= names.shift();
+    // Taken off every path: `name ||= names.shift()` stops at the first file, and the rest keep it.
+    if (names.length > 1) {
+      const root = names.shift();
+      name ||= root;
+    }
     const path = names.map((part) => part.normalize('NFC')).join('/');
     let reason = null;
     names.forEach((part, index) => { reason ??= leftOut(part, index < names.length - 1); });
