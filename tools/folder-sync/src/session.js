@@ -312,7 +312,8 @@ export class SyncSession {
     const opened = () => greeting.open();
     channel.addEventListener('open', opened);
     channel.addEventListener('close', () => { if (this.current(entry)) this.peerFailed(entry, entry.admitted ? 'connection.lost' : 'connection.ended'); });
-    channel.addEventListener('error', () => { if (this.current(entry)) this.peerFailed(entry); });
+    // Chromium reports the other page closing as an error, ahead of the close event.
+    channel.addEventListener('error', () => { if (this.current(entry)) this.peerFailed(entry, entry.admitted ? 'connection.lost' : undefined); });
     channel.addEventListener('message', (event) => {
       if (!this.current(entry)) return;
       // A received frame can arrive before the local open callback. Identify
