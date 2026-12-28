@@ -6,8 +6,8 @@ This page, [`json-formatter`](../json-formatter/) and [`base64`](../base64/)
 used to be one tool at `/text-tools/`, four jobs behind four tabs. The
 comparison was the only tab with a second box, which made it the odd one out
 in the shared layout as well as in the search results — so the split gave it
-a page shaped for two texts and an address of its own. `src/diff.js` moved
-here unchanged.
+a page shaped for two texts and an address of its own. The comparison itself is
+`shared/js/diff.js`, which [`compare-files`](../compare-files/) uses as well.
 
 That address was `/compare-text/` first, and is `/text-diff/` now: "text diff"
 is the phrase, it is what the tool has been called since the split, and the
@@ -108,7 +108,7 @@ because the space that would join the two sentences is not a space in Japanese.
 body.html            the two boxes, the options, the diff view, the phrases
 styles.css           the two-pane layout and the diff grid
 src/main.js          the wiring: two inputs, options, drawing the comparison
-src/diff.js          Myers, the word diff, and the unified output
+src/shared/diff.js          Myers, the word diff, and the unified output
 src/samples.js       the example behind "Try an example"
 ```
 

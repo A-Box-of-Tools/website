@@ -1,7 +1,7 @@
 /** What an agent can ask this page to do. See shared/agent-tools.js. */
 
 import { offerToAgents, MOST_TEXT } from './shared/agent-tools.js';
-import { compareText, formatUnified } from './diff.js';
+import { compareText, formatUnified } from './shared/diff.js';
 
 export function compareForAgent({ original, changed, ignore_whitespace: ignoreWhitespace = false, ignore_case: ignoreCase = false }) {
   const { stats } = compareText(original, changed, { ignoreWhitespace, ignoreCase });

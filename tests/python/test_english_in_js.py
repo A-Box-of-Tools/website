@@ -65,6 +65,10 @@ BASELINE = {
     # reads the whole block into one object and hands it to view.js, and
     # surfaces.js and profile.js never see one.
     'business-profile-preview': 10,
+    # The made-up agreement behind "Try an example" and the PDF it is written
+    # into, colours and fonts for the canvas, and templates that join pieces of
+    # the visitor's own two files.
+    'compare-files': 12,
     # Not one of these is a sentence: three are fragments of the SVG the chart
     # writes and one is the filename of a vendored drawing. Everything this tool
     # says to a visitor is already in its #phrases block. It was five until the
@@ -148,6 +152,9 @@ BASELINE = {
     # The MIME To header in the downloaded email file. Its value comes from
     # the visitor, and its name is protocol syntax rather than interface text.
     'receipt-invoice-extractor': 1,
+    # The letter behind "Try an example" and the answer to it, which are the
+    # visitor's side of the page, and the line that joins the text to a phrase.
+    'redact-for-ai': 3,
     # A key template, and a CSS class name the stage builds.
     'redact-image': 2,
     # Three Base-14 glyph tables from the PDF specification, four lines of

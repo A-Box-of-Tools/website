@@ -1,5 +1,5 @@
 /**
- * tools/text-diff/src/diff.js - Myers, and what the page draws from it.
+ * shared/js/diff.js - Myers, and what the page draws from it.
  *
  * Two things are being checked. The first is that the diff is *correct*:
  * applying the deletions and insertions to the left-hand text produces the
@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 
 import {
   compareText, diffSequences, diffWords, alignRows, changeBlocks, formatUnified, splitLines, splitWords,
-} from '../../tools/text-diff/src/diff.js';
+} from '../../shared/js/diff.js';
 
 /** Rebuild both sides from the ops, which is what "correct" means here. */
 function rebuild(ops) {

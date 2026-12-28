@@ -1,0 +1,101 @@
+  <section>
+    <h2>The short answer</h2>
+    <p>
+      Paste the text into
+      <a href="../../redact-for-ai/">Redact Text for AI</a>, read the clean
+      version, and copy that into the chat. When the answer comes, paste it into
+      the last box on the same page. The labels turn back into the real words.
+      Keep the tab open in between.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why a label and not a blank</h2>
+    <p>
+      Deleting the names is the obvious thing to do, and it spoils the answer.
+      &ldquo;___ told ___ that ___ had paid&rdquo; is not a sentence anybody can
+      help with. A label keeps the shape: <code>[NAME_1]</code> told
+      <code>[NAME_2]</code> that <code>[NAME_1]</code> had paid. The model can
+      follow it, and you can turn it back.
+    </p>
+    <figure>
+      <img src="/screens/paste-into-ai-without-names/clean.webp"
+           alt="A letter about a deposit with labels such as NAME_1, ADDRESS_1 and PHONE_1 standing where the names, the street and the number were." loading="lazy">
+      <figcaption>What the model gets. The landlord is the same label both times he is mentioned.</figcaption>
+    </figure>
+    <p>
+      This only works if the same person always gets the same label, in the
+      first message and in the fifth. That is tedious by hand and is most of
+      what the tool is for.
+    </p>
+  </section>
+
+  <section>
+    <h2>What it finds, and what it misses</h2>
+    <p>
+      Anything with a fixed shape is found reliably: email addresses, card
+      numbers, bank accounts, most phone numbers, identity numbers whose check
+      digit works out, and API keys.
+    </p>
+    <p>
+      Names are different. Nothing about the spelling of &ldquo;Mark&rdquo; or
+      &ldquo;Lin&rdquo; says there is a person there. The tool finds a name after
+      a title, a greeting, a signature or a label, and offers it as a guess. A
+      name in the middle of a sentence is usually missed, and Chinese names are
+      missed more often, because Chinese puts no spaces between words. Once you
+      have added a name, it is replaced everywhere it appears.
+    </p>
+    <p>
+      So read the clean text once before you copy it. It takes a minute, and it
+      is the step that does the work.
+    </p>
+  </section>
+
+  <section>
+    <h2>Getting the answer back</h2>
+    <figure>
+      <img src="/screens/paste-into-ai-without-names/restored.webp"
+           alt="An answer pasted into the page with its labels, and below it the same answer with the names, the address and the account number put back and marked." loading="lazy">
+      <figcaption>The words the page put back are marked, so you can check them.</figcaption>
+    </figure>
+    <p>
+      Models sometimes alter a label: they drop the brackets, or put a backslash
+      before the underscore. Those are recognised. If the model invents one, a
+      <code>[NAME_4]</code> in a letter with two people in it, the page says so
+      and leaves it for you.
+    </p>
+    <p>
+      If you will not have the answer today, save the labels to a file before
+      closing the tab. That file is the list of everything you took out, so it
+      belongs wherever the original belongs, and not in the same folder as the
+      version you share.
+    </p>
+  </section>
+
+  <section>
+    <h2>What taking the names out does not do</h2>
+    <ul>
+      <li>
+        <strong>It does not make the text anonymous.</strong> A job title, a
+        town and a date can point at one person. If the story itself is the
+        secret, a label will not keep it.
+      </li>
+      <li>
+        <strong>It does not change what the service keeps.</strong> The text you
+        paste is stored under whatever terms you have with them. There is more on
+        that in
+        <a href="../is-it-safe-to-upload-files-to-an-ai/">Is it safe to upload
+        files to an AI?</a>
+      </li>
+      <li>
+        <strong>It does not replace a policy.</strong> If your work says client
+        material may not go into a chat, removing the names may or may not
+        satisfy that. Ask whoever wrote it.
+      </li>
+      <li>
+        <strong>It does not read pictures or attachments.</strong> A screenshot
+        needs <a href="../../redact-image/">Redact Image</a>, and a PDF needs
+        <a href="../../redact-pdf/">Redact PDF</a>.
+      </li>
+    </ul>
+  </section>

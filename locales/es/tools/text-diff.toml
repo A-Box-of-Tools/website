@@ -18,7 +18,7 @@ og_image_alt = "Comparador de textos - compara dos textos, sin subir nada"
 pledge = """
     Una comparación es aritmética sobre dos cadenas de texto, hecha aquí, en
     esta página. El algoritmo es el de Myers &mdash; el mismo que usa
-    <code>git diff</code> &mdash;, escrito a mano en <code>src/diff.js</code>,
+    <code>git diff</code> &mdash;, escrito a mano en <code>src/shared/diff.js</code>,
     donde puedes leerlo. Esta herramienta no tiene ninguna función de red, nada
     que pedir y nada que enviar, y eso aquí cuenta: lo que la gente compara son
     contratos, archivos de configuración y código sin publicar, siempre por
@@ -30,7 +30,7 @@ live_hint = """
       lo que has pegado. O desconéctate de internet y compáralo igualmente."""
 
 read_first = """
- y <code>src/diff.js</code> para el
+ y <code>src/shared/diff.js</code> para el
       algoritmo de Myers, la pasada palabra a palabra dentro de cada línea cambiada
       y las tres salvaguardas que impiden que una comparación patológica congele la
       página."""
@@ -80,7 +80,7 @@ title = "El algoritmo es el de siempre, legible entero."
 body = """
  El algoritmo del guion de edición más
       corto de Myers, el mismo que usa <code>git diff</code>, escrito a mano en
-      <code>src/diff.js</code> con las decisiones comentadas. Las pruebas de
+      <code>src/shared/diff.js</code> con las decisiones comentadas. Las pruebas de
       <code>tests/js/text-diff.test.js</code> demuestran que los borrados
       reconstruyen el texto de la izquierda y las inserciones el de la derecha, que
       es lo que significa correcto para un diff."""

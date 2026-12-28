@@ -19,7 +19,7 @@ pledge = """
     Ein Vergleich ist Rechnen auf zwei Zeichenketten, und zwar hier, auf dieser
     Seite. Der Algorithmus ist der von Myers &mdash; derselbe, den
     <code>git diff</code> benutzt &mdash;, von Hand geschrieben in
-    <code>src/diff.js</code>, wo Sie ihn lesen können. Eine Netzfunktion hat
+    <code>src/shared/diff.js</code>, wo Sie ihn lesen können. Eine Netzfunktion hat
     dieses Werkzeug überhaupt nicht, weder etwas abzurufen noch etwas zu senden.
     Das zählt hier, denn was Menschen vergleichen, sind Verträge,
     Konfigurationsdateien und unveröffentlichter Code, und zwar paarweise."""
@@ -31,7 +31,7 @@ live_hint = """
       Internetverbindung und vergleichen Sie es trotzdem."""
 
 read_first = """
- und <code>src/diff.js</code> für den
+ und <code>src/shared/diff.js</code> für den
       Myers-Algorithmus, den Wortvergleich innerhalb jeder geänderten Zeile und die
       drei Sicherungen, die verhindern, dass ein pathologischer Vergleich die Seite
       einfriert."""
@@ -81,7 +81,7 @@ title = "Der Algorithmus ist der übliche, vollständig lesbar."
 body = """
  Der Myers-Algorithmus für das
       kürzeste Änderungsskript, derselbe, den <code>git diff</code> benutzt, von
-      Hand geschrieben in <code>src/diff.js</code>, mit den Entscheidungen
+      Hand geschrieben in <code>src/shared/diff.js</code>, mit den Entscheidungen
       kommentiert. Die Tests in <code>tests/js/text-diff.test.js</code> beweisen,
       dass die Löschungen den linken Text wieder aufbauen und die Einfügungen den
       rechten, und genau das heißt bei einem Diff korrekt."""
