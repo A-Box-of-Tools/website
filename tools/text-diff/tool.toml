@@ -42,7 +42,7 @@ css_parts = ["form", "panes", "checks", "notes"]
 # Shared modules this tool asks for. file-picker brings in the drop zone, which
 # is here for the two files that are easier to drop than to open, select all
 # and copy - twice.
-js_parts = ["file-picker", "text-import", "message-box", "download", "table-data"]
+js_parts = ["agent-tools", "file-picker", "text-import", "message-box", "download", "table-data"]
 source_handoff = ["stitch-tables"]
 lastmod = "2026-11-03"
 

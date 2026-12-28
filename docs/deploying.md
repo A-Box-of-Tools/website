@@ -790,6 +790,36 @@ copy. Registration and an invocation against the built page are the useful
 evidence; the API's presence
 alone does not establish that a browser agent completed a task.
 
+### Tools an agent can call
+
+Four tool pages offer one thing each in the same way, as a trial:
+
+| page | tool | what it returns |
+|---|---|---|
+| `/json-formatter/` | `format_or_convert_data` | the text laid out, minified or converted |
+| `/text-diff/` | `compare_texts` | lines added and removed, and a patch |
+| `/hash-checksum/` | `checksum_of_text` | one checksum |
+| `/qr-barcode/` | `make_qr_code` | the code as an SVG |
+
+`shared/js/agent-tools.js` knows the API's names, `src/agent.js` in each tool
+says what the tool does, and the title and description are the phrases
+`agent.title` and `agent.description`.
+
+An agent may run on somebody else's computer, so what a tool returns has left the
+device. That is why these four take the agent's own text and nothing else. They
+do not read the boxes, files or results on the page, and do not change them, so a
+visitor who never uses an agent has lost nothing, and one who does has handed over
+nothing they did not hand to the agent. A tool that works on a visitor's file
+would break that, and needs a question to the visitor first.
+
+Chrome only shows the API to a page with an origin trial token. Register
+`https://abox.tools` for WebMCP at
+[Chrome's origin trials](https://developer.chrome.com/origintrials/) and put the
+token in `webmcp_trial_token` in `config/site.toml`. Every page then carries it,
+the hub included. Without a token nothing is registered in an ordinary browser.
+For a check on a local build, turn on the WebMCP testing flag in
+`chrome://flags`.
+
 The discovery files are ordinary static JSON and Markdown. Serve the JSON as
 `application/json` and the skill as `text/markdown` or `text/plain`, with GET
 and HEAD support. They are intentionally outside the page sitemap and page

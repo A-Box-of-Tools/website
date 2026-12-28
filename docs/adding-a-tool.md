@@ -119,6 +119,7 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/image-list.js` | `js_parts = ["image-list"]` | a list of pictures to work through in order: decoded once for a thumbnail and their size, sorted, reordered, re-decoded one at a time |
 | `templates/partials/file-picker.html` | `{% include %}` in `body.html` | the drop-zone markup |
 | `shared/js/url-import.js` + its CSS | `[picker.urls]` | the "add from a web address" panel |
+| `shared/js/agent-tools.js` | `js_parts = ["agent-tools"]` | one thing the page can do, offered to an agent in the browser through WebMCP. It is given the agent's own input only, never what the visitor has on the page; see "Tools an agent can call" in [deploying.md](deploying.md) |
 | `shared/js/zip.js` | `js_parts = ["zip"]` | the stored-only archive writer |
 | `shared/js/crc32.js` | `js_parts = ["crc32"]` | the CRC the ZIP and PNG writers need |
 | `shared/js/md5.js` | `js_parts = ["md5", "hash-blocks"]` | MD5, which `crypto.subtle` does not implement: the checksum tool prints one because half the download pages on the internet still do, and the PDF unlocker derives a document's key through one; imports `hash-blocks` |

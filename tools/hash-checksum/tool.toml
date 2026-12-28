@@ -44,7 +44,7 @@ css_parts = ["progress", "notes"]
 # a second copy of a compression function is exactly the kind of copy that gets
 # fixed once. hash-blocks travels with it because md5.js imports it; the three
 # SHA implementations beside it stay here and reach it through ./shared/.
-js_parts = ["file-picker", "message-box", "example-photo", "md5", "hash-blocks"]
+js_parts = ["agent-tools", "file-picker", "message-box", "example-photo", "md5", "hash-blocks"]
 lastmod = "2026-11-03"
 
 # --- what search engines and chat apps are told ------------------------------

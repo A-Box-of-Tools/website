@@ -117,6 +117,13 @@ representative_queries = [
   "Can an agent use abox.tools while keeping processing on my device?",
 ]
 
+# Chrome shows pages its WebMCP API only while they carry a token for the origin
+# trial, which somebody signed in to Google registers for https://abox.tools.
+# The token is public: it is of no use to any other origin. Empty means no tag on
+# any page. It runs out with the trial, after which Chrome ignores it. See "Tools
+# an agent can call" in docs/deploying.md.
+webmcp_trial_token = ""
+
 # This service searches public catalogue text, separately from file processing.
 # Deploy and verify the production Worker before releasing these discovery links.
 [agents.mcp]

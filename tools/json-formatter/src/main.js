@@ -1,5 +1,6 @@
 /** UI wiring and application state. */
 
+import { offer as offerToAgents } from './agent.js';
 import { phrase, fill } from './shared/phrases.js';
 import { sizeText } from './shared/format.js';
 import { downloadLink } from './shared/download.js';
@@ -405,6 +406,8 @@ for (const language of LANGUAGES) {
 
 updateCounts();
 setMode('format');
+
+offerToAgents(say);
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();
