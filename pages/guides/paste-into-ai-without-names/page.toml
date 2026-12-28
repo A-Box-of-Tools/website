@@ -1,0 +1,34 @@
+#
+# Guide: asking an AI about a text without telling it who the text is about.
+#
+# Written for somebody at work with an email or a contract open in one window
+# and a chat in the other. The parts nobody tells them: that the labels have to
+# be consistent, that names are the thing a tool misses, and that a text can
+# point at a person with every name gone.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/paste-into-ai-without-names"
+kind = "guide"
+nav = "Pasting into an AI without names"
+group = "doing-the-job"
+tool = "redact-for-ai"
+
+title = "How to Paste Text into ChatGPT Without Names or Personal Details"
+description = "How to swap names, phone numbers and account numbers for labels before you ask ChatGPT, Claude or DeepSeek, how to get the real words back in the answer, and what a tool cannot take out for you."
+
+heading = "How to paste text into an AI without giving it the names"
+lede = """
+    You want help with an email, and the email has a customer in it. The model
+    does not need to know who. This is how to ask without saying, how to get an
+    answer with the right names in it, and what taking the names out does not
+    do."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to paste text into an AI without giving it the names"
+og_description = "Swap the private parts for labels, ask your question, and turn the labels back into names in the answer."
+og_image_alt = "abox.tools - tools that never touch a server"

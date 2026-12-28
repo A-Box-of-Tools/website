@@ -1,0 +1,35 @@
+#
+# Guide: finding out what changed in a PDF somebody sent back.
+#
+# Written for somebody holding a contract or a quote that came back with "only
+# small changes". What it has to say that the page cannot: that comparing words
+# and comparing looks are two jobs, which one a scan needs, and that a clean
+# comparison is not proof that two files are the same.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/compare-two-versions-of-a-pdf"
+kind = "guide"
+nav = "Comparing two versions of a PDF"
+group = "doing-the-job"
+tool = "compare-files"
+
+title = "How to Compare Two Versions of a PDF Without Uploading Them"
+description = "Find every word that changed in a contract, quote or report that was sent back to you. What a word comparison misses, what to do with scans and signatures, and how to compare the look of a page as well."
+
+heading = "How to compare two versions of a PDF"
+lede = """
+    A contract comes back with &ldquo;a few small changes&rdquo;. Reading both
+    copies side by side is slow, and the eye skips exactly the kind of change
+    that matters: one digit, one &ldquo;not&rdquo;. A comparison finds those in
+    a moment. It also has blind spots, and it helps to know them before you
+    sign."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to compare two versions of a PDF"
+og_description = "Find every changed word in a contract or report that came back to you, and know what a comparison cannot see."
+og_image_alt = "abox.tools - tools that never touch a server"

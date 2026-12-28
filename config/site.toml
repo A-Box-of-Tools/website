@@ -445,7 +445,7 @@ id = "documents-and-audio"
 name = "Documents &amp; audio"
 short_name = "PDF &amp; audio"
 note = "Rearrange a document or trim a recording without sending either away for processing."
-order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "pdf-to-csv", "file-to-markdown", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
+order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "compare-files", "pdf-to-csv", "file-to-markdown", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
 
 # Everything that is not a file being edited. What goes in is something you
 # typed, something you want read back, or something you want checked, and what
@@ -459,7 +459,7 @@ id = "text-codes-and-passwords"
 name = "Text, codes &amp; passwords"
 short_name = "Text &amp; codes"
 note = "Read it, check it, or make it here - no token, no config file and no password on somebody else's server."
-order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "number-explorer", "magnification-calculator"]
+order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "redact-for-ai", "number-explorer", "magnification-calculator"]
 
 [[hub.categories]]
 id = "connect-devices"
@@ -616,8 +616,10 @@ order = [
   "protect-a-pdf",
   "watermark-a-pdf",
   "redact-a-pdf",
+  "compare-two-versions-of-a-pdf",
   "make-a-pdf-smaller",
   "check-a-bank-statement-csv",
+  "paste-into-ai-without-names",
   "turn-a-document-into-markdown",
   "combine-images-into-a-pdf",
   "scan-a-document-with-your-phone",
