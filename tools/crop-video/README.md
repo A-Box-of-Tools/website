@@ -245,6 +245,14 @@ committed as a fixture:
   and cropping again afterwards, and a text file dropped in to be refused.
 
 
+## Typing a rectangle
+
+The box follows each keystroke instead of waiting for the field to be left. When
+it waited, leaving the field by pressing **Crop** changed the height of the
+summary above the button, the button moved between the press and the release,
+and the browser counted no click. Each keystroke starts from the box as it was
+before the typing, so passing through 1920 on the way to 192 moves nothing else.
+
 ## Replacing a file
 
 The crop, transport and export controls wait for the current load to finish.

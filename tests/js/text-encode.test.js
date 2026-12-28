@@ -69,6 +69,9 @@ test('Base64: bytes that are not text say so', () => {
   // 0xff is not a byte UTF-8 can start with. The decoder is deliberately
   // fatal, so this is an error rather than a string of question marks.
   assert.throws(() => codecById('base64').decode('/w=='), TypeError);
+  // A picture's data URI is Base64 with a label on it, and is turned away for
+  // what is inside rather than for the label.
+  assert.throws(() => codecById('base64').decode('data:image/png;base64,/w=='), TypeError);
 });
 
 test('hex: both ways, and every separator a dump might use', () => {
@@ -209,4 +212,12 @@ test('canonical byte validation precedes the independent UTF-8 text check', () =
   assert.deepEqual(base64ToBytes('/w==', { canonical: true }), new Uint8Array([255]));
   assert.throws(() => codecById('base64').decode('/w==', { canonical: true }), TypeError);
   assert.throws(() => codecById('base64').decode('/x==', { canonical: true }), noncanonical);
+});
+
+test('base64: a data URI is decoded from after its prefix', () => {
+  for (const id of ['base64', 'base64url']) {
+    for (const prefix of ['data:text/plain;base64,', ' data:text/plain;charset=utf-8;base64,', 'DATA:;BASE64,']) {
+      assert.equal(codecById(id).decode(`${prefix}aGVsbG8=`), 'hello');
+    }
+  }
 });

@@ -58,6 +58,15 @@ export function bytesToBase64(bytes, { urlSafe = false, pad = !urlSafe } = {}) {
   return out;
 }
 
+/**
+ * The Base64 in a data URI, or the text as it was.
+ *
+ * A picture copied out of a stylesheet or a browser's tools arrives with
+ * `data:image/png;base64,` in front. Those characters are not Base64, and the
+ * complaint they used to cause was about the length of the padding.
+ */
+const withoutDataPrefix = (text) => text.replace(/^\s*data:[^,]*;\s*base64\s*,/i, '');
+
 export function base64ToBytes(text, { canonical = false, urlSafe = false, pad = !urlSafe } = {}) {
   // Line breaks are allowed in: Base64 arrives wrapped at 64 or 76 characters
   // from every mail and certificate tool there is.
@@ -248,14 +257,16 @@ export const CODECS = [
     name: 'codec.base64.name',
     note: 'codec.base64.note',
     encode: (text) => bytesToBase64(utf8.encode(text)),
-    decode: (text, { canonical = false } = {}) => utf8.decode(base64ToBytes(text, { canonical })),
+    decode: (text, { canonical = false } = {}) => utf8.decode(
+      base64ToBytes(withoutDataPrefix(text), { canonical })),
   },
   {
     id: 'base64url',
     name: 'codec.base64url.name',
     note: 'codec.base64url.note',
     encode: (text) => bytesToBase64(utf8.encode(text), { urlSafe: true }),
-    decode: (text, { canonical = false } = {}) => utf8.decode(base64ToBytes(text, { canonical, urlSafe: true })),
+    decode: (text, { canonical = false } = {}) => utf8.decode(
+      base64ToBytes(withoutDataPrefix(text), { canonical, urlSafe: true })),
   },
   {
     id: 'url',

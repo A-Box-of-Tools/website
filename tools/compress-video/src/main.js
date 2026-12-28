@@ -18,7 +18,7 @@ import { demux, UnsupportedFile } from './shared/mp4-reader.js';
 import { hasWebCodecs, hasEncoder, canDecode } from './shared/video-support.js';
 import { averageFps, decoderConfig } from './shared/webcodecs.js';
 import { compress } from './encode.js';
-import { fixedBytes, fractionOf, MB, plan, PRESETS, retune, targetFromMb } from './plan.js';
+import { fixedBytes, fractionOf, MB, plan, PRESETS, retune, tabledSamples, targetFromMb } from './plan.js';
 import { bitrateText, frameText, outName } from './format.js';
 import { makeExample } from './example.js';
 
@@ -114,7 +114,7 @@ async function load(file) {
       displayHeight: video.displayHeight,
       videoBytes: video.samples.reduce((sum, s) => sum + s.size, 0),
       audioBytes: audio ? audio.samples.reduce((sum, s) => sum + s.size, 0) : 0,
-      samples: video.samples.length + (audio?.samples.length ?? 0),
+      samples: tabledSamples(video.samples, audio?.samples ?? [], media.duration),
       bytes: file.size,
     };
     loaded = { file, media, source };

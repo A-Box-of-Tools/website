@@ -88,7 +88,7 @@ export function audioSamplesFor({ file, audio, plan, durations, seam, outTimesca
     const at = sample.dts - plan.audio.base + plan.audio.offset;
     const when = seam + Math.round(rescale(at, audio.timescale, outTimescale));
     out.push({
-      data: file.slice(sample.offset, sample.offset + sample.size),
+      data: { file, offset: sample.offset, size: sample.size },
       isKey: true,
       dts: when,
       pts: when,
@@ -203,7 +203,7 @@ export async function joinByCopy({ clips, keepAudio = true, onProgress, signal }
         const at = sample.dts - plan.video.base + plan.video.offset;
         const shown = sample.pts - plan.video.base + plan.video.offset;
         videoOut.push({
-          data: clip.file.slice(sample.offset, sample.offset + sample.size),
+          data: { file: clip.file, offset: sample.offset, size: sample.size },
           isKey: sample.isKey,
           dts: videoSeam + Math.round(rescale(at, video.timescale, outVideoTs)),
           pts: videoSeam + Math.round(rescale(shown, video.timescale, outVideoTs)),

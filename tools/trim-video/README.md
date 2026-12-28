@@ -284,8 +284,9 @@ that need no turning.
 
 ## Why the copy path barely reads the file
 
-A sample is stored as `file.slice(offset, offset + size)` — a `Blob`, which is a
-promise to read those bytes later, not the bytes. The finished MP4 is assembled
+A sample is stored as a range of the source file, and ranges that follow one
+another become one `file.slice(…)` — a `Blob`, which is a promise to read those
+bytes later, not the bytes. The finished MP4 is assembled
 out of those promises, and the browser reads each range for the first time as it
 writes the download.
 

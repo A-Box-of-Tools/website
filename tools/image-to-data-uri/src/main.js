@@ -107,7 +107,7 @@ async function addFiles(files) {
         thumbUrl: URL.createObjectURL(file),
         mime: kind.mime,
         label: kind.label,
-        note: kind.note ?? '',
+        note: kind.note ? phrase(kind.note) : '',
         mismatch: declared && declared !== kind.mime
           ? phrase('read.mismatch', {
             extension: file.name.replace(/^.*\./, '.'),
