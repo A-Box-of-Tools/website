@@ -114,9 +114,9 @@ function forget() {
   worker = redactor([]);
   limit = PAGE;
   el.fileNote.textContent = '';
-  el.found.replaceChildren();
+  el.found.textContent = phrase('found.empty');
   el.foundCount.textContent = '';
-  el.conversation.replaceChildren();
+  el.conversation.textContent = phrase('view.empty');
   el.viewCount.textContent = '';
   el.more.hidden = true;
   el.saveNote.textContent = '';
@@ -208,6 +208,7 @@ $('tick-none').addEventListener('click', () => tick(false));
 
 function addTerm(typed) {
   clearTermError();
+  if (!session) { showTermError(phrase('term.early')); return false; }
   const value = typed.trim();
   if ([...value].length < 2) { showTermError(phrase('term.short')); return false; }
   const id = idOf('term', value);
@@ -215,7 +216,7 @@ function addTerm(typed) {
   const probe = redactor([{ id, kind: 'term', value, contextual: false }]);
   let count = 0;
   let first = null;
-  for (const line of session?.lines ?? []) {
+  for (const line of session.lines) {
     const hits = probe.hits(line.raw);
     count += hits.length;
     first ??= hits.length ? { raw: line.raw, hit: hits[0] } : null;
@@ -425,6 +426,7 @@ window.addEventListener('unhandledrejection', (event) => {
   showLoadError(phrase('error.broke', { detail: event.reason?.message ?? event.reason }));
 });
 
+forget();
 sayFormat();
 
 // Reached only if every step above ran without throwing.
