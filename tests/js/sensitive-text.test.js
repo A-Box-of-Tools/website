@@ -122,3 +122,9 @@ test('a megabyte of picture does not hold the search up', () => {
   findSensitive('iVBORw0KGgo'.repeat(200000));
   assert.ok(performance.now() - started < 2000);
 });
+
+test('a title is not part of the name it stands before', () => {
+  for (const text of ['Dear Mr Harold Finch,', 'Dear Harold Finch,', 'ask Dr. Harold Finch', 'Contact: Mrs Harold Finch', 'Thanks,\nHarold Finch']) {
+    assert.deepEqual(findSensitive(text).map((hit) => hit.value), ['Harold Finch'], text);
+  }
+});

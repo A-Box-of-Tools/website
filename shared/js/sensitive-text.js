@@ -103,6 +103,9 @@ const CJK = '[\\u4e00-\\u9fff]';
 const AFTER_NAME = `(?=[^\\u4e00-\\u9fff]|$|电话|手机|联系|身份|先生|女士|小姐|老师|经理|住|的|在|于|和|与|是|已|将|向|请)`;
 const TITLE = '(?:先生|女士|小姐|老师|经理|总监|律师|医生|教授|主任|同学|师傅)';
 const ENGLISH_NAME = "\\p{Lu}[\\p{L}'’-]+(?:[ \\t]+\\p{Lu}[\\p{L}'’-]*\\.?){0,2}";
+/** Part of how somebody is addressed and not of their name: with it left on,
+ *  "Dear Mr Finch" gives a value that the plain name later on does not match. */
+const COURTESY = 'Mr|Mrs|Ms|Miss|Dr|Prof';
 const STREET = 'Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Way|Place|Pl|Square|Sq|Terrace|Close|Crescent|Highway|Hwy';
 
 /** Endings that make `icon@2x.png` a file and not an address. */
@@ -217,12 +220,12 @@ const FINDERS = [
   { kind: 'name', pattern: new RegExp(`${SURNAME}${CJK}{0,2}?(?=${TITLE})`, 'g'), sure: false },
   {
     kind: 'name',
-    pattern: new RegExp(`(\\b(?:Mr|Mrs|Ms|Miss|Dr|Prof)\\b\\.?[ \\t]+)(${ENGLISH_NAME})`, 'gu'),
+    pattern: new RegExp(`(\\b(?:${COURTESY})\\b\\.?[ \\t]+)(${ENGLISH_NAME})`, 'gu'),
     sure: false,
   },
   {
     kind: 'name',
-    pattern: new RegExp(`(\\b(?:(?:[Ff]ull |[Ff]irst |[Ll]ast )?[Nn]ame|Contact|Attn|Patient|Customer|Client|Tenant|Landlord|Employee|Signed(?: by)?)[ \\t]*:[ \\t]*|\\b(?:Dear|[Mm]y name is|I am|I'm)[ \\t]+|\\b(?:[Rr]egards|Sincerely|Thanks|Best|Cheers),\\s{1,4})(${ENGLISH_NAME})`, 'gu'),
+    pattern: new RegExp(`((?:\\b(?:(?:[Ff]ull |[Ff]irst |[Ll]ast )?[Nn]ame|Contact|Attn|Patient|Customer|Client|Tenant|Landlord|Employee|Signed(?: by)?)[ \\t]*:[ \\t]*|\\b(?:Dear|[Mm]y name is|I am|I'm)[ \\t]+|\\b(?:[Rr]egards|Sincerely|Thanks|Best|Cheers),\\s{1,4})(?:(?:${COURTESY})\\b\\.?[ \\t]+)?)(${ENGLISH_NAME})`, 'gu'),
     confirm: (value) => !/^(?:Sir|Madam|All|Team|Customer|Claude|Hiring|Sirs|The|Not|Using|Ready|Sure|Sorry)\b/.test(value),
     sure: false,
   },
