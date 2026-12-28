@@ -169,7 +169,7 @@ a = """
 
 [[faq]]
 q = "Posso fazer um timelapse com fotos?"
-a = " Pode, e é o mesmo trabalho de uma sequência renderizada: mantenha cada foto por um único quadro e escolha uma taxa de quadros. A 30 fps, cada trinta fotos viram um segundo de vídeo; a 12 fps, essas mesmas fotos duram dois segundos e meio. <br><br> &ldquo;Ordenar por data&rdquo; usa as datas de modificação dos arquivos, que podem mudar quando as fotos são copiadas ou editadas. Confira a ordem quando os nomes dos arquivos tiverem recomeçado em 0001. Fotos de tamanhos diferentes não são problema, porque &ldquo;Acompanhar a maior resolução&rdquo; começa com a maior largura e a maior altura, depois limita a borda mais longa a 7680 pixels e arredonda para dimensões pares. Confira o resumo do tamanho de saída; originais muito grandes ainda podem ser reduzidos."
+a = " Pode, e é o mesmo trabalho de uma sequência renderizada: mantenha cada foto por um único quadro e escolha uma taxa de quadros. A 30 fps, cada trinta fotos viram um segundo de vídeo; a 12 fps, essas mesmas fotos duram dois segundos e meio. <br><br> &ldquo;Ordenar por data&rdquo; usa as datas de modificação dos arquivos, que podem mudar quando as fotos são copiadas ou editadas. Confira a ordem quando os nomes dos arquivos tiverem recomeçado em 0001. Fotos de tamanhos diferentes não são problema, porque &ldquo;Acompanhar a maior resolução&rdquo; começa com a maior largura e a maior altura, depois reduz o quadro ao maior que um vídeo H.264 comporta, cerca de 9 megapixels, e arredonda para dimensões pares. Uma foto de celular de 12 megapixels passa disso, então é um pouco reduzida. O resumo do tamanho de saída mostra o resultado."
 
 [[faq]]
 q = "Existe limite de quantas imagens, ou de quanto o vídeo pode durar?"

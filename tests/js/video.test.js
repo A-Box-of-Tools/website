@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 
 import { Mp4Muxer } from '../../shared/js/mp4-muxer.js';
 import {
-  resolveOutputSize, toEvenSize,
+  isReduced, resolveOutputSize, toEvenSize,
 } from '../../tools/images-to-video/src/compose.js';
 import { ascii, blobBytes } from './helpers.js';
 
@@ -219,8 +219,8 @@ test('resolveOutputSize: a WIDTHxHEIGHT preset is taken as written', () => {
 test('resolveOutputSize: "auto" takes each axis independently', () => {
   // A set holding both a landscape and a portrait photo resolves to a box
   // large enough for both, so neither is scaled down.
-  const items = [{ width: 4000, height: 3000 }, { width: 3000, height: 4000 }];
-  assert.deepEqual(resolveOutputSize('auto', items), { width: 4000, height: 4000 });
+  const items = [{ width: 1600, height: 1200 }, { width: 1200, height: 1600 }];
+  assert.deepEqual(resolveOutputSize('auto', items), { width: 1600, height: 1600 });
 });
 
 test('resolveOutputSize: "auto" with nothing to go on', () => {
@@ -228,16 +228,39 @@ test('resolveOutputSize: "auto" with nothing to go on', () => {
 });
 
 test('resolveOutputSize: "auto" is capped and stays proportional', () => {
-  const size = resolveOutputSize('auto', [{ width: 16000, height: 8000 }]);
+  const size = resolveOutputSize('auto', [{ width: 16000, height: 2000 }]);
   assert.equal(size.width, 7680);
-  assert.equal(size.height, 3840);
+  assert.equal(size.height, 960);
+});
+
+test('resolveOutputSize: a frame H.264 cannot hold is brought down in the same shape', () => {
+  // A 12-megapixel phone photo, which the default settings used to hand to an
+  // encoder that refuses it.
+  const blocks = ({ width, height }) => Math.ceil(width / 16) * Math.ceil(height / 16);
+  for (const [width, height] of [
+    [4032, 3024], [3024, 4032], [4000, 3000], [4032, 4032], [7680, 4320], [8064, 6048], [7680, 1300],
+  ]) {
+    for (const size of [resolveOutputSize('auto', [{ width, height }]),
+      resolveOutputSize('custom', [], { width, height })]) {
+      assert.ok(blocks(size) <= 36864, `${size.width} x ${size.height}`);
+      assert.ok(blocks(size) > 36864 * 0.98, `${size.width} x ${size.height} is smaller than it need be`);
+      assert.equal(size.width % 2 + size.height % 2, 0);
+      assert.ok(Math.abs(size.width / size.height / (width / height) - 1) < 0.002);
+    }
+    assert.equal(isReduced('auto', [{ width, height }]), true);
+  }
+  // 4K, upright or not, is under it and is left alone.
+  for (const [width, height] of [[3840, 2160], [2160, 3840], [4096, 2304], [1921, 1081]]) {
+    assert.equal(isReduced('auto', [{ width, height }]), false);
+    assert.deepEqual(resolveOutputSize('auto', [{ width, height }]), toEvenSize(width, height));
+  }
 });
 
 test('resolveOutputSize: "custom" is used, and capped', () => {
   assert.deepEqual(resolveOutputSize('custom', [], { width: 800, height: 600 }),
     { width: 800, height: 600 });
   assert.deepEqual(resolveOutputSize('custom', [], { width: 16000, height: 16000 }),
-    { width: 7680, height: 7680 });
+    { width: 3072, height: 3072 });
 });
 
 test('resolveOutputSize: "custom" with nothing usable falls back', () => {

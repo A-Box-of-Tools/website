@@ -104,9 +104,15 @@ pixels. The top left is 0, 0. Apply accepts whole numbers, keeps the rectangle
 inside the source and uses the ordinary six-pixel gesture minimum, limited by
 a smaller picture's own dimensions. Its displayed applied values are the box
 that will be saved. One Apply makes one Undo step; an unchanged or rejected
-edit makes none. Drafts survive preview or style redraws, while selecting a
-box, moving it, undoing, removing it or replacing the source synchronizes the
-fields with their current owner.
+edit makes none. Drafts survive preview or style redraws, while moving the box,
+undoing, removing it or replacing the source synchronizes the fields with their
+current owner.
+
+Apply is not a step a save may depend on. Numbers typed and never applied are
+applied by Redact and save, and by selecting or adding another box, because the
+fields are the page saying where the box is. A save that finds numbers which
+cannot be a box writes nothing, says so under the fields and puts the cursor
+there.
 
 Fit width, 2× and 4× enlarge the display inside a named scrollable viewport.
 This magnifies the existing preview, whose longest side stays capped at 1,800

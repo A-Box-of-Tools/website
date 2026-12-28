@@ -242,6 +242,8 @@ const snapshot = () => {
 };
 
 function addRegion(rect, { focus = false } = {}) {
+  // Whether or not the numbers make a box, the new one takes the fields over.
+  if (picture) commitDraft();
   invalidateResult();
   snapshot();
   counter += 1;
@@ -269,6 +271,7 @@ function removeRegion(id) {
 
 function select(id) {
   if (selectedId === id) return;
+  commitDraft();
   selectedId = id;
   refresh();
 }
@@ -346,17 +349,17 @@ function renderCoordinates() {
   }
 }
 
-el.applyCoordinates.addEventListener('click', () => {
+/** Put the typed numbers on the selected box. False when they are not a box. */
+function applyDraft() {
   const region = regions.find((item) => item.id === selectedId);
-  if (!picture || !region) return;
+  if (!picture || !region) return true;
   const values = Object.fromEntries(Object.entries(coordinateFields)
     .map(([name, field]) => [name, field.valueAsNumber]));
   const { rect, error } = coordinateRect(values, picture);
   if (error) {
     el.coordinateStatus.textContent = phrase(error);
-    return;
+    return false;
   }
-  stage.cancelGesture();
   if (Object.keys(rect).some((name) => region[name] !== rect[name])) {
     snapshot();
     moveRegion(region.id, rect);
@@ -365,6 +368,31 @@ el.applyCoordinates.addEventListener('click', () => {
   // that will be saved, without inventing an undo step or retiring its file.
   for (const [name, field] of Object.entries(coordinateFields)) field.value = rect[name];
   el.coordinateStatus.textContent = phrase('coordinates.applied', rect);
+  return true;
+}
+
+/**
+ * The same for numbers nobody pressed Apply on, before anything that would
+ * leave them behind. The fields show where the box is meant to be, and a save
+ * that ignored them covered the old place, said it had worked, and handed over
+ * a picture with the part somebody meant to hide still in it.
+ *
+ * @returns {boolean} false when the numbers cannot be a box, which the status
+ *   line under them then says
+ */
+function commitDraft() {
+  const region = regions.find((item) => item.id === selectedId);
+  const typed = region && Object.entries(coordinateFields)
+    .find(([name, field]) => field.value !== String(region[name]));
+  if (!typed) return true;
+  if (applyDraft()) return true;
+  typed[1].focus();
+  return false;
+}
+
+el.applyCoordinates.addEventListener('click', () => {
+  stage.cancelGesture();
+  applyDraft();
 });
 
 for (const field of Object.values(coordinateFields)) {
@@ -523,7 +551,7 @@ el.save.addEventListener('click', () => save());
  * the boxes as a separate layer, because no such version is ever made.
  */
 async function save() {
-  if (!picture || busy) return;
+  if (!picture || busy || !commitDraft()) return;
   busy = true;
   invalidateResult();
   const version = revision;
