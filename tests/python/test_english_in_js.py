@@ -52,6 +52,10 @@ TOOLS = ROOT / 'tools'
 # Sentences left in each tool's JavaScript. Lower these as they are moved into
 # the markup; nothing may raise one. See the module docstring.
 BASELINE = {
+    # A timestamp template, the six turns of the made-up session behind "Try an
+    # example", which are what a transcript says and not what the page says,
+    # and the style sheet of the saved web page.
+    'ai-session-viewer': 8,
     'avif-to-jpg': 0,
     'base64': 0,
     # Not one of these is a sentence. Six are fragments of the SVG the three

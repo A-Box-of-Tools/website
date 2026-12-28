@@ -1,0 +1,34 @@
+#
+# Guide: sharing an agent session without sharing what is in it.
+#
+# Written for somebody who has been asked "can you send the transcript?" - by a
+# colleague, a maintainer or a support team - and has not opened the file. The
+# parts nobody tells them: that the file is much more than the conversation,
+# that pictures cannot be checked, and that a clean copy does not undo a leak.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/share-an-ai-coding-session"
+kind = "guide"
+nav = "Sharing an AI coding session"
+group = "doing-the-job"
+tool = "ai-session-viewer"
+
+title = "How to Share a Claude Code or Codex Session Without Leaking Secrets"
+description = "Where Claude Code and Codex keep session files, what is in one besides the conversation, how to take out keys, passwords and names before you share it, and what to do if a real key was in there."
+
+heading = "How to share an AI coding session without sharing your secrets"
+lede = """
+    Somebody has asked for the transcript of a session with a coding agent. The
+    file is on your disk, it is easy to send, and it holds a good deal more
+    than the conversation. This is what is in it, how to get a clean copy, and
+    what a clean copy does not fix."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to share an AI coding session without sharing your secrets"
+og_description = "What a Claude Code or Codex session file holds besides the conversation, and how to take the keys and names out before you send it."
+og_image_alt = "abox.tools - tools that never touch a server"

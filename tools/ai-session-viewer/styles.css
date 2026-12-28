@@ -1,0 +1,105 @@
+/* Rules only the session viewer needs. The frame around it is
+   shared/css/tool-frame.css. */
+
+.where { margin-top: 0.9rem; font-size: 0.9rem; }
+#file-note:empty { display: none; }
+
+/* ----------------------------------------------------------- what was found */
+
+.found {
+  display: grid;
+  gap: 0.8rem;
+  max-height: 60vh;
+  margin-top: 0.8rem;
+  overflow: auto;
+}
+
+.found fieldset {
+  margin: 0;
+  padding: 0.3rem 0.8rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.found legend { padding: 0 0.35rem; font-size: 0.82rem; font-weight: 600; }
+.found .path-note { margin: 0; }
+
+.found-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.found-row + .found-row { border-top: 1px solid var(--border); }
+.found-row input { flex: none; margin-top: 0.25rem; }
+.found-text { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; align-items: baseline; min-width: 0; }
+.found-text code { overflow-wrap: anywhere; }
+.found-facts { color: var(--text-dim); font-size: 0.8rem; }
+
+.found-around {
+  flex-basis: 100%;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: inherit;
+}
+
+.add-term { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-top: 1rem; }
+.add-term .field { flex: 1 1 16rem; }
+.add-term label { font-size: 0.85rem; font-weight: 600; }
+#term-note { margin-top: 0.4rem; }
+
+/* -------------------------------------------------------- the conversation */
+
+.view-options { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-bottom: 0.8rem; }
+.search { flex: 1 1 14rem; }
+
+.conversation {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 75vh;
+  margin-top: 0.8rem;
+  overflow: auto;
+}
+
+.conversation:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.turn {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.turn.user { border-inline-start-color: var(--accent); }
+.turn.assistant { border-inline-start-color: var(--ok); }
+.turn h3 { margin: 0 0 0.35rem; font-size: 0.82rem; overflow-wrap: anywhere; }
+.turn time { margin-inline-start: 0.6rem; color: var(--text-dim); font-weight: 400; }
+.turn-text { font-size: 0.92rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.turn.thinking .turn-text, .turn.picture .turn-text { color: var(--text-dim); font-style: italic; }
+
+.turn.call .turn-text, .turn.result .turn-text {
+  max-height: 22rem;
+  overflow: auto;
+  font: 0.8rem/1.5 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+.whole { display: block; margin-top: 0.6rem; font: 0.85rem system-ui, sans-serif; }
+.more { margin: 0.8rem 0 0; text-align: center; }
+
+/* ---------------------------------------------------------------- the copy */
+
+.settings label[for="format"] { font-size: 0.85rem; font-weight: 600; }
+.save-row { margin-top: 1.1rem; }
+.save-row .count { margin: 0; }
+#save-error { max-height: none; overflow-wrap: anywhere; }
+.card > .path-note { margin-bottom: 0.8rem; }
