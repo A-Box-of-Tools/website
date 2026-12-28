@@ -1,0 +1,134 @@
+<!--
+  tools/compare-files/body.html, in Simplified Chinese.
+
+  Every id, class, data-phrase key and brace placeholder is the same in every
+  language. 句子内部不换行。
+-->
+<main id="main">
+  <!-- 第 1 步 | 两个版本 -->
+  <section class="card">
+    <h2><span class="step">1</span> 选两个版本</h2>
+    <p class="card-lede">
+      两份 PDF，或者两张图片。可以两个一起拖，也可以一个框放一个。哪一份都不会离开这台设备。
+    </p>
+
+    <div class="slots">
+      <div class="slot">
+        {% include "partials/file-picker.html" %}
+        <p id="name-a" class="file-name" role="status"></p>
+      </div>
+      <div class="slot">
+        <input type="file" id="file-input-b" class="visually-hidden" accept="{{ tool.picker.accept }}">
+        <label id="dropzone-b" class="dropzone" for="file-input-b">
+          <span class="dropzone-title">改动后：新版本</span>
+          <span class="dropzone-hint">或者点击选择 | 同一种文件</span>
+        </label>
+        <p id="name-b" class="file-name" role="status"></p>
+      </div>
+    </div>
+    <p class="swap-row"><button type="button" id="swap" class="ghost" hidden>前后对调</button></p>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 第 2 步 | 改动 -->
+  <section class="card">
+    <h2><span class="step">2</span> 看改了什么</h2>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-list" class="ghost" hidden>保存这份清单</button>
+        <button type="button" id="download-picture" class="ghost" hidden>保存带标记的图片</button>
+      </div>
+    </div>
+    <p id="compare-note" class="field-summary" role="status"></p>
+    <div id="tolerance-row" class="field" hidden>
+      <label for="tolerance">忽略细小的颜色差别</label>
+      <input type="range" id="tolerance" min="0" max="96" step="4" value="16">
+    </div>
+    <ol id="changes" class="changes"></ol>
+  </section>
+
+  <!-- 第 3 步 | 两份对着看 -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> 两份对着看</h2>
+    <!-- 不是 card-lede：把这张图当成页面本身的人，会漏掉签名或颜色的改动，所以它一直摆在眼前。 -->
+    <p id="map-note" class="path-note" hidden>这是一张词的位置图，不是页面的图片。比对的是词、词的顺序和用了哪些图片。字体、颜色、线条、签名和图片里面的内容都不比对。</p>
+    <fieldset id="views" class="views" hidden>
+      <legend class="visually-hidden">两张图片怎么显示</legend>
+      <label><input type="radio" name="view" value="beside" checked> 左右并排</label>
+      <label><input type="radio" name="view" value="over"> 叠在一起</label>
+      <label><input type="radio" name="view" value="mask"> 只看不同之处</label>
+    </fieldset>
+    <div id="wipe-row" class="field" hidden>
+      <label for="wipe">从左边到这里，显示改动前</label>
+      <input type="range" id="wipe" min="0" max="100" value="50">
+    </div>
+    <div id="sheets" class="sheets beside" hidden>
+      <figure id="hold-a">
+        <figcaption id="label-a"></figcaption>
+        <p id="turn-a" class="turn" hidden>
+          <button type="button" id="back-a" class="ghost" aria-label="改动前：上一页">&lsaquo;</button>
+          <button type="button" id="next-a" class="ghost" aria-label="改动前：下一页">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-a" role="img"></canvas>
+      </figure>
+      <figure id="hold-b">
+        <figcaption id="label-b"></figcaption>
+        <p id="turn-b" class="turn" hidden>
+          <button type="button" id="back-b" class="ghost" aria-label="改动后：上一页">&lsaquo;</button>
+          <button type="button" id="next-b" class="ghost" aria-label="改动后：下一页">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-b" role="img"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.busy">正在读取…</span>
+    <span data-phrase="read.page">正在读取第 {done} 页，共 {of} 页…</span>
+    <span data-phrase="read.locked">这份 PDF 有密码。请先去掉密码，再来比对。</span>
+    <span data-phrase="read.notpdf">这不是一份读得出来的 PDF，可能已经损坏。</span>
+    <span data-phrase="read.nopages">这份 PDF 里没有页面。</span>
+    <span data-phrase="read.notimage">这不是 PDF，也不是这个浏览器打得开的图片。</span>
+    <span data-phrase="read.big">这张图片超过 5000 万像素，太大了，没法在这里比对。</span>
+    <span data-phrase="read.failed">这个文件读不出来。</span>
+    <span data-phrase="name.pages">页数：{count}</span>
+
+    <span data-phrase="compare.empty">改动会列在这里。</span>
+    <span data-phrase="compare.one">请选择另一个版本来比对。</span>
+    <span data-phrase="compare.kinds">一个是 PDF，另一个是图片。请选两个同类的文件。</span>
+    <span data-phrase="compare.count">找到的改动：{count}。</span>
+    <span data-phrase="compare.same-words">每个词都一样，顺序也一样。</span>
+    <span data-phrase="compare.nowords">没有词可以比对。</span>
+    <span data-phrase="compare.boxes">不同的地方：{count}。合起来占图片的 {share}。</span>
+    <span data-phrase="compare.same-pixels">每个像素都一样。</span>
+    <span data-phrase="compare.same-near">没有哪里的差别超过下面设定的忽略量。把滑块拉到最左边，就是精确比对。</span>
+
+    <span data-phrase="note.scan">这两份 PDF 里至少有一份没有文字，很可能是扫描件，也就是一页纸的图片。请改成把页面当图片来比对。</span>
+    <span data-phrase="note.unreadable">有些字符用的字体没有说明它们是哪些字，所以这些字符的改动可能会漏掉。</span>
+    <span data-phrase="note.scaled">第二张图片缩放到了和第一张一样大，所以细的边缘可能显示成细小的差别。</span>
+    <span data-phrase="note.lined">有几行像素是新增或去掉的，所以比对之前先把其余部分挪回对齐了。由此留下的空隙也算在差别里。</span>
+    <span data-phrase="note.size">两张图片大小不一样，从左上角开始比对。</span>
+
+    <span data-phrase="kind.changed">改动</span>
+    <span data-phrase="kind.removed">删除</span>
+    <span data-phrase="kind.added">新增</span>
+    <span data-phrase="kind.moved">移动</span>
+    <span data-phrase="kind.picture-gone">图片被删除或替换</span>
+    <span data-phrase="kind.picture-new">新增图片，或者原处换了一张</span>
+    <span data-phrase="list.page">第 {page} 页</span>
+    <span data-phrase="list.pages">改动前第 {a} 页，改动后第 {b} 页</span>
+    <span data-phrase="list.box">{width} &times; {height} 像素，距左边 {x}，距顶部 {y}</span>
+    <span data-phrase="list.more">再显示 {count} 条</span>
+    <span data-phrase="sheet.page">{name}，第 {page} 页，共 {of} 页</span>
+    <span data-phrase="sheet.mask">不同之处，以红色显示</span>
+    <span data-phrase="save.failed">带标记的图片太大，这个浏览器存不下来。</span>
+
+    <!-- 实时网络检查的结论，显示在承诺那一栏。 -->
+    <span data-phrase="net.clean">你的文件没有去任何地方。加载了 {total} 个文件。{platform}</span>
+    <span data-phrase="net.dirty">有东西联系了 {hosts}，而这个工具从不这么做。{platform}</span>
+    <span data-phrase="net.platform.one">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+    <span data-phrase="net.platform.many">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+  </div>
+</main>

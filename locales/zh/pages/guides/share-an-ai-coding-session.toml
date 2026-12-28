@@ -1,0 +1,20 @@
+#
+# 指南：分享 AI 编程会话 - 简体中文。
+#
+# Overrides for pages/guides/share-an-ai-coding-session/page.toml. Prose in the .html
+# beside this file. Written in Chinese rather than translated out of the
+# English; the house style is at the top of locales/zh/locale.toml.
+#
+
+nav = "分享 AI 编程会话"
+title = "怎么分享 Claude Code 或 Codex 会话，又不泄露机密"
+description = "Claude Code 和 Codex 把会话文件放在哪里，除了对话里面还有什么，分享之前怎么去掉密钥、密码和姓名，以及里面要是有真的密钥该怎么办。"
+
+heading = "怎么分享 AI 编程会话，又不把机密分享出去"
+lede = "有人跟你要一次编程智能体会话的记录。文件就在你的硬盘上，发出去很容易，而它装着的远不止对话。下面说里面有什么，怎么得到一份干净的副本，以及干净的副本解决不了什么。"
+
+updated = "2026年12月28日"
+
+og_title = "怎么分享 AI 编程会话，又不把机密分享出去"
+og_description = "除了对话，Claude Code 或 Codex 的会话文件里还有什么，以及发出去之前怎么去掉密钥和姓名。"
+og_image_alt = "abox.tools - 从不碰服务器的工具"

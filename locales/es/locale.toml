@@ -139,6 +139,12 @@ complete = true
 "number-explorer" = "visualizar-numeros"
 "magnification-calculator" = "calcular-aumentos"
 "folder-sync" = "sincronizar-carpetas"
+"redact-for-ai" = "censurar-texto-para-ia"
+"content-credentials" = "comprobar-credenciales-de-contenido"
+"file-to-markdown" = "convertir-archivo-a-markdown"
+"compare-files" = "comparar-pdf-e-imagenes"
+"ai-session-viewer" = "visor-de-sesiones-de-ia"
+"skill-checker" = "revisar-skill-de-agente"
 
 "guides" = "guias"
 "roadmap" = "hoja-de-ruta"
@@ -214,6 +220,12 @@ complete = true
 "guides/whats-inside-a-dicom-file" = "guias/que-hay-dentro-de-un-archivo-dicom"
 "guides/can-an-ai-agent-use-these-tools" = "guias/puede-un-agente-de-ia-usar-estas-herramientas"
 "guides/is-it-safe-to-upload-files-to-an-ai" = "guias/es-seguro-subir-archivos-a-una-ia"
+"guides/paste-into-ai-without-names" = "guias/pegar-texto-en-una-ia-sin-nombres"
+"guides/check-if-an-image-was-made-with-ai" = "guias/saber-si-una-imagen-esta-hecha-con-ia"
+"guides/turn-a-document-into-markdown" = "guias/convertir-un-documento-a-markdown"
+"guides/compare-two-versions-of-a-pdf" = "guias/comparar-dos-versiones-de-un-pdf"
+"guides/share-an-ai-coding-session" = "guias/compartir-una-sesion-de-programacion-con-ia"
+"guides/check-an-agent-skill" = "guias/revisar-una-skill-antes-de-instalarla"
 
 #
 # ---------------------------------------------------------------------------

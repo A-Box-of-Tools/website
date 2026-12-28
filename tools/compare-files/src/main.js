@@ -1,6 +1,6 @@
 /** UI wiring and application state. */
 
-import { phrase } from './shared/phrases.js';
+import { phrase, sentences } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
@@ -13,7 +13,9 @@ import { ADDED, REMOVED, drawBoxes, drawMask, drawWords } from './draw.js';
 import { exampleFiles } from './example.js';
 
 const $ = (id) => document.getElementById(id);
-const count = (n) => n.toLocaleString();
+const lang = document.documentElement.lang || undefined;
+const count = (n) => n.toLocaleString(lang);
+const percent = (part) => part.toLocaleString(lang, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const el = {
   names: { a: $('name-a'), b: $('name-b') },
@@ -107,7 +109,7 @@ async function take(side, file) {
 }
 
 function sayFaults() {
-  const said = [faults.a, faults.b].filter(Boolean).join(' ');
+  const said = sentences([faults.a, faults.b]);
   if (said) showLoadError(said); else clearLoadError();
 }
 
@@ -219,7 +221,7 @@ function comparePdfs() {
   // which is the worst thing this page could say about them.
   if (!a.length || !b.length) notes.push(phrase('note.scan'));
   if (sides.a.unreadable + sides.b.unreadable) notes.push(phrase('note.unreadable'));
-  el.note.textContent = notes.join(' ');
+  el.note.textContent = sentences(notes);
   el.summary.textContent = !a.length || !b.length ? phrase('compare.nowords')
     : changes.length ? phrase('compare.count', { count: count(changes.length) }) : phrase('compare.same-words');
 }
@@ -255,7 +257,7 @@ function preparePictures() {
     } else if (a.width !== b.width || a.height !== b.height) notes.push(phrase('note.size'));
   }
   result = { kind: 'image', a, b };
-  el.note.textContent = notes.join(' ');
+  el.note.textContent = sentences(notes);
   comparePictures();
 }
 
@@ -264,7 +266,7 @@ function comparePictures() {
   Object.assign(result, { found, changes: found.boxes });
   const share = found.changed / (found.width * found.height);
   el.summary.textContent = found.changed
-    ? phrase('compare.boxes', { count: count(found.boxes.length), share: share < 0.0001 ? '< 0.01%' : `${(share * 100).toFixed(2)}%` })
+    ? phrase('compare.boxes', { count: count(found.boxes.length), share: share < 0.0001 ? `< ${percent(0.0001)}` : percent(share) })
     : phrase(Number(el.tolerance.value) ? 'compare.same-near' : 'compare.same-pixels');
 }
 

@@ -1,6 +1,6 @@
 /** UI wiring and application state. */
 
-import { phrase } from './shared/phrases.js';
+import { phrase, sentences } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
@@ -79,7 +79,7 @@ async function run(keep = '0') {
     }
     const faults = done.filter((each) => each.fault);
     results = done.filter((each) => !each.fault);
-    if (faults.length) showLoadError(faults.map((each) => `${each.file.name}: ${each.fault}`).join(' '));
+    if (faults.length) showLoadError(sentences(faults.map((each) => `${each.file.name}: ${each.fault}`)));
     if (!results.length) picker.waiting();
     list(keep);
     draw();

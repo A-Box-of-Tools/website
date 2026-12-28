@@ -154,6 +154,12 @@ complete = true
 "number-explorer" = "zahlen-veranschaulichen"
 "magnification-calculator" = "vergroesserung-berechnen"
 "folder-sync" = "ordner-synchronisieren"
+"redact-for-ai" = "text-fuer-ki-schwaerzen"
+"content-credentials" = "content-credentials-pruefen"
+"file-to-markdown" = "pdf-in-markdown-umwandeln"
+"compare-files" = "pdf-vergleichen"
+"ai-session-viewer" = "ki-sitzung-anzeigen"
+"skill-checker" = "agent-skill-pruefen"
 
 # The indexes and the legal pages. "Ratgeber" rather than a literal
 # "Anleitungen": it is the word German publishers use for exactly this kind of
@@ -253,6 +259,12 @@ complete = true
 "guides/whats-inside-a-dicom-file" = "ratgeber/was-in-einer-dicom-datei-steckt"
 "guides/can-an-ai-agent-use-these-tools" = "ratgeber/kann-ein-ki-agent-diese-werkzeuge-nutzen"
 "guides/is-it-safe-to-upload-files-to-an-ai" = "ratgeber/ist-das-hochladen-von-dateien-zu-einer-ki-sicher"
+"guides/paste-into-ai-without-names" = "ratgeber/text-ohne-namen-in-chatgpt-einfuegen"
+"guides/check-if-an-image-was-made-with-ai" = "ratgeber/ki-bild-erkennen"
+"guides/turn-a-document-into-markdown" = "ratgeber/dokument-in-markdown-umwandeln"
+"guides/compare-two-versions-of-a-pdf" = "ratgeber/zwei-pdf-versionen-vergleichen"
+"guides/share-an-ai-coding-session" = "ratgeber/ki-coding-sitzung-teilen"
+"guides/check-an-agent-skill" = "ratgeber/agent-skill-vor-der-installation-pruefen"
 
 #
 # ---------------------------------------------------------------------------

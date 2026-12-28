@@ -1,0 +1,162 @@
+<!--
+  tools/redact-for-ai/body.html, in German.
+
+  Every id, class, name, data-phrase key and brace placeholder below is what the
+  JavaScript reaches for, so they are the same in every language. Only the words
+  change.
+-->
+<main id="main">
+  <!-- Schritt 1 &mdash; der Text -->
+  <section class="card">
+    <h2><span class="step">1</span> Text einfügen, den Sie senden wollen</h2>
+
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="input">Ihr Text</label></div>
+      <textarea id="input" data-language-text rows="11" spellcheck="false" autocomplete="off"
+                placeholder="Fügen Sie eine E-Mail, einen Vertrag oder eine Frage mit den Angaben einer Person ein, oder legen Sie oben eine Textdatei ab."></textarea>
+    </div>
+
+    <div class="toolbar">
+      <p class="count"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="sample" class="ghost">Ein Beispiel probieren</button>
+        <button type="button" id="start-over" class="ghost danger">Neu anfangen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schritt 2 &mdash; was gefunden wurde -->
+  <section class="card">
+    <h2><span class="step">2</span> Prüfen, was ersetzt wird</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">Gefunden wird, was privat aussieht, und dabei wird manches übersehen: vor allem Namen, und am häufigsten chinesische Namen und Anschriften. Anreden und Stichwörter kennt das Werkzeug nur auf Englisch und Chinesisch, in einem deutschen Text übersieht es deshalb auch &bdquo;Herr Müller&ldquo;, &bdquo;Passwort:&ldquo;, Anschriften und Telefonnummern ohne Ländervorwahl. Lesen Sie den bereinigten Text in Schritt 3, und ergänzen Sie, was übersehen wurde.</p>
+
+    <p id="found-count" class="count" role="status"></p>
+    <ul id="found" class="found"></ul>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Noch etwas ersetzen</label>
+        <input type="text" id="term" data-language-text autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Hinzufügen</button>
+    </form>
+    <p id="term-note" class="field-note">Ein Name, eine Firma, ein Projekt, genau so geschrieben wie im Text.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Schritt 3 &mdash; der bereinigte Text -->
+  <section class="card">
+    <h2><span class="step">3</span> Bereinigten Text kopieren</h2>
+    <p class="card-lede">
+      Dieselbe Person oder Nummer hat überall denselben Platzhalter, das Modell
+      kann also weiterhin erkennen, wer was getan hat. Fügen Sie den Text in
+      ChatGPT, Claude, DeepSeek oder ein anderes Modell ein.
+    </p>
+
+    <div id="cleaned" class="paper" tabindex="0" role="region" aria-label="Der bereinigte Text"></div>
+    <p id="clean-error" class="error" role="alert" hidden></p>
+
+    <div class="run-row">
+      <button type="button" id="copy-clean" class="primary big" disabled>Bereinigten Text kopieren</button>
+      <button type="button" id="take-selection" class="ghost">Markiertes ersetzen</button>
+      <p id="clean-note" class="count" role="status"></p>
+    </div>
+    <label class="check ask" for="ask">
+      <input type="checkbox" id="ask" checked>
+      Eine Zeile anhängen, die die KI bittet, die Platzhalter nicht anzurühren
+    </label>
+  </section>
+
+  <!-- Schritt 4 &mdash; die Antwort -->
+  <section class="card">
+    <h2><span class="step">4</span> Echte Wörter in die Antwort einsetzen</h2>
+    <p class="card-lede">
+      Fügen Sie die Antwort ein. Die Platzhalter darin werden gegen das
+      getauscht, wofür sie standen, hier in diesem Tab.
+    </p>
+
+    <div class="pane">
+      <div class="pane-head"><label for="answer">Die Antwort der KI</label></div>
+      <textarea id="answer" data-language-text rows="8" spellcheck="false" autocomplete="off"
+                placeholder="Fügen Sie die Antwort hier ein."></textarea>
+    </div>
+    <p class="example-row"><button type="button" id="example-answer" class="ghost" hidden>Erfundene Antwort verwenden</button></p>
+
+    <p id="restored-note" class="count" role="status"></p>
+    <div id="restored" class="paper" tabindex="0" role="region" aria-label="Die Antwort mit den echten Wörtern"></div>
+    <p id="unknown-note" class="path-note" role="status" hidden></p>
+    <div class="run-row">
+      <button type="button" id="copy-restored" class="primary" disabled>Antwort kopieren</button>
+    </div>
+
+    <details class="info-fold later">
+      <summary>Später hierher zurückkommen</summary>
+      <p>Welcher Platzhalter wofür steht, wird nur in diesem Tab gehalten, und mit dem Schließen des Tabs ist es vergessen. Wenn die Antwort auf sich warten lässt, speichern Sie die Platzhalter in eine Datei und öffnen Sie die Datei hier, sobald die Antwort da ist. Die Datei enthält alles, was Sie herausgenommen haben. Bewahren Sie sie dort auf, wo Sie auch das Original aufbewahren würden.</p>
+    </details>
+    <div class="run-row later-row">
+      <button type="button" id="save-labels" class="ghost">Platzhalter speichern</button>
+      <button type="button" id="choose-labels" class="ghost">Gespeicherte Platzhalter öffnen</button>
+      <input type="file" id="open-labels" aria-label="Gespeicherte Platzhalter öffnen" accept=".json,application/json" hidden>
+      <p id="labels-note" class="count" role="status"></p>
+    </div>
+    <p id="labels-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="found.empty">Was gefunden wurde, steht dann hier.</span>
+    <span data-phrase="found.none">Nichts hier passt auf ein Muster. Das beweist nicht, dass nichts Privates darin steht. Lesen Sie den Text also durch, bevor Sie ihn senden.</span>
+    <span data-phrase="found.count">{ticked} von {total} ersetzt</span>
+    <span data-phrase="found.guess">eine Vermutung</span>
+
+    <span data-phrase="kind.term">Von Ihnen ergänzt</span>
+    <span data-phrase="kind.key">Privater Schlüssel</span>
+    <span data-phrase="kind.token">API-Schlüssel oder Token</span>
+    <span data-phrase="kind.password">Passwort oder Geheimnis</span>
+    <span data-phrase="kind.id">Ausweisnummer</span>
+    <span data-phrase="kind.card">Kartennummer</span>
+    <span data-phrase="kind.account">Bankkonto</span>
+    <span data-phrase="kind.email">E-Mail-Adresse</span>
+    <span data-phrase="kind.phone">Telefonnummer</span>
+    <span data-phrase="kind.address">Anschrift</span>
+    <span data-phrase="kind.name">Name</span>
+    <span data-phrase="kind.user">Kontoname in einem Dateipfad</span>
+    <span data-phrase="kind.ip">IP-Adresse</span>
+
+    <span data-phrase="term.missing">Das kommt in Ihrem Text nirgends vor, es gibt also nichts zu ersetzen.</span>
+    <span data-phrase="term.short">Bitte mindestens zwei Zeichen. Ein einzelnes würde auf fast alles passen.</span>
+    <span data-phrase="term.selection">Markieren Sie zuerst Wörter im bereinigten Text.</span>
+
+    <span data-phrase="shown.part">Gezeigt wird nur der Anfang. Kopiert wird alles.</span>
+    <span data-phrase="ask.line">Wörter in eckigen Klammern, zum Beispiel [NAME_1], stehen für Angaben, die ich weggelassen habe. Lass jedes davon genau so stehen, wie es geschrieben ist.</span>
+    <span data-phrase="clean.copied">Lassen Sie diesen Tab offen, damit er die echten Wörter wieder einsetzen kann.</span>
+    <span data-phrase="clean.left">Noch nicht bereit zum Kopieren. Nach dem Ersetzen waren diese Werte noch im Text zu finden: {values}. Entfernen Sie dort das Häkchen, oder ergänzen Sie eine längere Form davon.</span>
+    <span data-phrase="copy.done">Kopiert</span>
+    <span data-phrase="copy.selected">Der Browser hat das Kopieren verweigert, deshalb ist der Text markiert: Drücken Sie Strg+C, auf einem Mac Cmd+C.</span>
+
+    <span data-phrase="restored.count">Wieder eingesetzte Platzhalter: {count}</span>
+    <span data-phrase="restored.none">In dieser Antwort steht keiner Ihrer Platzhalter.</span>
+    <span data-phrase="restored.unknown">Das sieht nach Platzhaltern aus, die hier nie vergeben wurden, deshalb bleibt es so stehen: {labels}. Vielleicht hat das Modell sie erfunden, oder sie stammen aus einem Tab, der geschlossen wurde.</span>
+
+    <span data-phrase="labels.nothing">Bisher wurde nichts ersetzt, es gibt also keine Platzhalter zu speichern.</span>
+    <span data-phrase="labels.saved">Gespeichert. Die Datei enthält die echten Wörter, behalten Sie sie also für sich.</span>
+    <span data-phrase="labels.opened">Bereite Platzhalter: {count}</span>
+    <span data-phrase="labels.format">Das ist keine Platzhalter-Datei, die diese Seite gespeichert hat.</span>
+    <span data-phrase="labels.clash">Diese Datei gibt einem Platzhalter, der hier schon benutzt wird, eine andere Bedeutung. Drücken Sie auf &bdquo;Neu anfangen&ldquo;, und öffnen Sie sie noch einmal.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">Ihr Text ist nirgendwohin gegangen. {total} Dateien geladen. {platform}</span>
+    <span data-phrase="net.dirty">Etwas hat {hosts} kontaktiert, und das tut dieses Werkzeug nie. {platform}</span>
+    <span data-phrase="net.platform.one">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Host; keines davon hat ein Zeichen davon bekommen.</span>
+    <span data-phrase="net.platform.many">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Hosts; keines davon hat ein Zeichen davon bekommen.</span>
+  </div>
+</main>

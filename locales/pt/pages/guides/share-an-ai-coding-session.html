@@ -1,0 +1,132 @@
+  <section>
+    <h2>A resposta curta</h2>
+    <p>
+      Abra o arquivo no
+      <a href="../../visualizar-sessao-de-ia/">Visualizador e tarjador de sessões de
+      IA</a>, percorra a lista do que ele encontrou, leia a conversa em busca do que ele
+      não tinha como saber, e salve a cópia. Mande a cópia. Se havia uma chave de verdade
+      ali, troque essa chave também.
+    </p>
+  </section>
+
+  <section>
+    <h2>Encontrando o arquivo</h2>
+    <p>
+      O Claude Code grava um arquivo por sessão em
+      <code>~/.claude/projects/</code>, numa pasta com o nome da pasta em que você estava
+      trabalhando, com as barras trocadas por hifens. O Codex os grava em
+      <code>~/.codex/sessions/</code>, separados em anos, meses e dias. Os dois são
+      <code>.jsonl</code>: um registro em cada linha, acrescentado conforme a sessão
+      avança. O arquivo mais novo é geralmente o que você quer.
+    </p>
+    <p>
+      As pastas começam com um ponto, então uma janela de arquivos pode não mostrá-las.
+      Digite o caminho no campo do nome da janela, ou num Mac aperte
+      <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> para mostrar as pastas ocultas.
+    </p>
+  </section>
+
+  <section>
+    <h2>O que há nele além da conversa</h2>
+    <ul>
+      <li>
+        <strong>Todos os arquivos que o agente leu</strong>, por inteiro, no momento em
+        que os leu. Se ele olhou o <code>.env</code> para ver como algo estava
+        configurado, o conteúdo do <code>.env</code> está na sessão.
+      </li>
+      <li>
+        <strong>A saída de cada comando</strong>, incluindo os que você não acompanhou.
+        Listagens de variáveis de ambiente, linhas de banco de dados e rastros de pilha
+        com um endereço dentro vão todos parar aqui.
+      </li>
+      <li>
+        <strong>As suas pastas.</strong> Um caminho como
+        <code>/Users/your.name/clients/their-name/</code> diz quem você é e para quem
+        trabalha, em quase todas as linhas.
+      </li>
+      <li>
+        <strong>Segundas cópias.</strong> A saída de uma ferramenta muitas vezes é
+        gravada duas vezes, uma como mensagem e outra num campo ao lado dela. Quem limpa
+        à mão num editor de texto tende a achar a primeira.
+      </li>
+      <li>
+        <strong>Imagens.</strong> Uma captura de tela que você colou fica guardada no
+        arquivo, e mostra o que quer que estivesse na tela.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Percorrendo a lista</h2>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/found.webp"
+           alt="A lista do que foi encontrado na sessão de exemplo, agrupada em chaves de API, senhas, endereços de e-mail, telefones, nomes e nomes de conta, cada item com uma caixa de seleção e as palavras em volta dele." loading="lazy">
+      <figcaption>O que a sessão de exemplo entrega. Um palpite aparece identificado como palpite, e não vem marcado.</figcaption>
+    </figure>
+    <p>
+      O que pode ser reconhecido com certeza, ou quase, já começa marcado: uma chave que
+      começa do jeito que as chaves daquele emissor começam, um valor ao lado da palavra
+      <code>password</code>, um número de cartão cujo dígito verificador está certo. O que
+      é apenas provável aparece como palpite e fica com você. Nomes são sempre palpites,
+      porque nada na grafia de uma palavra diz que ela é o nome de alguém.
+    </p>
+    <p>
+      Marcar um valor o tira de todo lugar, não só de onde ele foi visto. Uma senha de
+      banco de dados encontrada num arquivo de configuração some também da mensagem de
+      erro quarenta linhas depois.
+    </p>
+  </section>
+
+  <section>
+    <h2>O que só você consegue achar</h2>
+    <p>
+      Nenhum padrão sabe que o nome de um projeto é confidencial, que &ldquo;o escritório
+      de Leeds&rdquo; identifica um cliente, ou que a senha foi dada numa frase sem a
+      palavra &ldquo;password&rdquo;. Leia a conversa inteira uma vez. Quando vir alguma
+      coisa, selecione-a e aperte &ldquo;Tirar o que selecionei&rdquo;.
+    </p>
+    <p>
+      Depois ligue &ldquo;Mostrar com as substituições feitas&rdquo; e passe os olhos de
+      novo como a pessoa que vai recebê-la. O que está na tela é o que vai estar no
+      arquivo.
+    </p>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/replaced.webp"
+           alt="A conversa de exemplo com etiquetas como SECRET_1, EMAIL_1 e USER_1 no lugar da chave, do endereço e do nome da conta." loading="lazy">
+      <figcaption>O mesmo valor tem a mesma etiqueta todas as vezes, então ainda dá para acompanhar a conversa.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Em qual formato salvar</h2>
+    <p>
+      Escolha <strong>JSONL</strong> quando um programa for lê-la: um relato de bug para
+      quem faz o agente, ou um script seu. Todos os registros são mantidos, e só os
+      valores que você marcou mudam. Escolha <strong>Markdown</strong> para uma issue ou um
+      documento, e <strong>uma página da web</strong> para alguém que só quer ler. Esses
+      dois contêm apenas o que a página está configurada para mostrar, então uma sessão
+      longa fica muito mais curta com as chamadas de ferramentas desligadas.
+    </p>
+  </section>
+
+  <section>
+    <h2>Se havia uma chave de verdade nela</h2>
+    <p>
+      Troque-a, com quem a emitiu, quer você compartilhe a sessão ou não. Ela já foi
+      enviada à empresa que opera o modelo como parte da conversa, e continua no arquivo
+      original e em qualquer backup da sua pasta pessoal. Tirá-la de uma cópia impede que
+      ela vá mais longe. Só uma chave nova deixa a antiga sem valor.
+    </p>
+  </section>
+
+  <section>
+    <h2>Por que não colar num visualizador online</h2>
+    <p>
+      Porque o arquivo que preocupa você é o que você estaria enviando. A ferramenta daqui
+      é uma página de JavaScript que lê o arquivo no seu próprio computador, e funciona com
+      a rede desligada. Veja
+      <a href="../e-seguro-colar-texto-em-ferramenta-online/">É seguro colar texto numa
+      ferramenta online?</a> para como conferir uma afirmação dessas em vez de acreditar
+      nela.
+    </p>
+  </section>

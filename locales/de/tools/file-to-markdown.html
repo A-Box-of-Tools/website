@@ -1,0 +1,94 @@
+<!--
+  tools/file-to-markdown/body.html, in German.
+
+  Every id, class, data-phrase key and brace placeholder below is what the
+  JavaScript reaches for, so they are the same in every language. Only the words
+  change.
+-->
+<main id="main">
+  <!-- Schritt 1 &mdash; die Dateien -->
+  <section class="card">
+    <h2><span class="step">1</span> Eine Datei wählen</h2>
+    <p class="card-lede">
+      Ein PDF, ein Word-Dokument oder eine Excel-Arbeitsmappe, oder mehrere auf
+      einmal. Gelesen werden sie auf diesem Gerät.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">Gelesen wird Text, keine Bilder. Eine gescannte Seite enthält keinen Text, also kommt nichts heraus, und Bilder, Diagramme und Handschrift bleiben zurück.</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>Kennzeichnen, wo jede Seite eines PDFs beginnt</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Schritt 2 &mdash; das Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Das Markdown mitnehmen</h2>
+    <p class="card-lede">
+      Überschriften, Listen, Tabellen, Links und fetter Text werden als Markdown
+      geschrieben. Word-Dateien sagen, was was ist. Bei einem PDF wird es aus
+      Größe und Lage der Buchstaben erschlossen, sehen Sie es also durch.
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">Datei</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">Kopieren</button>
+        <button type="button" id="download" class="ghost">Als .md speichern</button>
+        <button type="button" id="download-all" class="ghost" hidden>Alle als ZIP speichern</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">Das Markdown</label>
+    <textarea id="result" data-language-text rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}: Seite {page} von {of}</span>
+    <span data-phrase="read.locked">diese Datei hat ein Passwort. Entfernen Sie es zuerst.</span>
+    <span data-phrase="read.old">das ist eine alte .doc- oder .xls-Datei oder eine mit Passwort. Öffnen Sie sie in Word oder Excel, und speichern Sie sie ohne Passwort als .docx oder .xlsx.</span>
+    <span data-phrase="read.kind">das ist weder ein PDF noch eine .docx- oder .xlsx-Datei.</span>
+    <span data-phrase="read.damaged">diese Datei ist beschädigt oder unvollständig und ließ sich nicht lesen.</span>
+    <span data-phrase="read.nopages">in diesem PDF gibt es keine Seiten.</span>
+    <span data-phrase="read.big">diese Datei ist zu groß, um sie in einem Browser-Tab zu öffnen.</span>
+
+    <span data-phrase="result.empty">Das Markdown erscheint hier.</span>
+    <span data-phrase="result.count">Wörter: {words}. Zeichen: {characters}.</span>
+    <span data-phrase="copy.done">Kopiert</span>
+    <span data-phrase="copy.selected">Strg oder &#8984; und C drücken</span>
+
+    <span data-phrase="note.pdf.scan">In diesem PDF steht kein Text. Wahrscheinlich ist es ein Scan, also ein Bild einer Seite, und Bilder kann diese Seite nicht lesen.</span>
+    <span data-phrase="note.pdf.empty">Diese Seiten haben keinen Text und sind wahrscheinlich Scans oder Bilder: {pages}.</span>
+    <span data-phrase="note.pdf.unreadable">Manche Zeichen verwenden eine Schrift, die nicht sagt, welche Buchstaben sie sind. Sie fehlen.</span>
+    <span data-phrase="note.pdf.repeated">Weggelassene wiederholte Zeilen am Seitenrand, etwa Seitenzahlen: {count}.</span>
+    <span data-phrase="note.word.pictures">Weggelassene Bilder: {count}. Wo eines eine Beschreibung hatte, steht sie im Text.</span>
+    <span data-phrase="note.word.deleted">Weggelassene nachverfolgte Löschungen: {count}.</span>
+    <span data-phrase="note.word.hidden">Weggelassene Stücke ausgeblendeten Textes, die auch Word nicht zeigt: {count}.</span>
+    <span data-phrase="note.word.comments">Weggelassene Kommentare: {count}.</span>
+    <span data-phrase="note.word.equations">Als einfache Zeichen geschriebene Formeln, die Sie also prüfen sollten: {count}.</span>
+    <span data-phrase="note.excel.sheets">Weggelassene ausgeblendete Blätter: {count}.</span>
+    <span data-phrase="note.excel.rows">Weggelassene ausgeblendete Zeilen: {count}.</span>
+    <span data-phrase="note.excel.merged">Verbundene Zellen, bei denen nur die erste Zelle den Text hat: {count}.</span>
+    <span data-phrase="note.excel.cut">Am Ende weggelassene Zeilen, weil die Arbeitsmappe mehr als 300.000 Zellen hat: {count}.</span>
+    <span data-phrase="note.long">Hier wird nur der Anfang gezeigt. Beim Kopieren und Speichern bekommen Sie alles.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">Ihre Datei ist nirgendwohin gegangen. {total} Dateien geladen. {platform}</span>
+    <span data-phrase="net.dirty">Etwas hat {hosts} kontaktiert, und das tut dieses Werkzeug nie. {platform}</span>
+    <span data-phrase="net.platform.one">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Host; keines davon hat ein Wort Ihrer Datei bekommen.</span>
+    <span data-phrase="net.platform.many">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Hosts; keines davon hat ein Wort Ihrer Datei bekommen.</span>
+  </div>
+</main>

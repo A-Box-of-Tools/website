@@ -9,7 +9,7 @@
  * that the document is genuinely closed rather than merely restricted.
  */
 
-import { ltr, phrase } from './shared/phrases.js';
+import { ltr, phrase, sentences } from './shared/phrases.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { sizeText } from './shared/format.js';
@@ -230,10 +230,10 @@ function describe() {
 
   el.schemeWhat.textContent = say(scheme(report));
   el.schemeStrength.textContent = phrase(strength(report));
-  el.schemeOpen.textContent = [
+  el.schemeOpen.textContent = sentences([
     phrase(`open.${report.opened}`),
-    report.keyConfirmed ? phrase('open.keyconfirmed') : '',
-  ].filter(Boolean).join(' ');
+    report.keyConfirmed && phrase('open.keyconfirmed'),
+  ]);
   // Composed through a phrase rather than here, so that the separator and the
   // order belong to the language. One isolate around the finished pair, not
   // one per half: two isolates side by side are still two neutral objects to

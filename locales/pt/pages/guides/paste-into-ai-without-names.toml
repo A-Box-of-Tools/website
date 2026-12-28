@@ -1,0 +1,19 @@
+#
+# Guia: colar um texto numa IA sem dizer de quem ele fala - Portuguese.
+#
+
+nav = "Colar texto numa IA sem os nomes"
+title = "Como colar um texto no ChatGPT sem nomes nem dados pessoais"
+description = "Como trocar nomes, telefones e números de conta por etiquetas antes de perguntar ao ChatGPT, ao Claude ou ao DeepSeek, como receber as palavras reais de volta na resposta, e o que uma ferramenta não consegue tirar por você."
+
+heading = "Como colar um texto numa IA sem entregar os nomes"
+lede = """
+    Você quer ajuda com um e-mail, e o e-mail fala de um cliente. O modelo não
+    precisa saber quem é. Aqui está como perguntar sem dizer, como receber uma
+    resposta com os nomes certos, e o que tirar os nomes não faz."""
+
+updated = "28 de dezembro de 2026"
+
+og_title = "Como colar um texto numa IA sem entregar os nomes"
+og_description = "Troque as partes privadas por etiquetas, faça a sua pergunta e transforme as etiquetas de volta em nomes na resposta."
+og_image_alt = "abox.tools - ferramentas que nunca tocam um servidor"

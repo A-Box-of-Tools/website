@@ -1,0 +1,21 @@
+#
+# Ratgeber: Eine KI-Coding-Sitzung weitergeben - German.
+#
+
+nav = "Eine KI-Coding-Sitzung weitergeben"
+title = "Sitzung aus Claude Code oder Codex teilen, ohne Geheimnisse preiszugeben"
+description = "Wo Claude Code und Codex Sitzungsdateien aufbewahren, was außer dem Gespräch darin steht, wie Sie Schlüssel, Passwörter und Namen vor dem Teilen herausnehmen und was zu tun ist, wenn ein echter Schlüssel darin war."
+
+heading = "So teilen Sie eine KI-Coding-Sitzung, ohne Ihre Geheimnisse zu teilen"
+lede = """
+    Jemand hat Sie um den Mitschnitt einer Sitzung mit einem Coding-Agenten
+    gebeten. Die Datei liegt auf Ihrem Datenträger, sie ist schnell verschickt,
+    und sie enthält einiges mehr als das Gespräch. Hier steht, was darin ist, wie
+    Sie eine bereinigte Kopie bekommen und was eine bereinigte Kopie nicht
+    behebt."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So teilen Sie eine KI-Coding-Sitzung, ohne Ihre Geheimnisse zu teilen"
+og_description = "Was eine Sitzungsdatei aus Claude Code oder Codex außer dem Gespräch enthält und wie Sie Schlüssel und Namen herausnehmen, bevor Sie sie verschicken."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"

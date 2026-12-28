@@ -1,0 +1,94 @@
+<!--
+  tools/file-to-markdown/body.html, in French.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Étape 1 &mdash; les fichiers -->
+  <section class="card">
+    <h2><span class="step">1</span> Choisissez un fichier</h2>
+    <p class="card-lede">
+      Un PDF, un document Word ou un classeur Excel, ou plusieurs à la fois. Ils
+      sont lus sur cet appareil.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">Cet outil lit du texte, pas des images. Une page numérisée ne contient pas de texte, il n'en sort donc rien, et les images, les graphiques et l'écriture manuscrite sont laissés de côté.</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>Marquer le début de chaque page d'un PDF</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Étape 2 &mdash; le Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Récupérez le Markdown</h2>
+    <p class="card-lede">
+      Les titres, les listes, les tableaux, les liens et le gras sont écrits en
+      Markdown. Un fichier Word dit lequel est lequel. Dans un PDF, c'est déduit
+      de la taille et de la place des lettres&nbsp;: relisez donc le résultat.
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">Fichier</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">Copier</button>
+        <button type="button" id="download" class="ghost">Enregistrer en .md</button>
+        <button type="button" id="download-all" class="ghost" hidden>Tout enregistrer dans un ZIP</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">Le Markdown</label>
+    <textarea id="result" data-language-text rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}&nbsp;: page {page} sur {of}</span>
+    <span data-phrase="read.locked">ce fichier a un mot de passe. Retirez-le d'abord.</span>
+    <span data-phrase="read.old">c'est un ancien fichier .doc ou .xls, ou un fichier avec un mot de passe. Ouvrez-le dans Word ou Excel et enregistrez-le en .docx ou .xlsx, sans mot de passe.</span>
+    <span data-phrase="read.kind">ce n'est ni un PDF, ni un .docx, ni un .xlsx.</span>
+    <span data-phrase="read.damaged">ce fichier est endommagé ou incomplet, et n'a pas pu être lu.</span>
+    <span data-phrase="read.nopages">il n'y a aucune page dans ce PDF.</span>
+    <span data-phrase="read.big">ce fichier est trop gros pour être ouvert dans un onglet de navigateur.</span>
+
+    <span data-phrase="result.empty">Le Markdown apparaîtra ici.</span>
+    <span data-phrase="result.count">Mots&nbsp;: {words}. Caractères&nbsp;: {characters}.</span>
+    <span data-phrase="copy.done">Copié</span>
+    <span data-phrase="copy.selected">Appuyez sur Ctrl ou &#8984; et C</span>
+
+    <span data-phrase="note.pdf.scan">Il n'y a pas de texte dans ce PDF. C'est probablement un scan, c'est-à-dire l'image d'une page, et cette page ne sait pas lire les images.</span>
+    <span data-phrase="note.pdf.empty">Ces pages n'ont pas de texte, et sont probablement des scans ou des images&nbsp;: {pages}.</span>
+    <span data-phrase="note.pdf.unreadable">Certains caractères utilisent une police qui ne dit pas quelles lettres ils sont. Ils manquent.</span>
+    <span data-phrase="note.pdf.repeated">Lignes répétées au bord des pages, comme les numéros de page, omises&nbsp;: {count}.</span>
+    <span data-phrase="note.word.pictures">Images omises&nbsp;: {count}. Quand une image avait une description, celle-ci est dans le texte.</span>
+    <span data-phrase="note.word.deleted">Suppressions du suivi des modifications omises&nbsp;: {count}.</span>
+    <span data-phrase="note.word.hidden">Passages de texte masqué omis, que Word n'affiche pas non plus&nbsp;: {count}.</span>
+    <span data-phrase="note.word.comments">Commentaires omis&nbsp;: {count}.</span>
+    <span data-phrase="note.word.equations">Équations écrites en simples caractères, donc à vérifier&nbsp;: {count}.</span>
+    <span data-phrase="note.excel.sheets">Feuilles masquées omises&nbsp;: {count}.</span>
+    <span data-phrase="note.excel.rows">Lignes masquées omises&nbsp;: {count}.</span>
+    <span data-phrase="note.excel.merged">Cellules fusionnées, dont seule la première contient le texte&nbsp;: {count}.</span>
+    <span data-phrase="note.excel.cut">Lignes omises à la fin, parce que le classeur a plus de 300&nbsp;000 cellules&nbsp;: {count}.</span>
+    <span data-phrase="note.long">Seul le début est affiché ici. La copie et l'enregistrement prennent tout.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">votre fichier n'est allé nulle part. {total} fichiers chargés. {platform}</span>
+    <span data-phrase="net.dirty">quelque chose a contacté {hosts}, ce que cet outil ne fait jamais. {platform}</span>
+    <span data-phrase="net.platform.one">Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôte&nbsp;; aucun d'eux n'a reçu un mot de votre fichier.</span>
+    <span data-phrase="net.platform.many">Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôtes&nbsp;; aucun d'eux n'a reçu un mot de votre fichier.</span>
+  </div>
+</main>

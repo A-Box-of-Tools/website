@@ -1,0 +1,206 @@
+#
+# Redact Text for AI - Portuguese.
+#
+# Overrides for tools/redact-for-ai/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Tarjador" acompanha o Tarjador de PDF e deixa claro que se trata de esconder;
+# "anonimizar" fica de fora de propósito, porque a própria página diz que o texto
+# não sai necessariamente anônimo. O "label" é a "etiqueta", e as etiquetas em si
+# ([NAME_1], [EMAIL_1]) são fixas no código e ficam em inglês.
+#
+
+name = "Tarjador de texto para IA"
+heading = "Tarjar&nbsp;texto&nbsp;para&nbsp;IA <span class=\"h1-kw\">&mdash; esconda nomes e números do ChatGPT e ponha-os de volta na resposta</span>"
+tagline = "Troque nomes, telefones, e-mails e números de conta por etiquetas antes de colar, e depois transforme as etiquetas de volta nas palavras reais na resposta."
+
+title = "Tarjar texto antes de colar no ChatGPT &mdash; e restaurar a resposta"
+description = "Troque nomes, telefones, e-mails, endereços e números de conta por etiquetas como [NAME_1] antes de colar um texto no ChatGPT, no Claude ou no DeepSeek, e depois cole a resposta para recuperar as palavras reais. Roda no seu navegador, sem envio."
+og_title = "Esconda as partes privadas antes de perguntar a uma IA, e receba-as de volta na resposta"
+og_description = "Nomes, números e endereços viram etiquetas antes de você colar. Cole a resposta de volta e as palavras reais retornam. Tudo acontece no seu navegador."
+og_image_alt = "Tarjador de texto para IA - troque dados privados por etiquetas e ponha-os de volta na resposta"
+
+pledge = """
+    O objetivo desta página é impedir que um nome chegue ao servidor de outra
+    pessoa, então seria uma piada de mau gosto se ela mandasse um para o nosso. O
+    seu texto é examinado por JavaScript nesta aba. Não há função de rede nela, não
+    há modelo por trás dela, e nenhuma cópia é guardada quando você a fecha."""
+
+live_hint = """
+      Não acredite na nossa palavra: abra as ferramentas do desenvolvedor, olhe a
+      aba Rede e cole alguma coisa. Nenhuma requisição carrega um caractere dela.
+      Ou desligue a internet primeiro e faça assim mesmo."""
+
+read_first = """
+, <code>src/labels.js</code> para como uma etiqueta é distribuída e como
+      a resposta recebe as suas palavras de volta, e
+      <code>src/shared/sensitive-text.js</code> para os padrões em si."""
+
+howto_heading = "Como usar o ChatGPT sem entregar os dados de ninguém"
+
+card = """
+            Troque nomes, telefones e números de conta por etiquetas antes de
+            colar numa IA, e ponha-os de volta na resposta."""
+
+[words]
+plural = "textos"
+choose = "um texto"
+
+[[facts]]
+text = "Sem envio"
+
+[[facts]]
+text = "Sem conta"
+
+[[facts]]
+text = "Nenhum modelo envolvido"
+
+[[facts]]
+text = "Funciona offline"
+
+[[facts]]
+text = "Código aberto"
+
+[[privacy]]
+title = "O processamento acontece neste navegador."
+body = "A ferramenta processa entradas e resultados no navegador. Seu código não os envia para processamento. Content-Security-Policy limita recursos e destinos, mas hosts permitidos podem receber solicitações: ela não inspeciona o conteúdo nem prova sozinha que nada é enviado. Compare código e solicitações da operação ou conclua a operação local desconectado."
+
+[[privacy]]
+title = "A lista de quem é quem nunca sai da aba."
+body = """
+ Qual etiqueta representa qual pessoa
+      fica na memória, e fechar a aba apaga isso. A lista só é gravada se você
+      apertar &ldquo;Salvar as etiquetas&rdquo;, e então só num arquivo no seu
+      próprio disco."""
+
+[[privacy]]
+title = "O que você cola em outro lugar é com o outro lugar."
+body = """
+ Esta página tira os dados. O que o serviço
+      de IA faz com o texto que sobra é entre você e esse serviço, e uma história
+      pode identificar alguém mesmo sem nenhum nome."""
+
+[[privacy]]
+title = "O que o Google carrega, e o que não chega até ele."
+body = """
+ Os scripts de publicidade
+      e de medição vêm do Google. Nenhum deles recebe um caractere do seu texto nem
+      a contagem do que foi encontrado. Toda linha que lê o texto é servida desta
+      origem e está listada no repositório."""
+
+[[privacy]]
+title = "Funciona offline."
+body = """
+ Desligue a rede e a ferramenta continua
+      igualzinha, porque nunca houve uma etapa de rede nela. Essa é a prova mais
+      simples de todas."""
+
+[[howto]]
+title = "Cole o seu texto."
+body = """
+ Um e-mail, uma cláusula de contrato, um
+      chamado de suporte, uma linha de planilha. Ou arraste um arquivo de texto."""
+
+[[howto]]
+title = "Confira a lista e leia o texto limpo."
+body = """
+ De início, tudo o que foi encontrado é
+      substituído. Desmarque o que a IA precisa saber e acrescente o que escapou:
+      digite, ou selecione no texto limpo."""
+
+[[howto]]
+title = "Copie para a IA."
+body = """
+ Uma linha no fim pede ao modelo que deixe as
+      etiquetas como estão. Mantenha esta aba aberta."""
+
+[[howto]]
+title = "Cole a resposta de volta."
+body = """
+ As etiquetas viram as palavras reais de novo,
+      cada uma destacada para você ver o que foi posto onde. Para uma segunda
+      pergunta, mude o texto lá em cima: a mesma pessoa mantém a mesma etiqueta."""
+
+[[faq]]
+q = "O meu texto é enviado para algum lugar?"
+a = """
+        Não. Ele é examinado por JavaScript nesta aba, e a página não tem função de
+        rede de espécie alguma. A <code>Content-Security-Policy</code> dela lista
+        todos os endereços que ela pode contatar, e nenhum deles pertence a este
+        site. Desconecte da internet e ela continua funcionando."""
+
+[[faq]]
+q = "Ela encontra todos os nomes?"
+a = """
+        Não. Ela procura padrões, e nada nas letras de um nome diz que ele é um
+        nome. Ela encontra um nome depois de um título, de uma saudação, de uma
+        assinatura ou de um rótulo como <code>Name:</code>, e em chinês depois de
+        palavras como &#22995;&#21517; ou antes de &#20808;&#29983;. Essas pistas existem só em inglês e em chinês. Em qualquer outro idioma, inclusive em português, os nomes e os endereços escapam, então acrescente-os você. Um nome no meio
+        de uma frase costuma escapar. Números com formato fixo, como cartões,
+        contas bancárias e documentos de identidade, e também endereços de e-mail,
+        são encontrados com muito mais segurança. Leia o texto limpo antes de
+        copiá-lo."""
+
+[[faq]]
+q = "Por que etiquetas, e não simplesmente lacunas?"
+a = """
+        Porque o modelo precisa saber quem é quem. Se uma carta fala de um inquilino
+        e de um proprietário, duas lacunas fazem deles uma pessoa só, enquanto
+        <code>[NAME_1]</code> e <code>[NAME_2]</code> os mantêm separados. As
+        etiquetas também são o que permite converter a resposta de volta."""
+
+[[faq]]
+q = "E se a IA alterar uma etiqueta?"
+a = """
+        Os modelos às vezes as deformam um pouco. Esta página reconhece uma etiqueta
+        sem os colchetes, com colchetes chineses, em minúsculas ou com uma barra
+        invertida antes do sublinhado. Se a resposta trouxer uma etiqueta que nunca
+        foi distribuída, a página avisa e a deixa como está."""
+
+[[faq]]
+q = "Posso fazer uma segunda pergunta sobre as mesmas pessoas?"
+a = """
+        Pode. Mude o texto no passo 1. Um valor que já foi copiado uma vez mantém a
+        sua etiqueta até você fechar a aba ou apertar Recomeçar, e é encontrado no
+        texto novo onde quer que esteja."""
+
+[[faq]]
+q = "E se eu fechar a aba antes de a resposta chegar?"
+a = """
+        As etiquetas se perdem, a menos que você as tenha salvado. Embaixo da
+        resposta há um botão que as grava num arquivo, e outro que abre o arquivo de
+        novo. Esse arquivo contém tudo o que você tirou, então trate-o como o
+        original."""
+
+[[faq]]
+q = "Depois disso o texto é anônimo?"
+a = """
+        Não necessariamente. &ldquo;O prefeito de uma cidade pequena que renunciou
+        em maio&rdquo; é uma única pessoa, sem nenhum nome na frase. Esta página tira
+        dados; se o que sobra ainda aponta para alguém é um julgamento que cabe a
+        você e, num trabalho sujeito a uma política ou a uma lei, a quem responde
+        por ela."""
+
+[[faq]]
+q = "É grátis, e preciso de conta?"
+a = """
+        É grátis, e não há conta, nem login, nem período de teste. O site exibe
+        publicidade, e é ela que paga a conta; os anúncios não recebem nada sobre o
+        seu texto."""
+
+[schema]
+description = "Troque nomes, telefones, endereços de e-mail, endereços residenciais e números de conta por etiquetas consistentes antes de colar um texto num chat de IA, e restaure as palavras reais na resposta. Roda no navegador e nada é enviado."
+features = [
+  "Encontra e-mails, telefones, números de cartão, de conta e de documento, chaves e senhas",
+  "Sugere nomes e endereços, em inglês e em chinês, e os marca como palpites",
+  "Dá ao mesmo valor a mesma etiqueta em todo lugar, ao longo de várias mensagens",
+  "Permite manter qualquer valor, ou acrescentar suas próprias palavras para substituir",
+  "Põe as palavras reais de volta na resposta da IA, mesmo onde uma etiqueta foi alterada",
+  "Aponta etiquetas que o modelo inventou",
+  "Salva e abre a lista de etiquetas como um arquivo privado",
+  "Funciona offline; sem envio, sem conta",
+]
+
+[picker]
+title = "Arraste um arquivo de texto para cá"
+hint = "ou clique para procurar &mdash; ou simplesmente cole abaixo"

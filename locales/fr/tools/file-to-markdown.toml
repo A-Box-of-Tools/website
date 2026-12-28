@@ -1,0 +1,104 @@
+name = "Fichier en Markdown"
+heading = "Fichier&nbsp;en&nbsp;Markdown <span class=\"h1-kw\">&mdash; PDF, Word et Excel, sans les envoyer</span>"
+tagline = "Transformez un PDF, un document Word ou une feuille de calcul en Markdown propre pour vos notes ou pour une IA. Titres, listes et tableaux compris."
+title = "Fichier en Markdown &mdash; PDF, Word et Excel en .md, sans envoi"
+description = "Convertissez un PDF, un .docx ou un .xlsx en Markdown dans votre navigateur. Garde titres, listes, tableaux, liens et notes de bas de page, et vous dit ce qui a été omis. Pour notes, wikis et prompts d'IA. Les pages numérisées n'ont pas de texte à convertir. Rien n'est envoyé."
+og_title = "PDF, Word et Excel en Markdown, sans envoyer le fichier"
+og_description = "Titres, listes, tableaux et liens en Markdown propre, pour vos notes ou pour une IA. Converti dans votre navigateur."
+og_image_alt = "Convertir des fichiers PDF, Word et Excel en Markdown dans votre navigateur"
+pledge = "Le fichier est ouvert et converti par du JavaScript dans cet onglet. La plupart des gens qui veulent du Markdown s'apprêtent à choisir ce qu'une IA pourra voir, et ce choix ne vaut pas grand-chose si le fichier entier a déjà été envoyé à un convertisseur."
+live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les DevTools, regardez l'onglet Réseau et convertissez un fichier. Aucune requête n'en transporte le moindre mot. Ou débranchez-vous d'abord d'internet et faites-le quand même."
+read_first = ", et <code>src/from-pdf.js</code>, <code>src/from-word.js</code> et <code>src/from-excel.js</code> pour la façon dont chaque type de fichier est lu."
+howto_heading = "Comment convertir un fichier en Markdown"
+card = "Un PDF, un document Word ou une feuille de calcul en Markdown propre, pour vos notes ou pour une IA."
+
+[words]
+plural = "fichiers"
+choose = "un fichier"
+
+[[facts]]
+text = "Aucun envoi"
+
+[[facts]]
+text = "Aucune limite de pages"
+
+[[facts]]
+text = "Aucun compte"
+
+[[facts]]
+text = "Fonctionne hors ligne"
+
+[[facts]]
+text = "Code ouvert"
+
+[[privacy]]
+title = "Le traitement se fait dans ce navigateur."
+body = "L’outil traite entrées et résultats dans le navigateur. Son code ne les envoie pas pour traitement. Content-Security-Policy limite ressources et destinations, mais les hôtes autorisés peuvent recevoir des requêtes : elle n’inspecte pas les données et ne prouve pas seule une absence d’envoi. Comparez code et requêtes de l’opération ou terminez l’opération locale déconnecté."
+
+[[privacy]]
+title = "Rien dans le fichier n'est exécuté ni affiché comme une page."
+body = "Les macros ne sont même pas ouvertes. Le résultat est du texte brut dans une zone de texte, et tout HTML écrit dans le document est échappé&nbsp;: il reste donc du texte où que vous le colliez."
+
+[[privacy]]
+title = "Ce que Google charge, et ce qu'on ne lui donne pas."
+body = "Les scripts de publicité et de mesure viennent de Google. Aucun d'eux ne reçoit un mot du fichier, son nom ni sa longueur. Chaque ligne qui en lit un est servie depuis cette origine et figure dans le dépôt."
+
+[[privacy]]
+title = "Il fonctionne hors ligne."
+body = "Débranchez le réseau et l'outil est inchangé, parce qu'il n'y a jamais eu d'étape réseau dedans. C'est la preuve la plus simple qui soit."
+
+[[howto]]
+title = "Déposez le fichier."
+body = "Un PDF, un <code>.docx</code> ou un <code>.xlsx</code>. Plusieurs à la fois sont convertis l'un après l'autre."
+
+[[howto]]
+title = "Lisez ce qui a été omis."
+body = "Les images, les commentaires, les suppressions du suivi des modifications, les feuilles masquées et les pages sans texte sont comptés au-dessus du résultat."
+
+[[howto]]
+title = "Relisez le résultat."
+body = "Surtout avec un PDF, où les titres et les tableaux sont déduits de la disposition de la page."
+
+[[howto]]
+title = "Copiez-le ou enregistrez-le."
+body = "En fichier <code>.md</code>, ou tous ensemble dans un ZIP."
+
+[[faq]]
+q = "Peut-il convertir un PDF numérisé&nbsp;?"
+a = "Non. Un scan est l'image d'une page, et cette page lit du texte. Elle vous dit quand un PDF, ou certaines de ses pages, n'en contient pas. Si votre scanner ou votre logiciel PDF sait reconnaître le texte, faites-le d'abord et convertissez le nouveau fichier."
+
+[[faq]]
+q = "Quels fichiers accepte-t-il&nbsp;?"
+a = "PDF, Word (<code>.docx</code>) et Excel (<code>.xlsx</code>), y compris avec des macros, qui sont ignorées. Les anciens fichiers <code>.doc</code> et <code>.xls</code> doivent d'abord être enregistrés dans le nouveau format, et un mot de passe doit être retiré avant."
+
+[[faq]]
+q = "Pourquoi un titre ou un tableau est-il faux&nbsp;?"
+a = "Un PDF ne dit pas ce qui est un titre, une liste ou un tableau. Il n'a que des lettres à des emplacements sur une page, et tout cela est donc déduit&nbsp;: des lettres plus grandes sont un titre, et des morceaux alignés sont un tableau. La plupart des rapports sortent bien. Les pages de magazine et les formulaires, souvent non. Si vous avez le fichier Word, convertissez-le plutôt."
+
+[[faq]]
+q = "Que deviennent les images et les graphiques&nbsp;?"
+a = "Ils sont omis et comptés. Si une image d'un document Word a une description, celle-ci est mise à sa place."
+
+[[faq]]
+q = "Que fait-il du suivi des modifications et des commentaires&nbsp;?"
+a = "Vous obtenez le document comme si toutes les modifications étaient acceptées. Le texte supprimé, le texte masqué et les commentaires sont omis, pour que vous ne les transmettiez pas à quelqu'un par accident, et l'on vous dit combien il y en avait."
+
+[[faq]]
+q = "Les formules d'une feuille de calcul sont-elles gardées&nbsp;?"
+a = "Vous obtenez le résultat qu'Excel a enregistré avec chaque formule, et non la formule. Les dates sont écrites année-mois-jour, et les pourcentages gardent leur signe. Les feuilles et les lignes masquées sont omises et comptées."
+
+[[faq]]
+q = "Mon fichier est-il envoyé&nbsp;?"
+a = "Non. Il est converti par du JavaScript dans cet onglet, et la page n'a aucune fonction réseau d'aucune sorte. Elle fonctionne réseau débranché. Si vous collez le résultat dans un chat IA, c'est là qu'il quitte votre appareil."
+
+[[faq]]
+q = "Est-ce gratuit, et y a-t-il une limite&nbsp;?"
+a = "C'est gratuit, sans compte et sans limite de pages. Un classeur donne au plus 300&nbsp;000 cellules. Le site porte de la publicité, et c'est elle qui le paie&nbsp;; on ne donne rien aux annonces sur votre fichier."
+
+[schema]
+description = "Convertir des fichiers PDF, .docx et .xlsx en Markdown dans le navigateur, avec titres, listes, tableaux, liens et notes de bas de page, et le décompte de tout ce qui a été omis. Lit uniquement du texte, pas les scans. Aucun envoi."
+features = ["Convertit les fichiers PDF, Word et Excel en Markdown", "Garde titres, listes, tableaux, liens, notes de bas de page, gras et italique", "Recolle les lignes, les mots coupés et les paragraphes à cheval sur deux pages", "Supprime les numéros de page et les titres courants", "Omet les suppressions suivies, le texte masqué et les commentaires, et dit combien", "Écrit les dates et les pourcentages des feuilles de calcul comme tels", "Dit quelles pages n'ont pas de texte", "Convertit plusieurs fichiers à la fois et les enregistre dans un ZIP", "Fonctionne hors ligne&nbsp;; aucun envoi et aucun compte"]
+
+[picker]
+title = "Déposez un fichier PDF, Word ou Excel ici"
+hint = "ou cliquez pour parcourir &mdash; .pdf, .docx, .xlsx"

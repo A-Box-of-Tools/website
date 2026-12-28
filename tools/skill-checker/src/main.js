@@ -1,6 +1,6 @@
 /** UI wiring and application state. */
 
-import { phrase } from './shared/phrases.js';
+import { phrase, sentences } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
@@ -66,13 +66,13 @@ async function check(open, count) {
     if (working !== mine) return;
     result = checked;
     picker.arrived();
-    el.fileNote.textContent = [
+    el.fileNote.textContent = sentences([
       phrase('file.note', {
         skills: checked.skills.length ? checked.skills.map((skill) => skill.name).slice(0, 6).join(', ') : phrase('file.no-skill'),
         files: checked.files.length.toLocaleString(),
       }),
-      skipped ? phrase('file.skipped', { count: skipped.toLocaleString() }) : '',
-    ].filter(Boolean).join(' ');
+      skipped && phrase('file.skipped', { count: skipped.toLocaleString() }),
+    ]);
     drawFinds();
     listFiles();
   } catch (error) {

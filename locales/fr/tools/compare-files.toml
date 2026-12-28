@@ -1,0 +1,104 @@
+name = "Comparer des PDF et des images"
+heading = "Comparer&nbsp;des&nbsp;PDF et&nbsp;des&nbsp;images <span class=\"h1-kw\">&mdash; voir ce qui a changé entre deux versions</span>"
+tagline = "Donnez-lui la version que vous avez envoyée et celle qu'on vous a rendue. Il liste chaque mot modifié dans un PDF, ou marque chaque partie modifiée d'une image."
+title = "Comparer deux PDF ou deux images &mdash; chaque différence, sans envoi"
+description = "Comparez deux versions d'un PDF ou d'une image dans votre navigateur. Voyez chaque mot modifié, ajouté, supprimé ou déplacé avec sa page, ou chaque partie d'une image qui diffère, encadrée et numérotée. Rien n'est envoyé."
+og_title = "Comparer deux versions d'un PDF ou d'une image, sans envoyer ni l'une ni l'autre"
+og_description = "Chaque mot modifié d'un PDF, listé par page. Chaque partie modifiée d'une image, encadrée. Le tout dans votre navigateur."
+og_image_alt = "Comparer deux PDF ou deux images dans votre navigateur"
+pledge = "Les deux fichiers sont ouverts et comparés par du JavaScript dans cet onglet. Ce que l'on compare, ce sont des contrats, des offres et des maquettes pas encore publiées, et toujours par deux&nbsp;: aucune des deux versions n'est donc envoyée où que ce soit."
+live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les DevTools, regardez l'onglet Réseau et comparez deux fichiers. Aucune requête ne transporte un mot de l'un ou de l'autre. Ou débranchez-vous d'abord d'internet et faites-le quand même."
+read_first = ", et <code>src/compare-words.js</code> et <code>src/compare-pixels.js</code> pour les deux comparaisons."
+howto_heading = "Comment comparer deux versions d'un PDF ou d'une image"
+card = "Deux versions d'un PDF ou d'une image, et chaque différence entre elles, listée et marquée."
+
+[words]
+plural = "fichiers"
+choose = "deux fichiers"
+
+[[facts]]
+text = "Aucun envoi"
+
+[[facts]]
+text = "Aucune limite de pages"
+
+[[facts]]
+text = "Aucun compte"
+
+[[facts]]
+text = "Fonctionne hors ligne"
+
+[[facts]]
+text = "Code ouvert"
+
+[[privacy]]
+title = "Le traitement se fait dans ce navigateur."
+body = "L’outil traite entrées et résultats dans le navigateur. Son code ne les envoie pas pour traitement. Content-Security-Policy limite ressources et destinations, mais les hôtes autorisés peuvent recevoir des requêtes : elle n’inspecte pas les données et ne prouve pas seule une absence d’envoi. Comparez code et requêtes de l’opération ou terminez l’opération locale déconnecté."
+
+[[privacy]]
+title = "Aucun des deux fichiers n'est modifié."
+body = "Ils sont seulement lus. La liste et l'image marquée sont de nouveaux fichiers, créés quand vous les demandez."
+
+[[privacy]]
+title = "Ce que Google charge, et ce qu'on ne lui donne pas."
+body = "Les scripts de publicité et de mesure viennent de Google. Aucun d'eux ne reçoit un mot, un pixel, un nom de fichier ni le nombre de différences. Chaque ligne qui lit un fichier est servie depuis cette origine et figure dans le dépôt."
+
+[[privacy]]
+title = "Il fonctionne hors ligne."
+body = "Débranchez le réseau et l'outil est inchangé, parce qu'il n'y a jamais eu d'étape réseau dedans. C'est la preuve la plus simple qui soit."
+
+[[howto]]
+title = "Déposez les deux versions."
+body = "L'ancienne à gauche et la nouvelle à droite, ou les deux ensemble. Inversez-les si elles sont arrivées dans le mauvais sens."
+
+[[howto]]
+title = "Lisez la liste."
+body = "Pour un PDF, chaque entrée est un mot ou un passage modifié, ajouté, supprimé ou déplacé. Pour une image, chacune est un endroit numéroté."
+
+[[howto]]
+title = "Appuyez sur une entrée pour la voir."
+body = "Les deux versions s'ouvrent à cet endroit, avec la différence marquée sur chacune."
+
+[[howto]]
+title = "Enregistrez ce dont vous avez besoin."
+body = "La liste en fichier texte, ou la nouvelle image avec ses cadres."
+
+[[faq]]
+q = "Qu'est-ce qui est comparé exactement dans un PDF&nbsp;?"
+a = "Les mots, dans l'ordre, et si les images des pages ont été remplacées. Cela trouve un chiffre modifié, une clause supprimée et un paragraphe déplacé. Cela ne voit pas un changement de police ou de couleur, un trait tiré sur quelque chose, une signature, ni quoi que ce soit à l'intérieur d'une image. Si cela compte, enregistrez les pages en images et comparez-les ici."
+
+[[faq]]
+q = "Pourquoi la page est-elle dessinée si simplement&nbsp;?"
+a = "Dessiner un PDF exactement comme il se présente demande un gros programme à part entière, et ce site n'en embarque pas. Le dessin place chaque mot là où il se trouve pour que vous puissiez le repérer. Ouvrez le fichier lui-même pour voir son aspect."
+
+[[faq]]
+q = "Un paragraphe est passé à la page suivante. Tout ce qui suit est-il marqué&nbsp;?"
+a = "Non. Les mots sont comparés comme un seul long texte&nbsp;: un saut de ligne ou de page à un nouvel endroit n'est donc pas une différence."
+
+[[faq]]
+q = "Peut-il comparer des documents numérisés&nbsp;?"
+a = "Un scan est l'image d'une page, sans aucun mot dedans, et la page vous le dit quand c'est ce que vous lui avez donné. Enregistrez chaque page en image et comparez ces images. Deux scans d'une même feuille ne sont jamais parfaitement alignés&nbsp;: attendez-vous à beaucoup de petites différences."
+
+[[faq]]
+q = "Pourquoi des parties de mon image qui me semblent identiques sont-elles marquées&nbsp;?"
+a = "Réenregistrer un JPEG modifie un peu presque chaque pixel. Le curseur règle la part de ces écarts qui est ignorée. Déplacez-le vers la droite jusqu'à ce qu'il ne reste que de vraies différences, ou tout à gauche pour tout voir."
+
+[[faq]]
+q = "Et si les deux images n'ont pas la même taille&nbsp;?"
+a = "Si elles ont les mêmes proportions, la seconde est redimensionnée pour correspondre. Si des lignes ont été ajoutées, comme quand une bannière apparaît sur une page web, le reste est d'abord remis en face. Sinon, elles sont comparées à partir du coin supérieur gauche, et la page le dit."
+
+[[faq]]
+q = "Mes fichiers sont-ils envoyés&nbsp;?"
+a = "Non. Ils sont lus par du JavaScript dans cet onglet, et la page n'a aucune fonction réseau d'aucune sorte. Elle fonctionne réseau débranché."
+
+[[faq]]
+q = "Est-ce gratuit, et y a-t-il une limite&nbsp;?"
+a = "C'est gratuit, sans compte et sans limite de pages. Une image peut avoir jusqu'à 50 millions de pixels. Le site porte de la publicité, et c'est elle qui le paie&nbsp;; on ne donne rien aux annonces sur vos fichiers."
+
+[schema]
+description = "Comparer deux versions d'un PDF par leurs mots, ou deux images par leurs pixels. Liste le texte modifié, ajouté, supprimé et déplacé avec les numéros de page, et marque les parties d'une image qui diffèrent. Dans le navigateur&nbsp;; aucun envoi."
+features = ["Liste chaque passage modifié, ajouté, supprimé ou déplacé dans un PDF, avec sa page", "Ne se laisse pas tromper par un texte qui passe à une autre ligne ou à une autre page", "Remarque les images remplacées dans un PDF", "Encadre et numérote chaque partie d'une image qui diffère", "Réaligne les captures d'écran quand des lignes ont été ajoutées ou retirées", "Côte à côte, superposées, ou seulement les différences", "Enregistre la liste, ou l'image avec ses marques", "Fonctionne hors ligne&nbsp;; aucun envoi et aucun compte"]
+
+[picker]
+title = "Avant&nbsp;: l'ancienne version"
+hint = "ou cliquez pour parcourir &mdash; un PDF ou une image"

@@ -1,0 +1,183 @@
+#
+# File to Markdown - Portuguese.
+#
+# Overrides for tools/file-to-markdown/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+
+name = "Arquivo para Markdown"
+heading = "Arquivo&nbsp;para&nbsp;Markdown <span class=\"h1-kw\">&mdash; PDF, Word e Excel, sem enviá-los</span>"
+tagline = "Transforme um PDF, um documento do Word ou uma planilha em Markdown limpo para as suas notas ou para uma IA. Com títulos, listas e tabelas."
+
+title = "Arquivo para Markdown &mdash; PDF, Word e Excel em .md, sem envio"
+description = "Converta um arquivo PDF, .docx ou .xlsx em Markdown no navegador. Mantém títulos, listas, tabelas, links e notas de rodapé, e diz o que deixou de fora. Para notas, wikis e prompts de IA. Páginas digitalizadas não têm texto a converter. Nada é enviado."
+og_title = "PDF, Word e Excel para Markdown, sem enviar o arquivo"
+og_description = "Títulos, listas, tabelas e links em Markdown limpo, para as suas notas ou para uma IA. Convertido no seu navegador."
+og_image_alt = "Converta arquivos PDF, Word e Excel em Markdown no navegador"
+
+pledge = """
+    O arquivo é aberto e convertido por JavaScript nesta aba. Quase todo mundo que
+    quer Markdown está prestes a escolher o que uma IA vai ver, e essa escolha vale
+    pouco se o arquivo inteiro já foi enviado a um conversor."""
+
+live_hint = """
+      Não acredite na nossa palavra: abra as ferramentas do desenvolvedor, olhe a
+      aba Rede e converta um arquivo. Nenhuma requisição carrega uma palavra dele.
+      Ou desligue a internet primeiro e faça assim mesmo."""
+
+read_first = """
+, e <code>src/from-pdf.js</code>,
+      <code>src/from-word.js</code> e <code>src/from-excel.js</code> para como
+      cada tipo de arquivo é lido."""
+
+howto_heading = "Como converter um arquivo em Markdown"
+
+card = """
+            Um PDF, um documento do Word ou uma planilha em Markdown limpo, para
+            as suas notas ou para uma IA."""
+
+[words]
+plural = "arquivos"
+choose = "um arquivo"
+
+[[facts]]
+text = "Sem envio"
+
+[[facts]]
+text = "Sem limite de páginas"
+
+[[facts]]
+text = "Sem conta"
+
+[[facts]]
+text = "Funciona offline"
+
+[[facts]]
+text = "Código aberto"
+
+[[privacy]]
+title = "O processamento acontece neste navegador."
+body = "A ferramenta processa entradas e resultados no navegador. Seu código não os envia para processamento. Content-Security-Policy limita recursos e destinos, mas hosts permitidos podem receber solicitações: ela não inspeciona o conteúdo nem prova sozinha que nada é enviado. Compare código e solicitações da operação ou conclua a operação local desconectado."
+
+[[privacy]]
+title = "Nada no arquivo é executado nem exibido como página."
+body = """
+ As macros nem chegam a ser abertas. O resultado
+      é texto simples numa caixa, e qualquer HTML escrito no documento é
+      neutralizado, então continua sendo texto onde quer que você o cole."""
+
+[[privacy]]
+title = "O que o Google carrega, e o que não chega até ele."
+body = """
+ Os scripts de publicidade
+      e de medição vêm do Google. Nenhum deles recebe uma palavra do arquivo, o nome
+      ou o tamanho dele. Toda linha que lê um arquivo é servida desta origem e está
+      listada no repositório."""
+
+[[privacy]]
+title = "Funciona offline."
+body = """
+ Desligue a rede e a ferramenta continua
+      igualzinha, porque nunca houve uma etapa de rede nela. Essa é a prova mais
+      simples de todas."""
+
+[[howto]]
+title = "Arraste o arquivo."
+body = """
+ Um PDF, um <code>.docx</code> ou um
+      <code>.xlsx</code>. Vários de uma vez são convertidos um depois do outro."""
+
+[[howto]]
+title = "Leia o que ficou de fora."
+body = """
+ Imagens, comentários, exclusões controladas,
+      planilhas ocultas e páginas sem texto são contadas acima do resultado."""
+
+[[howto]]
+title = "Dê uma olhada no resultado."
+body = """
+ Principalmente com um PDF, em que os títulos e
+      as tabelas são deduzidos do jeito como a página está disposta."""
+
+[[howto]]
+title = "Copie ou salve."
+body = """
+ Como arquivo <code>.md</code>, ou todos eles
+      num só ZIP."""
+
+[[faq]]
+q = "Dá para converter um PDF digitalizado?"
+a = """
+        Não. Uma digitalização é a imagem de uma página, e esta página lê texto. Ela
+        avisa quando um PDF, ou algumas das páginas dele, não tem nenhum. Se o seu
+        scanner ou programa de PDF consegue reconhecer texto, rode isso primeiro e
+        converta o arquivo novo."""
+
+[[faq]]
+q = "Quais arquivos ela aceita?"
+a = """
+        PDF, Word (<code>.docx</code>) e Excel (<code>.xlsx</code>), também com
+        macros, que são ignoradas. Arquivos <code>.doc</code> e <code>.xls</code>
+        mais antigos precisam antes ser salvos no formato novo, e uma senha precisa
+        ser retirada antes."""
+
+[[faq]]
+q = "Por que um título ou uma tabela saiu errado?"
+a = """
+        Um PDF não diz o que é título, lista ou tabela. Ele só tem letras em pontos
+        de uma página, então isso é deduzido: letras maiores são um título, e
+        pedaços alinhados são uma tabela. A maioria dos relatórios sai bem. Páginas
+        de revista e formulários muitas vezes não. Se você tem o arquivo do Word,
+        converta esse."""
+
+[[faq]]
+q = "O que acontece com imagens e gráficos?"
+a = """
+        Ficam de fora e são contados. Se uma imagem num documento do Word tem uma
+        descrição, ela entra no lugar da imagem."""
+
+[[faq]]
+q = "O que ela faz com alterações controladas e comentários?"
+a = """
+        Você recebe o documento como se todas as alterações tivessem sido aceitas.
+        Texto excluído, texto oculto e comentários ficam de fora, para que você não
+        os entregue a alguém por acidente, e você é informado de quantos havia."""
+
+[[faq]]
+q = "As fórmulas de uma planilha são mantidas?"
+a = """
+        Você recebe o resultado que o Excel salvou com cada fórmula, e não a
+        fórmula. As datas são escritas como ano-mês-dia, e as porcentagens mantêm o
+        sinal. Planilhas e linhas ocultas ficam de fora e são contadas."""
+
+[[faq]]
+q = "O meu arquivo é enviado?"
+a = """
+        Não. Ele é convertido por JavaScript nesta aba, e a página não tem função de
+        rede de espécie alguma. Funciona com a rede desligada. Se você colar o
+        resultado num chat de IA, é ali que ele sai do seu dispositivo."""
+
+[[faq]]
+q = "É grátis, e tem limite?"
+a = """
+        É grátis, sem conta e sem limite de páginas. Uma pasta de trabalho rende no
+        máximo 300.000 células. O site exibe publicidade, e é ela que paga a conta;
+        os anúncios não recebem nada sobre o seu arquivo."""
+
+[schema]
+description = "Converta arquivos PDF, .docx e .xlsx em Markdown no navegador, com títulos, listas, tabelas, links e notas de rodapé, e uma contagem de tudo o que ficou de fora. Lê só texto, não digitalizações. Sem envio."
+features = [
+  "Converte arquivos PDF, Word e Excel em Markdown",
+  "Mantém títulos, listas, tabelas, links, notas de rodapé, negrito e itálico",
+  "Junta linhas, palavras partidas e parágrafos que atravessam a página",
+  "Descarta números de página e cabeçalhos repetidos",
+  "Deixa de fora exclusões controladas, texto oculto e comentários, e diz quantos",
+  "Escreve datas e porcentagens de planilhas como tais",
+  "Diz quais páginas não têm texto",
+  "Converte vários arquivos de uma vez e os salva num ZIP",
+  "Funciona offline; sem envio e sem conta",
+]
+
+[picker]
+title = "Arraste um arquivo PDF, Word ou Excel para cá"
+hint = "ou clique para procurar &mdash; .pdf, .docx, .xlsx"

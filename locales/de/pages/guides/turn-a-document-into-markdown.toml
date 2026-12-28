@@ -1,0 +1,22 @@
+#
+# Ratgeber: Ein Dokument in Markdown umwandeln - German.
+#
+
+nav = "Ein Dokument in Markdown umwandeln"
+title = "PDF, Word oder Excel in Markdown umwandeln: So geht es"
+description = "Sauberes Markdown aus einem PDF, einer .docx oder .xlsx für Notizen, ein Wiki oder einen KI-Prompt. Von welcher Datei Sie ausgehen sollten, was verloren geht, wie Sie Tabellen und Überschriften prüfen und was bei einem Scan zu tun ist."
+
+heading = "So wandeln Sie ein Dokument in Markdown um"
+lede = """
+    Markdown ist reiner Text mit ein paar Zeichen darin: <code>#</code> für eine
+    Überschrift, <code>-</code> für eine Liste, senkrechte Striche für eine
+    Tabelle. Notizprogramme und Wikis lesen es, und KI-Modelle auch, die dann
+    sehen, wo ein Abschnitt beginnt und welche Zahl zu welcher Spalte gehört. Von
+    einer Word-Datei aus ist der Weg dorthin leicht. Bei einem PDF müssen Sie
+    hinterher noch einmal hinsehen."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So wandeln Sie eine PDF-, Word- oder Excel-Datei in Markdown um"
+og_description = "Von welcher Datei Sie ausgehen sollten, was unterwegs verloren geht und was Sie prüfen sollten, bevor Sie sich auf das Ergebnis verlassen."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"

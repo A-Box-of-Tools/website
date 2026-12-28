@@ -1,0 +1,21 @@
+#
+# Ratgeber: Einen Agent-Skill vor der Installation prüfen - German.
+#
+
+nav = "Einen Agent-Skill prüfen"
+title = "Agent-Skill prüfen, bevor Sie ihn installieren"
+description = "Was eine SKILL.md Claude Code oder Codex tun lassen kann, wie Text vor Ihnen versteckt wird und vor dem Modell nicht, auf welche Berechtigungen Sie achten sollten und warum ein Scan ohne Funde nicht bedeutet, dass ein Skill sicher ist."
+
+heading = "So prüfen Sie einen Agent-Skill, bevor Sie ihn installieren"
+lede = """
+    Ein Skill ist ein Ordner mit Anweisungen, denen Ihr Agent folgen wird, mit
+    Ihren Dateien, Ihren Konten und Ihren Berechtigungen. Einen zu installieren
+    ähnelt eher dem Einstellen einer Person als dem Herunterladen eines
+    Dokuments. Die meisten sind in fünf Minuten gelesen. Hier steht, worauf Sie
+    beim Lesen achten sollten."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So prüfen Sie einen Agent-Skill, bevor Sie ihn installieren"
+og_description = "Was ein Skill mit Ihrem Zugriff tun kann, was sich darin verstecken lässt und was Sie lesen sollten, bevor ein Agent ihm folgt."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"

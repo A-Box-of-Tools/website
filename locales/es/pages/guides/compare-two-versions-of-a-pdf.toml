@@ -1,0 +1,20 @@
+#
+# Guía: comparar dos versiones de un PDF - Spanish.
+#
+
+nav = "Comparar dos versiones de un PDF"
+title = "Cómo comparar dos versiones de un PDF sin subirlas"
+description = "Encuentra cada palabra que ha cambiado en un contrato, un presupuesto o un informe que te han devuelto. Qué se le escapa a una comparación de palabras, qué hacer con escaneos y firmas, y cómo comparar también el aspecto de una página."
+
+heading = "Cómo comparar dos versiones de un PDF"
+lede = """
+    Un contrato vuelve con &laquo;unos pequeños cambios&raquo;. Leer las dos
+    copias en paralelo es lento, y la vista se salta justo el tipo de cambio que
+    importa: una cifra, un &laquo;no&raquo;. Una comparación los encuentra en un
+    momento. También tiene puntos ciegos, y conviene conocerlos antes de firmar."""
+
+updated = "28 de diciembre de 2026"
+
+og_title = "Cómo comparar dos versiones de un PDF"
+og_description = "Encuentra cada palabra cambiada en un contrato o un informe que te han devuelto, y conoce lo que una comparación no puede ver."
+og_image_alt = "abox.tools - herramientas que nunca tocan un servidor"

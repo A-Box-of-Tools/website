@@ -1,0 +1,190 @@
+<!--
+  tools/ai-session-viewer/body.html, in German.
+
+  Every id, class, option value, data-phrase key and brace placeholder below is
+  what the JavaScript reaches for, so they are the same in every language. Only
+  the words change.
+-->
+<main id="main">
+  <!-- Schritt 1 &mdash; die Sitzungsdatei -->
+  <section class="card">
+    <h2><span class="step">1</span> Eine Sitzungsdatei wählen</h2>
+    <p class="card-lede">
+      Eine <code>.jsonl</code>-Datei, die Claude Code oder Codex geschrieben hat,
+      hier geöffnet und als Gespräch gelesen. Sie wird nicht ausgeführt, und
+      nichts darin auch.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>Wo die Dateien liegen</summary>
+      <p>Claude Code bewahrt eine Datei pro Sitzung unter <code>~/.claude/projects/</code> auf, in einem Ordner, der nach dem Projekt benannt ist. Codex ordnet sie nach Datum unter <code>~/.codex/sessions/</code>. Unter Windows ist <code>~</code> Ihr Benutzerordner. Beide Ordner beginnen mit einem Punkt, ein Dateidialog zeigt sie also womöglich nicht: Tippen Sie den Pfad in sein Namensfeld, oder drücken Sie auf einem Mac <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Schritt 2 &mdash; was gefunden wurde -->
+  <section class="card">
+    <h2><span class="step">2</span> Prüfen, was gefunden wurde</h2>
+    <p class="card-lede">
+      Jeder ausgewählte Wert wird überall in der Datei durch einen Platzhalter wie
+      <code>[EMAIL_1]</code> ersetzt, jedes Mal durch denselben.
+    </p>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">Gefunden wird, was privat aussieht. Alles, was privat ist, kann das Werkzeug nicht kennen. Lesen Sie also das Gespräch in Schritt 3, und ergänzen Sie, was übersehen wurde. Anreden und Stichwörter kennt das Werkzeug nur auf Englisch und Chinesisch, in einem deutschen Text übersieht es deshalb auch &bdquo;Herr Müller&ldquo;, &bdquo;Passwort:&ldquo;, Anschriften und Telefonnummern ohne Ländervorwahl.</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">Alle auswählen</button>
+        <button type="button" id="tick-none" class="ghost">Keine auswählen</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Noch etwas herausnehmen</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Hinzufügen</button>
+    </form>
+    <p id="term-note" class="field-note">Ein Name, ein Projekt, ein Kunde. Groß- und Kleinschreibung müssen übereinstimmen. Sie können auch Wörter im Gespräch markieren und auf &bdquo;Markiertes herausnehmen&ldquo; drücken.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Schritt 3 &mdash; das Gespräch -->
+  <section class="card">
+    <h2><span class="step">3</span> Das Gespräch lesen</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> Werkzeugaufrufe und ihre Ausgabe</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> Überlegungen</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> Anweisungen und Systemnachrichten</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> Mit den Ersetzungen zeigen</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">Gespräch durchsuchen</label>
+        <input type="search" id="search" placeholder="Gespräch durchsuchen" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">Markiertes herausnehmen</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="Das Gespräch"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>Mehr zeigen</button></p>
+  </section>
+
+  <!-- Schritt 4 &mdash; die Kopie -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> Eine Kopie ohne sie speichern</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">Speichern als</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL, dasselbe Format wie zuvor</option>
+          <option value="markdown">Markdown, zum Lesen oder Einfügen</option>
+          <option value="html">Webseite, für jeden Browser</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          Bilder und verschlüsselte Daten entfernen
+        </label>
+        <p id="unseal-note" class="field-note">Ein Bildschirmfoto oder ein verschlüsselter Block kann alles Mögliche enthalten, und nichts hier kann so etwas lesen, um es zu prüfen.</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">Kopie speichern</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">Stand ein Schlüssel oder ein Passwort in der Datei, ändern Sie es bei der Stelle, die es ausgegeben hat. Wer es aus einer Kopie herausnimmt, holt es nirgends zurück, wo es schon war.</p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">Diese Datei ließ sich nicht lesen: {detail}</span>
+    <span data-phrase="read.not-session">Diese Datei ist keine Sitzung. Diese Seite liest die JSON-Lines-Dateien, die Claude Code und Codex schreiben, mit einem Eintrag pro Zeile.</span>
+    <span data-phrase="read.no-messages">Diese Datei ist JSON, aber darin steht kein Gespräch, das diese Seite finden könnte.</span>
+    <span data-phrase="read.empty">Diese Datei ist leer.</span>
+    <span data-phrase="read.scanning">Es wird nach Privatem gesucht&hellip;</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">Eine Liste von Nachrichten</span>
+    <span data-phrase="file.note">{format}. Nachrichten: {messages}. Andere Einträge, die in der Datei bleiben und nicht gezeigt werden: {other}. {broken}</span>
+    <span data-phrase="file.broken">Zeilen, die kein gültiges JSON sind und als Text erhalten bleiben: {count}.</span>
+
+    <span data-phrase="found.empty">Was gefunden wurde, steht dann hier.</span>
+    <span data-phrase="found.none">Nichts hier passt auf ein Muster. Das beweist nicht, dass nichts Privates darin steht: Lesen Sie es durch, bevor Sie es weitergeben.</span>
+    <span data-phrase="found.count">{ticked} von {total} ausgewählt</span>
+    <span data-phrase="found.guess">eine Vermutung</span>
+    <span data-phrase="found.times.one">einmal</span>
+    <span data-phrase="found.times.many">{count}-mal</span>
+    <span data-phrase="found.rest">Gefunden und nicht aufgelistet: {count}. Ob sie ausgewählt sind, folgt derselben Regel, und &bdquo;Alle auswählen&ldquo; und &bdquo;Keine auswählen&ldquo; erfassen sie mit.</span>
+
+    <span data-phrase="kind.term">Von Ihnen ergänzt</span>
+    <span data-phrase="kind.key">Private Schlüssel</span>
+    <span data-phrase="kind.token">API-Schlüssel und Token</span>
+    <span data-phrase="kind.password">Passwörter und Geheimnisse</span>
+    <span data-phrase="kind.id">Ausweisnummern</span>
+    <span data-phrase="kind.card">Kartennummern</span>
+    <span data-phrase="kind.account">Bankkonten</span>
+    <span data-phrase="kind.email">E-Mail-Adressen</span>
+    <span data-phrase="kind.phone">Telefonnummern</span>
+    <span data-phrase="kind.address">Anschriften</span>
+    <span data-phrase="kind.name">Namen</span>
+    <span data-phrase="kind.user">Kontonamen in Dateipfaden</span>
+    <span data-phrase="kind.ip">IP-Adressen</span>
+
+    <span data-phrase="term.early">Wählen Sie zuerst eine Sitzungsdatei.</span>
+    <span data-phrase="term.missing">Das kommt in dieser Datei nirgends vor, es gibt also nichts herauszunehmen.</span>
+    <span data-phrase="term.short">Bitte mindestens zwei Zeichen. Ein einzelnes würde auf fast alles passen.</span>
+    <span data-phrase="term.selection">Markieren Sie zuerst Wörter im Gespräch.</span>
+
+    <span data-phrase="role.user">Sie</span>
+    <span data-phrase="role.assistant">Agent</span>
+    <span data-phrase="role.system">System</span>
+    <span data-phrase="role.tool">Werkzeugausgabe</span>
+    <span data-phrase="role.thinking">Agent, Überlegungen</span>
+    <span data-phrase="role.call">Werkzeugaufruf: {name}</span>
+    <span data-phrase="role.result">Ausgabe von {name}</span>
+    <span data-phrase="view.picture">Ein Bild, das diese Seite nicht zeigt.</span>
+    <span data-phrase="view.count">{shown} von {total} gezeigt</span>
+    <span data-phrase="view.empty">Das Gespräch erscheint hier.</span>
+    <span data-phrase="view.none">Darauf passt nichts.</span>
+    <span data-phrase="view.whole">Alles zeigen: {count} weitere Zeichen</span>
+
+    <span data-phrase="format-note.jsonl">Jeder Eintrag, im selben Aufbau. Ein Programm, das das Original liest, liest auch das hier.</span>
+    <span data-phrase="format-note.document">Geschrieben wird nur, was Schritt 3 gerade zeigt. Schalten Sie dort die Werkzeugaufrufe oder die Überlegungen aus, um sie wegzulassen.</span>
+    <span data-phrase="document.title">Agent-Sitzung</span>
+    <span data-phrase="save.working">Wird geschrieben&hellip;</span>
+    <span data-phrase="save.done">Gespeichert und noch einmal durchsucht. Ausgewählte Werte: {count}. Keiner davon steht darin.</span>
+    <span data-phrase="save.nothing">Gespeichert. Es war nichts ausgewählt, also wurde nichts ersetzt.</span>
+    <span data-phrase="save.left">Die Kopie wurde nicht gespeichert. Nach dem Ersetzen waren diese Werte noch darin zu finden: {values}. Entfernen Sie dort das Häkchen, oder ergänzen Sie eine längere Form davon, und versuchen Sie es noch einmal.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">Ihre Sitzung ist nirgendwohin gegangen. {total} Dateien geladen. {platform}</span>
+    <span data-phrase="net.dirty">Etwas hat {hosts} kontaktiert, und das tut dieses Werkzeug nie. {platform}</span>
+    <span data-phrase="net.platform.one">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Host; keines davon hat ein Zeichen davon bekommen.</span>
+    <span data-phrase="net.platform.many">Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Hosts; keines davon hat ein Zeichen davon bekommen.</span>
+  </div>
+</main>

@@ -1,0 +1,20 @@
+#
+# 指南：把文档转成 Markdown - 简体中文。
+#
+# Overrides for pages/guides/turn-a-document-into-markdown/page.toml. Prose in the .html
+# beside this file. Written in Chinese rather than translated out of the
+# English; the house style is at the top of locales/zh/locale.toml.
+#
+
+nav = "把文档转成 Markdown"
+title = "怎么把 PDF、Word 或 Excel 文件转成 Markdown"
+description = "从 PDF、.docx 或 .xlsx 里得到干净的 Markdown，用于笔记、维基或 AI 提示词。该从哪个文件开始，会丢掉什么，表格和标题怎么核对，扫描件怎么办。"
+
+heading = "怎么把文档转成 Markdown"
+lede = "Markdown 就是带几个符号的纯文本：<code>#</code> 是标题，<code>-</code> 是列表，竖线是表格。笔记软件和维基读得懂它，AI 模型也读得懂，于是知道一节从哪里开始，哪个数字属于哪一列。从 Word 文件转过来很容易。从 PDF 转过来，事后得看一眼。"
+
+updated = "2026年12月28日"
+
+og_title = "怎么把 PDF、Word 或 Excel 文件转成 Markdown"
+og_description = "该从哪个文件开始，半路上会丢掉什么，用结果之前该核对什么。"
+og_image_alt = "abox.tools - 从不碰服务器的工具"

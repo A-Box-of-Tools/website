@@ -1,0 +1,20 @@
+#
+# Guia: ler uma skill antes de instalá-la - Portuguese.
+#
+
+nav = "Verificar uma skill de agente"
+title = "Como verificar uma skill de agente antes de instalá-la"
+description = "O que um SKILL.md pode levar o Claude Code ou o Codex a fazer, como um texto é escondido de você e não do modelo, quais permissões procurar, e por que uma verificação que não acha nada não significa que uma skill é segura."
+
+heading = "Como verificar uma skill de agente antes de instalá-la"
+lede = """
+    Uma skill é uma pasta de instruções que o seu agente vai seguir, usando os seus
+    arquivos, as suas contas e as suas permissões. Instalar uma está mais perto de
+    contratar alguém do que de baixar um documento. A maioria se lê em cinco minutos.
+    Aqui está o que procurar na leitura."""
+
+updated = "28 de dezembro de 2026"
+
+og_title = "Como verificar uma skill de agente antes de instalá-la"
+og_description = "O que uma skill pode fazer com o seu acesso, o que pode estar escondido em uma, e o que ler antes de deixar um agente segui-la."
+og_image_alt = "abox.tools - ferramentas que nunca tocam um servidor"

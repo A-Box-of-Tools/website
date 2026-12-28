@@ -1,6 +1,6 @@
 /** UI wiring and application state. */
 
-import { phrase } from './shared/phrases.js';
+import { phrase, sentences } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
@@ -120,13 +120,13 @@ function draw(file, { store, listed }, unreadable, notes) {
   if (story) {
     facts.push(
       ['fact.signer', phrase(state === 'trusted' ? 'signer.listed' : 'signer.claimed', { who: story.signer || phrase('fact.missing') })],
-      ['fact.time', story.time ? new Date(story.time).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }) : phrase('time.none')],
+      ['fact.time', story.time ? new Date(story.time).toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' }) : phrase('time.none')],
       ['fact.program', story.program || phrase('fact.missing')],
     );
   }
   el.facts.replaceChildren(...facts.flatMap(([label, value]) => [item(phrase(label), 'dt'), item(value, 'dd')]));
   el.listed.hidden = !story;
-  el.listed.textContent = story ? phrase('fact.listed', { date: new Date(`${listed}T12:00`).toLocaleDateString(undefined, { dateStyle: 'long' }) }) : '';
+  el.listed.textContent = story ? phrase('fact.listed', { date: new Date(`${listed}T12:00`).toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'long' }) }) : '';
 
   el.stepsEmpty.hidden = Boolean(story);
   el.stepsEmpty.textContent = phrase('steps.none');
@@ -136,7 +136,7 @@ function draw(file, { store, listed }, unreadable, notes) {
 }
 
 function aiAnswer(story, notes) {
-  if (story?.ai) return phrase(`ai.${story.ai}`) + (story.state === 'invalid' ? ` ${phrase('ai.unproven')}` : '');
+  if (story?.ai) return sentences([phrase(`ai.${story.ai}`), story.state === 'invalid' && phrase('ai.unproven')]);
   const noted = meaningOf(notes.source);
   if (noted === 'made' || noted === 'part') return phrase('ai.note');
   if (notes.settings) return phrase('ai.settings');

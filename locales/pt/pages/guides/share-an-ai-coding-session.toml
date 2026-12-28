@@ -1,0 +1,19 @@
+#
+# Guia: compartilhar uma sessão de agente sem o que há nela - Portuguese.
+#
+
+nav = "Compartilhar uma sessão de programação com IA"
+title = "Como compartilhar uma sessão do Claude Code ou do Codex sem vazar segredos"
+description = "Onde o Claude Code e o Codex guardam os arquivos de sessão, o que há em um além da conversa, como tirar chaves, senhas e nomes antes de compartilhar, e o que fazer se havia uma chave de verdade ali."
+
+heading = "Como compartilhar uma sessão de programação com IA sem compartilhar os seus segredos"
+lede = """
+    Alguém pediu a transcrição de uma sessão com um agente de código. O arquivo está
+    no seu disco, é fácil de mandar, e guarda bem mais do que a conversa. Aqui está o
+    que há nele, como obter uma cópia limpa, e o que uma cópia limpa não resolve."""
+
+updated = "28 de dezembro de 2026"
+
+og_title = "Como compartilhar uma sessão de programação com IA sem compartilhar os seus segredos"
+og_description = "O que um arquivo de sessão do Claude Code ou do Codex guarda além da conversa, e como tirar as chaves e os nomes antes de mandá-lo."
+og_image_alt = "abox.tools - ferramentas que nunca tocam um servidor"

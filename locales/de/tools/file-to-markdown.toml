@@ -1,0 +1,194 @@
+#
+# Datei zu Markdown - German.
+#
+# Overrides for tools/file-to-markdown/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# Die Begriffe aus Word und Excel sind die der deutschen Oberfläche:
+# "Änderungen nachverfolgen", "ausgeblendet", "Arbeitsmappe", "verbundene
+# Zellen". Wer die Meldung liest, muss die Stelle im Programm wiederfinden.
+#
+
+name = "Datei zu Markdown"
+heading = "Datei&nbsp;zu&nbsp;Markdown <span class=\"h1-kw\">&mdash; PDF, Word und Excel, ohne sie hochzuladen</span>"
+tagline = "Machen Sie aus einem PDF, einem Word-Dokument oder einer Tabelle sauberes Markdown, für Ihre Notizen oder für eine KI. Mit Überschriften, Listen und Tabellen."
+
+title = "Datei zu Markdown &mdash; PDF, Word und Excel in .md, ohne Upload"
+description = "Wandeln Sie eine PDF-, .docx- oder .xlsx-Datei im Browser in Markdown um. Behält Überschriften, Listen, Tabellen, Links und Fußnoten und sagt, was weggelassen wurde. Für Notizen, Wikis und KI-Prompts. Gescannte Seiten haben keinen Text zum Umwandeln. Kein Upload."
+og_title = "PDF, Word und Excel in Markdown, ohne die Datei hochzuladen"
+og_description = "Überschriften, Listen, Tabellen und Links als sauberes Markdown, für Ihre Notizen oder für eine KI. Umgewandelt in Ihrem Browser."
+og_image_alt = "PDF-, Word- und Excel-Dateien im Browser in Markdown umwandeln"
+
+pledge = """
+    Die Datei wird von JavaScript in diesem Tab geöffnet und umgewandelt. Wer
+    Markdown will, entscheidet meist gerade, was eine KI zu sehen bekommt, und
+    diese Entscheidung ist wenig wert, wenn die ganze Datei schon an einen
+    Konverter geschickt wurde."""
+
+live_hint = """
+      Sie müssen uns nicht glauben. Öffnen Sie die DevTools, sehen Sie im Tab
+      &bdquo;Netzwerk&ldquo; zu und wandeln Sie eine Datei um. Keine einzige
+      Anfrage trägt ein Wort davon. Oder trennen Sie vorher die
+      Internetverbindung und tun Sie es trotzdem."""
+
+read_first = """
+ und <code>src/from-pdf.js</code>,
+      <code>src/from-word.js</code> und <code>src/from-excel.js</code> dafür, wie
+      jede Art von Datei gelesen wird."""
+
+howto_heading = "So wandeln Sie eine Datei in Markdown um"
+
+card = """
+            Ein PDF, ein Word-Dokument oder eine Tabelle als sauberes Markdown,
+            für Ihre Notizen oder für eine KI."""
+
+[words]
+plural = "Dateien"
+choose = "eine Datei"
+
+[[facts]]
+text = "Kein Upload"
+
+[[facts]]
+text = "Keine Seitengrenze"
+
+[[facts]]
+text = "Kein Konto"
+
+[[facts]]
+text = "Funktioniert offline"
+
+[[facts]]
+text = "Quelloffen"
+
+[[privacy]]
+title = "Die Verarbeitung findet in diesem Browser statt."
+body = "Dieses Werkzeug verarbeitet Eingaben und Ergebnisse im Browser. Sein Verarbeitungscode lädt sie nicht zur Verarbeitung hoch. Content-Security-Policy begrenzt Ressourcen und Verbindungsziele; erlaubte Hosts können jedoch Anfragen empfangen. Die Richtlinie prüft keine Nutzdaten und beweist allein keine ausbleibende Übertragung. Vergleichen Sie Quelltext und konkrete Anfragen oder führen Sie die lokale Operation ohne Verbindung aus."
+
+[[privacy]]
+title = "Nichts in der Datei wird ausgeführt oder als Seite angezeigt."
+body = """
+ Makros werden nicht einmal geöffnet. Das
+      Ergebnis ist reiner Text in einem Feld, und HTML, das im Dokument stand,
+      wird maskiert, sodass es Text bleibt, wo immer Sie es einfügen."""
+
+[[privacy]]
+title = "Was Google lädt und was Google nicht bekommt."
+body = """
+ Die Werbe- und
+      Messskripte kommen von Google. Keinem davon wird ein Wort der Datei
+      übergeben, ihr Name oder ihre Länge. Jede Zeile, die eine liest, kommt von
+      dieser Domain selbst und steht im Repository."""
+
+[[privacy]]
+title = "Es funktioniert offline."
+body = """
+ Trennen Sie die Netzverbindung, und das
+      Werkzeug bleibt unverändert, weil darin nie ein Schritt über das Netz
+      vorgesehen war. Einen einfacheren Beweis gibt es nicht."""
+
+[[howto]]
+title = "Legen Sie die Datei ab."
+body = """
+ Ein PDF, eine <code>.docx</code> oder eine
+      <code>.xlsx</code>. Mehrere auf einmal werden nacheinander umgewandelt."""
+
+[[howto]]
+title = "Lesen Sie, was weggelassen wurde."
+body = """
+ Bilder, Kommentare, nachverfolgte Löschungen,
+      ausgeblendete Blätter und Seiten ohne Text werden über dem Ergebnis
+      gezählt."""
+
+[[howto]]
+title = "Sehen Sie das Ergebnis durch."
+body = """
+ Vor allem bei einem PDF, wo Überschriften und
+      Tabellen aus der Anordnung der Seite erschlossen werden."""
+
+[[howto]]
+title = "Kopieren oder speichern Sie es."
+body = """
+ Als <code>.md</code>-Datei, oder alle zusammen
+      in einem ZIP."""
+
+[[faq]]
+q = "Kann es ein gescanntes PDF umwandeln?"
+a = """
+        Nein. Ein Scan ist ein Bild einer Seite, und diese Seite liest Text. Sie
+        sagt Ihnen, wenn ein PDF oder einige seiner Seiten keinen haben. Kann Ihr
+        Scanner oder Ihr PDF-Programm Text erkennen, lassen Sie das zuerst laufen
+        und wandeln Sie die neue Datei um."""
+
+[[faq]]
+q = "Welche Dateien nimmt es?"
+a = """
+        PDF, Word (<code>.docx</code>) und Excel (<code>.xlsx</code>), auch mit
+        Makros, die ignoriert werden. Ältere <code>.doc</code>- und
+        <code>.xls</code>-Dateien müssen zuerst im neuen Format gespeichert
+        werden, und ein Passwort muss vorher weg."""
+
+[[faq]]
+q = "Warum ist eine Überschrift oder eine Tabelle falsch?"
+a = """
+        Ein PDF sagt nicht, was eine Überschrift, eine Liste oder eine Tabelle
+        ist. Es kennt nur Buchstaben an Stellen auf einer Seite, also wird das
+        erschlossen: Größere Buchstaben sind eine Überschrift, und Stücke, die
+        untereinander ausgerichtet sind, eine Tabelle. Die meisten Berichte kommen
+        gut heraus, Zeitschriftenseiten und Formulare oft nicht. Wenn Sie die
+        Word-Datei haben, wandeln Sie stattdessen diese um."""
+
+[[faq]]
+q = "Was geschieht mit Bildern und Diagrammen?"
+a = """
+        Sie werden weggelassen und gezählt. Hat ein Bild in einem Word-Dokument
+        eine Beschreibung, steht diese an seiner Stelle."""
+
+[[faq]]
+q = "Was macht es mit nachverfolgten Änderungen und Kommentaren?"
+a = """
+        Sie bekommen das Dokument, als wären alle Änderungen angenommen.
+        Gelöschter Text, ausgeblendeter Text und Kommentare werden weggelassen,
+        damit Sie sie niemandem aus Versehen geben, und Sie erfahren, wie viele es
+        waren."""
+
+[[faq]]
+q = "Bleiben Formeln in einer Tabelle erhalten?"
+a = """
+        Sie bekommen das Ergebnis, das Excel zu jeder Formel gespeichert hat, und
+        nicht die Formel. Datumsangaben werden als Jahr-Monat-Tag geschrieben, und
+        Prozentwerte behalten ihr Zeichen. Ausgeblendete Blätter und Zeilen werden
+        weggelassen und gezählt."""
+
+[[faq]]
+q = "Wird meine Datei hochgeladen?"
+a = """
+        Nein. Sie wird von JavaScript in diesem Tab umgewandelt, und die Seite hat
+        keinerlei Netzfunktion. Es funktioniert mit gezogenem Netzstecker. Wenn
+        Sie das Ergebnis in einen KI-Chat einfügen, verlässt es dort Ihr
+        Gerät."""
+
+[[faq]]
+q = "Ist das kostenlos, und gibt es eine Grenze?"
+a = """
+        Es ist kostenlos, ohne Konto und ohne Seitengrenze. Aus einer
+        Arbeitsmappe kommen höchstens 300.000 Zellen. Die Seite trägt Werbung,
+        und die bezahlt sie; die Werbung bekommt nichts über Ihre Datei."""
+
+[schema]
+description = "PDF-, .docx- und .xlsx-Dateien im Browser in Markdown umwandeln, mit Überschriften, Listen, Tabellen, Links und Fußnoten und einer Zählung von allem, was weggelassen wurde. Liest nur Text, keine Scans. Kein Upload."
+features = [
+  "Wandelt PDF-, Word- und Excel-Dateien in Markdown um",
+  "Behält Überschriften, Listen, Tabellen, Links, Fußnoten, Fett und Kursiv",
+  "Fügt Zeilen, getrennte Wörter und Absätze zusammen, die über eine Seite hinauslaufen",
+  "Lässt Seitenzahlen und Kolumnentitel weg",
+  "Lässt nachverfolgte Löschungen, ausgeblendeten Text und Kommentare weg und sagt, wie viele",
+  "Schreibt Datumsangaben und Prozentwerte aus Tabellen als solche",
+  "Sagt, welche Seiten keinen Text haben",
+  "Wandelt mehrere Dateien auf einmal um und speichert sie als ZIP",
+  "Läuft offline; kein Upload und kein Konto",
+]
+
+[picker]
+title = "Eine PDF-, Word- oder Excel-Datei hier ablegen"
+hint = "oder klicken zum Auswählen &mdash; .pdf, .docx, .xlsx"

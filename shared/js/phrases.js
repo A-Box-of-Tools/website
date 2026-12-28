@@ -127,3 +127,17 @@ export function fill(values = {}) {
   return Object.fromEntries(Object.entries(values)
     .map(([name, value]) => [name, value?.key ? phrase(value.key, value.values) : value]));
 }
+
+/**
+ * Several sentences as one run of text, leaving out the empty ones.
+ *
+ * Japanese and Chinese close a sentence with a full-width mark that carries
+ * its own room, so the space every other language needs there is a hole. The
+ * build does the same for markup, in `i18n.space_after`.
+ *
+ * @param {(string|null|undefined|false)[]} parts
+ */
+export function sentences(parts) {
+  return parts.filter(Boolean).reduce((text, part) => (
+    `${text}${/[\u3000-\u303f\uff00-\uffef]$/.test(text) ? '' : ' '}${part}`), '').trim();
+}

@@ -1,0 +1,158 @@
+<!--
+  tools/redact-for-ai/body.html, in Portuguese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Passo 1 &mdash; o texto -->
+  <section class="card">
+    <h2><span class="step">1</span> Cole o que você quer mandar</h2>
+
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="input">O seu texto</label></div>
+      <textarea id="input" data-language-text rows="11" spellcheck="false" autocomplete="off"
+                placeholder="Cole um e-mail, um contrato, uma pergunta com os dados de alguém - ou arraste um arquivo de texto acima."></textarea>
+    </div>
+
+    <div class="toolbar">
+      <p class="count"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="sample" class="ghost">Testar um exemplo</button>
+        <button type="button" id="start-over" class="ghost danger">Recomeçar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passo 2 &mdash; o que foi encontrado -->
+  <section class="card">
+    <h2><span class="step">2</span> Confira o que é substituído</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">Isto encontra o que parece privado, e deixa coisas escaparem: nomes acima de tudo, e nomes e endereços chineses mais que todos. Leia o texto limpo no passo 3 e acrescente o que escapou. As palavras que servem de pista existem só em inglês e em chinês. Em um texto em português, também escapam &ldquo;Sr. Silva&rdquo;, &ldquo;Senha:&rdquo; e endereços, então acrescente-os você. Números de telefone sem o código do país também escapam com frequência.</p>
+
+    <p id="found-count" class="count" role="status"></p>
+    <ul id="found" class="found"></ul>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Outra coisa para substituir</label>
+        <input type="text" id="term" data-language-text autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Acrescentar</button>
+    </form>
+    <p id="term-note" class="field-note">Um nome, uma empresa, um projeto, exatamente como está escrito no texto.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Passo 3 &mdash; o texto limpo -->
+  <section class="card">
+    <h2><span class="step">3</span> Copie o texto limpo</h2>
+    <p class="card-lede">
+      A mesma pessoa ou o mesmo número tem a mesma etiqueta em todo lugar, então o
+      modelo ainda consegue saber quem fez o quê. Cole isto no ChatGPT, no Claude,
+      no DeepSeek ou em qualquer outro.
+    </p>
+
+    <div id="cleaned" class="paper" tabindex="0" role="region" aria-label="O texto limpo"></div>
+    <p id="clean-error" class="error" role="alert" hidden></p>
+
+    <div class="run-row">
+      <button type="button" id="copy-clean" class="primary big" disabled>Copiar o texto limpo</button>
+      <button type="button" id="take-selection" class="ghost">Substituir o que selecionei</button>
+      <p id="clean-note" class="count" role="status"></p>
+    </div>
+    <label class="check ask" for="ask">
+      <input type="checkbox" id="ask" checked>
+      Acrescentar uma linha pedindo à IA que não mexa nas etiquetas
+    </label>
+  </section>
+
+  <!-- Passo 4 &mdash; a resposta -->
+  <section class="card">
+    <h2><span class="step">4</span> Ponha as palavras reais de volta na resposta</h2>
+    <p class="card-lede">
+      Cole a resposta. As etiquetas nela são trocadas pelo que representavam, aqui
+      nesta aba.
+    </p>
+
+    <div class="pane">
+      <div class="pane-head"><label for="answer">A resposta da IA</label></div>
+      <textarea id="answer" data-language-text rows="8" spellcheck="false" autocomplete="off"
+                placeholder="Cole a resposta aqui."></textarea>
+    </div>
+    <p class="example-row"><button type="button" id="example-answer" class="ghost" hidden>Usar uma resposta inventada</button></p>
+
+    <p id="restored-note" class="count" role="status"></p>
+    <div id="restored" class="paper" tabindex="0" role="region" aria-label="A resposta com as palavras reais de volta"></div>
+    <p id="unknown-note" class="path-note" role="status" hidden></p>
+    <div class="run-row">
+      <button type="button" id="copy-restored" class="primary" disabled>Copiar a resposta</button>
+    </div>
+
+    <details class="info-fold later">
+      <summary>Voltar a isto mais tarde</summary>
+      <p>Qual etiqueta representa o quê fica guardado só nesta aba, e fechar a aba apaga isso. Se a resposta for demorar, salve as etiquetas num arquivo e abra o arquivo aqui quando ela chegar. O arquivo contém tudo o que você tirou, então guarde-o onde guardaria o original.</p>
+    </details>
+    <div class="run-row later-row">
+      <button type="button" id="save-labels" class="ghost">Salvar as etiquetas</button>
+      <button type="button" id="choose-labels" class="ghost">Abrir etiquetas salvas</button>
+      <input type="file" id="open-labels" aria-label="Abrir etiquetas salvas" accept=".json,application/json" hidden>
+      <p id="labels-note" class="count" role="status"></p>
+    </div>
+    <p id="labels-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- As frases da própria ferramenta, lidas por shared/js/phrases.js. -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="found.empty">O que for encontrado aparece listado aqui.</span>
+    <span data-phrase="found.none">Nada aqui corresponde a um padrão. Isso não prova que não haja nada privado no texto, então leia-o por inteiro antes de mandar.</span>
+    <span data-phrase="found.count">{ticked} de {total} substituídos</span>
+    <span data-phrase="found.guess">um palpite</span>
+
+    <span data-phrase="kind.term">Acrescentado por você</span>
+    <span data-phrase="kind.key">Chave privada</span>
+    <span data-phrase="kind.token">Chave de API ou token</span>
+    <span data-phrase="kind.password">Senha ou segredo</span>
+    <span data-phrase="kind.id">Número de documento</span>
+    <span data-phrase="kind.card">Número de cartão</span>
+    <span data-phrase="kind.account">Conta bancária</span>
+    <span data-phrase="kind.email">Endereço de e-mail</span>
+    <span data-phrase="kind.phone">Telefone</span>
+    <span data-phrase="kind.address">Endereço</span>
+    <span data-phrase="kind.name">Nome</span>
+    <span data-phrase="kind.user">Nome de conta num caminho de arquivo</span>
+    <span data-phrase="kind.ip">Endereço IP</span>
+
+    <span data-phrase="term.missing">Isso não está em lugar nenhum do seu texto, então não há o que substituir.</span>
+    <span data-phrase="term.short">Dois caracteres ou mais, por favor. Um só corresponderia a quase tudo.</span>
+    <span data-phrase="term.selection">Primeiro selecione algumas palavras no texto limpo.</span>
+
+    <span data-phrase="shown.part">Só o começo é mostrado. Copiar leva tudo.</span>
+    <span data-phrase="ask.line">Palavras entre colchetes, como [NAME_1], representam dados que deixei de fora. Mantenha cada uma exatamente como está escrita.</span>
+    <span data-phrase="clean.copied">Mantenha esta aba aberta, para que ela possa pôr as palavras reais de volta.</span>
+    <span data-phrase="clean.left">Ainda não dá para copiar. Depois da substituição, isto ainda podia ser encontrado no texto: {values}. Desmarque, ou acrescente uma forma mais longa.</span>
+    <span data-phrase="copy.done">Copiado</span>
+    <span data-phrase="copy.selected">O navegador se recusou a copiar, então o texto está selecionado: aperte Ctrl+C, ou Cmd+C num Mac.</span>
+
+    <span data-phrase="restored.count">Etiquetas trocadas de volta: {count}</span>
+    <span data-phrase="restored.none">Não há nenhuma etiqueta sua nesta resposta.</span>
+    <span data-phrase="restored.unknown">Isto parece etiqueta e nunca foi distribuído aqui, então fica como está: {labels}. O modelo pode ter inventado, ou pode vir de uma aba que já foi fechada.</span>
+
+    <span data-phrase="labels.nothing">Nada foi substituído ainda, então não há etiquetas para salvar.</span>
+    <span data-phrase="labels.saved">Salvo. O arquivo contém as palavras reais, então mantenha-o privado.</span>
+    <span data-phrase="labels.opened">Etiquetas prontas: {count}</span>
+    <span data-phrase="labels.format">Esse não é um arquivo de etiquetas salvo por esta página.</span>
+    <span data-phrase="labels.clash">Esse arquivo dá outro significado a uma etiqueta que já está em uso aqui. Aperte Recomeçar e abra-o de novo.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">O seu texto não foi a lugar nenhum. {total} arquivos carregados. {platform}</span>
+    <span data-phrase="net.dirty">Alguma coisa contatou {hosts}, e esta ferramenta nunca faz isso. {platform}</span>
+    <span data-phrase="net.platform.one">Os scripts do próprio site para publicidade e medição vieram de {hosts} host; ele não recebeu um caractere do texto.</span>
+    <span data-phrase="net.platform.many">Os scripts do próprio site para publicidade e medição vieram de {hosts} hosts; nenhum deles recebeu um caractere do texto.</span>
+  </div>
+</main>

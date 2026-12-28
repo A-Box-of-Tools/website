@@ -1,0 +1,230 @@
+#
+# Text für KI schwärzen - German.
+#
+# Overrides for tools/redact-for-ai/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Anonymisieren" ist das Wort, das gesucht wird, und es steht hier trotzdem
+# nirgends als Versprechen: Die Seite sagt selbst, dass der Text danach nicht
+# unbedingt anonym ist. "Schwärzen" sagt, was geschieht. Die Marken wie
+# [NAME_1] heißen "Platzhalter" und bleiben in jeder Sprache englisch, weil der
+# Code sie schreibt.
+#
+# Eine Einschränkung steht hier, die das Englische nicht braucht: Die
+# Stichwörter und Anreden in shared/js/sensitive-text.js sind englisch und
+# chinesisch. "Herr Müller", "Passwort:", "Musterstraße 12" und eine
+# Telefonnummer ohne Ländervorwahl werden nicht gefunden. Wer hier liest, hat
+# meist einen deutschen Text, also muss das dastehen, bis der Code es kann.
+#
+
+name = "Text für KI schwärzen"
+heading = "Text&nbsp;für&nbsp;KI&nbsp;schwärzen <span class=\"h1-kw\">&mdash; Namen und Nummern vor ChatGPT verbergen und in der Antwort wieder einsetzen</span>"
+tagline = "Tauschen Sie Namen, Telefonnummern, E-Mail-Adressen und Kontonummern vor dem Einfügen gegen Platzhalter, und machen Sie daraus in der Antwort wieder die echten Wörter."
+
+title = "Text vor dem Einfügen in ChatGPT schwärzen &mdash; und die Antwort zurückverwandeln"
+description = "Ersetzen Sie Namen, Telefonnummern, E-Mail-Adressen, Anschriften und Kontonummern durch Platzhalter wie [NAME_1], bevor Sie Text in ChatGPT, Claude oder DeepSeek einfügen, und holen Sie in der Antwort die echten Wörter zurück. Läuft im Browser, ohne Upload."
+og_title = "Private Angaben verbergen, bevor Sie eine KI fragen, und sie in der Antwort zurückbekommen"
+og_description = "Namen, Nummern und Anschriften werden vor dem Einfügen zu Platzhaltern. Fügen Sie die Antwort wieder ein, und die echten Wörter kehren zurück. Alles geschieht in Ihrem Browser."
+og_image_alt = "Text für KI schwärzen - private Angaben gegen Platzhalter tauschen und in der Antwort wieder einsetzen"
+
+pledge = """
+    Diese Seite soll verhindern, dass ein Name auf einem fremden Server landet.
+    Es wäre ein schlechter Witz, wenn sie ihn dafür an unseren schickte. Ihr
+    Text wird von JavaScript in diesem Tab durchsucht. Das Werkzeug hat keine
+    Netzfunktion, dahinter steht kein Modell, und wenn Sie den Tab schließen,
+    bleibt keine Kopie zurück."""
+
+live_hint = """
+      Sie müssen uns nicht glauben. Öffnen Sie die DevTools, sehen Sie im Tab
+      &bdquo;Netzwerk&ldquo; zu und fügen Sie etwas ein. Keine einzige Anfrage
+      trägt ein Zeichen davon. Oder trennen Sie vorher die Internetverbindung
+      und tun Sie es trotzdem."""
+
+read_first = """
+ und <code>src/labels.js</code> dafür, wie ein Platzhalter vergeben
+      wird und wie die Antwort ihre Wörter zurückbekommt, sowie
+      <code>src/shared/sensitive-text.js</code> für die Muster selbst."""
+
+howto_heading = "So nutzen Sie ChatGPT, ohne die Angaben anderer preiszugeben"
+
+card = """
+            Namen, Telefon- und Kontonummern gegen Platzhalter tauschen, bevor
+            Sie Text in eine KI einfügen, und in der Antwort wieder einsetzen."""
+
+[words]
+plural = "Texte"
+choose = "einen Text"
+
+[[facts]]
+text = "Kein Upload"
+
+[[facts]]
+text = "Kein Konto"
+
+[[facts]]
+text = "Kein Modell beteiligt"
+
+[[facts]]
+text = "Funktioniert offline"
+
+[[facts]]
+text = "Quelloffen"
+
+[[privacy]]
+title = "Die Verarbeitung findet in diesem Browser statt."
+body = "Dieses Werkzeug verarbeitet Eingaben und Ergebnisse im Browser. Sein Verarbeitungscode lädt sie nicht zur Verarbeitung hoch. Content-Security-Policy begrenzt Ressourcen und Verbindungsziele; erlaubte Hosts können jedoch Anfragen empfangen. Die Richtlinie prüft keine Nutzdaten und beweist allein keine ausbleibende Übertragung. Vergleichen Sie Quelltext und konkrete Anfragen oder führen Sie die lokale Operation ohne Verbindung aus."
+
+[[privacy]]
+title = "Die Liste, wer wer ist, verlässt den Tab nie."
+body = """
+ Welcher Platzhalter für welche Person steht,
+      wird im Arbeitsspeicher gehalten, und mit dem Schließen des Tabs ist es
+      vergessen. Aufgeschrieben wird es nur, wenn Sie auf
+      &bdquo;Platzhalter speichern&ldquo; drücken, und dann nur in eine Datei auf
+      Ihrem eigenen Datenträger."""
+
+[[privacy]]
+title = "Was Sie anderswo einfügen, unterliegt den Regeln dort."
+body = """
+ Diese Seite nimmt die Angaben heraus. Was der
+      KI-Dienst mit dem übrigen Text macht, ist eine Sache zwischen Ihnen und
+      diesem Dienst, und eine Geschichte kann jemanden erkennbar machen, auch
+      wenn jeder Name daraus entfernt ist."""
+
+[[privacy]]
+title = "Was Google lädt und was Google nicht bekommt."
+body = """
+ Die Werbe- und
+      Messskripte kommen von Google. Keinem davon wird ein Zeichen Ihres Textes
+      übergeben oder eine Zahl, wie viel gefunden wurde. Jede Zeile, die ihn
+      liest, kommt von dieser Domain selbst und steht im Repository."""
+
+[[privacy]]
+title = "Es funktioniert offline."
+body = """
+ Trennen Sie die Netzverbindung, und das
+      Werkzeug bleibt unverändert, weil darin nie ein Schritt über das Netz
+      vorgesehen war. Einen einfacheren Beweis gibt es nicht."""
+
+[[howto]]
+title = "Fügen Sie Ihren Text ein."
+body = """
+ Eine E-Mail, eine Vertragsklausel, eine
+      Supportanfrage, eine Zeile aus einer Tabelle. Oder legen Sie eine Textdatei
+      ab."""
+
+[[howto]]
+title = "Prüfen Sie die Liste, und lesen Sie den bereinigten Text."
+body = """
+ Zu Beginn wird alles Gefundene ersetzt.
+      Entfernen Sie das Häkchen bei dem, was die KI wissen muss, und ergänzen
+      Sie, was übersehen wurde: Tippen Sie es ein, oder markieren Sie es im
+      bereinigten Text."""
+
+[[howto]]
+title = "Kopieren Sie ihn in die KI."
+body = """
+ Eine Zeile am Ende bittet das Modell, die
+      Platzhalter so zu lassen, wie sie sind. Lassen Sie diesen Tab offen."""
+
+[[howto]]
+title = "Fügen Sie die Antwort hier ein."
+body = """
+ Aus den Platzhaltern werden wieder die echten
+      Wörter, und jedes ist gekennzeichnet, damit Sie sehen, was wo eingesetzt
+      wurde. Für eine zweite Frage ändern Sie den Text oben: Dieselbe Person
+      behält denselben Platzhalter."""
+
+[[faq]]
+q = "Wird mein Text irgendwohin geschickt?"
+a = """
+        Nein. Er wird von JavaScript in diesem Tab durchsucht, und die Seite hat
+        keinerlei Netzfunktion. Ihre <code>Content-Security-Policy</code> nennt
+        jede Adresse, die sie kontaktieren darf, und keine davon gehört zu dieser
+        Website. Trennen Sie die Internetverbindung, und es funktioniert
+        weiterhin."""
+
+[[faq]]
+q = "Findet es jeden Namen?"
+a = """
+        Nein. Es sucht nach Mustern, und an den Buchstaben eines Namens ist nicht
+        zu erkennen, dass er einer ist. Es findet einen Namen nach einem Titel,
+        einer Anrede, einer Grußformel oder einer Beschriftung wie
+        <code>Name:</code>, im Chinesischen nach Wörtern wie &#22995;&#21517; oder
+        vor &#20808;&#29983;. Diese Anreden und Stichwörter kennt es nur auf
+        Englisch und Chinesisch: &bdquo;Herr Müller&ldquo;, ein Passwort hinter
+        &bdquo;Passwort:&ldquo;, eine Anschrift wie &bdquo;Musterstraße 12&ldquo;
+        und eine Telefonnummer ohne Ländervorwahl übersieht es, ebenso deutsche
+        Ausweisnummern. Ein Name mitten im
+        Satz wird meist übersehen. Zahlen mit fester Form wie Karten,
+        Bankverbindungen, Ausweisnummern und E-Mail-Adressen werden weitaus
+        zuverlässiger gefunden. Lesen Sie den bereinigten Text, bevor Sie ihn
+        kopieren."""
+
+[[faq]]
+q = "Warum Platzhalter und nicht einfach Lücken?"
+a = """
+        Weil das Modell wissen muss, wer wer ist. Erwähnt ein Brief eine Mieterin
+        und einen Vermieter, machen zwei Lücken daraus eine Person, während
+        <code>[NAME_1]</code> und <code>[NAME_2]</code> die beiden
+        auseinanderhalten. Erst die Platzhalter erlauben es auch, die Antwort
+        zurückzuverwandeln."""
+
+[[faq]]
+q = "Was, wenn die KI einen Platzhalter verändert?"
+a = """
+        Modelle verbiegen sie durchaus ein wenig. Diese Seite erkennt einen
+        Platzhalter auch ohne seine Klammern, mit chinesischen Klammern, in
+        Kleinbuchstaben oder mit einem Backslash vor dem Unterstrich. Steht in
+        der Antwort ein Platzhalter, der nie vergeben wurde, sagt die Seite das
+        und lässt ihn stehen."""
+
+[[faq]]
+q = "Kann ich eine zweite Frage zu denselben Personen stellen?"
+a = """
+        Ja. Ändern Sie den Text in Schritt 1. Ein Wert, der einmal kopiert wurde,
+        behält seinen Platzhalter, bis Sie den Tab schließen oder auf &bdquo;Neu
+        anfangen&ldquo; drücken, und er wird im neuen Text gefunden, wo immer er
+        steht."""
+
+[[faq]]
+q = "Was, wenn ich den Tab schließe, bevor die Antwort kommt?"
+a = """
+        Dann sind die Platzhalter weg, es sei denn, Sie haben sie gespeichert.
+        Unter der Antwort gibt es eine Schaltfläche, die sie in eine Datei
+        schreibt, und eine zweite, die diese Datei wieder öffnet. Die Datei
+        enthält alles, was Sie herausgenommen haben. Behandeln Sie sie also wie
+        das Original."""
+
+[[faq]]
+q = "Ist der Text danach anonym?"
+a = """
+        Nicht unbedingt. &bdquo;Der Bürgermeister einer Kleinstadt, der im Mai
+        zurücktrat&ldquo; ist eine einzige Person, ohne dass ein Name im Satz
+        steht. Diese Seite nimmt Angaben heraus. Ob das Übrige noch auf jemanden
+        deutet, müssen Sie beurteilen, und wo eine Richtlinie oder ein Gesetz
+        gilt, die Person, die dafür zuständig ist."""
+
+[[faq]]
+q = "Ist das kostenlos, und brauche ich ein Konto?"
+a = """
+        Es ist kostenlos, und es gibt kein Konto, keine Anmeldung und keine
+        Testphase. Die Seite trägt Werbung, und die bezahlt sie; die Werbung
+        bekommt nichts über Ihren Text."""
+
+[schema]
+description = "Namen, Telefonnummern, E-Mail-Adressen, Anschriften und Kontonummern durch gleichbleibende Platzhalter ersetzen, bevor Text in einen KI-Chat eingefügt wird, und in der Antwort die echten Wörter wieder einsetzen. Läuft im Browser, und nichts wird hochgeladen."
+features = [
+  "Findet E-Mail-Adressen, Telefonnummern, Karten-, Bank- und Ausweisnummern, Schlüssel und Passwörter",
+  "Schlägt Namen und Anschriften vor, auf Englisch und Chinesisch, und kennzeichnet sie als Vermutung",
+  "Gibt demselben Wert überall denselben Platzhalter, auch über mehrere Nachrichten hinweg",
+  "Lässt Sie jeden Wert behalten oder eigene Wörter zum Ersetzen ergänzen",
+  "Setzt die echten Wörter in die Antwort der KI ein, auch wo ein Platzhalter verändert wurde",
+  "Weist auf Platzhalter hin, die das Modell erfunden hat",
+  "Speichert und öffnet die Liste der Platzhalter als private Datei",
+  "Läuft offline; kein Upload, kein Konto",
+]
+
+[picker]
+title = "Eine Textdatei hier ablegen"
+hint = "oder klicken zum Auswählen &mdash; oder einfach unten einfügen"
