@@ -120,6 +120,7 @@ A component more than one tool needs, and that no tool should own, lives under
 | `templates/partials/file-picker.html` | `{% include %}` in `body.html` | the drop-zone markup |
 | `shared/js/url-import.js` + its CSS | `[picker.urls]` | the "add from a web address" panel |
 | `shared/js/zip.js` | `js_parts = ["zip"]` | the stored-only archive writer |
+| `shared/js/zip-read.js` | `js_parts = ["zip-read"]` | the archive reader: the list of files, and the bytes of one within its stated size |
 | `shared/js/crc32.js` | `js_parts = ["crc32"]` | the CRC the ZIP and PNG writers need |
 | `shared/js/md5.js` | `js_parts = ["md5", "hash-blocks"]` | MD5, which `crypto.subtle` does not implement: the checksum tool prints one because half the download pages on the internet still do, and the PDF unlocker derives a document's key through one; imports `hash-blocks` |
 | `shared/js/hash-blocks.js` | `js_parts = ["hash-blocks"]` | the block filling, padding and length counting every hash function does identically; `md5` imports it, and the checksum tool's three SHA implementations reach it from `src/` |
@@ -136,6 +137,9 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/pdf-strings.js` | `js_parts = ["pdf-strings"]` | a text string as characters, and back again |
 | `shared/js/pdf-fonts.js` | `js_parts = ["pdf-fonts"]` | a page's fonts: which bytes are which characters, and how wide each one is; imports `pdf-base14` and `pdf-content` |
 | `shared/js/pdf-text.js` | `js_parts = ["pdf-text"]` | where every word on a page is — the text in reading order, and for each character the glyph that drew it and where on the paper it landed; imports `pdf-content`, `pdf-fonts` and `pdf-strings` |
+| `shared/js/pdf-layout.js` | `js_parts = ["pdf-layout"]` | a page's lines as pieces with gaps between them, and the page split into the regions a reader sees; imports `pdf-text` |
+| `shared/js/pdf-tables.js` | `js_parts = ["pdf-tables"]` | which of those lines make a table, where its columns are, and which cell each piece lands in; imports `pdf-layout` and `table-values` |
+| `shared/js/table-values.js` | `js_parts = ["table-values"]` | dates and amounts as a printed table writes them, with the day-or-month and comma-or-point questions settled for a document as a whole |
 | `shared/js/mp4-reader.js` | `js_parts = ["mp4-reader"]` | the MP4/MOV reader: every sample, where it is and when it shows |
 | `shared/js/mp4-boxes.js` | `js_parts = ["mp4-boxes"]` | the bytes an MP4 is built out of: big-endian integers, four-character types, a box round a payload; both writers import it |
 | `shared/js/mp4-writer.js` | `js_parts = ["mp4-writer"]` | the MP4 writer for tracks being copied: two tracks, interleaved, sample entries as bytes; imports `mp4-boxes` |

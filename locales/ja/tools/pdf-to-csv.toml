@@ -8,7 +8,7 @@ og_description = "テキストを含むPDFの表をブラウザでCSVに抽出�
 og_image_alt = "ブラウザでPDFの表をCSVに変換"
 pledge = "このアドレスから配信したコードが、端末のメモリでPDFを開いて読み、CSVを書きます。アップロード機能も受け取るサーバーもありません。口座番号、残高、送金先、顧客の価格など表の内容はタブにとどまります。"
 live_hint = "開発者ツールのネットワークタブを見ながら変換してください。ページ、行、数字、ファイル名を運ぶリクエストはありません。通信を切って使うことでも確かめられます。"
-read_first = "、罫線なしで領域を分ける<code>src/layout.js</code>、表と列を見つける<code>src/tables.js</code>、文字列を行にする<code>src/rows.js</code>、残高比較の計算をする<code>src/check.js</code>をご覧ください。下の読み込み処理も含めて通信機能はありません。"
+read_first = "、罫線なしで領域を分ける<code>src/shared/pdf-layout.js</code>、表と列を見つける<code>src/shared/pdf-tables.js</code>、文字列を行にする<code>src/rows.js</code>、残高比較の計算をする<code>src/check.js</code>をご覧ください。下の読み込み処理も含めて通信機能はありません。"
 howto_heading = "PDFの表をCSVに変換する手順"
 card = "テキストを含むPDFの表をブラウザでCSVに抽出します。明細書、請求書、価格表、報告書に対応。読めるテキストの位置から検出するため、特殊なレイアウトを見逃す場合があります。スキャンには先にOCRが必要です。アップロードはありません。"
 

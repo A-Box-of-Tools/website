@@ -29,10 +29,10 @@ PDF. What is here is everything that happens after the words are located.
 
 | Module | What it decides |
 |---|---|
-| `layout.js` | a page's lines as pieces, and the page split into regions |
-| `tables.js` | which lines make a table, where its columns are, and which cell each piece lands in |
+| `shared/js/pdf-layout.js` | a page's lines as pieces, and the page split into regions |
+| `shared/js/pdf-tables.js` | which lines make a table, where its columns are, and which cell each piece lands in |
 | `rows.js` | a table's headings and rows, and the cells that ran onto a second line |
-| `values.js` | what a date and an amount mean in this particular document |
+| `shared/js/table-values.js` | what a date and an amount mean in this particular document |
 | `check.js` | whether a running balance adds up |
 | `csv.js` | the file at the end |
 | `main.js` | the wiring |
@@ -41,7 +41,7 @@ PDF. What is here is everything that happens after the words are located.
 
 A page is rarely one thing. A statement runs its transactions down the left and
 a column of small print down the right, and the two share baselines by
-accident, so the reader hands a line of each back as one line. `layout.js`
+accident, so the reader hands a line of each back as one line. `shared/js/pdf-layout.js`
 splits the page first, at a vertical strip nearly every line leaves empty, with
 lines of its own on both sides, and — the test that took a wrong answer to find
 — crossed by hardly any single line.
@@ -62,7 +62,7 @@ different sizes does not fall apart.
 
 ### Blocks, then tables
 
-`tables.js` walks each region top to bottom and cuts it into blocks at anything
+`shared/js/pdf-tables.js` walks each region top to bottom and cuts it into blocks at anything
 that ends a table:
 
 - **a heading** — a line of one piece set clearly larger than the region's usual
@@ -139,7 +139,7 @@ A line that is only a page number is dropped wherever it lands.
 ### Conventions are decided per document, never per value
 
 `1.240,00` and `1,240.00` are the same money. `03/04/2026` is two different
-days. Neither can be settled one value at a time, so `values.js` settles each
+days. Neither can be settled one value at a time, so `shared/js/table-values.js` settles each
 once for the whole document from every value on every page, and then applies
 it. One row somewhere with a day past the twelfth settles the date order for
 all the rest; when no row has one, the page says so and offers a control.

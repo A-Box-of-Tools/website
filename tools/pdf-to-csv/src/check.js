@@ -13,7 +13,7 @@
  * which rows need checking against the PDF.
  */
 
-import { parseAmount } from './values.js';
+import { parseAmount } from './shared/table-values.js';
 
 /** Money is equal when it is equal to the half-penny; anything looser would
  *  let a genuinely wrong row through, and anything tighter fails on the

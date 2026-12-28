@@ -14,7 +14,7 @@ import { previewWindow } from './preview.js';
 import {
   formatAmount, hasAmbiguousDates, parseAmount,
   parseDate,
-} from './values.js';
+} from './shared/table-values.js';
 import { makeExample } from './example.js';
 
 const $ = (id) => document.getElementById(id);
@@ -64,7 +64,7 @@ const ALL = 'all';
  * @typedef {object} Document
  * @property {File} file
  * @property {number} pages
- * @property {import('./tables.js').Table[]} tables
+ * @property {import('./shared/pdf-tables.js').Table[]} tables
  * @property {string} mark    the decimal point this document uses
  * @property {'dmy'|'mdy'} order
  * @property {string} pick    ALL, or the index of one table

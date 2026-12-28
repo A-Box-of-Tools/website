@@ -10,7 +10,7 @@ og_description = "Extraia tabelas de PDFs com texto para CSV no navegador: extra
 og_image_alt = "Converta as tabelas de um PDF em CSV no navegador"
 pledge = "O PDF é aberto e lido na memória deste computador por código servido deste endereço. O CSV é gerado da mesma forma. Nada aqui faz envio, e não há servidor do outro lado para recebê-lo. O conteúdo das tabelas, seja número de conta, saldo, beneficiários ou preços de um cliente, fica nesta aba."
 live_hint = "Confira você mesmo: abra as ferramentas de desenvolvedor, acompanhe a aba Rede e converta um PDF. Nenhuma requisição leva uma página, linha, número ou nome de arquivo. Ou desligue a internet e faça a conversão mesmo assim."
-read_first = ", <code>src/layout.js</code> para a divisão da página em regiões mesmo sem linhas de grade, <code>src/tables.js</code> para a identificação das tabelas e colunas, <code>src/rows.js</code> para reunir o texto em linhas, e <code>src/check.js</code> para as contas que comparam os saldos do extrato. Nenhum deles, nem o leitor usado por eles, acessa a rede."
+read_first = ", <code>src/shared/pdf-layout.js</code> para a divisão da página em regiões mesmo sem linhas de grade, <code>src/shared/pdf-tables.js</code> para a identificação das tabelas e colunas, <code>src/rows.js</code> para reunir o texto em linhas, e <code>src/check.js</code> para as contas que comparam os saldos do extrato. Nenhum deles, nem o leitor usado por eles, acessa a rede."
 howto_heading = "Como transformar as tabelas de um PDF em CSV"
 card = "Extraia tabelas de PDFs com texto para CSV no navegador: extratos, faturas, listas e relatórios. A detecção usa posições de texto legível e pode perder layouts incomuns; páginas digitalizadas precisam de OCR primeiro. Sem upload."
 

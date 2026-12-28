@@ -1,5 +1,5 @@
 /**
- * The reconstruction: layout.js, tables.js, rows.js and check.js together.
+ * The reconstruction: pdf-layout.js, pdf-tables.js, rows.js and check.js together.
  *
  * Most pages here are built out of positioned runs rather than out of PDFs.
  * The geometry *is* what is under test - where a run sits decides which region,
@@ -17,10 +17,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { findTables } from '../../tools/pdf-to-csv/src/tables.js';
+import { findTables } from '../../shared/js/pdf-tables.js';
 import { buildTable } from '../../tools/pdf-to-csv/src/rows.js';
 import { checkBalance } from '../../tools/pdf-to-csv/src/check.js';
-import { pageRuns } from '../../tools/pdf-to-csv/src/layout.js';
+import { pageRuns } from '../../shared/js/pdf-layout.js';
 import { PdfDocument } from '../../shared/js/pdf-reader.js';
 import { pagesOf, readPage } from '../../shared/js/pdf-text.js';
 import { base14Widths, WIN_ANSI } from '../../shared/js/pdf-base14.js';

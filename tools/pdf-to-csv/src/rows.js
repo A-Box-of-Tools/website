@@ -36,8 +36,8 @@
  * neighbour it sits nearer to.
  */
 
-import { cellsOf } from './tables.js';
-import { isData, isValue, looksNumeric, parseAmount, parseDate } from './values.js';
+import { cellsOf } from './shared/pdf-tables.js';
+import { isData, isValue, looksNumeric, parseAmount, parseDate } from './shared/table-values.js';
 
 /** How close, in line heights, a continued cell sits under its row. */
 const CONTINUED = 1.6;
@@ -62,7 +62,7 @@ const MOSTLY = 0.6;
  */
 
 /**
- * @param {import('./tables.js').Table} table
+ * @param {import('./shared/pdf-tables.js').Table} table
  * @param {{order?: 'dmy'|'mdy', mark?: string}} options
  * @returns {Built}
  */

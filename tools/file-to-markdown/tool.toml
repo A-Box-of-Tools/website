@@ -1,0 +1,240 @@
+#
+# File to Markdown
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# People turn files into Markdown to hand them to a model or to keep them in
+# notes. Either way the words are what counts, so this keeps what a document
+# says and the structure that helps to read it, and drops how it looked.
+#
+
+slug = "file-to-markdown"
+name = "File to Markdown"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "File&nbsp;to&nbsp;Markdown <span class=\"h1-kw\">&mdash; PDF, Word and Excel, without uploading them</span>"
+tagline = "Turn a PDF, a Word document or a spreadsheet into clean Markdown for your notes or for an AI. Headings, lists and tables included."
+icon = "&#128221;"    # the mark beside the page heading
+favicon = "&#128221;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "hash"
+category = "documents-and-audio"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "documents"
+
+css_parts = ["form", "checks", "notes"]
+
+# The PDF reading stack, with the line and table finder it shares with
+# pdf-to-csv; zip-read and parse-xml for the two Office formats, which are XML
+# files in a ZIP; zip and crc32 for the example and for saving several at once.
+js_parts = ["file-picker", "message-box", "download", "clipboard-feedback", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "pdf-layout", "pdf-tables", "table-values", "zip-read", "zip", "crc32", "parse-xml", "parse-errors"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "File to Markdown &mdash; PDF, Word and Excel to .md, No Upload"
+description = "Convert a PDF, .docx or .xlsx file to Markdown in your browser. Keeps headings, lists, tables, links and footnotes, and tells you what it left out. For notes, wikis and AI prompts. Scanned pages have no text to convert. Nothing is uploaded."
+og_title = "PDF, Word and Excel to Markdown, without uploading the file"
+og_description = "Headings, lists, tables and links as clean Markdown, for your notes or for an AI. Converted in your browser."
+og_image_alt = "Convert PDF, Word and Excel files to Markdown in your browser"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "PDF, Word and Excel as clean Markdown. Nothing is uploaded."
+
+csp_note = """
+  This tool needs no directive of its own. The file is read and converted by
+  script on this page, the result is shown as plain text, and saving it is a
+  blob: download, which needs no permission."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    The file is opened and converted by JavaScript in this tab. Most people who
+    want Markdown are about to choose what an AI gets to see, and that choice
+    is worth little if the whole file has already been sent to a converter."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      convert a file. Not one request carries a word of it. Or unplug from the
+      internet first and do it anyway."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+ and <code>src/from-pdf.js</code>,
+      <code>src/from-word.js</code> and <code>src/from-excel.js</code> for how
+      each kind of file is read."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to convert a file to Markdown"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            A PDF, a Word document or a spreadsheet as clean Markdown, for your
+            notes or for an AI."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "files"
+choose = "a file"
+analytics_extra = """, and nothing
+  about what a file says"""
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "No page limit"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10003;"
+text = "Works offline"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "Nothing in the file is run or shown as a page."
+body = """
+ Macros are not even opened. The result is
+      plain text in a box, and any HTML that was written in the document is
+      escaped, so it stays text wherever you paste it."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed a word of the
+      file, its name or its length. Every line that reads one is served from
+      this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline."
+body = """
+ Disconnect from the network and the tool
+      is unchanged, because there was never a network step in it. That is the
+      simplest proof of all."""
+
+[[howto]]
+title = "Drop the file."
+body = """
+ A PDF, a <code>.docx</code> or an
+      <code>.xlsx</code>. Several at once are converted one after the other."""
+
+[[howto]]
+title = "Read what was left out."
+body = """
+ Pictures, comments, tracked deletions, hidden
+      sheets and pages without text are counted above the result."""
+
+[[howto]]
+title = "Look the result over."
+body = """
+ Above all with a PDF, where headings and
+      tables are worked out from the way the page is laid out."""
+
+[[howto]]
+title = "Copy it or save it."
+body = """
+ As a <code>.md</code> file, or all of them in
+      one ZIP."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "Can it convert a scanned PDF?"
+a = """
+        No. A scan is a picture of a page, and this page reads text. It tells
+        you when a PDF, or some of its pages, has none. If your scanner or PDF
+        program can recognise text, run that first and convert the new file."""
+
+[[faq]]
+q = "Which files does it take?"
+a = """
+        PDF, Word (<code>.docx</code>) and Excel (<code>.xlsx</code>), also with
+        macros, which are ignored. Older <code>.doc</code> and
+        <code>.xls</code> files have to be saved in the new format first, and a
+        password has to come off before."""
+
+[[faq]]
+q = "Why is a heading or a table wrong?"
+a = """
+        A PDF does not say what is a heading, a list or a table. It only has
+        letters at places on a page, so those are worked out: bigger letters are
+        a heading, and pieces that line up are a table. Most reports come out
+        well. Magazine pages and forms often do not. If you have the Word file,
+        convert that instead."""
+
+[[faq]]
+q = "What happens to pictures and charts?"
+a = """
+        They are left out and counted. If a picture in a Word document has a
+        description, that is put in its place."""
+
+[[faq]]
+q = "What does it do with tracked changes and comments?"
+a = """
+        You get the document as if all the changes were accepted. Deleted text,
+        hidden text and comments are left out, so that you do not hand them to
+        somebody by accident, and you are told how many there were."""
+
+[[faq]]
+q = "Are formulas in a spreadsheet kept?"
+a = """
+        You get the answer that Excel saved with each formula, and not the
+        formula. Dates are written as year-month-day, and percentages keep their
+        sign. Hidden sheets and rows are left out and counted."""
+
+[[faq]]
+q = "Is my file uploaded?"
+a = """
+        No. It is converted by JavaScript in this tab, and the page has no
+        network feature of any kind. It works with the network unplugged. If you
+        paste the result into an AI chat, that is where it leaves your device."""
+
+[[faq]]
+q = "Is it free, and is there a limit?"
+a = """
+        It is free, with no account and no page limit. A workbook gives at most
+        300,000 cells. The site carries advertising, which is what pays for it;
+        the ads are not given anything about your file."""
+
+[schema]
+category = "UtilitiesApplication"
+description = "Convert PDF, .docx and .xlsx files to Markdown in the browser, with headings, lists, tables, links and footnotes, and a count of everything left out. Reads text only, not scans. No upload."
+features = [
+  "Converts PDF, Word and Excel files to Markdown",
+  "Keeps headings, lists, tables, links, footnotes, bold and italic",
+  "Joins lines, split words and paragraphs that run over a page",
+  "Drops page numbers and running heads",
+  "Leaves out tracked deletions, hidden text and comments, and says how many",
+  "Writes spreadsheet dates and percentages as such",
+  "Says which pages have no text",
+  "Converts several files at once and saves them as a ZIP",
+  "Runs offline; no upload and no account",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js.
+[picker]
+accept = ".pdf,.docx,.docm,.xlsx,.xlsm,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+multiple = true
+title = "Drop a PDF, Word or Excel file here"
+hint = "or click to browse &mdash; .pdf, .docx, .xlsx"
+example = true

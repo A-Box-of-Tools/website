@@ -1,0 +1,34 @@
+#
+# Guide: getting a document into Markdown, for notes or for a model.
+#
+# Written for somebody who was told to "give the AI Markdown". What it has to say
+# that the page cannot: when it is worth doing at all, which of two files to
+# start from, and what to check in the result before relying on it.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/turn-a-document-into-markdown"
+kind = "guide"
+nav = "Turning a document into Markdown"
+group = "doing-the-job"
+tool = "file-to-markdown"
+
+title = "How to Turn a PDF, Word or Excel File into Markdown"
+description = "Get clean Markdown out of a PDF, .docx or .xlsx for notes, a wiki or an AI prompt. Which file to start from, what gets lost, how to check tables and headings, and what to do with a scan."
+
+heading = "How to turn a document into Markdown"
+lede = """
+    Markdown is plain text with a few signs in it: <code>#</code> for a
+    heading, <code>-</code> for a list, bars for a table. Notes programs and
+    wikis read it, and so do AI models, which then see where a section starts
+    and which number belongs to which column. Getting there from a Word file is
+    easy. From a PDF it takes a look afterwards."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to turn a PDF, Word or Excel file into Markdown"
+og_description = "Which file to start from, what gets lost on the way, and what to check before you rely on the result."
+og_image_alt = "abox.tools - tools that never touch a server"
