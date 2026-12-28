@@ -1334,7 +1334,12 @@ class BuildTheSite(unittest.TestCase):
                     self.assertEqual(built.read_bytes(), source.read_bytes())
                     # And offline, or the tool stops working with the network
                     # unplugged, which is the one thing it promises.
-                    self.assertIn(f"'{name}'", worker)
+                    # An engine most visitors never need waits in on-demand/,
+                    # and must not be fetched on every first visit.
+                    if name.startswith('vendor/on-demand/'):
+                        self.assertNotIn(f"'{name}'", worker)
+                    else:
+                        self.assertIn(f"'{name}'", worker)
 
     # -- the language a visitor is served ---------------------------------
     #

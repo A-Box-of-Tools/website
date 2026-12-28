@@ -1,0 +1,34 @@
+/* Rules only the credentials checker needs. The frame around it is
+   shared/css/tool-frame.css. */
+
+.answer { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.answer[hidden] { display: none; }
+.answer > * { min-width: 0; }
+.picture { margin: 0; }
+.picture img { display: block; max-width: 100%; max-height: 16rem; border: 1px solid var(--border); border-radius: var(--radius); }
+.picture img[hidden] { display: none; }
+.picture figcaption { margin-top: 0.3rem; color: var(--text-dim); font-size: 0.8rem; overflow-wrap: anywhere; }
+
+.verdict { padding: 0.8rem 1rem; border: 1px solid var(--border); border-inline-start: 4px solid var(--text-dim); border-radius: var(--radius); }
+.verdict[data-state="trusted"] { border-inline-start-color: var(--ok); }
+.verdict[data-state="invalid"], .verdict[data-state="unreadable"] { border-inline-start-color: var(--danger); }
+.verdict h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.verdict p { margin: 0; font-size: 0.92rem; }
+.verdict ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; font-size: 0.92rem; }
+.verdict ul:empty { display: none; }
+
+.facts { display: grid; gap: 0.15rem 1rem; margin: 1rem 0 0; font-size: 0.92rem; }
+.facts dt { color: var(--text-dim); }
+.facts dd { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+#listed { margin: 0.6rem 0 0; }
+
+.steps { display: grid; gap: 0.8rem; margin: 0 0 1rem; padding-inline-start: 1.4rem; font-size: 0.92rem; }
+.steps:empty { display: none; }
+.steps li { overflow-wrap: anywhere; }
+.steps span { margin-inline-start: 0.4rem; color: var(--text-dim); }
+.steps ul { margin: 0.2rem 0 0; padding-inline-start: 1.1rem; }
+
+@media (min-width: 40rem) {
+  .answer { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  .facts { grid-template-columns: max-content minmax(0, 1fr); }
+}
