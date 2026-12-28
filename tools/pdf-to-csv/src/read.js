@@ -1,9 +1,9 @@
 /** Reading stays local until the current load can commit its complete result. */
 import { PdfDocument } from './shared/pdf-reader.js';
 import { pagesOf, readPage } from './shared/pdf-text.js';
-import { pageRuns } from './layout.js';
-import { cellsOf, findTables } from './tables.js';
-import { dateOrder, decimalMark, looksNumeric } from './values.js';
+import { pageRuns } from './shared/pdf-layout.js';
+import { cellsOf, findTables } from './shared/pdf-tables.js';
+import { dateOrder, decimalMark, looksNumeric } from './shared/table-values.js';
 
 export class TableReadError extends Error {
   constructor(reason, facts = {}) {

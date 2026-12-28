@@ -452,7 +452,7 @@ id = "documents-and-audio"
 name = "Documents &amp; audio"
 short_name = "PDF &amp; audio"
 note = "Rearrange a document or trim a recording without sending either away for processing."
-order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "compare-files", "pdf-to-csv", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
+order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "compare-files", "pdf-to-csv", "file-to-markdown", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
 
 # Everything that is not a file being edited. What goes in is something you
 # typed, something you want read back, or something you want checked, and what
@@ -627,6 +627,7 @@ order = [
   "make-a-pdf-smaller",
   "check-a-bank-statement-csv",
   "paste-into-ai-without-names",
+  "turn-a-document-into-markdown",
   "combine-images-into-a-pdf",
   "scan-a-document-with-your-phone",
   "copy-both-sides-of-an-id-card",

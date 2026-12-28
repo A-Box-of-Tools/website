@@ -53,7 +53,7 @@ css_parts = ["form", "notes", "results"]
 # says where every word landed on the paper. No pdf-writer - nothing here
 # writes a PDF, and listing a part a tool never calls would ship it to every
 # visitor for nothing.
-js_parts = ["file-picker", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "message-box", "download", "format", "example-pdf", "pdf-page-writer", "example-statement"]
+js_parts = ["file-picker", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "pdf-layout", "pdf-tables", "table-values", "message-box", "download", "format", "example-pdf", "pdf-page-writer", "example-statement"]
 lastmod = "2026-11-03"
 
 # --- what search engines and chat apps are told ------------------------------
@@ -86,9 +86,9 @@ live_hint = """
 # --- the "how this is verified" panel ----------------------------------------
 
 read_first = """
-, <code>src/layout.js</code> for how a page is
+, <code>src/shared/pdf-layout.js</code> for how a page is
       split into regions without a single ruled line to go on,
-      <code>src/tables.js</code> for how the tables and their columns are found,
+      <code>src/shared/pdf-tables.js</code> for how the tables and their columns are found,
       <code>src/rows.js</code> for how lines become rows, and
       <code>src/check.js</code> for the arithmetic that compares a statement's balances.
       None of them can reach the network, and neither can the reader underneath

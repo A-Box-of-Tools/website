@@ -43,9 +43,9 @@ live_hint = """
       Oder trennen Sie die Internetverbindung und wandeln Sie es trotzdem um."""
 
 read_first = """
-, <code>src/layout.js</code> dafür, wie eine Seite
+, <code>src/shared/pdf-layout.js</code> dafür, wie eine Seite
       ohne eine einzige gezogene Linie in Bereiche geteilt wird,
-      <code>src/tables.js</code> dafür, wie die Tabellen und ihre Spalten
+      <code>src/shared/pdf-tables.js</code> dafür, wie die Tabellen und ihre Spalten
       gefunden werden, <code>src/rows.js</code> dafür, wie aus Textzeilen
       Tabellenzeilen werden, und <code>src/check.js</code> für die Rechnung,
       die Salden eines Kontoauszugs vergleicht. Keines davon kann das Netz erreichen, und

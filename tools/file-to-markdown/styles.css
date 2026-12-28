@@ -1,0 +1,14 @@
+/* Rules only the converter needs. The frame around it is
+   shared/css/tool-frame.css. */
+
+textarea { width: 100%; resize: vertical; }
+.card > .path-note { margin: 0.9rem 0; }
+
+.notes {
+  margin: 0 0 0.8rem;
+  padding-inline-start: 1.2rem;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.notes:empty { display: none; }

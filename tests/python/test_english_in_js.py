@@ -96,6 +96,9 @@ BASELINE = {
     'edit-audio': 2,
     'exif-editor': 20,
     'extract-audio-from-video': 0,
+    # The made-up report behind "Try an example", the XML of the Word file it is
+    # in, and templates that join numbers, file names and Markdown signs.
+    'file-to-markdown': 15,
     # None is a sentence: the prefix of a file lane's channel name, the random
     # invitation-code template and a fingerprint cache key. Every word the
     # page shows comes from #phrases.

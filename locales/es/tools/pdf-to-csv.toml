@@ -8,7 +8,7 @@ og_description = "Extrae tablas de PDF con texto a CSV en el navegador: extracto
 og_image_alt = "Convertir las tablas de un PDF a CSV en el navegador"
 pledge = "El PDF se abre y lee en la memoria del dispositivo con código de esta página. El CSV se escribe del mismo modo. No hay funciones de subida ni un servidor que lo reciba. Números de cuenta, saldos, destinatarios y precios se quedan en la pestaña."
 live_hint = "Abre las herramientas de desarrollo, mira Red y convierte un PDF. Ninguna petición lleva páginas, filas, cifras ni nombres de archivo. O desconéctate y hazlo igualmente."
-read_first = ", <code>src/layout.js</code> para separar regiones de una página, <code>src/tables.js</code> para detectar tablas y columnas, <code>src/rows.js</code> para reunir líneas en filas y <code>src/check.js</code> para comparar los saldos de un extracto. Ninguno accede a la red, ni el lector que usan."
+read_first = ", <code>src/shared/pdf-layout.js</code> para separar regiones de una página, <code>src/shared/pdf-tables.js</code> para detectar tablas y columnas, <code>src/rows.js</code> para reunir líneas en filas y <code>src/check.js</code> para comparar los saldos de un extracto. Ninguno accede a la red, ni el lector que usan."
 howto_heading = "Cómo convertir las tablas de un PDF a CSV"
 card = "Extrae tablas de PDF con texto a CSV en el navegador: extractos, facturas, listas y informes. Usa las posiciones del texto legible y puede omitir diseños inusuales; los escaneos necesitan OCR primero. Nada se sube."
 
