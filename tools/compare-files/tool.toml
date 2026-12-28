@@ -1,0 +1,241 @@
+#
+# Compare PDFs and Images
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# /text-diff/ compares two texts somebody has already got out of a file. This
+# page takes the files. Two PDFs are compared by their words, because the site
+# has no PDF renderer and a rewrapped paragraph is not a change; two pictures
+# are compared by their pixels.
+#
+
+slug = "compare-files"
+name = "Compare PDFs and Images"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "Compare&nbsp;PDFs&nbsp;and&nbsp;Images <span class=\"h1-kw\">&mdash; see what changed between two versions</span>"
+tagline = "Give it the version you sent and the version you got back. It lists every changed word in a PDF, or marks every changed part of a picture."
+icon = "&#128270;"    # the mark beside the page heading
+favicon = "&#128270;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "file-stack"
+category = "documents-and-audio"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "documents"
+
+css_parts = ["form", "notes"]
+
+# The PDF reading stack, which redact-pdf and pdf-to-csv use too; pdf-pages for
+# a page turned on its side; diff for the comparison itself; pdf-page-writer
+# for the two made-up agreements behind "Try an example".
+js_parts = ["file-picker", "message-box", "download", "diff", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "pdf-pages", "pdf-page-writer"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "Compare Two PDFs or Images &mdash; Find Every Change, No Upload"
+description = "Compare two versions of a PDF or a picture in your browser. See each changed, added, removed or moved word with its page, or every part of an image that differs, boxed and numbered. Nothing is uploaded."
+og_title = "Compare two versions of a PDF or a picture, without uploading either"
+og_description = "Every changed word in a PDF, listed by page. Every changed part of a picture, boxed. Done in your browser."
+og_image_alt = "Compare two PDFs or two pictures in your browser"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "Every change between two versions of a PDF or a picture."
+
+csp_note = """
+  This tool needs no directive of its own. A picture is decoded from the file
+  itself and drawn on a canvas, and the list and the marked picture are blob:
+  downloads, which need no permission."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    Both files are opened and compared by JavaScript in this tab. What people
+    compare is contracts, offers and designs that are not out yet, and always
+    in pairs, so neither version is sent anywhere."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      compare two files. Not one request carries a word of either. Or unplug
+      from the internet first and do it anyway."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+ and <code>src/compare-words.js</code> and
+      <code>src/compare-pixels.js</code> for the two comparisons."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to compare two versions of a PDF or an image"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            Two versions of a PDF or a picture, and every change between them,
+            listed and marked."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "files"
+choose = "two files"
+analytics_extra = """, and nothing
+  about what changed between them"""
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "No page limit"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10003;"
+text = "Works offline"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "Neither file is changed."
+body = """
+ Both are only read. The list and the marked
+      picture are new files, made when you ask for them."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed a word, a
+      pixel, a file name or a count of changes. Every line that reads a file is
+      served from this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline."
+body = """
+ Disconnect from the network and the tool
+      is unchanged, because there was never a network step in it. That is the
+      simplest proof of all."""
+
+[[howto]]
+title = "Drop both versions."
+body = """
+ The old one on the left and the new one on
+      the right, or both together. Swap them if they landed the wrong way
+      round."""
+
+[[howto]]
+title = "Read the list."
+body = """
+ For a PDF, each entry is a word or a passage
+      that was changed, added, removed or moved. For a picture, each is a
+      numbered place."""
+
+[[howto]]
+title = "Press one to see it."
+body = """
+ Both versions open at that place, with the
+      change marked on each."""
+
+[[howto]]
+title = "Save what you need."
+body = """
+ The list as a text file, or the new picture
+      with its boxes."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "What exactly is compared in a PDF?"
+a = """
+        The words, in order, and whether the pictures on the pages were swapped.
+        That finds a changed number, a deleted clause and a paragraph that
+        moved. It does not see a change of font or colour, a line drawn through
+        something, a signature, or anything inside a picture. If those matter,
+        save the pages as pictures and compare those here."""
+
+[[faq]]
+q = "Why is the page drawn in a plain way?"
+a = """
+        Drawing a PDF exactly as it looks takes a large program of its own, and
+        this site does not carry one. The drawing puts each word where it stands
+        so you can find it. Open the file itself to see how it looks."""
+
+[[faq]]
+q = "A paragraph moved to the next page. Is everything after it marked?"
+a = """
+        No. The words are compared as one long text, so a line or page break in
+        a new place is not a change."""
+
+[[faq]]
+q = "Can it compare scanned documents?"
+a = """
+        A scan is a picture of a page with no words in it, and the page tells
+        you when that is what you gave it. Save each page as a picture and
+        compare those. Two scans of one sheet are never lined up exactly, so
+        expect many small differences."""
+
+[[faq]]
+q = "Why are parts of my picture marked that look the same to me?"
+a = """
+        Saving a JPEG again changes nearly every pixel a little. The slider
+        sets how much of that is ignored. Move it to the right until only real
+        changes are left, or all the way to the left to see everything."""
+
+[[faq]]
+q = "What if the two pictures are not the same size?"
+a = """
+        If they have the same shape, the second is resized to match. If rows
+        were added, as when a banner appears on a web page, the rest is moved
+        back into line first. Otherwise they are compared from the top left
+        corner, and the page says so."""
+
+[[faq]]
+q = "Are my files uploaded?"
+a = """
+        No. They are read by JavaScript in this tab, and the page has no
+        network feature of any kind. It works with the network unplugged."""
+
+[[faq]]
+q = "Is it free, and is there a limit?"
+a = """
+        It is free, with no account and no page limit. A picture can have up to
+        50 million pixels. The site carries advertising, which is what pays for
+        it; the ads are not given anything about your files."""
+
+[schema]
+category = "UtilitiesApplication"
+description = "Compare two versions of a PDF by their words, or two images by their pixels. Lists changed, added, removed and moved text with page numbers, and marks the parts of a picture that differ. Runs in the browser; no upload."
+features = [
+  "Lists every changed, added, removed and moved passage in a PDF, with its page",
+  "Is not confused by text that moves to another line or page",
+  "Notices pictures that were swapped in a PDF",
+  "Boxes and numbers every part of an image that differs",
+  "Lines up screenshots when rows were added or removed",
+  "Side by side, on top of each other, or only the differences",
+  "Saves the list, or the picture with its marks",
+  "Runs offline; no upload and no account",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js. This is the
+# "before" one; body.html has its twin.
+[picker]
+accept = ".pdf,application/pdf,image/*"
+multiple = false
+title = "Before: the old version"
+hint = "or click to browse &mdash; a PDF or a picture"
+example = true

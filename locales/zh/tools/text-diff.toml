@@ -15,12 +15,12 @@ og_title = "不用把文本贴进服务器，也能比对两段文本"
 og_description = "一个跑在你自己机器上的比对器。行与词的差异并排展示，还有一份代码评审读得懂的补丁，贴进来的东西哪儿也不去。"
 og_image_alt = "文本比对 - 比对两段文本，不上传"
 
-pledge = """一次比对就是对两串字符做算术，就在这个页面里做完。算法是 Myers 的那一个——和 <code>git diff</code> 用的是同一个——手写在 <code>src/diff.js</code> 里，你可以去读。这个工具没有任何形式的网络功能，没有什么可取，也没有什么可发。这一点在这里格外要紧：人们比对的，是合同、配置文件和尚未发布的代码，而且总是成对出现。"""
+pledge = """一次比对就是对两串字符做算术，就在这个页面里做完。算法是 Myers 的那一个——和 <code>git diff</code> 用的是同一个——手写在 <code>src/shared/diff.js</code> 里，你可以去读。这个工具没有任何形式的网络功能，没有什么可取，也没有什么可发。这一点在这里格外要紧：人们比对的，是合同、配置文件和尚未发布的代码，而且总是成对出现。"""
 
 live_hint = """
       不用信我们说的。打开开发者工具，盯着“网络”面板，随便比对点什么。没有哪个请求带走你贴进去的一个字符。嫌麻烦就直接拔掉网线，照样比对。"""
 
-read_first = """，还有 <code>src/diff.js</code>：Myers 算法、每条改动行内部再跑一遍的逐词比对，以及三道防线，保证病态的比对冻不住页面。"""
+read_first = """，还有 <code>src/shared/diff.js</code>：Myers 算法、每条改动行内部再跑一遍的逐词比对，以及三道防线，保证病态的比对冻不住页面。"""
 
 howto_heading = "怎样在不上传的前提下比对两段文本"
 
@@ -56,7 +56,7 @@ body = """整个 <code>src/</code> 里没有 <code>fetch</code>，没有 <code>X
 
 [[privacy]]
 title = "算法就是那个标准算法，整个都能读。"
-body = """Myers 的最短编辑脚本算法，和 <code>git diff</code> 用的是同一个，手写在 <code>src/diff.js</code> 里，每处取舍都写了注释。<code>tests/js/text-diff.test.js</code> 里的测试证明：删除能重建左边的文本，插入能重建右边的文本——对一份 diff 来说，“正确”指的就是这个。"""
+body = """Myers 的最短编辑脚本算法，和 <code>git diff</code> 用的是同一个，手写在 <code>src/shared/diff.js</code> 里，每处取舍都写了注释。<code>tests/js/text-diff.test.js</code> 里的测试证明：删除能重建左边的文本，插入能重建右边的文本——对一份 diff 来说，“正确”指的就是这个。"""
 
 [[privacy]]
 title = "Google 加载了什么，又拿不到什么。"

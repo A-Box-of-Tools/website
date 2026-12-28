@@ -10,7 +10,7 @@
 # four jobs behind four tabs. The comparison was the only tab with a second
 # box, which made it the odd one out in the shared layout as well as in the
 # search results - so the split gave it a page shaped for two texts and an
-# address of its own. src/diff.js moved here unchanged.
+# address of its own. The comparison is shared/js/diff.js.
 #
 # That address was /compare-text/ first. "Text diff" is the phrase, it is
 # what the name below has always been, and the German and Dutch slugs were
@@ -42,7 +42,7 @@ css_parts = ["form", "panes", "checks", "notes"]
 # Shared modules this tool asks for. file-picker brings in the drop zone, which
 # is here for the two files that are easier to drop than to open, select all
 # and copy - twice.
-js_parts = ["file-picker", "text-import", "message-box", "download", "table-data"]
+js_parts = ["file-picker", "text-import", "message-box", "download", "table-data", "diff"]
 source_handoff = ["stitch-tables"]
 lastmod = "2026-11-03"
 
@@ -74,7 +74,7 @@ csp_note = """
 pledge = """
     A comparison is arithmetic over two strings, done here, in this page. The
     algorithm is Myers' &mdash; the one <code>git diff</code> uses &mdash; and
-    it is hand-written in <code>src/diff.js</code>, where you can read it.
+    it is hand-written in <code>src/shared/diff.js</code>, where you can read it.
     This tool has no network feature of any kind &mdash; nothing to fetch,
     nothing to send &mdash; which matters here because the things people
     compare are contracts, config files and unreleased code, in pairs."""
@@ -87,7 +87,7 @@ live_hint = """
 # --- the "how this is verified" panel ----------------------------------------
 
 read_first = """
- and <code>src/diff.js</code> for
+ and <code>src/shared/diff.js</code> for
       Myers' algorithm, the word-level pass inside each changed line, and the
       three guards that keep a pathological comparison from freezing the
       page."""
@@ -150,7 +150,7 @@ title = "The algorithm is the standard one, readable in full."
 body = """
  Myers' shortest-edit-script
       algorithm, the one <code>git diff</code> uses, hand-written in
-      <code>src/diff.js</code> with the decisions commented. The tests in
+      <code>src/shared/diff.js</code> with the decisions commented. The tests in
       <code>tests/js/text-diff.test.js</code> prove the deletions rebuild the
       left-hand text and the insertions rebuild the right-hand one, which is
       what correct means for a diff."""
