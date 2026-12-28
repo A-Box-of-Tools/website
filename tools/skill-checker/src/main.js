@@ -43,6 +43,9 @@ const picker = wireFilePicker({
   },
   example: makeExample,
 });
+// Choosing again replaces what was open, so a language switch must not bring the
+// earlier files back beside it. See shared/lang-keep.js.
+$('file-input').dataset.languageReplace = '1';
 
 $('check-paste').addEventListener('click', () => {
   if (!el.paste.value.trim()) { showLoadError(phrase('paste.empty')); return; }

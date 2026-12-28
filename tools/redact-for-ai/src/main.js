@@ -16,6 +16,7 @@ const $ = (id) => document.getElementById(id);
 
 const el = {
   input: $('input'),
+  startOver: $('start-over'),
   foundCount: $('found-count'),
   found: $('found'),
   term: $('term'),
@@ -88,7 +89,7 @@ $('sample').addEventListener('click', () => {
   el.exampleAnswer.hidden = false;
 });
 
-$('start-over').addEventListener('click', () => {
+el.startOver.addEventListener('click', () => {
   imports.invalidate();
   kept = [];
   terms = [];
@@ -292,6 +293,7 @@ function putBack() {
   draw(el.restored, pieces);
   const some = answer.trim() !== '';
   el.copyRestored.disabled = !some;
+  el.startOver.hidden = !(some || el.input.value || terms.length || kept.length);
   el.restoredNote.textContent = !some ? ''
     : phrase(restored ? 'restored.count' : 'restored.none', { count: restored.toLocaleString() });
   el.unknown.hidden = !unknown.length;

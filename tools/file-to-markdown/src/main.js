@@ -45,6 +45,10 @@ const picker = wireFilePicker({
   example: makeExample,
 });
 
+// Choosing again replaces what was open, so a language switch must not bring the
+// earlier files back beside it. See shared/lang-keep.js.
+$('file-input').dataset.languageReplace = '1';
+
 // Page marks are the one thing that is decided while reading.
 el.marks.addEventListener('change', () => {
   if (results.some((each) => each.kind === 'pdf')) run(el.which.value);
@@ -120,7 +124,7 @@ function draw() {
   el.saveAll.hidden = results.length < 2;
   el.result.value = text.length > SHOWN ? text.slice(0, SHOWN) : text;
   el.copy.disabled = !text;
-  el.save.disabled = !text;
+  el.save.hidden = !text;
   const words = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[\p{L}\p{N}]+/gu)?.length ?? 0;
   el.summary.textContent = now ? phrase('result.count', { words: count(words), characters: count(text.length) }) : phrase('result.empty');
   el.notes.replaceChildren(...[

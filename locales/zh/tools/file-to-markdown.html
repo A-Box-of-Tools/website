@@ -37,13 +37,13 @@
       <p id="summary" class="count" role="status"></p>
       <div class="toolbar-actions">
         <button type="button" id="copy" class="primary">复制</button>
-        <button type="button" id="download" class="ghost">存成 .md</button>
+        <button type="button" id="download" class="ghost" hidden>存成 .md</button>
         <button type="button" id="download-all" class="ghost" hidden>全部存成一个 ZIP</button>
       </div>
     </div>
     <ul id="notes" class="notes"></ul>
     <label for="result" class="visually-hidden">Markdown 结果</label>
-    <textarea id="result" data-language-text rows="24" readonly spellcheck="false"></textarea>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
   </section>
 
   <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
