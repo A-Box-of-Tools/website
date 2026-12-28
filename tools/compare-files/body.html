@@ -1,0 +1,134 @@
+<main id="main">
+  <!-- Step 1 &mdash; the two versions -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose the two versions</h2>
+    <p class="card-lede">
+      Two PDFs, or two pictures. Drop both at once, or one in each box. Neither
+      leaves this device.
+    </p>
+
+    <div class="slots">
+      <div class="slot">
+        {% include "partials/file-picker.html" %}
+        <p id="name-a" class="file-name" role="status"></p>
+      </div>
+      <div class="slot">
+        <input type="file" id="file-input-b" class="visually-hidden" accept="{{ tool.picker.accept }}">
+        <label id="dropzone-b" class="dropzone" for="file-input-b">
+          <span class="dropzone-title">After: the new version</span>
+          <span class="dropzone-hint">or click to browse &mdash; the same kind of file</span>
+        </label>
+        <p id="name-b" class="file-name" role="status"></p>
+      </div>
+    </div>
+    <p class="swap-row"><button type="button" id="swap" class="ghost" hidden>Swap before and after</button></p>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Step 2 &mdash; the changes -->
+  <section class="card">
+    <h2><span class="step">2</span> See what changed</h2>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-list" class="ghost" hidden>Save this list</button>
+        <button type="button" id="download-picture" class="ghost" hidden>Save the marked picture</button>
+      </div>
+    </div>
+    <p id="compare-note" class="field-summary" role="status"></p>
+    <div id="tolerance-row" class="field" hidden>
+      <label for="tolerance">Ignore small differences in colour</label>
+      <input type="range" id="tolerance" min="0" max="96" step="4" value="16">
+    </div>
+    <ol id="changes" class="changes"></ol>
+  </section>
+
+  <!-- Step 3 &mdash; the two side by side -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> Look at both</h2>
+    <!-- Not a card-lede: somebody who takes the drawing for the page would
+         miss a change to a signature or a colour, so it stays in view. -->
+    <p id="map-note" class="path-note" hidden>This is a map of the words, not a picture of the page. The words, their order and which pictures are used are compared. Fonts, colours, lines, signatures and what is inside a picture are not.</p>
+    <fieldset id="views" class="views" hidden>
+      <legend class="visually-hidden">How to show the two pictures</legend>
+      <label><input type="radio" name="view" value="beside" checked> Side by side</label>
+      <label><input type="radio" name="view" value="over"> On top of each other</label>
+      <label><input type="radio" name="view" value="mask"> Only what differs</label>
+    </fieldset>
+    <div id="wipe-row" class="field" hidden>
+      <label for="wipe">Before, from the left up to here</label>
+      <input type="range" id="wipe" min="0" max="100" value="50">
+    </div>
+    <div id="sheets" class="sheets beside" hidden>
+      <figure id="hold-a">
+        <figcaption id="label-a"></figcaption>
+        <p id="turn-a" class="turn" hidden>
+          <button type="button" id="back-a" class="ghost" aria-label="Before: previous page">&lsaquo;</button>
+          <button type="button" id="next-a" class="ghost" aria-label="Before: next page">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-a" role="img"></canvas>
+      </figure>
+      <figure id="hold-b">
+        <figcaption id="label-b"></figcaption>
+        <p id="turn-b" class="turn" hidden>
+          <button type="button" id="back-b" class="ghost" aria-label="After: previous page">&lsaquo;</button>
+          <button type="button" id="next-b" class="ghost" aria-label="After: next page">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-b" role="img"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.busy">Reading&hellip;</span>
+    <span data-phrase="read.page">Reading page {done} of {of}&hellip;</span>
+    <span data-phrase="read.locked">this PDF has a password. Take it off first, then compare.</span>
+    <span data-phrase="read.notpdf">this is not a PDF that can be read. It may be damaged.</span>
+    <span data-phrase="read.nopages">there are no pages in this PDF.</span>
+    <span data-phrase="read.notimage">this is not a PDF, or a picture this browser can open.</span>
+    <span data-phrase="read.big">this picture has more than 50 million pixels, which is too many to compare here.</span>
+    <span data-phrase="read.failed">this file could not be read.</span>
+    <span data-phrase="name.pages">pages: {count}</span>
+
+    <span data-phrase="compare.empty">The changes will be listed here.</span>
+    <span data-phrase="compare.one">Choose the other version to compare it with.</span>
+    <span data-phrase="compare.kinds">One of these is a PDF and the other is a picture. Choose two of the same kind.</span>
+    <span data-phrase="compare.count">Changes found: {count}.</span>
+    <span data-phrase="compare.same-words">Every word is the same, in the same order.</span>
+    <span data-phrase="compare.nowords">There are no words to compare.</span>
+    <span data-phrase="compare.boxes">Places that differ: {count}. Together they are {share} of the picture.</span>
+    <span data-phrase="compare.same-pixels">Every pixel is the same.</span>
+    <span data-phrase="compare.same-near">Nothing differs by more than the amount ignored below. Move the slider to the left to compare exactly.</span>
+
+    <span data-phrase="note.scan">At least one of these PDFs has no text in it. It is probably a scan, which is a picture of a page. Compare the pages as pictures instead.</span>
+    <span data-phrase="note.unreadable">Some characters use a font that does not say which letters they are, so a change in those can be missed.</span>
+    <span data-phrase="note.scaled">The second picture was resized to match the first, so fine edges may show up as small differences.</span>
+    <span data-phrase="note.lined">Rows were added or taken away, so the rest was moved back into line before comparing. The gaps that leaves are part of the difference.</span>
+    <span data-phrase="note.size">The two are not the same size. They are compared from the top left corner.</span>
+
+    <span data-phrase="kind.changed">Changed</span>
+    <span data-phrase="kind.removed">Removed</span>
+    <span data-phrase="kind.added">Added</span>
+    <span data-phrase="kind.moved">Moved</span>
+    <span data-phrase="kind.picture-gone">Picture removed or replaced</span>
+    <span data-phrase="kind.picture-new">Picture added, or a new one in its place</span>
+    <span data-phrase="list.page">page {page}</span>
+    <span data-phrase="list.pages">page {a} before, page {b} after</span>
+    <span data-phrase="list.box">{width} &times; {height} pixels, {x} from the left and {y} from the top</span>
+    <span data-phrase="list.more">Show {count} more</span>
+    <span data-phrase="sheet.page">{name}, page {page} of {of}</span>
+    <span data-phrase="sheet.mask">What differs, in red</span>
+    <span data-phrase="save.failed">The marked picture is too big for this browser to save.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">your files have gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given a word of them.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given a word of them.</span>
+  </div>
+</main>

@@ -53,6 +53,7 @@ browser and uploads nothing; how the site around them is built is in the
 | [PDF Protector](protect-pdf/) | `/protect-pdf/` | Lock a document you would rather not hand to a website in order to lock it. |
 | [PDF Watermark](watermark-pdf/) | `/watermark-pdf/` | A scan that says where it went is a scan that cannot quietly go somewhere else. |
 | [PDF Redactor](redact-pdf/) | `/redact-pdf/` | The letters are deleted from the file, and the file is searched afterwards to prove it. |
+| [Compare PDFs and Images](compare-files/) | `/compare-files/` | Give it the version you sent and the version you got back. It lists every changed word in a PDF, or marks every changed part of a picture. |
 | [PDF to CSV](pdf-to-csv/) | `/pdf-to-csv/` | Turn detected text-based PDF tables into rows a spreadsheet can open. |
 | [Receipt & Invoice Extractor](receipt-invoice-extractor/) | `/receipt-invoice-extractor/` | Read photos, review fields and crops, then prepare compressed attachments and totals for your email app. |
 | [Images to PDF](images-to-pdf/) | `/images-to-pdf/` | Put your pictures into one document. |
