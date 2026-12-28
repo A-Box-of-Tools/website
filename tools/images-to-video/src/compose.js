@@ -69,10 +69,34 @@ export function toEvenSize(width, height) {
 /** Neither dimension may exceed this, or encoders start refusing the config. */
 const MAX_DIMENSION = 7680;
 
-/** Scale down proportionally if either side is over the limit. */
+/**
+ * The most 16 by 16 blocks one frame may hold: H.264 level 5.2, which is the
+ * highest level browsers encode, and 4096 by 2304 as a rectangle.
+ *
+ * A phone photograph is 4032 by 3024, which is over it. Matching the photos
+ * exactly was the default, so the plainest use of this tool - choose some
+ * photos, press the button - ended in an error about the browser. What a
+ * browser claims about larger frames is no help: at level 6 it says yes and
+ * then fails to encode.
+ */
+const MAX_BLOCKS = 36_864;
+
+const blocksIn = ({ width, height }) => Math.ceil(width / 16) * Math.ceil(height / 16);
+
+/** Scale down proportionally if either side, or the whole frame, is over the limit. */
 function capped(width, height) {
-  const scale = Math.min(1, MAX_DIMENSION / Math.max(width, height));
-  return toEvenSize(width * scale, height * scale);
+  let scale = Math.min(1, MAX_DIMENSION / Math.max(width, height));
+  let size = toEvenSize(width * scale, height * scale);
+  if (blocksIn(size) <= MAX_BLOCKS) return size;
+
+  scale = Math.min(scale, Math.sqrt(MAX_BLOCKS * 256 / (width * height)));
+  // Blocks are counted whole, so a frame of the right area can still be a row
+  // or a column over. A few steps down always settles it.
+  do {
+    size = toEvenSize(width * scale, height * scale);
+    scale *= 0.998;
+  } while (blocksIn(size) > MAX_BLOCKS);
+  return size;
 }
 
 /**
@@ -81,27 +105,41 @@ function capped(width, height) {
  * 'auto' matches the highest resolution present: the widest width and the
  * tallest height found across all images. Taking each axis independently
  * matters when the images differ — a set containing both a 4000x3000 landscape
- * and a 3000x4000 portrait resolves to 4000x4000, so neither one is scaled
- * down. Picking a single "largest" image instead would shrink the other.
+ * and a 3000x4000 portrait resolves to a square, so neither one is favoured.
+ * Picking a single "largest" image instead would shrink the other. What that
+ * comes to is then held to the largest frame H.264 can carry, in the same
+ * shape, and isReduced says when it was so the page can.
  *
  * @param {string} preset  'auto', 'custom', or a 'WIDTHxHEIGHT' string
  * @param {object[]} items
  * @param {{width: number, height: number}} [custom]  used when preset is 'custom'
  */
 export function resolveOutputSize(preset, items, custom) {
+  const { width, height } = askedSize(preset, items, custom);
+  return capped(width, height);
+}
+
+/** Whether what was asked for is more than one frame can hold. */
+export function isReduced(preset, items, custom) {
+  const asked = askedSize(preset, items, custom);
+  return capped(asked.width, asked.height).width < toEvenSize(asked.width, asked.height).width;
+}
+
+/** The size a preset comes to before any limit. */
+function askedSize(preset, items, custom) {
   if (preset === 'custom') {
-    return capped(
-      Number(custom?.width) > 0 ? Number(custom.width) : 1920,
-      Number(custom?.height) > 0 ? Number(custom.height) : 1080,
-    );
+    return {
+      width: Number(custom?.width) > 0 ? Number(custom.width) : 1920,
+      height: Number(custom?.height) > 0 ? Number(custom.height) : 1080,
+    };
   }
 
   if (preset !== 'auto') {
-    const [w, h] = preset.split('x').map(Number);
-    return toEvenSize(w, h);
+    const [width, height] = preset.split('x').map(Number);
+    return { width, height };
   }
 
-  if (!items.length) return toEvenSize(1920, 1080);
+  if (!items.length) return { width: 1920, height: 1080 };
 
   let width = 0;
   let height = 0;
@@ -109,5 +147,5 @@ export function resolveOutputSize(preset, items, custom) {
     width = Math.max(width, item.width);
     height = Math.max(height, item.height);
   }
-  return capped(width, height);
+  return { width, height };
 }

@@ -107,11 +107,17 @@ values are remembered when you switch units, so nothing you typed is lost.
 
 **Resolution → "Match highest resolution"** (the default) takes the *widest width*
 and the *tallest height* found across your images, treating each axis separately.
-With a 4000×3000 landscape and a 3000×4000 portrait, the output is 4000×4000, so
+With a 1600×1200 landscape and a 1200×1600 portrait, the output is 1600×1600, so
 neither image is scaled down. Choosing a single "largest" image instead would have
-shrunk the other one. Presets and a custom width/height are also available; anything
-over 7680 px is scaled down proportionally, and odd numbers round to even because
-H.264 requires it.
+shrunk the other one. Presets and a custom width/height are also available, and odd
+numbers round to even because H.264 requires it.
+
+One frame can hold at most 36,864 blocks of 16×16 pixels, about 9.4 megapixels,
+which is H.264 level 5.2 and the most browsers encode. A larger size is brought down
+to that in the same shape, and so is a side over 7680 px. The note under the setting
+gives the size and says why. A 12-megapixel phone photo is over the limit: 4032×3024
+comes out at about 3500×2630. Without the limit the default settings failed on
+ordinary phone photos.
 
 **Frame rate** offers presets from 12 to 60 fps plus a custom field accepting
 1–120 fps. Values outside that range are clamped rather than rejected. Rates that

@@ -19,7 +19,8 @@ starts, and it is pure arithmetic so that it can be tested in Node and shown
 on the page before a frame is decoded:
 
 1. **The budget.** Target bytes, minus the sound (copied as it is, so it
-   costs what it costs), minus what the container spends on its tables,
+   costs what it costs), minus what the container spends on its tables (a
+   camera's uncompressed sound is described in one entry, not one a sample),
    spread over the length of the clip, times a safety margin — an encoder
    lands near a bitrate rather than on it, and 25.4 MB when 25 was the point
    is a file that still will not send.
@@ -140,7 +141,7 @@ during the finished-file check to confirm that download is withheld.
 ## Incoming MP4 edit lists
 
 The shared reader refuses an incoming playback edit list unless it shows the
-whole of a selected track, once, at rate 1. Two edits that hide nothing are
+whole of a selected track, once, at rate 1. Three edits that hide nothing are
 read, because between them they are what an ordinary encoder writes:
 
 - one that starts at the track's first presentation time instead of at zero.
@@ -152,7 +153,12 @@ read, because between them they are what an ordinary encoder writes:
 - one whose length was rounded up to the movie clock. A movie clock in
   milliseconds cannot say the length of 29.97 fps video, so the edit runs past
   the last sample by less than one movie tick. An edit shorter than the media,
-  by rounding or by a single tick, is still a cut.
+  by rounding or by a single tick, is still a cut;
+- one measured to the end of the last picture shown. Where the frame rate
+  wanders and there are B-frames, as in phone clips, screen recordings and files
+  remuxed out of a Matroska one, that is not the sum of the gaps between frames
+  as they are decoded. A length anywhere from one measure to the other is
+  accepted, as long as the last picture begins before the edit ends.
 
 A fragmented file may also have a single unbounded rate-1 edit, held to the
 same rule about where it starts. The processing engines are unchanged: a file

@@ -111,6 +111,13 @@ an example retire a pending read immediately; a newer file choice replaces it.
 The old read may still finish in the browser, but its text and errors cannot
 replace the current editor or clear a newer import's reading label.
 
+## Decoding a data URI
+
+A `data:…;base64,` prefix is taken off before decoding, by both Base64 codecs,
+so a data URI pasted whole is read as what it carries. What it carries is often
+a picture, and this page shows text: the answer is then that the bytes are not
+text, which is true, rather than a complaint about padding, which was not.
+
 ## Optional canonical decoding
 
 **Require canonical Base64** is off by default and appears only for Base64 or

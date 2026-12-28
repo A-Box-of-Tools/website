@@ -39,10 +39,12 @@
  *     garbled result is worse than an honest refusal.
  *   - An incoming edit list must show the whole track, once, at its own
  *     speed. Trims, gaps and repeats are refused because exposing their raw
- *     samples can reveal hidden media. Three edits are read. Two hide
+ *     samples can reveal hidden media. Four edits are read. Three hide
  *     nothing: one that starts where the track's first picture does, which is
- *     how every file with B-frames says "begin at zero", and one whose length
- *     was rounded up to a coarser movie clock. The third hides whole packets
+ *     how every file with B-frames says "begin at zero", one whose length
+ *     was rounded up to a coarser movie clock, and one measured to the end of
+ *     the last picture shown where the frames are unevenly spaced, which is
+ *     how phones and screen recorders write. The fourth hides whole packets
  *     at the start of a sound track, which is how an encoder keeps its
  *     priming from being played, and those packets are left out of what this
  *     returns rather than handed over. See requireIdentity and skipPriming.
@@ -563,6 +565,7 @@ async function readFragments(file, top, defaults, wanted, bounds = null) {
             if (!duration) throw new UnsupportedTimeline('read.editinvalid');
             extent.start = Math.min(extent.start, clock + composition);
             extent.end = Math.max(extent.end, clock + composition + duration);
+            extent.lastStart = Math.max(extent.lastStart, clock + composition);
             extent.decodeEnd = Math.max(extent.decodeEnd, clock + duration);
           }
           offset += size;
@@ -691,6 +694,59 @@ function readVideoTrack(view, trak, timescale, duration, fragmented) {
   };
 }
 
+/**
+ * A sound track's description, as an MP4 writes one.
+ *
+ * It is copied out whole and written back whole. Nothing in this app has to
+ * understand what is inside it, and a description that is never parsed is a
+ * description that cannot be got wrong - which is the whole reason the audio
+ * can be carried across untouched.
+ *
+ * The one exception is AAC in a QuickTime file, which is what an iPhone and
+ * most cameras write. QuickTime puts 16 or 36 bytes more in front of the
+ * boxes and hides the `esds` inside one called `wave`, a layout MP4 does not
+ * have: looked for where an MP4 keeps it the `esds` is not there, and the
+ * MOV converter and the rotator took ordinary iPhone sound for something no
+ * browser can decode and left it out. So the same facts are laid out again
+ * the MP4 way, with the `esds` itself still copied byte for byte. Done here,
+ * every tool that writes an MP4 also stops putting QuickTime's layout in it.
+ */
+function soundEntry(view, entry) {
+  const plain = {
+    sampleEntry: new Uint8Array(
+      view.buffer.slice(view.byteOffset + entry.start, view.byteOffset + entry.end)),
+    channels: view.getUint16(entry.body + 16),
+    sampleRate: view.getUint32(entry.body + 24) / 65536,
+  };
+  if (entry.type !== 'mp4a' || findBox(view, entry.body + 28, entry.end, 'esds')) return plain;
+
+  const version = view.getUint16(entry.body + 8);
+  const children = entry.body + 28 + (version === 1 ? 16 : version === 2 ? 36 : 0);
+  const wave = findBox(view, children, entry.end, 'wave');
+  const esds = findBox(view, children, entry.end, 'esds')
+    ?? (wave && findBox(view, wave.body, wave.end, 'esds'));
+  if (!esds) return plain;
+
+  // Version 2 keeps fixed numbers in the old fields and the real ones after.
+  if (version === 2) {
+    plain.sampleRate = view.getFloat64(entry.body + 32);
+    plain.channels = view.getUint32(entry.body + 40);
+  }
+
+  const size = 36 + esds.end - esds.start;
+  const out = new Uint8Array(size);
+  const write = new DataView(out.buffer);
+  write.setUint32(0, size);
+  // The type, the reserved bytes and the data reference, as they were; the
+  // version and what follows it stay zero, which is what an MP4 has there.
+  out.set(plain.sampleEntry.subarray(4, 16), 4);
+  write.setUint16(24, plain.channels);
+  write.setUint16(26, 16);
+  write.setUint32(32, Math.round(plain.sampleRate) * 65536);
+  out.set(new Uint8Array(view.buffer, view.byteOffset + esds.start, esds.end - esds.start), 36);
+  return { ...plain, sampleEntry: out };
+}
+
 function readAudioTrack(view, trak, timescale, duration, fragmented) {
   const tkhd = findBox(view, trak.body, trak.end, 'tkhd');
   const stbl = findPath(view, trak, 'mdia', 'minf', 'stbl');
@@ -702,18 +758,14 @@ function readAudioTrack(view, trak, timescale, duration, fragmented) {
   if (entry.type === 'enca' || findBox(view, entry.body + 28, entry.end, 'sinf')) return null;
 
   const head = fullBox(view, tkhd);
+  const { sampleEntry, channels, sampleRate } = soundEntry(view, entry);
 
   return {
     trackId: view.getUint32(head.at + (head.version === 1 ? 16 : 8)),
-    // The sample entry is copied out whole and written back whole. Nothing in
-    // this app has to understand what is inside it, and a description that is
-    // never parsed is a description that cannot be got wrong - which is the
-    // whole reason the audio can be carried across untouched.
-    sampleEntry: new Uint8Array(
-      view.buffer.slice(view.byteOffset + entry.start, view.byteOffset + entry.end)),
+    sampleEntry,
     entryType: entry.type,
-    channels: view.getUint16(entry.body + 16),
-    sampleRate: view.getUint32(entry.body + 24) / 65536,
+    channels,
+    sampleRate,
     timescale,
     duration,
     samples: fragmented ? [] : readSamples(view, stbl),
@@ -840,7 +892,7 @@ function plainBounds(view, trak, track) {
     for (let row = 0; row < entries; row++) samples += view.getUint32(head.at + 4 + row * 8);
     if (samples !== track.samples.length) throw new UnsupportedTimeline('read.editinvalid');
   }
-  const bounds = { start: Infinity, end: -Infinity, decodeEnd: 0 };
+  const bounds = { start: Infinity, end: -Infinity, lastStart: -Infinity, decodeEnd: 0 };
   let index = 0;
   for (let row = 0; row < count; row++) {
     const run = view.getUint32(at + 4 + row * 8);
@@ -852,6 +904,7 @@ function plainBounds(view, trak, track) {
       const sample = track.samples[index++];
       bounds.start = Math.min(bounds.start, sample.pts);
       bounds.end = Math.max(bounds.end, sample.pts + duration);
+      bounds.lastStart = Math.max(bounds.lastStart, sample.pts);
       bounds.decodeEnd += duration;
     }
   }
@@ -882,18 +935,25 @@ function plainBounds(view, trak, track) {
  * and was sample for sample the original from 13 ms on. The sound stays in
  * step with the picture throughout, because every packet keeps its time.
  *
- * Only when the edit starts exactly where a packet does. A start inside a
+ * Only when the edit starts where a packet does, or less than one tick of the
+ * movie clock before it. That tick is for sound that has been through a
+ * Matroska file, whose clock is in milliseconds: the priming packet is 21.3 ms
+ * long and the edit says 21, which leaves a third of a millisecond of it to
+ * play. Leaving that out too exposes nothing. A start anywhere else inside a
  * packet hides part of it, and a packet cannot be handed over in part: that
  * is left as it was found, and requireIdentity refuses it as it refuses any
- * other start with media in front of it.
+ * other start with media in front of it. So is a start just after a packet
+ * begins, because the packet holds sound the edit hides.
  *
  * @returns {number} where the edit starts on the track as it now is
  */
-function skipPriming(track, editStart, bounds) {
+function skipPriming(track, editStart, bounds, movieScale) {
   if (!(editStart > 0)) return editStart;
   const { samples } = track;
-  const first = samples.findIndex((sample) => sample.dts === editStart);
+  const first = samples.findIndex((sample) => sample.dts >= editStart);
   if (first < 1) return editStart;
+  const cut = samples[first].dts;
+  if (BigInt(cut - editStart) * movieScale >= BigInt(track.timescale)) return editStart;
   // Counting packets off the front is only a cut when the packets are played
   // in the order they are stored, each at the time it is decoded.
   for (let i = 0; i < samples.length; i++) {
@@ -901,13 +961,13 @@ function skipPriming(track, editStart, bounds) {
   }
   samples.splice(0, first);
   for (const sample of samples) {
-    sample.dts -= editStart;
-    sample.pts -= editStart;
+    sample.dts -= cut;
+    sample.pts -= cut;
   }
-  track.duration -= editStart;
+  track.duration -= cut;
   bounds.start = samples[0].pts;
-  bounds.end -= editStart;
-  bounds.decodeEnd -= editStart;
+  bounds.end -= cut;
+  bounds.decodeEnd -= cut;
   return 0;
 }
 
@@ -933,6 +993,18 @@ function skipPriming(track, editStart, bounds) {
  *     the media and a fraction of a tick more cuts nothing. One that is
  *     shorter, by a single tick or by rounding the other way, is still a cut.
  *
+ *   - A length measured by what is shown instead of by what is stored. The
+ *     track's own length is the sum of the gaps between frames as they are
+ *     decoded. Where the frame rate wanders and there are B-frames, those are
+ *     not the gaps between frames as they are shown, and the last picture can
+ *     end later than that sum, or earlier. ffmpeg writes the edit to the end
+ *     of the last picture, and a file remuxed out of a Matroska one, whose
+ *     clock is in milliseconds, has a length between the two. Any length from
+ *     one measure to the other covers the track, as long as the last picture
+ *     begins before the edit ends: every frame is then shown. Where frames
+ *     are evenly spaced the two are the same number, and this accepts nothing
+ *     the rule above does not.
+ *
  * An accepted start is then taken off every presentation time, so the first
  * picture is at zero here as it is in a player, and a caller that compares the
  * two never has to know there was an edit.
@@ -948,19 +1020,28 @@ function requireIdentity(track, editDuration, editStart, movieScale, fragmented,
     || !Number.isSafeInteger(bounds.decodeEnd)) {
     throw new UnsupportedTimeline('read.editinvalid');
   }
-  if (sound) editStart = skipPriming(track, editStart, bounds);
-  if (bounds.start < editStart || bounds.end - editStart > track.duration
-    || bounds.decodeEnd !== track.duration) {
-    throw new UnsupportedTimeline();
-  }
+  if (sound) editStart = skipPriming(track, editStart, bounds, movieScale);
+  if (bounds.start < editStart || bounds.decodeEnd !== track.duration) throw new UnsupportedTimeline();
+  const shown = bounds.end - editStart;
+  // Only a picture is measured by what is shown, and only when the edit begins
+  // exactly at the first one: a gap in front would hide in the difference.
+  const uneven = !sound && bounds.start === editStart && shown !== track.duration;
+  if (!uneven && shown > track.duration) throw new UnsupportedTimeline();
   // Duration is on the movie clock, media time on the track clock. Compared
   // as whole numbers on the product of the two, where one movie tick is
   // `track.timescale`: rounding to the nearest would turn a one-tick-short cut
   // into a full span.
-  const over = editDuration * BigInt(track.timescale) - BigInt(track.duration) * movieScale;
-  if (!(fragmented && editDuration === 0n) && (over < 0n || over >= BigInt(track.timescale))) {
+  const edited = editDuration * BigInt(track.timescale);
+  const shortest = uneven ? Math.min(shown, track.duration) : track.duration;
+  const longest = uneven ? Math.max(shown, track.duration) : track.duration;
+  if (!(fragmented && editDuration === 0n) && (edited < BigInt(shortest) * movieScale
+    || edited - BigInt(longest) * movieScale >= BigInt(track.timescale)
+    || (uneven && edited <= BigInt(bounds.lastStart - editStart) * movieScale))) {
     throw new UnsupportedTimeline();
   }
+  // What is shown is how long the track plays, so a caller that measures the
+  // last frame by the track's length does not find it over before it begins.
+  if (uneven && shown > track.duration) track.duration = shown;
   if (editStart) for (const sample of track.samples) sample.pts -= editStart;
 }
 
@@ -1072,7 +1153,7 @@ export async function demux(file, { timeline = 'incoming', audio: wantAudio = tr
         throw new UnsupportedTimeline(invalid ? 'read.editinvalid' : 'read.edits');
       }
       timelines.push({ track: selected, trak, editDuration, editStart: edits.start, sound: kind === 'soun' });
-      fragmentBounds.set(selected.trackId, { start: Infinity, end: -Infinity, decodeEnd: 0 });
+      fragmentBounds.set(selected.trackId, { start: Infinity, end: -Infinity, lastStart: -Infinity, decodeEnd: 0 });
     }
   }
 

@@ -245,6 +245,14 @@ committed as a fixture:
   and cropping again afterwards, and a text file dropped in to be refused.
 
 
+## Typing a rectangle
+
+The box follows each keystroke instead of waiting for the field to be left. When
+it waited, leaving the field by pressing **Crop** changed the height of the
+summary above the button, the button moved between the press and the release,
+and the browser counted no click. Each keystroke starts from the box as it was
+before the typing, so passing through 1920 on the way to 192 moves nothing else.
+
 ## Replacing a file
 
 The crop, transport and export controls wait for the current load to finish.
@@ -270,7 +278,7 @@ dimensions, duration and retained sound against the captured crop operation.
 ## Incoming MP4 edit lists
 
 The shared reader refuses an incoming playback edit list unless it shows the
-whole of a selected track, once, at rate 1. Two edits that hide nothing are
+whole of a selected track, once, at rate 1. Three edits that hide nothing are
 read, because between them they are what an ordinary encoder writes:
 
 - one that starts at the track's first presentation time instead of at zero.
@@ -282,7 +290,12 @@ read, because between them they are what an ordinary encoder writes:
 - one whose length was rounded up to the movie clock. A movie clock in
   milliseconds cannot say the length of 29.97 fps video, so the edit runs past
   the last sample by less than one movie tick. An edit shorter than the media,
-  by rounding or by a single tick, is still a cut.
+  by rounding or by a single tick, is still a cut;
+- one measured to the end of the last picture shown. Where the frame rate
+  wanders and there are B-frames, as in phone clips, screen recordings and files
+  remuxed out of a Matroska one, that is not the sum of the gaps between frames
+  as they are decoded. A length anywhere from one measure to the other is
+  accepted, as long as the last picture begins before the edit ends.
 
 A fragmented file may also have a single unbounded rate-1 edit, held to the
 same rule about where it starts. The processing engines are unchanged: a file
