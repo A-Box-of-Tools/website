@@ -352,7 +352,10 @@ function refresh() {
   el.previewEmpty.hidden = any;
   el.previewBox.hidden = !any;
   el.save.disabled = !any || busy || pending.size > 0;
-  el.saveCard.inert = !any;
+  // Through the picker, because a photo can also arrive by the buttons on each
+  // side, and the line saying the card opens once a file is chosen is its own.
+  if (any) picker.arrived();
+  else picker.waiting();
 
   const missing = SIDES.filter((side) => !sides[side]);
   el.oneSide.hidden = !any || missing.length !== 1;

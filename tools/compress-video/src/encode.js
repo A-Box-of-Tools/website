@@ -54,7 +54,7 @@ export async function compress({
     const last = audio.samples[audio.samples.length - 1];
     const tailAudio = Math.max(1, audio.duration - last.dts);
     for (const sample of closeDurations(audio.samples.map((s) => ({
-      data: file.slice(s.offset, s.offset + s.size),
+      data: { file, offset: s.offset, size: s.size },
       isKey: true,
       dts: s.dts,
       pts: s.pts,

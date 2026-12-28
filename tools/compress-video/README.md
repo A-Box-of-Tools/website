@@ -19,7 +19,8 @@ starts, and it is pure arithmetic so that it can be tested in Node and shown
 on the page before a frame is decoded:
 
 1. **The budget.** Target bytes, minus the sound (copied as it is, so it
-   costs what it costs), minus what the container spends on its tables,
+   costs what it costs), minus what the container spends on its tables (a
+   camera's uncompressed sound is described in one entry, not one a sample),
    spread over the length of the clip, times a safety margin — an encoder
    lands near a bitrate rather than on it, and 25.4 MB when 25 was the point
    is a file that still will not send.

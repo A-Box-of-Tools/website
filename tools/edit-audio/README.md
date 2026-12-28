@@ -219,7 +219,9 @@ Typed speed and level entries accept a dot or comma and at most two decimal
 places, with an optional x/× or dB suffix. Ambiguous grouping, mixed separators,
 stray characters and out-of-range values stay editable with an inline error;
 export and preview remain unavailable until corrected. Enter commits without
-replacing the focused input. A typed level is held separately from slider ticks
+replacing the focused input. The setting follows each keystroke rather than
+waiting for the field to be left, so the notes above the button never change
+height as it is pressed. A typed level is held separately from slider ticks
 so the displayed value is the value applied.
 
 The shared clock formatter's optional tenths precision carries rounded seconds

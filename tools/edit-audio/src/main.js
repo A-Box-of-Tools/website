@@ -266,7 +266,17 @@ const validDrafts = () => parseEditNumber(el.speedValue.value, 'speed') !== null
 el.speed.addEventListener('input', () => setSpeed(clamp(2 ** Number(el.speed.value), SPEED_LIMITS.min, SPEED_LIMITS.max)));
 el.volume.addEventListener('input', () => setVolume(Number(el.volume.value)));
 for (const [kind, input] of [['speed', el.speedValue], ['volume', el.volumeValue]]) {
-  input.addEventListener('input', () => { invalidateEdits(); numericError(kind, false); updateSummary(); });
+  // The setting keeps up with the typing, and only the field itself waits to be
+  // tidied. Taking the number when the field was left made the notes above the
+  // button grow at the moment it was pressed: the button moved out from under
+  // the pointer, and the first press after typing a number did nothing.
+  input.addEventListener('input', () => {
+    invalidateEdits(); numericError(kind, false);
+    const value = parseEditNumber(input.value, kind);
+    if (value !== null && kind === 'speed') { speed = value; el.speed.value = String(Math.log2(value)); }
+    if (value !== null && kind === 'volume') { volumeDb = value; el.volume.value = String(value); }
+    updateSummary();
+  });
   input.addEventListener('change', () => commitNumber(kind));
   input.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.isComposing) return;

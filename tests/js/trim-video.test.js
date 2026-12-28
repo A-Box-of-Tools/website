@@ -542,6 +542,41 @@ test('sound is interleaved with the picture rather than written after it', async
     'the sound does not all sit behind the picture');
 });
 
+test('ranges of a file that follow one another are asked for as one', async () => {
+  // Uncompressed sound is tens of thousands of samples a second. A Blob for
+  // each took minutes to assemble, and a size for each outweighed the sound.
+  const file = new Blob([ascii('headVVVVaabbccddeeff-gg')]);
+  let slices = 0;
+  const source = {
+    slice(from, to) { slices += 1; return file.slice(from, to); },
+  };
+  const writer = new Mp4Writer();
+  const video = writer.addTrack({
+    kind: 'vide', timescale: 90000, sampleEntry: avcSampleEntry(16, 16, AVCC),
+  });
+  const audio = writer.addTrack({
+    kind: 'soun', timescale: 48000, sampleEntry: ascii('sowt-entry'),
+  });
+  video.addSample({
+    data: { file: source, offset: 4, size: 4 }, isKey: true, dts: 0, pts: 0, duration: 3000,
+  });
+  [8, 10, 12, 14, 16, 18, 21].forEach((offset, i) => audio.addSample({
+    data: { file: source, offset, size: 2 }, isKey: true, dts: i, pts: i, duration: 1,
+  }));
+  const bytes = await blobBytes(writer.finalize());
+  const mdat = topBoxes(bytes).find((b) => b.type === 'mdat');
+  assert.equal(new TextDecoder().decode(bytes.subarray(mdat.at + 8)), 'VVVVaabbccddeeffgg');
+  assert.equal(slices, 2, 'the picture and the sound beside it, then the piece after the gap');
+
+  // One size and a count, and no list behind them: the box ends there.
+  const text = new TextDecoder('latin1').decode(bytes);
+  const at = text.lastIndexOf('stsz');
+  const view = new DataView(bytes.buffer, bytes.byteOffset);
+  assert.equal(view.getUint32(at - 4), 20);
+  assert.equal(view.getUint32(at + 8), 2);
+  assert.equal(view.getUint32(at + 12), 7);
+});
+
 test('the movie timescale is the one the edit lists are written in', () => {
   assert.equal(MOVIE_TIMESCALE, 1000);
 });

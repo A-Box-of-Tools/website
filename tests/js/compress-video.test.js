@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 
 import {
   chooseFrame, fit, fixedBytes, fractionOf, LADDER, MB, MIN_BITRATE, plan, PRESETS, retune,
-  targetFromMb, videoBitrate,
+  targetFromMb, videoBitrate, tabledSamples,
 } from '../../tools/compress-video/src/plan.js';
 import { bitrateText, frameText, outName } from '../../tools/compress-video/src/format.js';
 
@@ -57,6 +57,15 @@ test('a target the sound alone would not fit is refused, and says what would', (
   assert.equal(silent.reason, 'toosmall');
   // And the least it asks for really would work.
   assert.ok(plan(CLIP, { targetBytes: silent.least, keepAudio: false, longEdge: null }).ok);
+});
+
+test('uncompressed sound is not charged a table entry for each of its samples', () => {
+  const video = Array.from({ length: 240 }, () => ({ size: 1000 }));
+  const pcm = Array.from({ length: 384000 }, () => ({ size: 2 }));
+  const aac = Array.from({ length: 375 }, (_, i) => ({ size: 300 + i % 7 }));
+  assert.equal(tabledSamples(video, pcm, 8), 240 + 16);
+  assert.equal(tabledSamples(video, aac, 8), 240 + 375);
+  assert.equal(tabledSamples(video, [], 8), 240);
 });
 
 test('the ladder steps the frame down until each pixel can afford its bits', () => {

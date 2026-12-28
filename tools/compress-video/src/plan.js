@@ -68,8 +68,28 @@ const HEADER_BYTES = 4096;
  * @property {number} displayHeight
  * @property {number} videoBytes  the picture track's samples, in all
  * @property {number} audioBytes  the sound track's samples, or 0
- * @property {number} samples  how many samples the two tracks hold together
+ * @property {number} samples  how many of them the tables describe one by one; see tabledSamples
  */
+
+/**
+ * How many samples the tables will have to describe one by one.
+ *
+ * Every frame of the picture and every packet of compressed sound costs an
+ * entry of its own. Uncompressed sound does not: it is stored as tens of
+ * thousands of samples a second, all the same size and the same length, and
+ * the writer says so once. Counting those like packets put the tables of an
+ * eight-second clip at seven megabytes, and the page asked for a target seven
+ * times the size of the file it had been given.
+ *
+ * @param {{size: number}[]} video
+ * @param {{size: number}[]} sound
+ * @param {number} seconds
+ */
+export function tabledSamples(video, sound, seconds) {
+  const uniform = sound.length > 1 && sound.every((sample) => sample.size === sound[0].size);
+  // What is left is a chunk or two a second.
+  return video.length + (uniform ? Math.min(sound.length, Math.ceil(seconds) * 2) : sound.length);
+}
 
 /** How much of the target the sound and the container will take. */
 export function fixedBytes(source, keepAudio) {

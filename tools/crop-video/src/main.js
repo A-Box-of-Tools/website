@@ -519,12 +519,22 @@ el.preview.addEventListener('ended', () => { if (el.preview.ended) pause(); });
 /** The aspect currently locked, as width/height, or null for free. */
 let aspect = null;
 
+/** The box before the field being typed in was touched. */
+let settled = null;
+
+/** The field being typed in, while a keystroke is moving the box. */
+let typing = null;
+
 function onCropChanged(rect) {
   if (!ready || loading || exporting) return;
-  el.cropX.value = String(rect.x);
-  el.cropY.value = String(rect.y);
-  el.cropW.value = String(rect.width);
-  el.cropH.value = String(rect.height);
+  if (!typing) settled = { ...rect };
+  for (const [field, value] of [
+    [el.cropX, rect.x], [el.cropY, rect.y], [el.cropW, rect.width], [el.cropH, rect.height],
+  ]) {
+    // Rewriting the field somebody is in the middle of would turn the 6 that
+    // begins 600 into the smallest crop there is.
+    if (field !== typing) field.value = String(value);
+  }
   el.cropX.max = String(Math.max(0, source.width - rect.width));
   el.cropY.max = String(Math.max(0, source.height - rect.height));
   el.cropW.max = String(source.width);
@@ -571,22 +581,45 @@ el.cropReset.addEventListener('click', () => {
   cropper.reset();
 });
 
+/**
+ * Put a typed number on the box, at each keystroke and again when it is done.
+ *
+ * It used to wait until the field was left. The summary above the Crop button
+ * then changed height at the very moment the button was pressed, the button
+ * moved out from under the pointer between the press and the release, and the
+ * browser counted that as no click at all: the first press after typing a size
+ * did nothing. Keeping up with the typing means there is nothing left to move.
+ *
+ * Each keystroke starts again from the box as it was before the typing, so a
+ * number that passes through 1920 on its way to 192 does not leave the box
+ * pushed against the edge.
+ */
+function applyTyped(input, finished) {
+  if (!ready || loading || exporting || !settled) return;
+  if (!finished && !(input.value !== '' && Number.isFinite(input.valueAsNumber))) return;
+  const typed = Number(input.value) || 0;
+  // A typed box is taken literally, so any locked shape is let go rather than
+  // quietly overruling what was typed - and the buttons say so, instead of
+  // going on claiming a lock the box no longer keeps.
+  // Letting go reports the box again, which must not put the old number back
+  // over the one just typed.
+  typing = input;
+  if (aspect && (input === el.cropW || input === el.cropH)) {
+    setAspect('free', el.aspectRow.querySelector('[data-aspect="free"]'));
+  }
+  const rect = { ...settled };
+  if (input === el.cropX) rect.x = typed;
+  if (input === el.cropY) rect.y = typed;
+  if (input === el.cropW) rect.width = typed || 16;
+  if (input === el.cropH) rect.height = typed || 16;
+  typing = finished ? null : input;
+  cropper.setRect(rect);
+  typing = null;
+}
+
 for (const input of [el.cropX, el.cropY, el.cropW, el.cropH]) {
-  input.addEventListener('change', () => {
-    if (!ready || loading || exporting) return;
-    // A typed box is taken literally, so any locked shape is let go rather than
-    // quietly overruling what was typed - and the buttons say so, instead of
-    // going on claiming a lock the box no longer keeps.
-    if (aspect && (input === el.cropW || input === el.cropH)) {
-      setAspect('free', el.aspectRow.querySelector('[data-aspect="free"]'));
-    }
-    cropper.setRect({
-      x: Number(el.cropX.value) || 0,
-      y: Number(el.cropY.value) || 0,
-      width: Number(el.cropW.value) || 16,
-      height: Number(el.cropH.value) || 16,
-    });
-  });
+  input.addEventListener('input', () => applyTyped(input, false));
+  input.addEventListener('change', () => applyTyped(input, true));
 }
 
 /* ------------------------------------------------------------- the output */

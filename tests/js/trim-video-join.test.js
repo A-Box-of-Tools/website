@@ -165,6 +165,9 @@ function readStts(box) {
 
 function readStsz(box) {
   const count = box.view.getUint32(box.body + 8);
+  // One size for all of them, when they are all the same.
+  const uniform = box.view.getUint32(box.body + 4);
+  if (uniform) return Array(count).fill(uniform);
   const sizes = [];
   for (let i = 0; i < count; i++) sizes.push(box.view.getUint32(box.body + 12 + i * 4));
   return sizes;

@@ -187,6 +187,13 @@ function stsc(perChunk) {
 }
 
 function stsz(sizes) {
+  // One number when every sample is the same size, which is uncompressed sound:
+  // a camera's PCM has a sample for each of 48,000 moments a second, and four
+  // bytes for each of those is more than the sound itself.
+  if (sizes.length > 1 && sizes[0] > 0 && sizes.every((size) => size === sizes[0])) {
+    return fullBox('stsz', 0, 0, u32(sizes[0]), u32(sizes.length));
+  }
+
   const payload = [u32(0), u32(sizes.length)]; // 0 = sizes vary, table follows
   for (const size of sizes) payload.push(u32(size));
   return fullBox('stsz', 0, 0, ...payload);
@@ -240,11 +247,14 @@ class Track {
 
   /**
    * @param {object} sample
-   * @param {Uint8Array|Blob} sample.data  the encoded sample, exactly as it will
+   * @param {Uint8Array|Blob|{file: Blob, offset: number, size: number}} sample.data  the encoded sample, exactly as it will
    *   be stored. The copy path passes a slice of the source File rather than its
    *   bytes: a Blob is a promise to read a byte range later, so a lossless trim
    *   of a four-gigabyte file never reads four gigabytes, and the browser does
-   *   the copying as it writes the finished file out.
+   *   the copying as it writes the finished file out. A `{ file, offset, size }`
+   *   is the same promise without the Blob, and ranges that follow one another
+   *   are asked for as one: uncompressed sound is a sample for every 48,000th
+   *   of a second, and a Blob for each of those takes minutes to put together.
    * @param {boolean} sample.isKey
    * @param {number} sample.dts        decode time, in this track's timescale
    * @param {number} sample.pts        presentation time, same units
@@ -422,11 +432,24 @@ export class Mp4Writer {
     // large copy happens here either way: the browser assembles the file as it
     // is written out.
     const parts = [header, moov, mdatHeader];
+    let range = null;
+    const closeRange = () => {
+      if (range) parts.push(range.file.slice(range.offset, range.end));
+      range = null;
+    };
     for (const chunk of chunks) {
       for (let i = 0; i < chunk.count; i++) {
-        parts.push(chunk.track.samples[chunk.first + i].data);
+        const { data } = chunk.track.samples[chunk.first + i];
+        if (data.file && range?.file === data.file && range.end === data.offset) {
+          range.end += data.size;
+          continue;
+        }
+        closeRange();
+        if (data.file) range = { file: data.file, offset: data.offset, end: data.offset + data.size };
+        else parts.push(data);
       }
     }
+    closeRange();
 
     return new Blob(parts, { type: 'video/mp4' });
   }
