@@ -6,9 +6,9 @@ description = "Comparez deux textes et voyez chaque différence, ligne à ligne 
 og_title = "Comparer deux textes sans les coller dans un serveur"
 og_description = "Un comparateur exécuté sur votre propre machine. Différences de lignes et de mots, côte à côte, et un correctif qu'une revue de code peut lire - et ce que vous collez ne va nulle part."
 og_image_alt = "Comparateur de textes - comparer deux textes, sans envoi"
-pledge = "Une comparaison est de l'arithmétique sur deux chaînes de caractères, faite ici, dans cette page. L'algorithme est celui de Myers &mdash; celui-là même qu'utilise <code>git diff</code> &mdash;, écrit à la main dans <code>src/diff.js</code>, où vous pouvez le lire. Cet outil n'a aucune fonction réseau&nbsp;: rien à aller chercher, rien à envoyer. Cela compte ici&nbsp;: ce que les gens comparent, ce sont des contrats, des fichiers de configuration et du code non publié, et toujours par paires."
+pledge = "Une comparaison est de l'arithmétique sur deux chaînes de caractères, faite ici, dans cette page. L'algorithme est celui de Myers &mdash; celui-là même qu'utilise <code>git diff</code> &mdash;, écrit à la main dans <code>src/shared/diff.js</code>, où vous pouvez le lire. Cet outil n'a aucune fonction réseau&nbsp;: rien à aller chercher, rien à envoyer. Cela compte ici&nbsp;: ce que les gens comparent, ce sont des contrats, des fichiers de configuration et du code non publié, et toujours par paires."
 live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les outils de développement, surveillez l'onglet &laquo;&nbsp;Réseau&nbsp;&raquo; et comparez quelque chose. Pas une seule requête ne transporte un caractère de ce que vous avez collé. Vous pouvez aussi couper la connexion et le comparer quand même."
-read_first = "et <code>src/diff.js</code> pour l'algorithme de Myers, la passe mot à mot dans chaque ligne modifiée et les trois garde-fous qui empêchent une comparaison pathologique de figer la page."
+read_first = "et <code>src/shared/diff.js</code> pour l'algorithme de Myers, la passe mot à mot dans chaque ligne modifiée et les trois garde-fous qui empêchent une comparaison pathologique de figer la page."
 howto_heading = "Comment comparer deux textes sans les envoyer"
 card = "Comparez deux textes et voyez ce qui a changé, ligne à ligne et mot à mot. Collez un contrat ou du code non publié sans le confier à personne."
 
@@ -42,7 +42,7 @@ body = "Il n'y a nulle part dans <code>src/</code> ni <code>fetch</code>, ni <co
 
 [[privacy]]
 title = "L'algorithme est le classique, lisible en entier."
-body = "L'algorithme du plus court script d'édition de Myers, celui-là même qu'utilise <code>git diff</code>, écrit à la main dans <code>src/diff.js</code> avec les décisions commentées. Les tests dans <code>tests/js/text-diff.test.js</code> prouvent que les suppressions reconstruisent le texte de gauche et les insertions celui de droite, ce qui est la définition même de &laquo;&nbsp;correct&nbsp;&raquo; pour un diff."
+body = "L'algorithme du plus court script d'édition de Myers, celui-là même qu'utilise <code>git diff</code>, écrit à la main dans <code>src/shared/diff.js</code> avec les décisions commentées. Les tests dans <code>tests/js/text-diff.test.js</code> prouvent que les suppressions reconstruisent le texte de gauche et les insertions celui de droite, ce qui est la définition même de &laquo;&nbsp;correct&nbsp;&raquo; pour un diff."
 
 [[privacy]]
 title = "Ce que Google charge, et ce qu'on ne lui donne pas."

@@ -46,7 +46,7 @@ css_parts = ["progress", "form", "checks", "notes"]
 # the statement converter needed the same answer to the same question, and
 # nothing about placing a glyph is particular to redaction. What stays in src/
 # is what this tool does once it knows: choosing, editing and proving.
-js_parts = ["file-picker", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-writer", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "message-box", "example-pdf", "pdf-page-writer", "example-statement"]
+js_parts = ["file-picker", "pdf-objects", "pdf-filters", "pdf-reader", "pdf-writer", "pdf-content", "pdf-base14", "pdf-fonts", "pdf-strings", "pdf-text", "message-box", "example-pdf", "pdf-page-writer", "example-statement", "check-digits"]
 # Where a finished result can be carried without being saved first: the row
 # of links shared/handoff.js shows under the result once there is one. Slugs
 # of tools whose picker takes what this page produces; checked against the
