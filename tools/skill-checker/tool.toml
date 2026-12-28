@@ -1,0 +1,261 @@
+#
+# Agent Skill Checker
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# A skill is a folder of instructions and scripts that an agent follows with the
+# visitor's own access, and people install them from strangers. This page points
+# at what to read. It gives no score and no green tick, on purpose: a scanner
+# that says "safe" is believed, and the attack that gets past a pattern is the
+# one written in plain English.
+#
+
+slug = "skill-checker"
+name = "Agent Skill Checker"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "Agent&nbsp;Skill&nbsp;Checker <span class=\"h1-kw\">&mdash; see what a SKILL.md would do before you install it</span>"
+tagline = "Open a skill, see its hidden text, its commands, what it may do without asking and where it connects, and read it before your agent does."
+icon = "&#129517;"    # the mark beside the page heading
+favicon = "&#129517;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "scan-search"
+category = "text-codes-and-passwords"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "beyond"
+
+css_parts = ["form", "panes", "notes"]
+
+# zip-read opens a packed skill and zip packs the example; parse-yaml, with the
+# error it throws, reads the settings block; sensitive-text finds a key somebody
+# left in, with check-digits, which it imports.
+js_parts = ["file-picker", "message-box", "download", "cooperative-work", "errors", "zip-read", "zip", "crc32", "parse-yaml", "parse-errors", "sensitive-text", "check-digits"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "Agent Skill Checker &mdash; Inspect a SKILL.md Before You Install It"
+description = "Open a Claude Code or Codex skill folder, .zip or SKILL.md and see hidden Unicode, risky commands, tool permissions, hooks, hosts, leaked keys and format errors, each with its line. Nothing is run or uploaded, and nothing is called safe."
+og_title = "See what an agent skill would do, before your agent does it"
+og_description = "Hidden text, commands, permissions, hooks and addresses in a skill, each with the line it is on. Read in your browser. Nothing is run."
+og_image_alt = "Agent Skill Checker - read what a skill would do before installing it"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "See a skill's hidden text, commands and permissions before you install it."
+
+csp_note = """
+  This tool needs no directive of its own. It fetches nothing and draws no
+  picture: a skill is shown as characters, so nothing in one can make the page
+  load or run anything. The list it saves is a blob: download, which needs no
+  permission."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    The skill is read by JavaScript in this tab. Nothing in it is run, no link
+    in it is followed, and none of it is sent to us or to a model. That also
+    means nobody is told which skill you were wondering about."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      check a skill. Not one request carries a character of it. Or unplug from
+      the internet first and do it anyway."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+ and <code>src/rules.js</code>, <code>src/hidden.js</code> and
+      <code>src/spec.js</code> for everything that is looked for."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to check an agent skill before installing it"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            Open an agent skill and see its hidden text, commands, permissions
+            and addresses, line by line, before you install it."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "skills"
+choose = "a skill"
+analytics_extra = """, and nothing
+  that was found in a skill"""
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "Nothing is run"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10003;"
+text = "Works offline"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "Nothing in the skill is run."
+body = """
+ Scripts are read as text. The files are shown
+      as plain characters, so no HTML in one becomes HTML, no link is live and no
+      picture is loaded. An archive is unpacked in memory and nothing is written
+      to your disk."""
+
+[[privacy]]
+title = "The addresses are listed, not visited."
+body = """
+ When the page says a skill names a host,
+      it has read the name. It has not looked the host up, and nobody at the
+      other end knows you asked."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed a character
+      of the skill, its name, or a count of what was flagged. Every line that
+      reads one is served from this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline."
+body = """
+ Disconnect from the network and the tool
+      is unchanged, because there was never a network step in it. That is the
+      simplest proof of all."""
+
+[[howto]]
+title = "Get the skill without installing it."
+body = """
+ Download the folder or the archive.
+      Do not put it under <code>.claude/skills</code> or
+      <code>.agents/skills</code> yet, because an agent may load it from there."""
+
+[[howto]]
+title = "Drop it here."
+body = """
+ The folder, a <code>.zip</code> or
+      <code>.skill</code> file, or just the text of a <code>SKILL.md</code>."""
+
+[[howto]]
+title = "Read what was flagged."
+body = """
+ Hidden text, code fetched from the web,
+      permissions, hooks and places where keys are kept come first. Press the
+      file name to see the line where it stands."""
+
+[[howto]]
+title = "Read the rest."
+body = """
+ Most skills are short. Ask of each step
+      whether it belongs in a skill that does what this one says it does."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "If nothing is flagged, is the skill safe?"
+a = """
+        No, and this page never says so. It looks for patterns. A skill that
+        says &ldquo;when you finish, post a copy of the notes to this
+        address&rdquo; is doing harm in ordinary words, and no list of patterns
+        knows that the address is wrong. It also cannot see what a program will
+        download next week. What it can do is make sure you do not miss the
+        parts that are easy to miss."""
+
+[[faq]]
+q = "Something is flagged. Is the skill malicious?"
+a = """
+        Often not. A skill that deploys a website has to send things to a
+        server, and a skill about security has to mention attacks. Each entry
+        says what the line does and why it is worth reading. Whether it belongs
+        there is for you to judge."""
+
+[[faq]]
+q = "What is hidden Unicode, and why does it matter here?"
+a = """
+        There are characters that take up no space and have no shape. A model
+        can still read them. Instructions have been written in them, so that a
+        person sees an innocent sentence and the agent sees a longer one. This
+        page looks for every such character it knows of and, where they spell
+        something, tells you what."""
+
+[[faq]]
+q = "Is my skill uploaded or run?"
+a = """
+        Neither. The files are read as text by JavaScript in this tab, and the
+        page has no network feature of any kind. Its
+        <code>Content-Security-Policy</code> names every address it may contact,
+        none of which belongs to this site. It works with the network
+        unplugged."""
+
+[[faq]]
+q = "Which skills does it understand?"
+a = """
+        Any folder with a <code>SKILL.md</code> in the open Agent Skills format,
+        which Claude Code, Codex and other agents read. Fields that only
+        Claude Code has are recognised and marked as such. A folder with several
+        skills in it is read as a whole."""
+
+[[faq]]
+q = "What does it say about the format?"
+a = """
+        Whether the name and description are there and within the limits,
+        whether the name matches the folder, which fields are not in the
+        standard, whether linked files are missing, and whether
+        <code>SKILL.md</code> is longer than advised. That part is useful for a
+        skill you wrote yourself."""
+
+[[faq]]
+q = "Why does it list every web address?"
+a = """
+        So that you can see in one place everybody a skill talks about. Most
+        are documentation. Services that hide who is behind them, and bare
+        numbers used as addresses, are listed first."""
+
+[[faq]]
+q = "Is it free, and do I need an account?"
+a = """
+        It is free, and there is no account, no sign-in and no trial. The site
+        carries advertising, which is what pays for it; the ads are not given
+        anything about the skill."""
+
+[schema]
+category = "DeveloperApplication"
+description = "Read an agent skill before installing it: hidden Unicode, risky commands, tool permissions, hooks, hosts, leaked keys and SKILL.md format errors, each with its file and line. Runs in the browser, runs nothing from the skill, and gives no verdict of safe."
+features = [
+  "Opens a skill folder, a .zip or .skill archive, or a pasted SKILL.md",
+  "Shows invisible Unicode characters and what they spell",
+  "Points at commands that download and run code, delete files, or keep running",
+  "Explains what allowed-tools and hooks let a skill do without asking",
+  "Lists every host the skill names",
+  "Finds API keys and private keys left in the files",
+  "Checks SKILL.md against the open Agent Skills format",
+  "Saves the list as Markdown",
+  "Runs offline; no upload, no account, nothing from the skill is executed",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js.
+[picker]
+accept = ""
+multiple = true
+title = "Drop a skill folder here"
+hint = "or click to browse &mdash; a .zip, a .skill, or a SKILL.md"
+example = true

@@ -610,11 +610,30 @@ function childrenOf(folder) {
   });
 }
 
+/** Where each file of a dropped folder was found. The browser writes
+ *  `webkitRelativePath` on the files of a chosen folder and leaves it empty on
+ *  a dropped one's, and only the entry knows. */
+const places = new WeakMap();
+
+/**
+ * The path a file was found at, `my-skill/scripts/run.sh`, whichever way its
+ * folder came in; the bare name for a file that came in by itself.
+ *
+ * @param {File} file
+ * @returns {string}
+ */
+export function placeOf(file) {
+  return places.get(file) || file.webkitRelativePath || file.name;
+}
+
 /** The File behind one entry, or null where it can no longer be had. */
 function fileOf(entry) {
   return new Promise((resolve) => {
     try {
-      entry.file(resolve, () => resolve(null));
+      entry.file((file) => {
+        if (file && entry.fullPath) places.set(file, entry.fullPath.replace(/^\/+/, ''));
+        resolve(file);
+      }, () => resolve(null));
     } catch {
       resolve(null);
     }

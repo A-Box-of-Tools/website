@@ -163,6 +163,9 @@ BASELINE = {
     # Both are protocol syntax; visitor-facing text comes from phrase keys.
     'share-tab': 2,
     'share-text': 1,
+    # The made-up skill behind "Try an example", two templates that join pieces
+    # of the visitor's own file, and the two keys of a group's reason.
+    'skill-checker': 5,
     # A filename template, one line of a template literal, and three markers the
     # reader throws internally and never shows.
     'split-gif': 2,
