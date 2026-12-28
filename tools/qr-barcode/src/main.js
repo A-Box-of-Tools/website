@@ -1,5 +1,6 @@
 /** UI wiring and application state. */
 
+import { offer as offerToAgents } from './agent.js';
 import { phrase } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { KINDS, compose, missing } from './payload.js';
@@ -470,6 +471,8 @@ for (const kind of KINDS) el.format.append(new Option(phrase(kind.name), kind.id
 setFieldValue('text', EXAMPLE_URL);
 
 switchSymbology();
+
+offerToAgents();
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();

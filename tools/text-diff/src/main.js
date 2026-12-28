@@ -1,5 +1,6 @@
 /** UI wiring and application state. */
 
+import { offer as offerToAgents } from './agent.js';
 import { phrase } from './shared/phrases.js';
 import { downloadLink } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
@@ -600,6 +601,8 @@ if (window.matchMedia('(max-width: 620px)').matches) el.view.value = 'unified';
 
 updateCounts();
 run();
+
+offerToAgents();
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();

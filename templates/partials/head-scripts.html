@@ -1,4 +1,5 @@
-<!--
+{% if site.agents.webmcp_trial_token %}<meta http-equiv="origin-trial" content="{{ site.agents.webmcp_trial_token | e }}">
+{% endif %}<!--
   Google tag (gtag.js). The configuration half lives in analytics.js.
 
   AdSense is loaded from there as well, rather than by a tag of its own here.

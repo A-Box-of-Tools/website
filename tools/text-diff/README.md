@@ -206,3 +206,9 @@ or option changes. The clipboard fallback also retires them when it replaces
 the comparison with selectable patch text. Imported raw source strings and
 language restoration keep their existing behavior; asynchronous import
 ownership is handled by the shared `text-import` part.
+
+## For agents
+
+`src/agent.js` offers one tool to an agent in the browser through WebMCP. It works
+on the text the agent passes, and neither reads nor changes what is on the page.
+See "Tools an agent can call" in [docs/deploying.md](../../docs/deploying.md).
