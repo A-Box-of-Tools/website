@@ -73,6 +73,7 @@ browser and uploads nothing; how the site around them is built is in the
 | [QR & Barcode Reader](qr-barcode-reader/) | `/qr-barcode-reader/` | Point it at a code, or drop a picture of one. It is read here, and nowhere else. |
 | [Hash & Checksum](hash-checksum/) | `/hash-checksum/` | Check a download against the number the publisher printed, without sending it to anyone. |
 | [Password & Passphrase Generator](password-generator/) | `/password-generator/` | Made here, by your own browser, and never sent anywhere. Nothing is stored and there is no history. |
+| [Agent Skill Checker](skill-checker/) | `/skill-checker/` | Open a skill, see its hidden text, its commands, what it may do without asking and where it connects, and read it before your agent does. |
 | [AI Session Viewer & Redactor](ai-session-viewer/) | `/ai-session-viewer/` | Open a session file, read it as a conversation, and save a copy without the keys, passwords and names in it. |
 | [Redact Text for AI](redact-for-ai/) | `/redact-for-ai/` | Swap names, phones, emails and account numbers for labels before you paste, then turn the labels back into the real words in the reply. |
 | [Number Explorer](number-explorer/) | `/number-explorer/` | Type any number and watch it grow: a stack of books, a pour of water, a sky of stars, a pile of sand, a very long count. |

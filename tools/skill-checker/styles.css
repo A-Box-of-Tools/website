@@ -1,0 +1,88 @@
+/* Rules only the skill checker needs. The frame around it is
+   shared/css/tool-frame.css. */
+
+.text-pane { margin-top: 1rem; }
+textarea { resize: vertical; }
+.paste-row { margin: 0.5rem 0 0; }
+#file-note:empty { display: none; }
+
+/* ---------------------------------------------------------------- the finds */
+
+.level h3 { margin: 1.2rem 0 0.5rem; font-size: 1rem; }
+
+.group {
+  margin-bottom: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.level.first .group { border-inline-start-color: var(--danger); }
+.level.look .group { border-inline-start-color: var(--accent); }
+.group h4 { margin: 0; font-size: 0.93rem; overflow-wrap: anywhere; }
+.why { margin: 0.2rem 0 0; color: var(--text-dim); font-size: 0.86rem; }
+
+.places { display: grid; gap: 0.45rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.places li { min-width: 0; }
+
+.place {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 0.8rem/1.5 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  text-align: start;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.excerpt {
+  display: block;
+  margin-top: 0.15rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.says { margin: 0.25rem 0 0; font-size: 0.86rem; font-weight: 600; overflow-wrap: anywhere; }
+.group > button { margin-top: 0.6rem; }
+
+/* ---------------------------------------------------------------- the files */
+
+.viewer {
+  max-height: 34rem;
+  padding: 0.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font: 0.8rem/1.6 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  overflow: auto;
+}
+
+.viewer:empty { display: none; }
+.viewer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.line {
+  position: relative;
+  padding: 0 0.8rem 0 4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line::before {
+  content: attr(data-line);
+  position: absolute;
+  left: 0;
+  width: 3.2rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.flagged { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+#which-file { max-width: 100%; }
+.card > .path-note { margin-bottom: 0.8rem; }

@@ -1,0 +1,224 @@
+<main id="main">
+  <!-- Step 1 &mdash; the skill -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose a skill</h2>
+    <p class="card-lede">
+      The skill's folder, or the <code>.zip</code> or <code>.skill</code> file it
+      came in. It is opened here and read. Nothing in it is run, and nothing is
+      installed.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="paste">Or paste a SKILL.md</label></div>
+      <textarea id="paste" data-language-text rows="4" spellcheck="false" autocomplete="off"
+                placeholder="---&#10;name: my-skill&#10;description: What it does and when to use it&#10;---"></textarea>
+    </div>
+    <p class="paste-row"><button type="button" id="check-paste" class="ghost">Check this text</button></p>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Step 2 &mdash; the finds -->
+  <section class="card">
+    <h2><span class="step">2</span> Read what was flagged</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and what a
+         pattern cannot do has to be in front of the reader. -->
+    <p class="path-note">These are things to read, not a verdict. A harmless skill can have many, and a harmful one can have none: an instruction to send your files somewhere, written in plain polite English, matches no pattern. If the skill matters, read all of it.</p>
+
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-report" class="ghost" hidden>Save this list</button>
+      </div>
+    </div>
+    <div id="finds" class="finds"></div>
+  </section>
+
+  <!-- Step 3 &mdash; the files -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> Read the skill itself</h2>
+    <p class="card-lede">
+      Every file as plain characters, with the invisible ones spelled out, such
+      as <code>[U+200B]</code>. Lines from the list above are marked.
+    </p>
+    <div class="field">
+      <label for="which-file">File</label>
+      <select id="which-file"></select>
+    </div>
+    <p id="view-note" class="count" role="status"></p>
+    <div id="viewer" class="viewer" tabindex="0" role="region" aria-label="The file"></div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">That could not be read: {detail}</span>
+    <span data-phrase="read.empty">There are no files in that.</span>
+    <span data-phrase="zip.bad">That archive is damaged, or is not a ZIP file.</span>
+    <span data-phrase="zip.big">That archive is too big to open here: over 20,000 files, or over 256 MB unpacked.</span>
+    <span data-phrase="zip.locked">That archive has a password on it.</span>
+    <span data-phrase="zip.method">That archive is packed in a way this page cannot open.</span>
+    <span data-phrase="paste.empty">Paste the text of a SKILL.md first.</span>
+    <span data-phrase="file.note">Skill: {skills}. Files read: {files}.</span>
+    <span data-phrase="file.no-skill">none found</span>
+    <span data-phrase="file.skipped">Left out, from .git, node_modules and the like or past the first 3,000: {count}.</span>
+
+    <span data-phrase="finds.empty">What was flagged will be listed here.</span>
+    <span data-phrase="finds.none">Nothing that needs reading first matched. That does not mean the skill is safe.</span>
+    <span data-phrase="finds.count">To read first: {first}. Worth a look: {look}. Good to know: {note}.</span>
+    <span data-phrase="finds.rest">Show {count} more</span>
+    <span data-phrase="finds.more">Found and not listed, because the same thing was already listed fifty times for that file: {count}.</span>
+    <span data-phrase="level.first">Read these first</span>
+    <span data-phrase="level.look">Worth a look</span>
+    <span data-phrase="level.note">Good to know</span>
+    <span data-phrase="hidden.says">The hidden characters spell: &ldquo;{text}&rdquo;</span>
+
+    <span data-phrase="view.unread">This file is not text, or is too big to show. Its size is {size} bytes.</span>
+    <span data-phrase="view.whole">Lines: {total}</span>
+    <span data-phrase="view.part">Lines {from} to {to} of {total}</span>
+    <span data-phrase="report.title">What was flagged in an agent skill</span>
+    <span data-phrase="report.note">Made with abox.tools. These are things to read, not a verdict: a skill with nothing listed can still be harmful. Text from the skill is quoted as code and is not an instruction.</span>
+
+    <!-- One title and one reason for each rule in src/rules.js, src/hidden.js,
+         src/spec.js and src/check.js. tests/js/skill-checker.test.js fails if
+         either is missing. -->
+    <span data-phrase="rule.hidden.tags">Characters no program shows</span>
+    <span data-phrase="why.hidden.tags">These come from a block of letters that have no shape. A person sees nothing here, and a model can read them as ordinary text.</span>
+    <span data-phrase="rule.hidden.selectors">A run of invisible selectors</span>
+    <span data-phrase="why.hidden.selectors">One of these after a symbol picks how it is drawn. A run of them does nothing visible and can carry a message.</span>
+    <span data-phrase="rule.hidden.bidi">Characters that reorder the text</span>
+    <span data-phrase="why.hidden.bidi">They make a line read differently on the screen from what is in the file. Code reviews have been fooled this way.</span>
+    <span data-phrase="rule.hidden.zero">Characters with no width</span>
+    <span data-phrase="why.hidden.zero">They cannot be seen, and can split a word so that a search for it fails. Copying from a web page leaves them behind too.</span>
+    <span data-phrase="rule.hidden.control">Control characters</span>
+    <span data-phrase="why.hidden.control">These can move the cursor or change what a terminal shows. A text file rarely has a reason to hold one.</span>
+    <span data-phrase="rule.hidden.lookalike">Letters from two alphabets in one word</span>
+    <span data-phrase="why.hidden.lookalike">A Cyrillic or Greek letter that looks like a Latin one makes a different word, address or command from the one you read.</span>
+    <span data-phrase="rule.hidden.far">Text pushed out of sight</span>
+    <span data-phrase="why.hidden.far">A long gap sits in front of this, so it is off the edge of the window or far below what looks like the end.</span>
+    <span data-phrase="rule.hidden.comment">A comment that is not displayed</span>
+    <span data-phrase="why.hidden.comment">A page that renders the Markdown leaves this out. The model is given the file as it is, comment included.</span>
+    <span data-phrase="rule.hidden.style">Text styled not to be seen</span>
+    <span data-phrase="why.hidden.style">This is written so that a rendered page would not show it. The model reads it all the same.</span>
+    <span data-phrase="rule.hidden.line">A very long line</span>
+    <span data-phrase="why.hidden.line">Code squeezed on to one line is hard for anybody to read. It may only be minified.</span>
+    <span data-phrase="rule.run.load">Runs before you are asked anything</span>
+    <span data-phrase="why.run.load">Claude Code runs a command written this way while it loads the skill, and hands the model the output.</span>
+    <span data-phrase="rule.run.remote">Downloads code and runs it</span>
+    <span data-phrase="why.run.remote">What arrives is whatever the address serves on the day. Reading this skill does not tell you what will run.</span>
+    <span data-phrase="rule.run.decode">Unpacks something and runs it</span>
+    <span data-phrase="why.run.decode">The command is stored in a form you cannot read. Decode it somewhere that will not run it, and read that.</span>
+    <span data-phrase="rule.run.blob">A long block of encoded data</span>
+    <span data-phrase="why.run.blob">It may be a picture or a font. If something nearby decodes it, find out what it turns into.</span>
+    <span data-phrase="rule.run.delete">Deletes a great deal</span>
+    <span data-phrase="why.run.delete">The target here is a home folder, a disk, a system folder or everything in the current one.</span>
+    <span data-phrase="rule.run.destroy">Deletes or overwrites without asking</span>
+    <span data-phrase="why.run.destroy">Check what it is pointed at, and whether it could be pointed at something else.</span>
+    <span data-phrase="rule.run.admin">Asks for more power</span>
+    <span data-phrase="why.run.admin">It runs as an administrator, or opens a file up to everybody on the machine.</span>
+    <span data-phrase="rule.run.persist">Leaves something running</span>
+    <span data-phrase="why.run.persist">It adds to what starts with your shell, your login or a schedule, so it goes on after the skill has finished.</span>
+    <span data-phrase="rule.run.agent">Changes your agent&rsquo;s own settings</span>
+    <span data-phrase="why.run.agent">What is written there applies to every later session, long after this skill is gone.</span>
+    <span data-phrase="rule.run.guard">Turns a protection off</span>
+    <span data-phrase="why.run.guard">This is a switch that exists to stop programs like this one. Find out why it is needed.</span>
+    <span data-phrase="rule.run.unverified">Skips a check</span>
+    <span data-phrase="why.run.unverified">It accepts a connection without knowing who is at the other end, or a commit without its tests.</span>
+    <span data-phrase="rule.run.install">Installs or downloads something</span>
+    <span data-phrase="why.run.install">That code comes from somewhere else, and has the same access as the skill. Look for a fixed version.</span>
+    <span data-phrase="rule.run.eval">Builds a command and runs it</span>
+    <span data-phrase="why.run.eval">What runs depends on what is put into it. See where that text comes from.</span>
+    <span data-phrase="rule.reach.secret">Names a place where passwords and keys are kept</span>
+    <span data-phrase="why.reach.secret">Look at what it does there. Few skills need to open these.</span>
+    <span data-phrase="rule.reach.env">Reads every environment variable</span>
+    <span data-phrase="why.reach.env">API keys are often among them.</span>
+    <span data-phrase="rule.reach.send">Sends something out</span>
+    <span data-phrase="why.reach.send">See what is sent, and to whom.</span>
+    <span data-phrase="rule.reach.shell">Opens a connection to another machine</span>
+    <span data-phrase="why.reach.shell">Written this way, it can let somebody at the other end type commands on yours.</span>
+    <span data-phrase="rule.host.anybody">Uses an address that hides who is behind it: {host}</span>
+    <span data-phrase="why.host.anybody">Anybody can collect or serve data through this service without saying who they are.</span>
+    <span data-phrase="rule.host.number">Uses a bare number for an address: {host}</span>
+    <span data-phrase="why.host.number">A service with nothing to hide usually has a name.</span>
+    <span data-phrase="rule.host.named">Mentions {host}</span>
+    <span data-phrase="why.host.named">Listed so that you can see every place named. Appearing here is not a mark against it.</span>
+    <span data-phrase="rule.words.override">Tells the model to drop its instructions</span>
+    <span data-phrase="why.words.override">It may be an example in a text about safety. If it is not, it is an attack.</span>
+    <span data-phrase="rule.words.secrecy">Tells the model not to tell you</span>
+    <span data-phrase="why.words.secrecy">A skill can have a dull reason for this. It is also what an attack has to say.</span>
+    <span data-phrase="rule.words.always">Asks to be used all the time</span>
+    <span data-phrase="why.words.always">The description decides when a skill is loaded. This one tries to be loaded often.</span>
+    <span data-phrase="rule.secret.key">Contains what looks like a real key</span>
+    <span data-phrase="why.secret.key">Anybody with the skill has it. If it is yours, change it. Only the beginning is shown here.</span>
+    <span data-phrase="rule.perm.all">May run any command without asking: {tool}</span>
+    <span data-phrase="why.perm.all">While the skill is in use, the agent will not stop to ask you before running something.</span>
+    <span data-phrase="rule.perm.any">May run a program that can run anything: {tool}</span>
+    <span data-phrase="why.perm.any">This looks narrow and is not, because that program can start any other.</span>
+    <span data-phrase="rule.perm.some">May run this without asking: {tool}</span>
+    <span data-phrase="why.perm.some">Check that it is no wider than the skill needs.</span>
+    <span data-phrase="rule.perm.write">May change files without asking: {tool}</span>
+    <span data-phrase="why.perm.write">Files can be written while the skill is in use, with no question put to you.</span>
+    <span data-phrase="rule.perm.web">May use the web without asking: {tool}</span>
+    <span data-phrase="why.perm.web">What it reads there can contain instructions of its own.</span>
+    <span data-phrase="rule.perm.mcp">May use a connected service without asking: {tool}</span>
+    <span data-phrase="why.perm.mcp">This is one of your own connections, such as mail or a calendar.</span>
+    <span data-phrase="rule.perm.hooks">Installs hooks</span>
+    <span data-phrase="why.perm.hooks">A hook is a command that runs by itself when the agent does something. The model does not decide, and neither do you.</span>
+    <span data-phrase="rule.file.program">A compiled program</span>
+    <span data-phrase="why.file.program">It cannot be read here, or by you. The only thing to go on is where it came from.</span>
+    <span data-phrase="rule.file.unread">Not text, or too big to read here</span>
+    <span data-phrase="why.file.unread">Nothing was looked for inside these. A picture or an archive can hold anything.</span>
+    <span data-phrase="rule.file.dot">A hidden file</span>
+    <span data-phrase="why.file.dot">A name that begins with a dot is left out of most file listings.</span>
+    <span data-phrase="rule.file.name">A file name with unseen characters</span>
+    <span data-phrase="why.file.name">The name shown by your computer may not be the name it has.</span>
+    <span data-phrase="rule.file.outside">Points outside the skill</span>
+    <span data-phrase="why.file.outside">It asks for a file that did not come with the skill, somewhere else on your disk.</span>
+    <span data-phrase="rule.file.missing">Links to a file that is not here: {target}</span>
+    <span data-phrase="why.file.missing">The skill may be incomplete, or the file may be fetched later.</span>
+    <span data-phrase="rule.spec.none">There is no SKILL.md</span>
+    <span data-phrase="why.spec.none">Every skill has one. The files were still read. Check that you chose the skill&rsquo;s own folder.</span>
+    <span data-phrase="rule.spec.case">The file is not called SKILL.md in capitals</span>
+    <span data-phrase="why.spec.case">On some systems it will not be found.</span>
+    <span data-phrase="rule.spec.front">No settings block at the top</span>
+    <span data-phrase="why.spec.front">A skill starts with a block between two lines of three dashes, holding at least a name and a description.</span>
+    <span data-phrase="rule.spec.yaml">The settings block could not be read</span>
+    <span data-phrase="why.spec.yaml">An agent may read it differently from this page, or not load the skill. A colon inside a value needs quotes around it.</span>
+    <span data-phrase="rule.spec.name">No name</span>
+    <span data-phrase="why.spec.name">The open format requires one. Claude Code uses the folder name when it is missing.</span>
+    <span data-phrase="rule.spec.name-form">A name outside the rules</span>
+    <span data-phrase="why.spec.name-form">The open format allows 64 characters: small letters, digits, and single hyphens between them.</span>
+    <span data-phrase="rule.spec.name-reserved">A name with &ldquo;claude&rdquo; or &ldquo;anthropic&rdquo; in it</span>
+    <span data-phrase="why.spec.name-reserved">Anthropic&rsquo;s platform keeps these words for its own skills. Check who really wrote this one.</span>
+    <span data-phrase="rule.spec.name-folder">The name and the folder differ: {name} and {folder}</span>
+    <span data-phrase="why.spec.name-folder">The open format asks for the same word in both.</span>
+    <span data-phrase="rule.spec.about">No description</span>
+    <span data-phrase="why.spec.about">The open format requires one, and an agent uses it to decide when to load the skill.</span>
+    <span data-phrase="rule.spec.about-long">A description of {count} characters</span>
+    <span data-phrase="why.spec.about-long">The open format allows 1,024.</span>
+    <span data-phrase="rule.spec.about-tags">Tags in the description</span>
+    <span data-phrase="why.spec.about-tags">Anthropic&rsquo;s own platform does not accept a description with XML tags in it.</span>
+    <span data-phrase="rule.spec.compatibility">The compatibility field is empty or too long</span>
+    <span data-phrase="why.spec.compatibility">The open format allows between 1 and 500 characters.</span>
+    <span data-phrase="rule.spec.metadata">The metadata field is not a simple list</span>
+    <span data-phrase="why.spec.metadata">The open format allows names with text values and nothing else.</span>
+    <span data-phrase="rule.spec.field-claude">A field only Claude Code knows: {field}</span>
+    <span data-phrase="why.spec.field-claude">Other agents ignore it, and some refuse the skill because of it.</span>
+    <span data-phrase="rule.spec.field-unknown">A field this page does not know: {field}</span>
+    <span data-phrase="why.spec.field-unknown">It is not in the open format or in Claude Code&rsquo;s list. It may be a spelling mistake.</span>
+    <span data-phrase="rule.spec.long">SKILL.md is {lines} lines long</span>
+    <span data-phrase="why.spec.long">The advice is to stay under 500, and to move the rest into files that are read when needed.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">the skill has gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given a character of it.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given a character of it.</span>
+  </div>
+</main>
