@@ -1,0 +1,128 @@
+<main id="main">
+  <!-- Step 1 &mdash; the picture -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose a picture</h2>
+    <p class="card-lede">
+      Use the original file if you can. A screenshot, or a copy from a chat or a
+      social network, has often lost what this looks for.
+    </p>
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Step 2 &mdash; the answer -->
+  <section class="card">
+    <h2><span class="step">2</span> See what it says about itself</h2>
+    <div id="answer" class="answer" role="status" hidden>
+      <figure class="picture">
+        <img id="preview" alt="" hidden>
+        <figcaption id="name"></figcaption>
+      </figure>
+      <div>
+        <div id="verdict" class="verdict">
+          <h3 id="verdict-title"></h3>
+          <p id="verdict-text"></p>
+          <ul id="reasons"></ul>
+        </div>
+        <dl id="facts" class="facts"></dl>
+        <p id="listed" class="field-summary" hidden></p>
+      </div>
+    </div>
+    <!-- Not a card-lede, and never hidden: this is the mistake a page like this
+         invites, and it has to be read beside the answer. -->
+    <p class="path-note"><strong>No credentials does not mean no AI.</strong> Most pictures have none, whether a person or an AI made them, and credentials are easily lost. This page reads what a file says. It does not look at the picture and guess.</p>
+  </section>
+
+  <!-- Step 3 &mdash; the record, step by step -->
+  <section class="card">
+    <h2><span class="step">3</span> Follow the picture's history</h2>
+    <p id="steps-empty" class="field-summary"></p>
+    <ol id="steps" class="steps"></ol>
+    <button type="button" id="save-record" class="ghost" hidden>Save the full record (JSON)</button>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.checking">Credentials found. Checking them&hellip;</span>
+    <span data-phrase="read.notimage">this is not a JPEG, PNG, WebP, AVIF, HEIC, TIFF or GIF picture.</span>
+    <span data-phrase="read.big">this file is over 200 MB, which is too big to check here.</span>
+    <span data-phrase="read.failed">this file could not be read.</span>
+    <span data-phrase="verify.load">this picture has credentials, but the part of this page that checks them could not be loaded. Connect to the internet, reload the page and try again. An old browser may not be able to run it.</span>
+
+    <span data-phrase="verdict.trusted">The credentials check out</span>
+    <span data-phrase="verdict.trusted.text">Nothing has changed since {who} signed this picture, and the signer is approved by a company on the C2PA trust list. That confirms who signed it. It does not prove that everything they say about it is true.</span>
+    <span data-phrase="verdict.valid">Unchanged, but signed by somebody unknown</span>
+    <span data-phrase="verdict.valid.text">Nothing has changed since this picture was signed. But the signer is not on the C2PA trust list, and anybody can make a certificate with any name on it. Older pictures can end up here too, because the list is newer than they are.</span>
+    <span data-phrase="verdict.invalid">The credentials did not pass the check</span>
+    <span data-phrase="verdict.invalid.text">Do not rely on what this record says. This is what was wrong:</span>
+    <span data-phrase="verdict.unreadable">The credentials are damaged</span>
+    <span data-phrase="verdict.unreadable.text">This picture has credentials, but they cannot be read. The file may have been cut short or changed by a program that does not know about them.</span>
+    <span data-phrase="verdict.online">The record is kept somewhere else</span>
+    <span data-phrase="verdict.online.text">This file has no credentials inside. It says they are kept online, at {host}. This page never goes online, so it has not checked them.</span>
+    <span data-phrase="verdict.none">No Content Credentials in this file</span>
+    <span data-phrase="verdict.none.text">Either it never had any, or they were lost on the way. That says nothing about how the picture was made.</span>
+
+    <span data-phrase="reason.picture">The picture was changed after it was signed.</span>
+    <span data-phrase="reason.signature">The signature does not belong to this record.</span>
+    <span data-phrase="reason.certificate">The signer's certificate is not valid, or it had run out and nothing proves the picture was signed before that.</span>
+    <span data-phrase="reason.revoked">The signer's certificate was withdrawn.</span>
+    <span data-phrase="reason.record">A part of the record was changed or is missing.</span>
+    <span data-phrase="reason.earlier">The record of an earlier version of this picture could not be confirmed.</span>
+    <span data-phrase="reason.other">The record breaks a rule of the C2PA standard. The full record says which.</span>
+
+    <span data-phrase="fact.ai">Made with AI?</span>
+    <span data-phrase="fact.signer">Signed by</span>
+    <span data-phrase="fact.time">Signed on</span>
+    <span data-phrase="fact.program">Last program</span>
+    <span data-phrase="fact.missing">not given</span>
+    <span data-phrase="ai.made">Yes. The record says that AI generated this picture.</span>
+    <span data-phrase="ai.part">In part. The record says that AI was used for some of it.</span>
+    <span data-phrase="ai.camera">The record says it came from a camera or a scanner, and does not mention AI.</span>
+    <span data-phrase="ai.unproven">But the record did not pass the check.</span>
+    <span data-phrase="ai.note">Probably. A note in the file says that AI was used. The note is not signed, so anybody could have written it.</span>
+    <span data-phrase="ai.settings">Probably. The file holds the settings of an AI image generator. They are not signed, so anybody could have written them.</span>
+    <span data-phrase="ai.unknown">The file does not say. That is not a no.</span>
+    <span data-phrase="signer.listed">{who}</span>
+    <span data-phrase="signer.claimed">{who} (this name is not confirmed)</span>
+    <span data-phrase="time.none">no confirmed time</span>
+    <span data-phrase="listed">Checked against the C2PA trust list of {date}. Whether a certificate was withdrawn since is not checked, because that takes a connection.</span>
+
+    <span data-phrase="steps.waiting">If a picture has credentials, each program that signed it is listed here.</span>
+    <span data-phrase="steps.none">There is no history in this file.</span>
+    <span data-phrase="step.signer">signed by {who}</span>
+    <span data-phrase="step.bare">Used &ldquo;{name}&rdquo;, which has no credentials of its own</span>
+    <span data-phrase="step.bare-unnamed">Used a file that has no credentials of its own</span>
+    <span data-phrase="act.ai-made">{action} (with AI)</span>
+    <span data-phrase="act.ai-part">{action} (partly with AI)</span>
+    <span data-phrase="act.created">Created</span>
+    <span data-phrase="act.opened">Opened an existing file</span>
+    <span data-phrase="act.edited">Edited</span>
+    <span data-phrase="act.edited.metadata">Changed the file's details</span>
+    <span data-phrase="act.cropped">Cropped</span>
+    <span data-phrase="act.resized">Resized</span>
+    <span data-phrase="act.orientation">Turned or flipped</span>
+    <span data-phrase="act.color_adjustments">Changed the colours</span>
+    <span data-phrase="act.filtered">Applied a filter</span>
+    <span data-phrase="act.drawing">Drew or painted on it</span>
+    <span data-phrase="act.placed">Placed another picture in it</span>
+    <span data-phrase="act.removed">Took something out</span>
+    <span data-phrase="act.converted">Converted to another format</span>
+    <span data-phrase="act.transcoded">Compressed again</span>
+    <span data-phrase="act.repackaged">Saved in another file format</span>
+    <span data-phrase="act.published">Published</span>
+    <span data-phrase="act.redacted">Took something out of the record</span>
+    <span data-phrase="act.watermarked">Added a watermark</span>
+    <span data-phrase="act.enhanced">Improved the quality</span>
+    <span data-phrase="act.unknown">Did something the program could not name</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">your picture has gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given your picture.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given your picture.</span>
+  </div>
+</main>

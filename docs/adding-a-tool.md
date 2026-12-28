@@ -476,9 +476,10 @@ their meaning.
 
 ## A vendored engine
 
-A codec nobody here wrote goes in `tools/<slug>/vendor/`, and only one tool has
-one: `/heic-to-jpg/`, which carries `libheif` because HEIC is the one picture
-format a browser will not decode. `src/` is for code written in this repository
+A codec nobody here wrote goes in `tools/<slug>/vendor/`. Three tools have one:
+`/heic-to-jpg/` carries `libheif`, because HEIC is the one picture format a
+browser will not decode, `/receipt-invoice-extractor/` carries Tesseract, and
+`/content-credentials/` carries the C2PA library. `src/` is for code written in this repository
 and is read, minified and token-checked as such; `vendor/` is a different kind
 of file and gets a different door.
 
@@ -495,12 +496,16 @@ remembered:
 - **Precached with everything else.** Every file in the folder goes into the
   tool's service worker list, so a tool carrying an engine still works with the
   network unplugged. An engine downloaded on first use is not an offline tool.
+  The exception is `vendor/on-demand/`, which is copied and not precached. It is
+  for an engine most visitors to that page never need: `/content-credentials/`
+  loads 4.5 MB only when a picture has a record to check. The page must then say
+  that it works offline after the first use, and not simply "works offline".
 - **The licence rides along.** Vendoring is only honest if what the thing is and
   what it is licensed under arrive with it, so the whole folder ships and the
   page links to it.
 
-Everything in the folder is copied and everything is cached. There is no list to
-keep in step, and a file that is in there but not wanted is a file that should
+Everything in the folder is copied, and everything outside `on-demand/` is
+cached. There is no list to keep in step, and a file that is in there but not wanted is a file that should
 not have been committed.
 
 The argument about *when* an engine is worth vendoring, and what it costs the

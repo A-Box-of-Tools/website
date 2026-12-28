@@ -80,7 +80,7 @@ browser:
   the bitstream in a `VP8 ` or `VP8L` chunk, and an animation is those chunks
   one per `ANMF`. Assembled that way, `ImageDecoder` reads the result back as
   animated, transparency included. Container work, no engine, and the site
-  keeps `'wasm-unsafe-eval'` on exactly one page.
+  needs no `'wasm-unsafe-eval'` for it.
 - **Encoding AVIF.** No browser writes one from a canvas — Chromium 148 returns
   a PNG from both `toBlob` and `convertToBlob`, so the old "Chromium is the
   exception" line was wrong in the tool's favour and against it at once. But an

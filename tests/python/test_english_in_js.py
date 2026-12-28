@@ -81,6 +81,8 @@ BASELINE = {
     'compress-image': 2,
     'compress-pdf': 4,
     'compress-video': 0,
+    # Names inside a picture file and the C2PA standard's own terms, not sentences.
+    'content-credentials': 2,
     'convert-to-mp4': 0,
     'rotate-video': 0,
     'crop-video': 0,

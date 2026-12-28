@@ -26,6 +26,7 @@ browser and uploads nothing; how the site around them is built is in the
 | [Image Stacker](stack-images/) | `/stack-images/` | Average a steady burst, take the median for a clear background, or lighten a night-sky sequence. |
 | [Image Redactor](redact-image/) | `/redact-image/` | What you cover is deleted from the file, not covered up in it. |
 | [EXIF Viewer & Remover](exif-editor/) | `/exif-editor/` | See what a photo says about you. Then take it out. |
+| [Content Credentials Checker](content-credentials/) | `/content-credentials/` | Read the signed record some pictures carry: who signed it, whether AI was used, and whether anything was changed since. Your picture stays on your device. |
 | [DICOM Viewer](dicom-viewer/) | `/dicom-viewer/` | CT, MR, X-ray and ultrasound, with the window, the header and the measurements. |
 | [Image to ICO](image-to-ico/) | `/image-to-ico/` | One picture in. Every size a browser, Windows or a Mac asks for, out. |
 | [Image to Data URI](image-to-data-uri/) | `/image-to-data-uri/` | The whole picture as one line of text. Paste it straight into CSS or HTML. |

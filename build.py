@@ -1482,7 +1482,8 @@ def build_tool(out, templates, locale, locales, site, tool, footer, links,
               + [(name, (tool['dir'] / name).read_bytes()) for name in vendored])
     write_worker(dest, templates, emit, page, cached,
                  ['index.html', 'index.md', css_href, 'manifest.json']
-                 + eager_hrefs + vendored + [site['favorites_href']],
+                 + eager_hrefs + [name for name in vendored if not on_demand(name)]
+                 + [site['favorites_href']],
                  f'/{locale["prefix"]}{tool["out_slug"]}/', tool['words'])
 
     # Required, not optional. templates/tool.html writes og:image and
@@ -1615,6 +1616,18 @@ def build_landings(out, templates, locale, locales, site, tool, rules, footer,
     return written
 
 
+def on_demand(name):
+    """Whether a vendored file waits until a visitor's file needs it.
+
+    `vendor/on-demand/` is for an engine that most visitors to its own page
+    never need. It is copied like the rest and kept off the service worker's
+    list, which is fetched on the first visit. The worker keeps it once the
+    page has asked for it, and the page has to say that it works offline from
+    then on and not before.
+    """
+    return name.startswith('vendor/on-demand/')
+
+
 def vendor_files(tool, dest):
     """A vendored engine: `tools/<slug>/vendor/` copied byte for byte.
 
@@ -1633,9 +1646,9 @@ def vendor_files(tool, dest):
       - **Its licence rides along**, because a vendored library is only vendored
         honestly if what it is and what it is licensed under arrive with it.
 
-    Everything in the folder is copied and everything is cached; there is no
-    list to keep in step, and a file that is here but not wanted is a file that
-    should not have been committed.
+    Everything in the folder is copied, and everything outside `on-demand/` is
+    cached; there is no list to keep in step, and a file that is here but not
+    wanted is a file that should not have been committed.
 
     Returns the paths, relative to the tool's folder in dist/, in the order the
     service worker should list them.
