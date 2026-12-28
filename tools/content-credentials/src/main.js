@@ -126,7 +126,7 @@ function draw(file, { store, listed }, unreadable, notes) {
   }
   el.facts.replaceChildren(...facts.flatMap(([label, value]) => [item(phrase(label), 'dt'), item(value, 'dd')]));
   el.listed.hidden = !story;
-  el.listed.textContent = story ? phrase('listed', { date: new Date(`${listed}T12:00`).toLocaleDateString(undefined, { dateStyle: 'long' }) }) : '';
+  el.listed.textContent = story ? phrase('fact.listed', { date: new Date(`${listed}T12:00`).toLocaleDateString(undefined, { dateStyle: 'long' }) }) : '';
 
   el.stepsEmpty.hidden = Boolean(story);
   el.stepsEmpty.textContent = phrase('steps.none');
