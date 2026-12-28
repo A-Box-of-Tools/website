@@ -1,0 +1,139 @@
+  <section>
+    <h2>La respuesta corta</h2>
+    <p>
+      Abre el archivo en el
+      <a href="../../visor-de-sesiones-de-ia/">Visor y censor de sesiones de
+      IA</a>, repasa la lista de lo que ha encontrado, lee la conversación en
+      busca de lo que no podía saber y guarda la copia. Envía la copia. Si había
+      una clave real, cambia también esa clave.
+    </p>
+  </section>
+
+  <section>
+    <h2>Encontrar el archivo</h2>
+    <p>
+      Claude Code escribe un archivo por sesión en
+      <code>~/.claude/projects/</code>, dentro de una carpeta que se llama como la
+      carpeta en la que trabajabas, con las barras convertidas en guiones. Codex
+      los escribe en <code>~/.codex/sessions/</code>, ordenados por años, meses y
+      días. Los dos son <code>.jsonl</code>: un registro en cada línea, que se
+      añade según avanza la sesión. El archivo más reciente suele ser el que
+      buscas.
+    </p>
+    <p>
+      Las carpetas empiezan por un punto, así que el cuadro para elegir archivos
+      puede no mostrarlas. Escribe la ruta en la casilla del nombre o, en un Mac,
+      pulsa <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> para mostrar las carpetas
+      ocultas.
+    </p>
+  </section>
+
+  <section>
+    <h2>Qué hay dentro además de la conversación</h2>
+    <ul>
+      <li>
+        <strong>Cada archivo que leyó el agente</strong>, entero, tal como estaba
+        cuando lo leyó. Si miró <code>.env</code> para ver cómo estaba configurado
+        algo, el contenido de <code>.env</code> está en la sesión.
+      </li>
+      <li>
+        <strong>La salida de cada comando</strong>, incluidos los que no estabas
+        mirando. Volcados del entorno, filas de una base de datos y trazas de
+        error con una dirección dentro acaban todos aquí.
+      </li>
+      <li>
+        <strong>Tus carpetas.</strong> Una ruta como
+        <code>/Users/your.name/clients/their-name/</code> dice quién eres y para
+        quién trabajas, en casi todas las líneas.
+      </li>
+      <li>
+        <strong>Segundas copias.</strong> La salida de una herramienta se registra
+        muchas veces por duplicado, una como el mensaje y otra en un campo a su
+        lado. Al limpiar a mano en un editor de texto se suele encontrar la
+        primera.
+      </li>
+      <li>
+        <strong>Imágenes.</strong> Una captura de pantalla que pegaste está
+        guardada en el archivo, y enseña lo que hubiera en la pantalla.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Repasar la lista</h2>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/found.webp"
+           alt="La lista de lo encontrado en la sesión de ejemplo, agrupada en claves de API, contraseñas, direcciones de correo, números de teléfono, nombres y nombres de cuenta, cada uno con una casilla y las palabras que lo rodean." loading="lazy">
+      <figcaption>Lo que revela la sesión de ejemplo. Una suposición se señala como tal, y no viene marcada.</figcaption>
+    </figure>
+    <p>
+      Lo que se puede reconocer con certeza, o casi, empieza marcado: una clave
+      que comienza como comienzan las de quien la emite, un valor junto a la
+      palabra <code>password</code>, un número de tarjeta cuyo dígito de control
+      es correcto. Lo que solo es probable se señala como suposición y se deja en
+      tus manos. Los nombres son siempre suposiciones, porque nada en cómo se
+      escribe una palabra dice que sea el nombre de alguien.
+    </p>
+    <p>
+      Marcar un valor lo quita de todas partes, no solo de donde se detectó. Una
+      contraseña de base de datos encontrada en un archivo de configuración
+      desaparece también del mensaje de error de cuarenta líneas más abajo.
+    </p>
+  </section>
+
+  <section>
+    <h2>Lo que solo tú puedes encontrar</h2>
+    <p>
+      Ningún patrón sabe que el nombre de un proyecto es confidencial, que
+      &laquo;la oficina de Leeds&raquo; identifica a un cliente o que la
+      contraseña se dio en una frase sin la palabra &laquo;contraseña&raquo;. Lee
+      la conversación entera una vez. Cuando veas algo, selecciónalo y pulsa
+      &laquo;Quitar lo seleccionado&raquo;.
+    </p>
+    <p>
+      Activa después &laquo;Mostrarla con las sustituciones hechas&raquo; y
+      vuelve a recorrerla como si fueras la persona que la recibe. Lo que hay en
+      la pantalla es lo que habrá en el archivo.
+    </p>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/replaced.webp"
+           alt="La conversación de ejemplo con etiquetas como SECRET_1, EMAIL_1 y USER_1 en el lugar de la clave, la dirección y el nombre de cuenta." loading="lazy">
+      <figcaption>El mismo valor lleva la misma etiqueta todas las veces, así que la conversación se puede seguir.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>En qué formato guardarla</h2>
+    <p>
+      Elige <strong>JSONL</strong> cuando la vaya a leer un programa: un informe
+      de error para quienes hacen el agente, o un script tuyo. Se conservan todos
+      los registros y solo han cambiado los valores que marcaste. Elige
+      <strong>Markdown</strong> para una incidencia o un documento, y <strong>una
+      página web</strong> para alguien que solo quiere leerla. Esos dos contienen
+      únicamente lo que la página esté mostrando, así que una sesión larga se
+      acorta muchísimo con las llamadas a herramientas desactivadas.
+    </p>
+  </section>
+
+  <section>
+    <h2>Si había una clave real</h2>
+    <p>
+      Cámbiala, en el servicio que la emitió, compartas o no la sesión. Ya se ha
+      enviado a la empresa que ejecuta el modelo como parte de la conversación, y
+      sigue en el archivo original y en cualquier copia de seguridad de tu carpeta
+      personal. Quitarla de una copia evita que llegue más lejos. Solo una clave
+      nueva hace que la antigua no valga nada.
+    </p>
+  </section>
+
+  <section>
+    <h2>Por qué no pegarla en un visor online</h2>
+    <p>
+      Porque el archivo que te preocupa es el que estarías subiendo. La
+      herramienta de aquí es una página de JavaScript que lee el archivo en tu
+      propio equipo, y funciona con la red desconectada. En
+      <a href="../es-seguro-pegar-texto-en-una-herramienta-online/">¿Es seguro
+      pegar texto en una herramienta online?</a> se explica cómo comprobar una
+      afirmación así en lugar de creértela.
+    </p>
+  </section>

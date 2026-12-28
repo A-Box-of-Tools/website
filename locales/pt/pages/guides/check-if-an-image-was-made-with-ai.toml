@@ -1,0 +1,20 @@
+#
+# Guia: descobrir se uma imagem foi feita com IA - Portuguese.
+#
+
+nav = "Saber se uma imagem foi feita com IA"
+title = "Como saber se uma imagem foi feita com IA"
+description = "O que tentar, em que ordem, e quanto vale cada resposta: Credenciais de Conteúdo, notas deixadas no arquivo, achar a primeira cópia, e por que a porcentagem de um detector de IA não é prova."
+
+heading = "Como saber se uma imagem foi feita com IA"
+lede = """
+    Às vezes o arquivo conta. Alguns geradores de IA assinam as suas imagens e
+    escrevem no registro que elas foram feitas por IA, e dá para conferir isso em
+    poucos segundos. Quando o arquivo não diz nada, nenhuma ferramenta consegue dar
+    certeza. Mas ainda dá para descobrir bastante sobre de onde uma imagem veio."""
+
+updated = "28 de dezembro de 2026"
+
+og_title = "Como saber se uma imagem foi feita com IA"
+og_description = "O que tentar, em que ordem, e quanto vale cada resposta."
+og_image_alt = "abox.tools - ferramentas que nunca tocam um servidor"

@@ -183,7 +183,9 @@ a = """
         No. It looks for patterns, and nothing about the letters of a name says
         that it is one. It finds a name after a title, a greeting, a signature
         or a label such as <code>Name:</code>, and in Chinese after words such
-        as &#22995;&#21517; or before &#20808;&#29983;. A name in the middle of a
+        as &#22995;&#21517; or before &#20808;&#29983;. Those cues are in English
+        and Chinese only. In any other language names are missed, and so are
+        street addresses, so add them yourself. A name in the middle of a
         sentence is usually missed. Numbers with a fixed shape, such as cards,
         bank accounts, identity numbers and email addresses, are found far more
         reliably. Read the clean text before you copy it."""

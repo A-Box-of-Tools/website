@@ -1,0 +1,190 @@
+<!--
+  tools/ai-session-viewer/body.html, in Spanish.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Paso 1 &mdash; el archivo de sesión -->
+  <section class="card">
+    <h2><span class="step">1</span> Elige un archivo de sesión</h2>
+    <p class="card-lede">
+      Un archivo <code>.jsonl</code> escrito por Claude Code o Codex, abierto
+      aquí y leído como una conversación. No se ejecuta, ni nada de lo que
+      contiene.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>Dónde están los archivos</summary>
+      <p>Claude Code guarda un archivo por sesión en <code>~/.claude/projects/</code>, dentro de una carpeta con el nombre del proyecto. Codex los guarda por fecha en <code>~/.codex/sessions/</code>. En Windows, <code>~</code> es tu carpeta de usuario. Las dos carpetas empiezan por un punto, así que el cuadro para elegir archivos puede ocultarlas: escribe la ruta en la casilla del nombre o, en un Mac, pulsa <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Paso 2 &mdash; lo encontrado -->
+  <section class="card">
+    <h2><span class="step">2</span> Revisa lo que se ha encontrado</h2>
+    <p class="card-lede">
+      Cada valor marcado se sustituye en todo el archivo por una etiqueta como
+      <code>[EMAIL_1]</code>, la misma etiqueta todas las veces.
+    </p>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">Esto encuentra lo que parece privado. No puede saber todo lo que lo es, así que lee la conversación del paso 3 y añade lo que se le haya escapado. Las palabras que le sirven de pista solo están en inglés y en chino. En un texto en español se le escapan también &laquo;Sr. García&raquo;, &laquo;Contraseña:&raquo; y las direcciones, así que añádelos tú. Los números de teléfono sin prefijo de país también se escapan a menudo.</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">Marcar todo</button>
+        <button type="button" id="tick-none" class="ghost">Desmarcar todo</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Algo más que quitar</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Añadir</button>
+    </form>
+    <p id="term-note" class="field-note">Un nombre, un proyecto, un cliente. Las mayúsculas y las minúsculas tienen que coincidir. También puedes seleccionar palabras en la conversación y pulsar &laquo;Quitar lo seleccionado&raquo;.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Paso 3 &mdash; la conversación -->
+  <section class="card">
+    <h2><span class="step">3</span> Lee la conversación</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> Llamadas a herramientas y su salida</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> Razonamiento</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> Instrucciones y mensajes del sistema</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> Mostrarla con las sustituciones hechas</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">Buscar en la conversación</label>
+        <input type="search" id="search" placeholder="Buscar en la conversación" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">Quitar lo seleccionado</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="La conversación"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>Mostrar más</button></p>
+  </section>
+
+  <!-- Paso 4 &mdash; la copia -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> Guarda una copia sin ello</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">Guardar como</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL, el mismo formato en que llegó</option>
+          <option value="markdown">Markdown, para leer o pegar</option>
+          <option value="html">Una página web, para abrir en cualquier navegador</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          Quitar las imágenes y los datos cifrados
+        </label>
+        <p id="unseal-note" class="field-note">Una captura de pantalla o un bloque cifrado pueden contener cualquier cosa, y aquí nada puede leerlos para comprobarlo.</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">Guardar la copia</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">Si en el archivo había una clave o una contraseña, cámbiala en el servicio que la emitió. Quitarla de una copia no la retira de ningún sitio en el que ya haya estado.</p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">No se ha podido leer ese archivo: {detail}</span>
+    <span data-phrase="read.not-session">Ese archivo no es una sesión. Esta página lee los archivos JSON Lines que escriben Claude Code y Codex, con un registro por línea.</span>
+    <span data-phrase="read.no-messages">Ese archivo es JSON, pero no contiene ninguna conversación que esta página sepa encontrar.</span>
+    <span data-phrase="read.empty">Ese archivo está vacío.</span>
+    <span data-phrase="read.scanning">Buscando cosas privadas&hellip;</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">Una lista de mensajes</span>
+    <span data-phrase="file.note">{format}. Mensajes: {messages}. Otros registros que se conservan en el archivo y no se muestran: {other}. {broken}</span>
+    <span data-phrase="file.broken">Líneas que no son JSON válido, conservadas como texto: {count}.</span>
+
+    <span data-phrase="found.empty">Aquí aparecerá lo que se encuentre.</span>
+    <span data-phrase="found.none">Nada de esto coincide con un patrón. Eso no demuestra que no haya nada privado: léelo entero antes de compartirlo.</span>
+    <span data-phrase="found.count">Marcado: {ticked} de {total}</span>
+    <span data-phrase="found.guess">una suposición</span>
+    <span data-phrase="found.times.one">una vez</span>
+    <span data-phrase="found.times.many">{count} veces</span>
+    <span data-phrase="found.rest">Encontrado y no mostrado en la lista: {count}. Está marcado o no según la misma regla, y &laquo;Marcar todo&raquo; y &laquo;Desmarcar todo&raquo; también lo alcanzan.</span>
+
+    <span data-phrase="kind.term">Añadido por ti</span>
+    <span data-phrase="kind.key">Claves privadas</span>
+    <span data-phrase="kind.token">Claves de API y tokens</span>
+    <span data-phrase="kind.password">Contraseñas y secretos</span>
+    <span data-phrase="kind.id">Números de documento de identidad</span>
+    <span data-phrase="kind.card">Números de tarjeta</span>
+    <span data-phrase="kind.account">Cuentas bancarias</span>
+    <span data-phrase="kind.email">Direcciones de correo</span>
+    <span data-phrase="kind.phone">Números de teléfono</span>
+    <span data-phrase="kind.address">Direcciones postales</span>
+    <span data-phrase="kind.name">Nombres</span>
+    <span data-phrase="kind.user">Nombres de cuenta en rutas de archivo</span>
+    <span data-phrase="kind.ip">Direcciones IP</span>
+
+    <span data-phrase="term.early">Elige antes un archivo de sesión.</span>
+    <span data-phrase="term.missing">Eso no está en ninguna parte de este archivo, así que no hay nada que quitar.</span>
+    <span data-phrase="term.short">Dos caracteres como mínimo. Uno solo coincidiría con casi todo.</span>
+    <span data-phrase="term.selection">Selecciona antes algunas palabras en la conversación.</span>
+
+    <span data-phrase="role.user">Tú</span>
+    <span data-phrase="role.assistant">Agente</span>
+    <span data-phrase="role.system">Sistema</span>
+    <span data-phrase="role.tool">Salida de herramienta</span>
+    <span data-phrase="role.thinking">Agente, razonando</span>
+    <span data-phrase="role.call">Llamada a herramienta: {name}</span>
+    <span data-phrase="role.result">Salida de {name}</span>
+    <span data-phrase="view.picture">Una imagen, que esta página no muestra.</span>
+    <span data-phrase="view.count">Se muestran {shown} de {total}</span>
+    <span data-phrase="view.empty">Aquí se mostrará la conversación.</span>
+    <span data-phrase="view.none">Nada coincide con eso.</span>
+    <span data-phrase="view.whole">Mostrarlo entero: {count} caracteres más</span>
+
+    <span data-phrase="format-note.jsonl">Todos los registros, con la misma estructura. Un programa que lee el original lee esto.</span>
+    <span data-phrase="format-note.document">Solo se escribe lo que el paso 3 esté mostrando, así que desactiva allí las llamadas a herramientas o el razonamiento para dejarlos fuera.</span>
+    <span data-phrase="document.title">Sesión de un agente</span>
+    <span data-phrase="save.working">Escribiendo&hellip;</span>
+    <span data-phrase="save.done">Guardada y examinada otra vez: no queda en ella ninguno de los valores marcados ({count}).</span>
+    <span data-phrase="save.nothing">Guardada. No había nada marcado, así que no se ha sustituido nada.</span>
+    <span data-phrase="save.left">La copia no se ha guardado. Tras la sustitución, esto todavía se encontraba en ella: {values}. Desmárcalo, o añade una forma más larga, y vuelve a intentarlo.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">tu sesión no ha ido a ninguna parte. {total} archivos cargados. {platform}</span>
+    <span data-phrase="net.dirty">algo ha contactado con {hosts}, cosa que esta herramienta no hace nunca. {platform}</span>
+    <span data-phrase="net.platform.one">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} host; no se le ha dado ni un carácter de ella.</span>
+    <span data-phrase="net.platform.many">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} hosts; a ninguno se le ha dado ni un carácter de ella.</span>
+  </div>
+</main>

@@ -1,0 +1,141 @@
+<!--
+  tools/compare-files/body.html, in Spanish.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Paso 1 &mdash; las dos versiones -->
+  <section class="card">
+    <h2><span class="step">1</span> Elige las dos versiones</h2>
+    <p class="card-lede">
+      Dos PDF o dos imágenes. Suelta los dos archivos a la vez, o uno en cada
+      recuadro. Ninguno sale de este dispositivo.
+    </p>
+
+    <div class="slots">
+      <div class="slot">
+        {% include "partials/file-picker.html" %}
+        <p id="name-a" class="file-name" role="status"></p>
+      </div>
+      <div class="slot">
+        <input type="file" id="file-input-b" class="visually-hidden" accept="{{ tool.picker.accept }}">
+        <label id="dropzone-b" class="dropzone" for="file-input-b">
+          <span class="dropzone-title">Después: la versión nueva</span>
+          <span class="dropzone-hint">o pulsa para elegir &mdash; el mismo tipo de archivo</span>
+        </label>
+        <p id="name-b" class="file-name" role="status"></p>
+      </div>
+    </div>
+    <p class="swap-row"><button type="button" id="swap" class="ghost" hidden>Intercambiar antes y después</button></p>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Paso 2 &mdash; los cambios -->
+  <section class="card">
+    <h2><span class="step">2</span> Mira qué ha cambiado</h2>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-list" class="ghost" hidden>Guardar esta lista</button>
+        <button type="button" id="download-picture" class="ghost" hidden>Guardar la imagen marcada</button>
+      </div>
+    </div>
+    <p id="compare-note" class="field-summary" role="status"></p>
+    <div id="tolerance-row" class="field" hidden>
+      <label for="tolerance">Ignorar pequeñas diferencias de color</label>
+      <input type="range" id="tolerance" min="0" max="96" step="4" value="16">
+    </div>
+    <ol id="changes" class="changes"></ol>
+  </section>
+
+  <!-- Paso 3 &mdash; las dos, una al lado de la otra -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> Mira las dos</h2>
+    <!-- Not a card-lede: somebody who takes the drawing for the page would
+         miss a change to a signature or a colour, so it stays in view. -->
+    <p id="map-note" class="path-note" hidden>Esto es un mapa de las palabras, no una imagen de la página. Se comparan las palabras, su orden y qué imágenes se usan. No se comparan las tipografías, los colores, las líneas, las firmas ni lo que hay dentro de una imagen.</p>
+    <fieldset id="views" class="views" hidden>
+      <legend class="visually-hidden">Cómo mostrar las dos imágenes</legend>
+      <label><input type="radio" name="view" value="beside" checked> Una al lado de la otra</label>
+      <label><input type="radio" name="view" value="over"> Superpuestas</label>
+      <label><input type="radio" name="view" value="mask"> Solo lo que difiere</label>
+    </fieldset>
+    <div id="wipe-row" class="field" hidden>
+      <label for="wipe">Antes, desde la izquierda hasta aquí</label>
+      <input type="range" id="wipe" min="0" max="100" value="50">
+    </div>
+    <div id="sheets" class="sheets beside" hidden>
+      <figure id="hold-a">
+        <figcaption id="label-a"></figcaption>
+        <p id="turn-a" class="turn" hidden>
+          <button type="button" id="back-a" class="ghost" aria-label="Antes: página anterior">&lsaquo;</button>
+          <button type="button" id="next-a" class="ghost" aria-label="Antes: página siguiente">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-a" role="img"></canvas>
+      </figure>
+      <figure id="hold-b">
+        <figcaption id="label-b"></figcaption>
+        <p id="turn-b" class="turn" hidden>
+          <button type="button" id="back-b" class="ghost" aria-label="Después: página anterior">&lsaquo;</button>
+          <button type="button" id="next-b" class="ghost" aria-label="Después: página siguiente">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-b" role="img"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.busy">Leyendo&hellip;</span>
+    <span data-phrase="read.page">Leyendo la página {done} de {of}&hellip;</span>
+    <span data-phrase="read.locked">este PDF tiene contraseña. Quítasela primero y compara después.</span>
+    <span data-phrase="read.notpdf">esto no es un PDF que se pueda leer. Puede que esté dañado.</span>
+    <span data-phrase="read.nopages">este PDF no tiene páginas.</span>
+    <span data-phrase="read.notimage">esto no es un PDF ni una imagen que este navegador pueda abrir.</span>
+    <span data-phrase="read.big">esta imagen tiene más de 50 millones de píxeles, demasiados para compararla aquí.</span>
+    <span data-phrase="read.failed">no se ha podido leer este archivo.</span>
+    <span data-phrase="name.pages">páginas: {count}</span>
+
+    <span data-phrase="compare.empty">Aquí aparecerán los cambios.</span>
+    <span data-phrase="compare.one">Elige la otra versión con la que compararla.</span>
+    <span data-phrase="compare.kinds">Uno de los dos es un PDF y el otro es una imagen. Elige dos del mismo tipo.</span>
+    <span data-phrase="compare.count">Cambios encontrados: {count}.</span>
+    <span data-phrase="compare.same-words">Todas las palabras son iguales y están en el mismo orden.</span>
+    <span data-phrase="compare.nowords">No hay palabras que comparar.</span>
+    <span data-phrase="compare.boxes">Lugares que difieren: {count}. En total, {share} de la imagen.</span>
+    <span data-phrase="compare.same-pixels">Todos los píxeles son iguales.</span>
+    <span data-phrase="compare.same-near">Nada difiere más que la cantidad que se ignora abajo. Mueve el control a la izquierda para comparar con exactitud.</span>
+
+    <span data-phrase="note.scan">Al menos uno de estos PDF no tiene texto. Probablemente es un escaneo, que es una imagen de una página. Compara las páginas como imágenes.</span>
+    <span data-phrase="note.unreadable">Algunos caracteres usan una tipografía que no dice qué letras son, así que un cambio en ellos se puede escapar.</span>
+    <span data-phrase="note.scaled">La segunda imagen se ha redimensionado para que coincida con la primera, así que los bordes finos pueden aparecer como pequeñas diferencias.</span>
+    <span data-phrase="note.lined">Se añadieron o quitaron filas, así que el resto se ha vuelto a alinear antes de comparar. Los huecos que eso deja forman parte de la diferencia.</span>
+    <span data-phrase="note.size">Las dos no tienen el mismo tamaño. Se comparan desde la esquina superior izquierda.</span>
+
+    <span data-phrase="kind.changed">Cambiado</span>
+    <span data-phrase="kind.removed">Eliminado</span>
+    <span data-phrase="kind.added">Añadido</span>
+    <span data-phrase="kind.moved">Movido</span>
+    <span data-phrase="kind.picture-gone">Imagen eliminada o sustituida</span>
+    <span data-phrase="kind.picture-new">Imagen añadida, o una nueva en su lugar</span>
+    <span data-phrase="list.page">página {page}</span>
+    <span data-phrase="list.pages">página {a} antes, página {b} después</span>
+    <span data-phrase="list.box">{width} &times; {height} píxeles, a {x} de la izquierda y a {y} de arriba</span>
+    <span data-phrase="list.more">Mostrar {count} más</span>
+    <span data-phrase="sheet.page">{name}, página {page} de {of}</span>
+    <span data-phrase="sheet.mask">Lo que difiere, en rojo</span>
+    <span data-phrase="save.failed">La imagen marcada es demasiado grande para que este navegador la guarde.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">tus archivos no han ido a ninguna parte. {total} archivos cargados. {platform}</span>
+    <span data-phrase="net.dirty">algo ha contactado con {hosts}, cosa que esta herramienta no hace nunca. {platform}</span>
+    <span data-phrase="net.platform.one">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} host; no se le ha dado ni una palabra de ellos.</span>
+    <span data-phrase="net.platform.many">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} hosts; a ninguno se le ha dado ni una palabra de ellos.</span>
+  </div>
+</main>

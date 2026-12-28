@@ -1,0 +1,142 @@
+  <section>
+    <h2>La réponse courte</h2>
+    <p>
+      Ouvrez le fichier dans le
+      <a href="../../lecteur-de-sessions-ia/">Lecteur et caviardeur de sessions
+      IA</a>, parcourez la liste de ce qu'il a trouvé, lisez la conversation pour y
+      repérer ce qu'il ne pouvait pas savoir, et enregistrez la copie. Envoyez la
+      copie. Si une vraie clé s'y trouvait, changez aussi cette clé.
+    </p>
+  </section>
+
+  <section>
+    <h2>Trouver le fichier</h2>
+    <p>
+      Claude Code écrit un fichier par session sous
+      <code>~/.claude/projects/</code>, dans un dossier qui porte le nom du dossier
+      où vous travailliez, les barres obliques changées en tirets. Codex les écrit
+      sous <code>~/.codex/sessions/</code>, classés par années, mois et jours. Les
+      deux sont des <code>.jsonl</code>&nbsp;: un enregistrement par ligne, ajouté au
+      fil de la session. Le fichier le plus récent est généralement celui qu'il
+      vous faut.
+    </p>
+    <p>
+      Ces dossiers commencent par un point, une fenêtre de sélection de fichiers
+      peut donc ne pas les montrer. Saisissez le chemin dans son champ de nom, ou
+      appuyez sur <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> sur un Mac pour
+      afficher les dossiers cachés.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ce qu'il contient en plus de la conversation</h2>
+    <ul>
+      <li>
+        <strong>Chaque fichier que l'agent a lu</strong>, en entier, tel qu'il
+        était au moment de la lecture. S'il a regardé <code>.env</code> pour voir
+        comment quelque chose était configuré, le contenu de <code>.env</code> est
+        dans la session.
+      </li>
+      <li>
+        <strong>La sortie de chaque commande</strong>, y compris celles que vous
+        n'avez pas regardées. Les listes de variables d'environnement, les lignes
+        de base de données et les traces d'erreur contenant une adresse
+        atterrissent toutes ici.
+      </li>
+      <li>
+        <strong>Vos dossiers.</strong> Un chemin comme
+        <code>/Users/your.name/clients/their-name/</code> dit qui vous êtes et pour
+        qui vous travaillez, sur presque chaque ligne.
+      </li>
+      <li>
+        <strong>Des doubles.</strong> La sortie d'un outil est souvent enregistrée
+        deux fois, une fois comme message et une fois dans un champ à côté. Un
+        nettoyage à la main dans un éditeur de texte tend à trouver la première.
+      </li>
+      <li>
+        <strong>Des images.</strong> Une capture d'écran que vous avez collée est
+        stockée dans le fichier, et montre tout ce qui était à l'écran.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Parcourir la liste</h2>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/found.webp"
+           alt="La liste de ce qui a été trouvé dans la session d'exemple, regroupée en clés d'API, mots de passe, adresses e-mail, numéros de téléphone, noms et noms de compte, chacun avec une case à cocher et les mots qui l'entourent." loading="lazy">
+      <figcaption>Ce que révèle la session d'exemple. Une supposition est signalée comme telle, et n'est pas cochée pour vous.</figcaption>
+    </figure>
+    <p>
+      Ce qui peut être reconnu avec certitude, ou presque, est coché au départ&nbsp;:
+      une clé qui commence comme commencent celles de son émetteur, une valeur à
+      côté du mot <code>password</code>, un numéro de carte dont le chiffre de
+      contrôle est juste. Ce qui est seulement probable est signalé comme une
+      supposition et vous est laissé. Les noms sont toujours des suppositions,
+      parce que rien dans l'orthographe d'un mot ne dit que c'est le nom de
+      quelqu'un.
+    </p>
+    <p>
+      Cocher une valeur la retire partout, et pas seulement là où elle a été
+      repérée. Un mot de passe de base de données trouvé dans un fichier de
+      réglages disparaît aussi du message d'erreur quarante lignes plus loin.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ce que vous seul pouvez trouver</h2>
+    <p>
+      Aucun motif ne sait que le nom d'un projet est confidentiel, que &laquo;&nbsp;le bureau
+      de Leeds&nbsp;&raquo; désigne un client, ou que le mot de passe a été donné dans une
+      phrase sans l'expression &laquo;&nbsp;mot de passe&nbsp;&raquo;. Lisez la conversation une fois en
+      entier. Quand vous voyez quelque chose, sélectionnez-le et appuyez sur
+      &laquo;&nbsp;Retirer ma sélection&nbsp;&raquo;.
+    </p>
+    <p>
+      Activez ensuite &laquo;&nbsp;Afficher avec les remplacements faits&nbsp;&raquo; et parcourez-la de
+      nouveau, à la place de la personne qui la recevra. Ce qui est à l'écran est
+      ce qui sera dans le fichier.
+    </p>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/replaced.webp"
+           alt="La conversation d'exemple avec des étiquettes comme SECRET_1, EMAIL_1 et USER_1 là où se trouvaient la clé, l'adresse et le nom de compte." loading="lazy">
+      <figcaption>La même valeur porte la même étiquette à chaque fois&nbsp;: la conversation peut donc toujours être suivie.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Dans quel format enregistrer</h2>
+    <p>
+      Choisissez <strong>JSONL</strong> quand un programme doit le lire&nbsp;: un
+      rapport de bug pour ceux qui font l'agent, ou un script à vous. Chaque
+      enregistrement est gardé et seules les valeurs que vous avez cochées ont
+      changé. Choisissez <strong>Markdown</strong> pour un ticket ou un document, et
+      <strong>une page web</strong> pour quelqu'un qui veut simplement la lire. Ces
+      deux-là ne contiennent que ce que la page est réglée pour afficher&nbsp;: une
+      longue session raccourcit donc beaucoup une fois les appels d'outils
+      désactivés.
+    </p>
+  </section>
+
+  <section>
+    <h2>S'il y avait une vraie clé dedans</h2>
+    <p>
+      Changez-la, auprès de qui l'a émise, que vous partagiez la session ou non.
+      Elle a déjà été envoyée à l'entreprise qui fait tourner le modèle avec la
+      conversation, et elle se trouve toujours dans le fichier d'origine et dans
+      toute sauvegarde de votre dossier personnel. La retirer d'une copie l'empêche
+      d'aller plus loin. Seule une nouvelle clé rend l'ancienne inutile.
+    </p>
+  </section>
+
+  <section>
+    <h2>Pourquoi ne pas la coller dans une visionneuse en ligne</h2>
+    <p>
+      Parce que le fichier qui vous inquiète est justement celui que vous
+      enverriez. L'outil proposé ici est une page de JavaScript qui lit le fichier
+      sur votre propre machine, et il fonctionne réseau débranché. Voyez
+      <a href="../est-il-sur-de-coller-du-texte-dans-un-outil-en-ligne/">Est-il sûr
+      de coller du texte dans un outil en ligne&nbsp;?</a> pour savoir comment vérifier
+      une telle affirmation plutôt que d'y croire.
+    </p>
+  </section>

@@ -1,0 +1,16 @@
+#
+# ガイド: 文書をMarkdownにする - Japanese.
+#
+
+nav = "文書をMarkdownにする"
+title = "PDF、Word、ExcelのファイルをMarkdownにする方法"
+description = "メモ、Wiki、AIのプロンプトのために、PDF、.docx、.xlsxからきれいなMarkdownを取り出します。どのファイルから始めるか、何が失われるか、表と見出しの確かめ方、スキャンだった場合にすること。"
+
+heading = "文書をMarkdownにする方法"
+lede = "Markdownは、いくつかの記号を入れたただのテキストです。見出しには<code>#</code>、リストには<code>-</code>、表には縦棒を使います。メモアプリやWikiが読めますし、AIモデルも読めます。節がどこから始まり、どの数字がどの列のものかが、モデルにも分かるようになります。Wordファイルからなら簡単です。PDFからだと、あとで目を通す必要があります。"
+
+updated = "2026年12月28日"
+
+og_title = "PDF、Word、ExcelのファイルをMarkdownにする方法"
+og_description = "どのファイルから始めるか、途中で何が失われるか、結果を当てにする前に何を確かめるか。"
+og_image_alt = "abox.tools - サーバーに触れない道具箱"

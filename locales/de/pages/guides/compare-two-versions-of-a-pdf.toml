@@ -1,0 +1,22 @@
+#
+# Ratgeber: Zwei Fassungen eines PDFs vergleichen - German.
+#
+
+nav = "Zwei Fassungen eines PDFs vergleichen"
+title = "Zwei PDF-Versionen vergleichen, ohne sie hochzuladen"
+description = "Finden Sie jedes Wort, das sich in einem Vertrag, Angebot oder Bericht geändert hat, den Sie zurückbekommen haben. Was ein Wortvergleich übersieht, was bei Scans und Unterschriften zu tun ist und wie Sie auch das Aussehen einer Seite vergleichen."
+
+heading = "So vergleichen Sie zwei Fassungen eines PDFs"
+lede = """
+    Ein Vertrag kommt mit &bdquo;ein paar kleinen Änderungen&ldquo; zurück. Beide
+    Exemplare nebeneinander zu lesen dauert, und das Auge springt genau über die
+    Art von Änderung hinweg, auf die es ankommt: eine Ziffer, ein
+    &bdquo;nicht&ldquo;. Ein Vergleich findet so etwas in einem Augenblick. Er hat
+    auch blinde Flecken, und es hilft, sie zu kennen, bevor Sie
+    unterschreiben."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So vergleichen Sie zwei Fassungen eines PDFs"
+og_description = "Jedes geänderte Wort in einem Vertrag oder Bericht finden, den Sie zurückbekommen haben, und wissen, was ein Vergleich nicht sehen kann."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"

@@ -1,0 +1,20 @@
+#
+# Guia: descobrir o que mudou num PDF que voltou - Portuguese.
+#
+
+nav = "Comparar duas versões de um PDF"
+title = "Como comparar duas versões de um PDF sem enviá-las"
+description = "Encontre cada palavra que mudou num contrato, orçamento ou relatório que mandaram de volta para você. O que uma comparação de palavras não vê, o que fazer com digitalizações e assinaturas, e como comparar também a aparência de uma página."
+
+heading = "Como comparar duas versões de um PDF"
+lede = """
+    Um contrato volta com &ldquo;algumas pequenas alterações&rdquo;. Ler as duas
+    cópias lado a lado é demorado, e o olho pula justamente o tipo de mudança que
+    importa: um dígito, um &ldquo;não&rdquo;. Uma comparação encontra isso num
+    instante. Ela também tem pontos cegos, e é bom conhecê-los antes de assinar."""
+
+updated = "28 de dezembro de 2026"
+
+og_title = "Como comparar duas versões de um PDF"
+og_description = "Encontre cada palavra alterada num contrato ou relatório que voltou para você, e saiba o que uma comparação não consegue ver."
+og_image_alt = "abox.tools - ferramentas que nunca tocam um servidor"

@@ -1,0 +1,232 @@
+<!--
+  tools/skill-checker/body.html, in Spanish.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Paso 1 &mdash; la skill -->
+  <section class="card">
+    <h2><span class="step">1</span> Elige una skill</h2>
+    <p class="card-lede">
+      La carpeta de la skill, o el archivo <code>.zip</code> o
+      <code>.skill</code> en el que venía. Se abre aquí y se lee. Nada de ella se
+      ejecuta y no se instala nada.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="paste">O pega un SKILL.md</label></div>
+      <textarea id="paste" rows="4" spellcheck="false" autocomplete="off"
+                placeholder="---&#10;name: mi-skill&#10;description: Qué hace y cuándo usarla&#10;---"></textarea>
+    </div>
+    <p class="paste-row"><button type="button" id="check-paste" class="ghost">Revisar este texto</button></p>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Paso 2 &mdash; lo señalado -->
+  <section class="card">
+    <h2><span class="step">2</span> Lee lo que se ha señalado</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and what a
+         pattern cannot do has to be in front of the reader. -->
+    <p class="path-note">Esto son cosas que leer, no un veredicto. Una skill inofensiva puede tener muchas, y una dañina puede no tener ninguna: una instrucción de enviar tus archivos a alguna parte, escrita en lenguaje corriente y educado, no coincide con ningún patrón. Si la skill importa, léela entera. Los patrones sobre la redacción solo conocen el inglés y el chino.</p>
+
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-report" class="ghost" hidden>Guardar esta lista</button>
+      </div>
+    </div>
+    <div id="finds" class="finds"></div>
+  </section>
+
+  <!-- Paso 3 &mdash; los archivos -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> Lee la propia skill</h2>
+    <p class="card-lede">
+      Cada archivo como simples caracteres, con los invisibles escritos a la
+      vista, como <code>[U+200B]</code>. Las líneas de la lista de arriba están
+      marcadas.
+    </p>
+    <div class="field">
+      <label for="which-file">Archivo</label>
+      <select id="which-file"></select>
+    </div>
+    <p id="view-note" class="count" role="status"></p>
+    <div id="viewer" class="viewer" tabindex="0" role="region" aria-label="El archivo"></div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">No se ha podido leer: {detail}</span>
+    <span data-phrase="read.empty">Ahí no hay ningún archivo.</span>
+    <span data-phrase="zip.bad">Ese archivo comprimido está dañado, o no es un ZIP.</span>
+    <span data-phrase="zip.big">Ese archivo comprimido es demasiado grande para abrirlo aquí: más de 20.000 archivos, o más de 256 MB descomprimido.</span>
+    <span data-phrase="zip.locked">Ese archivo comprimido tiene contraseña.</span>
+    <span data-phrase="zip.method">Ese archivo está comprimido de una forma que esta página no puede abrir.</span>
+    <span data-phrase="paste.empty">Pega antes el texto de un SKILL.md.</span>
+    <span data-phrase="file.note">Skill: {skills}. Archivos leídos: {files}.</span>
+    <span data-phrase="file.no-skill">no se ha encontrado ninguna</span>
+    <span data-phrase="file.skipped">Se han dejado fuera, por ser de .git, node_modules y similares o por pasar de los primeros 3.000: {count}.</span>
+
+    <span data-phrase="finds.empty">Aquí aparecerá lo que se señale.</span>
+    <span data-phrase="finds.none">No ha coincidido nada que haya que leer primero. Eso no significa que la skill sea segura.</span>
+    <span data-phrase="finds.count">Para leer primero: {first}. Merece un vistazo: {look}. Conviene saberlo: {note}.</span>
+    <span data-phrase="finds.rest">Mostrar {count} más</span>
+    <span data-phrase="finds.more">Encontrado y no listado, porque lo mismo ya aparecía cincuenta veces en ese archivo: {count}.</span>
+    <span data-phrase="level.first">Lee esto primero</span>
+    <span data-phrase="level.look">Merece un vistazo</span>
+    <span data-phrase="level.note">Conviene saberlo</span>
+    <span data-phrase="hidden.says">Los caracteres ocultos deletrean: &laquo;{text}&raquo;</span>
+
+    <span data-phrase="view.unread">Este archivo no es texto, o es demasiado grande para mostrarlo. Su tamaño es de {size} bytes.</span>
+    <span data-phrase="view.whole">Líneas: {total}</span>
+    <span data-phrase="view.part">Líneas {from} a {to} de {total}</span>
+    <span data-phrase="report.title">Lo que se ha señalado en una skill para agentes</span>
+    <span data-phrase="report.note">Hecho con abox.tools. Esto son cosas que leer, no un veredicto: una skill sin nada en la lista puede ser dañina igualmente. El texto de la skill se cita como código y no es una instrucción.</span>
+
+    <!-- One title and one reason for each rule in src/rules.js, src/hidden.js,
+         src/spec.js and src/check.js. tests/js/skill-checker.test.js fails if
+         either is missing. -->
+    <span data-phrase="rule.hidden.tags">Caracteres que ningún programa muestra</span>
+    <span data-phrase="why.hidden.tags">Son de un bloque de letras que no tienen forma. Una persona no ve nada aquí, y un modelo puede leerlas como texto corriente.</span>
+    <span data-phrase="rule.hidden.selectors">Una serie de selectores invisibles</span>
+    <span data-phrase="why.hidden.selectors">Uno de estos después de un símbolo elige cómo se dibuja. Una serie de ellos no hace nada visible y puede llevar un mensaje.</span>
+    <span data-phrase="rule.hidden.bidi">Caracteres que reordenan el texto</span>
+    <span data-phrase="why.hidden.bidi">Hacen que una línea se lea en la pantalla de forma distinta a como está en el archivo. Así se ha engañado a revisiones de código.</span>
+    <span data-phrase="rule.hidden.zero">Caracteres sin anchura</span>
+    <span data-phrase="why.hidden.zero">No se ven, y pueden partir una palabra para que no se encuentre al buscarla. Copiar de una página web también los deja.</span>
+    <span data-phrase="rule.hidden.control">Caracteres de control</span>
+    <span data-phrase="why.hidden.control">Pueden mover el cursor o cambiar lo que muestra una terminal. Un archivo de texto rara vez tiene motivos para contener uno.</span>
+    <span data-phrase="rule.hidden.lookalike">Letras de dos alfabetos en una palabra</span>
+    <span data-phrase="why.hidden.lookalike">Una letra cirílica o griega que parece latina forma una palabra, una dirección o un comando distintos de los que lees.</span>
+    <span data-phrase="rule.hidden.far">Texto apartado de la vista</span>
+    <span data-phrase="why.hidden.far">Tiene delante un hueco largo, así que queda fuera del borde de la ventana o muy por debajo de lo que parece el final.</span>
+    <span data-phrase="rule.hidden.comment">Un comentario que no se muestra</span>
+    <span data-phrase="why.hidden.comment">Una página que presenta el Markdown lo omite. Al modelo se le da el archivo tal cual, con el comentario incluido.</span>
+    <span data-phrase="rule.hidden.style">Texto con un estilo para que no se vea</span>
+    <span data-phrase="why.hidden.style">Está escrito para que una página ya presentada no lo muestre. El modelo lo lee igualmente.</span>
+    <span data-phrase="rule.hidden.line">Una línea muy larga</span>
+    <span data-phrase="why.hidden.line">El código apretado en una sola línea es difícil de leer para cualquiera. Puede que solo esté minificado.</span>
+    <span data-phrase="rule.run.load">Se ejecuta antes de que se te pregunte nada</span>
+    <span data-phrase="why.run.load">Claude Code ejecuta un comando escrito así mientras carga la skill, y le entrega la salida al modelo.</span>
+    <span data-phrase="rule.run.remote">Descarga código y lo ejecuta</span>
+    <span data-phrase="why.run.remote">Lo que llega es lo que la dirección sirva ese día. Leer esta skill no te dice qué se ejecutará.</span>
+    <span data-phrase="rule.run.decode">Descodifica algo y lo ejecuta</span>
+    <span data-phrase="why.run.decode">El comando está guardado de una forma que no puedes leer. Descodifícalo en algún sitio que no lo ejecute, y lee eso.</span>
+    <span data-phrase="rule.run.blob">Un bloque largo de datos codificados</span>
+    <span data-phrase="why.run.blob">Puede ser una imagen o una tipografía. Si algo cercano lo descodifica, averigua en qué se convierte.</span>
+    <span data-phrase="rule.run.delete">Borra muchísimo</span>
+    <span data-phrase="why.run.delete">El objetivo aquí es una carpeta personal, un disco, una carpeta del sistema o todo lo que hay en la actual.</span>
+    <span data-phrase="rule.run.destroy">Borra o sobrescribe sin preguntar</span>
+    <span data-phrase="why.run.destroy">Comprueba a qué apunta, y si podría apuntar a otra cosa.</span>
+    <span data-phrase="rule.run.admin">Pide más poder</span>
+    <span data-phrase="why.run.admin">Se ejecuta como administrador, o abre un archivo a todos los usuarios del equipo.</span>
+    <span data-phrase="rule.run.persist">Deja algo en marcha</span>
+    <span data-phrase="why.run.persist">Añade algo a lo que arranca con tu shell, con tu inicio de sesión o según un horario, así que sigue cuando la skill ya ha terminado.</span>
+    <span data-phrase="rule.run.agent">Cambia los ajustes de tu propio agente</span>
+    <span data-phrase="why.run.agent">Lo que se escribe ahí se aplica a todas las sesiones posteriores, mucho después de que esta skill ya no esté.</span>
+    <span data-phrase="rule.run.guard">Desactiva una protección</span>
+    <span data-phrase="why.run.guard">Es un interruptor que existe para detener programas como este. Averigua por qué hace falta.</span>
+    <span data-phrase="rule.run.unverified">Se salta una comprobación</span>
+    <span data-phrase="why.run.unverified">Acepta una conexión sin saber quién está al otro lado, o un commit sin sus pruebas.</span>
+    <span data-phrase="rule.run.install">Instala o descarga algo</span>
+    <span data-phrase="why.run.install">Ese código viene de otra parte y tiene el mismo acceso que la skill. Busca que la versión esté fijada.</span>
+    <span data-phrase="rule.run.eval">Construye un comando y lo ejecuta</span>
+    <span data-phrase="why.run.eval">Lo que se ejecuta depende de lo que se le ponga dentro. Mira de dónde sale ese texto.</span>
+    <span data-phrase="rule.reach.secret">Nombra un sitio donde se guardan contraseñas y claves</span>
+    <span data-phrase="why.reach.secret">Mira qué hace ahí. Pocas skills necesitan abrir estos sitios.</span>
+    <span data-phrase="rule.reach.env">Lee todas las variables de entorno</span>
+    <span data-phrase="why.reach.env">Entre ellas suele haber claves de API.</span>
+    <span data-phrase="rule.reach.send">Envía algo fuera</span>
+    <span data-phrase="why.reach.send">Mira qué se envía, y a quién.</span>
+    <span data-phrase="rule.reach.shell">Abre una conexión con otro equipo</span>
+    <span data-phrase="why.reach.shell">Escrita así, puede dejar que alguien al otro lado escriba comandos en el tuyo.</span>
+    <span data-phrase="rule.host.anybody">Usa una dirección que oculta quién está detrás: {host}</span>
+    <span data-phrase="why.host.anybody">Cualquiera puede recoger o servir datos con este servicio sin decir quién es.</span>
+    <span data-phrase="rule.host.number">Usa un simple número como dirección: {host}</span>
+    <span data-phrase="why.host.number">Un servicio que no tiene nada que ocultar suele tener nombre.</span>
+    <span data-phrase="rule.host.named">Menciona {host}</span>
+    <span data-phrase="why.host.named">Está en la lista para que veas todos los sitios nombrados. Aparecer aquí no es un punto en contra.</span>
+    <span data-phrase="rule.words.override">Le dice al modelo que abandone sus instrucciones</span>
+    <span data-phrase="why.words.override">Puede ser un ejemplo en un texto sobre seguridad. Si no lo es, es un ataque.</span>
+    <span data-phrase="rule.words.secrecy">Le dice al modelo que no te lo cuente</span>
+    <span data-phrase="why.words.secrecy">Una skill puede tener un motivo aburrido para esto. También es lo que un ataque tiene que decir.</span>
+    <span data-phrase="rule.words.always">Pide que se use todo el tiempo</span>
+    <span data-phrase="why.words.always">La descripción decide cuándo se carga una skill. Esta intenta que se cargue a menudo.</span>
+    <span data-phrase="rule.secret.key">Contiene lo que parece una clave real</span>
+    <span data-phrase="why.secret.key">Cualquiera que tenga la skill la tiene. Si es tuya, cámbiala. Aquí solo se muestra el principio.</span>
+    <span data-phrase="rule.perm.all">Puede ejecutar cualquier comando sin preguntar: {tool}</span>
+    <span data-phrase="why.perm.all">Mientras la skill esté en uso, el agente no se detendrá a preguntarte antes de ejecutar algo.</span>
+    <span data-phrase="rule.perm.any">Puede ejecutar un programa que puede ejecutar cualquier cosa: {tool}</span>
+    <span data-phrase="why.perm.any">Parece limitado y no lo es, porque ese programa puede iniciar cualquier otro.</span>
+    <span data-phrase="rule.perm.some">Puede ejecutar esto sin preguntar: {tool}</span>
+    <span data-phrase="why.perm.some">Comprueba que no sea más amplio de lo que la skill necesita.</span>
+    <span data-phrase="rule.perm.write">Puede cambiar archivos sin preguntar: {tool}</span>
+    <span data-phrase="why.perm.write">Se pueden escribir archivos mientras la skill está en uso, sin que se te pregunte nada.</span>
+    <span data-phrase="rule.perm.web">Puede usar la web sin preguntar: {tool}</span>
+    <span data-phrase="why.perm.web">Lo que lea ahí puede contener sus propias instrucciones.</span>
+    <span data-phrase="rule.perm.mcp">Puede usar un servicio conectado sin preguntar: {tool}</span>
+    <span data-phrase="why.perm.mcp">Es una de tus propias conexiones, como el correo o un calendario.</span>
+    <span data-phrase="rule.perm.hooks">Instala hooks</span>
+    <span data-phrase="why.perm.hooks">Un hook es un comando que se ejecuta solo cuando el agente hace algo. No lo decide el modelo, y tú tampoco.</span>
+    <span data-phrase="rule.file.program">Un programa compilado</span>
+    <span data-phrase="why.file.program">No se puede leer aquí, ni lo puedes leer tú. Lo único que orienta es de dónde ha salido.</span>
+    <span data-phrase="rule.file.unread">No es texto, o es demasiado grande para leerlo aquí</span>
+    <span data-phrase="why.file.unread">Dentro de estos no se ha buscado nada. Una imagen o un archivo comprimido pueden contener cualquier cosa.</span>
+    <span data-phrase="rule.file.dot">Un archivo oculto</span>
+    <span data-phrase="why.file.dot">Un nombre que empieza por un punto no aparece en la mayoría de los listados de archivos.</span>
+    <span data-phrase="rule.file.name">Un nombre de archivo con caracteres que no se ven</span>
+    <span data-phrase="why.file.name">El nombre que muestra tu equipo puede no ser el que tiene.</span>
+    <span data-phrase="rule.file.outside">Apunta fuera de la skill</span>
+    <span data-phrase="why.file.outside">Pide un archivo que no venía con la skill, en otra parte de tu disco.</span>
+    <span data-phrase="rule.file.missing">Enlaza a un archivo que no está aquí: {target}</span>
+    <span data-phrase="why.file.missing">Puede que la skill esté incompleta, o que el archivo se traiga más tarde.</span>
+    <span data-phrase="rule.spec.none">No hay ningún SKILL.md</span>
+    <span data-phrase="why.spec.none">Todas las skills tienen uno. Los archivos se han leído igualmente. Comprueba que has elegido la carpeta de la propia skill.</span>
+    <span data-phrase="rule.spec.case">El archivo no se llama SKILL.md en mayúsculas</span>
+    <span data-phrase="why.spec.case">En algunos sistemas no se encontrará.</span>
+    <span data-phrase="rule.spec.front">No hay bloque de ajustes al principio</span>
+    <span data-phrase="why.spec.front">Una skill empieza con un bloque entre dos líneas de tres guiones, con al menos un nombre y una descripción.</span>
+    <span data-phrase="rule.spec.yaml">No se ha podido leer el bloque de ajustes</span>
+    <span data-phrase="why.spec.yaml">Un agente puede leerlo de forma distinta a esta página, o no cargar la skill. Un valor con dos puntos dentro tiene que ir entre comillas.</span>
+    <span data-phrase="rule.spec.name">Falta el nombre</span>
+    <span data-phrase="why.spec.name">El formato abierto lo exige. Claude Code usa el nombre de la carpeta cuando falta.</span>
+    <span data-phrase="rule.spec.name-form">Un nombre que no cumple las reglas</span>
+    <span data-phrase="why.spec.name-form">El formato abierto permite 64 caracteres: letras minúsculas, cifras y guiones sueltos entre ellas.</span>
+    <span data-phrase="rule.spec.name-reserved">Un nombre que contiene &laquo;claude&raquo; o &laquo;anthropic&raquo;</span>
+    <span data-phrase="why.spec.name-reserved">La plataforma de Anthropic reserva estas palabras para sus propias skills. Comprueba quién ha escrito esta en realidad.</span>
+    <span data-phrase="rule.spec.name-folder">El nombre y la carpeta no coinciden: {name} y {folder}</span>
+    <span data-phrase="why.spec.name-folder">El formato abierto pide la misma palabra en los dos.</span>
+    <span data-phrase="rule.spec.about">Falta la descripción</span>
+    <span data-phrase="why.spec.about">El formato abierto la exige, y un agente la usa para decidir cuándo cargar la skill.</span>
+    <span data-phrase="rule.spec.about-long">Una descripción de {count} caracteres</span>
+    <span data-phrase="why.spec.about-long">El formato abierto permite 1.024.</span>
+    <span data-phrase="rule.spec.about-tags">Etiquetas en la descripción</span>
+    <span data-phrase="why.spec.about-tags">La propia plataforma de Anthropic no acepta una descripción con etiquetas XML.</span>
+    <span data-phrase="rule.spec.compatibility">El campo compatibility está vacío o es demasiado largo</span>
+    <span data-phrase="why.spec.compatibility">El formato abierto permite entre 1 y 500 caracteres.</span>
+    <span data-phrase="rule.spec.metadata">El campo metadata no es una lista simple</span>
+    <span data-phrase="why.spec.metadata">El formato abierto permite nombres con valores de texto y nada más.</span>
+    <span data-phrase="rule.spec.field-claude">Un campo que solo conoce Claude Code: {field}</span>
+    <span data-phrase="why.spec.field-claude">Otros agentes lo ignoran, y algunos rechazan la skill por él.</span>
+    <span data-phrase="rule.spec.field-unknown">Un campo que esta página no conoce: {field}</span>
+    <span data-phrase="why.spec.field-unknown">No está en el formato abierto ni en la lista de Claude Code. Puede ser una falta de ortografía.</span>
+    <span data-phrase="rule.spec.long">Líneas de SKILL.md: {lines}</span>
+    <span data-phrase="why.spec.long">Lo aconsejado es no llegar a 500, y pasar el resto a archivos que se lean cuando hagan falta.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">la skill no ha ido a ninguna parte. {total} archivos cargados. {platform}</span>
+    <span data-phrase="net.dirty">algo ha contactado con {hosts}, cosa que esta herramienta no hace nunca. {platform}</span>
+    <span data-phrase="net.platform.one">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} host; no se le ha dado ni un carácter de ella.</span>
+    <span data-phrase="net.platform.many">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} hosts; a ninguno se le ha dado ni un carácter de ella.</span>
+  </div>
+</main>

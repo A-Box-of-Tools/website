@@ -1,0 +1,22 @@
+#
+# Guía: convertir un documento a Markdown - Spanish.
+#
+
+nav = "Convertir un documento a Markdown"
+title = "Cómo convertir un archivo PDF, Word o Excel a Markdown"
+description = "Saca Markdown limpio de un PDF, .docx o .xlsx para notas, una wiki o un prompt de IA. De qué archivo partir, qué se pierde, cómo comprobar tablas y títulos, y qué hacer con un escaneo."
+
+heading = "Cómo convertir un documento a Markdown"
+lede = """
+    Markdown es texto sin formato con unos pocos signos: <code>#</code> para un
+    título, <code>-</code> para una lista, barras para una tabla. Lo leen los
+    programas de notas y las wikis, y también los modelos de IA, que así ven dónde
+    empieza una sección y qué número corresponde a qué columna. Llegar hasta ahí
+    desde un archivo de Word es fácil. Desde un PDF hay que echar después un
+    vistazo."""
+
+updated = "28 de diciembre de 2026"
+
+og_title = "Cómo convertir un archivo PDF, Word o Excel a Markdown"
+og_description = "De qué archivo partir, qué se pierde por el camino y qué comprobar antes de fiarte del resultado."
+og_image_alt = "abox.tools - herramientas que nunca tocan un servidor"

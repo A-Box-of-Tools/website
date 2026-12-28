@@ -1,0 +1,24 @@
+#
+# Ratgeber: Prüfen, ob ein Bild mit KI gemacht wurde - German.
+#
+# "KI-Bild erkennen" ist die Suche, und die ehrliche Antwort darauf lautet oft
+# "das geht nicht sicher". Kein Satz hier darf mehr versprechen.
+#
+
+nav = "Prüfen, ob ein Bild von einer KI stammt"
+title = "KI-Bild erkennen: So prüfen Sie, ob ein Bild mit KI gemacht wurde"
+description = "Was Sie versuchen können, in welcher Reihenfolge, und was jede Antwort wert ist: Content Credentials, Notizen in der Datei, die Suche nach der ersten Kopie, und warum der Prozentwert eines KI-Detektors kein Beweis ist."
+
+heading = "So prüfen Sie, ob ein Bild mit KI gemacht wurde"
+lede = """
+    Manchmal sagt es Ihnen die Datei. Manche KI-Generatoren signieren ihre
+    Bilder und schreiben ins Protokoll, dass eine KI sie erzeugt hat, und das
+    lässt sich in ein paar Sekunden prüfen. Sagt die Datei nichts, kann es Ihnen
+    kein Werkzeug mit Sicherheit sagen. Sie können aber trotzdem einiges darüber
+    herausfinden, woher ein Bild kommt."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So prüfen Sie, ob ein Bild mit KI gemacht wurde"
+og_description = "Was Sie versuchen können, in welcher Reihenfolge, und was jede Antwort wert ist."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"

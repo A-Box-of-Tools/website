@@ -1,0 +1,85 @@
+<!--
+  tools/file-to-markdown/body.html, in Simplified Chinese.
+
+  Every id, class, data-phrase key and brace placeholder is the same in every
+  language. 句子内部不换行。
+-->
+<main id="main">
+  <!-- 第 1 步 | 文件 -->
+  <section class="card">
+    <h2><span class="step">1</span> 选一个文件</h2>
+    <p class="card-lede">
+      一份 PDF、一个 Word 文档或者一个 Excel 工作簿，也可以一次选好几个。文件就在这台设备上读取。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- 不是 card-lede：构建会把那种段落折起来，而手里拿着扫描件的人不该试过才知道。 -->
+    <p class="path-note">它读的是文字，不是图片。扫描的页面里没有文字，所以什么都转不出来。图片、图表和手写内容也不会带上。</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>标出 PDF 每一页从哪里开始</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 第 2 步 | Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> 拿走 Markdown</h2>
+    <p class="card-lede">
+      标题、列表、表格、链接和粗体都写成 Markdown。Word 文件会说明哪个是哪个；PDF 里则要靠字的大小和位置来推断，所以请过一遍。
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">文件</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">复制</button>
+        <button type="button" id="download" class="ghost" hidden>存成 .md</button>
+        <button type="button" id="download-all" class="ghost" hidden>全部存成一个 ZIP</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">Markdown 结果</label>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}：第 {page} 页，共 {of} 页</span>
+    <span data-phrase="read.locked">这个文件有密码。请先去掉密码。</span>
+    <span data-phrase="read.old">这是旧的 .doc 或 .xls 文件，或者是带密码的文件。请用 Word 或 Excel 打开，存成不带密码的 .docx 或 .xlsx。</span>
+    <span data-phrase="read.kind">这不是 PDF、.docx 或 .xlsx 文件。</span>
+    <span data-phrase="read.damaged">这个文件已损坏或不完整，读不出来。</span>
+    <span data-phrase="read.nopages">这份 PDF 里没有页面。</span>
+    <span data-phrase="read.big">这个文件太大，浏览器标签页打不开。</span>
+
+    <span data-phrase="result.empty">Markdown 会出现在这里。</span>
+    <span data-phrase="result.count">词数：{words}。字符数：{characters}。</span>
+    <span data-phrase="copy.done">已复制</span>
+    <span data-phrase="copy.selected">请按 Ctrl 或 &#8984; 加 C</span>
+
+    <span data-phrase="note.pdf.scan">这份 PDF 里没有文字。它很可能是扫描件，也就是一页纸的图片，而这一页读不了图片。</span>
+    <span data-phrase="note.pdf.empty">这些页面没有文字，很可能是扫描件或图片：{pages}。</span>
+    <span data-phrase="note.pdf.unreadable">有些字符用的字体没有说明它们是哪些字，所以这些字符缺失了。</span>
+    <span data-phrase="note.pdf.repeated">没有带上的页边重复行，比如页码：{count}。</span>
+    <span data-phrase="note.word.pictures">没有带上的图片：{count}。图片有说明文字的，说明已写进正文。</span>
+    <span data-phrase="note.word.deleted">没有带上的修订删除内容：{count}。</span>
+    <span data-phrase="note.word.hidden">没有带上的隐藏文字，Word 里也不显示：{count}。</span>
+    <span data-phrase="note.word.comments">没有带上的批注：{count}。</span>
+    <span data-phrase="note.word.equations">写成普通字符的公式，请核对：{count}。</span>
+    <span data-phrase="note.excel.sheets">没有带上的隐藏工作表：{count}。</span>
+    <span data-phrase="note.excel.rows">没有带上的隐藏行：{count}。</span>
+    <span data-phrase="note.excel.merged">合并单元格，只有第一格有文字：{count}。</span>
+    <span data-phrase="note.excel.cut">工作簿超过 300,000 个单元格，末尾没有带上的行：{count}。</span>
+    <span data-phrase="note.long">这里只显示开头部分。复制和保存时都是全部。</span>
+
+    <!-- 实时网络检查的结论，显示在承诺那一栏。 -->
+    <span data-phrase="net.clean">你的文件没有去任何地方。加载了 {total} 个文件。{platform}</span>
+    <span data-phrase="net.dirty">有东西联系了 {hosts}，而这个工具从不这么做。{platform}</span>
+    <span data-phrase="net.platform.one">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到你文件里的一个字。</span>
+    <span data-phrase="net.platform.many">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到你文件里的一个字。</span>
+  </div>
+</main>

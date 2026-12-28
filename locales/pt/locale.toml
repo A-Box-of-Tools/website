@@ -139,6 +139,12 @@ complete = true
 "dicom-viewer" = "visualizador-dicom"
 "document-scanner" = "digitalizar-documentos"
 "id-card-copy" = "copia-documento-frente-e-verso"
+"redact-for-ai" = "tarjar-texto-para-ia"
+"content-credentials" = "credenciais-de-conteudo"
+"file-to-markdown" = "arquivo-para-markdown"
+"compare-files" = "comparar-pdf-e-imagens"
+"ai-session-viewer" = "visualizar-sessao-de-ia"
+"skill-checker" = "verificar-skill-de-agente"
 # O mesmo verbo de tarjar-imagem, porque e a mesma promessa: o texto sai do
 # arquivo, nao fica coberto por um retangulo.
 "redact-pdf" = "tarjar-pdf"
@@ -184,6 +190,12 @@ complete = true
 "guides/redact-a-pdf" = "guias/tarjar-um-pdf"
 "guides/scan-a-document-with-your-phone" = "guias/digitalizar-um-documento-com-o-celular"
 "guides/copy-both-sides-of-an-id-card" = "guias/copiar-documento-frente-e-verso-em-uma-folha"
+"guides/paste-into-ai-without-names" = "guias/colar-texto-na-ia-sem-nomes"
+"guides/check-if-an-image-was-made-with-ai" = "guias/como-saber-se-uma-imagem-foi-feita-com-ia"
+"guides/turn-a-document-into-markdown" = "guias/transformar-documento-em-markdown"
+"guides/compare-two-versions-of-a-pdf" = "guias/comparar-duas-versoes-de-um-pdf"
+"guides/share-an-ai-coding-session" = "guias/compartilhar-sessao-de-programacao-com-ia"
+"guides/check-an-agent-skill" = "guias/verificar-skill-antes-de-instalar"
 # Quem empilha nao procura "empilhar": procura o ruido, que e o problema.
 "guides/stack-photos-to-reduce-noise" = "guias/empilhar-fotos-para-reduzir-ruido"
 "guides/make-a-gif-from-part-of-a-video" = "guias/gif-de-um-trecho-de-video"

@@ -18,7 +18,7 @@
       <code>[NAME_2]</code> that <code>[NAME_1]</code> had paid. The model can
       follow it, and you can turn it back.
     </p>
-    <figure>
+    <figure class="shot">
       <img src="/screens/paste-into-ai-without-names/clean.webp"
            alt="A letter about a deposit with labels such as NAME_1, ADDRESS_1 and PHONE_1 standing where the names, the street and the number were." loading="lazy">
       <figcaption>What the model gets. The landlord is the same label both times he is mentioned.</figcaption>
@@ -34,7 +34,8 @@
     <h2>What it finds, and what it misses</h2>
     <p>
       Anything with a fixed shape is found reliably: email addresses, card
-      numbers, bank accounts, most phone numbers, identity numbers whose check
+      numbers, bank accounts, phone numbers with a country
+      code, identity numbers whose check
       digit works out, and API keys.
     </p>
     <p>
@@ -42,7 +43,9 @@
       &ldquo;Lin&rdquo; says there is a person there. The tool finds a name after
       a title, a greeting, a signature or a label, and offers it as a guess. A
       name in the middle of a sentence is usually missed, and Chinese names are
-      missed more often, because Chinese puts no spaces between words. Once you
+      missed more often, because Chinese puts no spaces between words. In any
+      other language neither names nor street addresses are found, so add them
+      yourself. Once you
       have added a name, it is replaced everywhere it appears.
     </p>
     <p>
@@ -53,7 +56,7 @@
 
   <section>
     <h2>Getting the answer back</h2>
-    <figure>
+    <figure class="shot">
       <img src="/screens/paste-into-ai-without-names/restored.webp"
            alt="An answer pasted into the page with its labels, and below it the same answer with the names, the address and the account number put back and marked." loading="lazy">
       <figcaption>The words the page put back are marked, so you can check them.</figcaption>

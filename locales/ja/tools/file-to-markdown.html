@@ -1,0 +1,91 @@
+<!--
+  tools/file-to-markdown/body.html, in Japanese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- 手順1｜ファイル -->
+  <section class="card">
+    <h2><span class="step">1</span> ファイルを選ぶ</h2>
+    <p class="card-lede">
+      PDF、Word文書、Excelブックを1つ、または複数まとめて。読み込みはこの端末で行います。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">読むのはテキストで、画像ではありません。スキャンしたページにはテキストがないので何も出てきませんし、画像、グラフ、手書きの文字は残りません。</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>PDFの各ページが始まる位置に印を付ける</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 手順2｜Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Markdownを受け取る</h2>
+    <p class="card-lede">
+      見出し、リスト、表、リンク、太字をMarkdownで書きます。Wordファイルには、どれがどれかが書かれています。PDFでは文字の大きさと位置から割り出すので、目を通してください。
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">ファイル</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">コピー</button>
+        <button type="button" id="download" class="ghost" hidden>.mdで保存</button>
+        <button type="button" id="download-all" class="ghost" hidden>すべてをZIPで保存</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">Markdown</label>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}：{of}ページ中{page}ページ目</span>
+    <span data-phrase="read.locked">このファイルにはパスワードが掛かっています。先に外してください。</span>
+    <span data-phrase="read.old">古い.docか.xlsのファイル、またはパスワードの掛かったファイルです。WordかExcelで開き、パスワードなしの.docxか.xlsxとして保存してください。</span>
+    <span data-phrase="read.kind">PDF、.docx、.xlsxのどのファイルでもありません。</span>
+    <span data-phrase="read.damaged">このファイルは壊れているか不完全で、読み込めませんでした。</span>
+    <span data-phrase="read.nopages">このPDFにはページがありません。</span>
+    <span data-phrase="read.big">このファイルは大きすぎて、ブラウザのタブでは開けません。</span>
+
+    <span data-phrase="result.empty">Markdownがここに出ます。</span>
+    <span data-phrase="result.count">単語数：{words}。文字数：{characters}。</span>
+    <span data-phrase="copy.done">コピーしました</span>
+    <span data-phrase="copy.selected">Ctrlまたは&#8984;とCを押してください</span>
+
+    <span data-phrase="note.pdf.scan">このPDFにはテキストがありません。おそらくスキャン、つまりページの写真で、このページは写真を読めません。</span>
+    <span data-phrase="note.pdf.empty">次のページにはテキストがなく、おそらくスキャンか画像です：{pages}。</span>
+    <span data-phrase="note.pdf.unreadable">どの文字なのかを示さないフォントが使われている箇所があります。その文字は抜けています。</span>
+    <span data-phrase="note.pdf.repeated">ページ番号など、ページの端で繰り返される行を省きました：{count}。</span>
+    <span data-phrase="note.word.pictures">省いた画像：{count}。説明が付いていたものは、その説明を本文に入れてあります。</span>
+    <span data-phrase="note.word.deleted">変更履歴の削除で省いたもの：{count}。</span>
+    <span data-phrase="note.word.hidden">省いた隠し文字（Wordでも表示されないもの）：{count}。</span>
+    <span data-phrase="note.word.comments">省いたコメント：{count}。</span>
+    <span data-phrase="note.word.equations">ふつうの文字で書いた数式です。確かめてください：{count}。</span>
+    <span data-phrase="note.excel.sheets">省いた非表示のシート：{count}。</span>
+    <span data-phrase="note.excel.rows">省いた非表示の行：{count}。</span>
+    <span data-phrase="note.excel.merged">結合されたセル（最初のセルにだけ文字が入ります）：{count}。</span>
+    <span data-phrase="note.excel.cut">ブックが300,000セルを超えているため、末尾で省いた行：{count}。</span>
+    <span data-phrase="note.long">ここに表示しているのは最初の部分だけです。コピーと保存では全体が入ります。</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">ファイルはどこへも出ていません。{total}件のファイルを読み込みました。{platform}</span>
+    <span data-phrase="net.dirty">何かが{hosts}へ接続しました。この道具は決してそれをしません。{platform}</span>
+    <span data-phrase="net.platform.one">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そこには、ファイルの中の1語も渡っていません。</span>
+    <span data-phrase="net.platform.many">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そのどれにも、ファイルの中の1語も渡っていません。</span>
+  </div>
+</main>

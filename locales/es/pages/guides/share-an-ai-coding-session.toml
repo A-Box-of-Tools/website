@@ -1,0 +1,20 @@
+#
+# Guía: compartir una sesión de programación con IA - Spanish.
+#
+
+nav = "Compartir una sesión de programación con IA"
+title = "Cómo compartir una sesión de Claude Code o Codex sin filtrar secretos"
+description = "Dónde guardan Claude Code y Codex los archivos de sesión, qué hay en uno además de la conversación, cómo quitar claves, contraseñas y nombres antes de compartirlo, y qué hacer si había una clave real."
+
+heading = "Cómo compartir una sesión de programación con IA sin compartir tus secretos"
+lede = """
+    Alguien te ha pedido la transcripción de una sesión con un agente de
+    programación. El archivo está en tu disco, es fácil de enviar y contiene
+    bastante más que la conversación. Esto es lo que hay dentro, cómo obtener una
+    copia limpia y qué es lo que una copia limpia no arregla."""
+
+updated = "28 de diciembre de 2026"
+
+og_title = "Cómo compartir una sesión de programación con IA sin compartir tus secretos"
+og_description = "Qué contiene un archivo de sesión de Claude Code o Codex además de la conversación, y cómo quitarle las claves y los nombres antes de enviarlo."
+og_image_alt = "abox.tools - herramientas que nunca tocan un servidor"

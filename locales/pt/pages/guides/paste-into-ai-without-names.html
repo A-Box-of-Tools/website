@@ -1,0 +1,102 @@
+  <section>
+    <h2>A resposta curta</h2>
+    <p>
+      Cole o texto no
+      <a href="../../tarjar-texto-para-ia/">Tarjador de texto para IA</a>, leia a
+      versão limpa e copie essa para o chat. Quando a resposta chegar, cole-a na
+      última caixa da mesma página. As etiquetas viram as palavras reais de novo.
+      Mantenha a aba aberta nesse meio-tempo.
+    </p>
+  </section>
+
+  <section>
+    <h2>Por que uma etiqueta, e não uma lacuna</h2>
+    <p>
+      Apagar os nomes é a coisa óbvia a fazer, e estraga a resposta. &ldquo;___
+      disse a ___ que ___ tinha pago&rdquo; não é uma frase com que alguém consiga
+      ajudar. Uma etiqueta mantém a forma: <code>[NAME_1]</code> disse a
+      <code>[NAME_2]</code> que <code>[NAME_1]</code> tinha pago. O modelo consegue
+      acompanhar, e você consegue converter de volta.
+    </p>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/clean.webp"
+           alt="Uma carta sobre um depósito de garantia com etiquetas como NAME_1, ADDRESS_1 e PHONE_1 no lugar dos nomes, da rua e do número." loading="lazy">
+      <figcaption>O que o modelo recebe. O proprietário tem a mesma etiqueta nas duas vezes em que é mencionado.</figcaption>
+    </figure>
+    <p>
+      Isso só funciona se a mesma pessoa receber sempre a mesma etiqueta, na
+      primeira mensagem e na quinta. À mão isso é cansativo, e é a maior parte do
+      motivo de a ferramenta existir.
+    </p>
+  </section>
+
+  <section>
+    <h2>O que ela encontra, e o que deixa escapar</h2>
+    <p>
+      Tudo o que tem formato fixo é encontrado com segurança: endereços de e-mail,
+      números de cartão, contas bancárias, telefones com código do país, números de
+      documento cujo dígito verificador confere, e chaves de API.
+    </p>
+    <p>
+      Com nomes é diferente. Nada na grafia de &ldquo;Mark&rdquo; ou
+      &ldquo;Lin&rdquo; diz que ali há uma pessoa. A ferramenta encontra um nome
+      depois de um título, de uma saudação, de uma assinatura ou de um rótulo, e o
+      oferece como palpite. Um nome no meio de uma frase costuma escapar, e nomes
+      chineses escapam com mais frequência, porque o chinês não põe espaços entre as
+      palavras. Em qualquer outro idioma, inclusive em português, nem nomes nem
+      endereços são encontrados, então acrescente-os você. Depois que você acrescenta um nome, ele é substituído em todo lugar
+      em que aparece.
+    </p>
+    <p>
+      Por isso, leia o texto limpo uma vez antes de copiá-lo. Leva um minuto, e é a
+      etapa que faz o trabalho.
+    </p>
+  </section>
+
+  <section>
+    <h2>Recebendo a resposta de volta</h2>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/restored.webp"
+           alt="Uma resposta colada na página com as suas etiquetas, e abaixo dela a mesma resposta com os nomes, o endereço e o número da conta postos de volta e destacados." loading="lazy">
+      <figcaption>As palavras que a página pôs de volta ficam destacadas, para que você possa conferi-las.</figcaption>
+    </figure>
+    <p>
+      Os modelos às vezes alteram uma etiqueta: tiram os colchetes, ou põem uma
+      barra invertida antes do sublinhado. Essas são reconhecidas. Se o modelo
+      inventar uma, um <code>[NAME_4]</code> numa carta com duas pessoas, a página
+      avisa e deixa isso com você.
+    </p>
+    <p>
+      Se a resposta não vai chegar hoje, salve as etiquetas num arquivo antes de
+      fechar a aba. Esse arquivo é a lista de tudo o que você tirou, então o lugar
+      dele é onde fica o original, e não na mesma pasta que a versão que você
+      compartilha.
+    </p>
+  </section>
+
+  <section>
+    <h2>O que tirar os nomes não faz</h2>
+    <ul>
+      <li>
+        <strong>Não torna o texto anônimo.</strong> Um cargo, uma cidade e uma data
+        podem apontar para uma única pessoa. Se a própria história é o segredo, uma
+        etiqueta não vai guardá-lo.
+      </li>
+      <li>
+        <strong>Não muda o que o serviço guarda.</strong> O texto que você cola fica
+        armazenado nos termos que você tem com ele. Há mais sobre isso em
+        <a href="../e-seguro-enviar-arquivos-para-uma-ia/">É seguro enviar arquivos
+        para uma IA?</a>
+      </li>
+      <li>
+        <strong>Não substitui uma política.</strong> Se o seu trabalho diz que
+        material de clientes não pode ir para um chat, tirar os nomes pode bastar ou
+        não. Pergunte a quem a escreveu.
+      </li>
+      <li>
+        <strong>Não lê imagens nem anexos.</strong> Uma captura de tela precisa do
+        <a href="../../tarjar-imagem/">Censor de imagens</a>, e um PDF precisa do
+        <a href="../../tarjar-pdf/">Tarjador de PDF</a>.
+      </li>
+    </ul>
+  </section>

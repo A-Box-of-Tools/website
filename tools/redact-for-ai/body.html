@@ -16,7 +16,7 @@
       <p class="count"></p>
       <div class="toolbar-actions">
         <button type="button" id="sample" class="ghost">Try an example</button>
-        <button type="button" id="start-over" class="ghost danger">Start over</button>
+        <button type="button" id="start-over" class="ghost danger" hidden>Start over</button>
       </div>
     </div>
   </section>
@@ -26,7 +26,7 @@
     <h2><span class="step">2</span> Check what is replaced</h2>
     <!-- Not a card-lede: the build folds those behind the heading, and the
          limit of what a pattern can find has to be in front of the reader. -->
-    <p class="path-note">This finds what looks private, and it does miss things: names above all, and Chinese names and addresses most of all. Read the clean text in step 3 and add what it missed.</p>
+    <p class="path-note">This finds what looks private, and it does miss things: names above all, and Chinese names and addresses most of all. Read the clean text in step 3 and add what it missed. The words it goes by, such as Dear, Street and Password, are English and Chinese only. In any other language, add names, street addresses and passwords yourself. Phone numbers written without a country code are often missed too.</p>
 
     <p id="found-count" class="count" role="status"></p>
     <ul id="found" class="found"></ul>

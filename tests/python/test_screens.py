@@ -151,5 +151,22 @@ class InTheTree(unittest.TestCase):
                 self.assertIn('alt="', before + after, f'{src} has no alt text')
 
 
+    def test_every_shot_is_held_to_the_page_s_width(self):
+        # `figure.shot` is what sizes the picture. Without it a screenshot is
+        # shown at its own 1700 pixels, which a wide window half hides and a
+        # phone shows as a page that slides sideways. Every language, since a
+        # translation copies the markup it was given.
+        bodies = [*GUIDES.glob('*/body.html'),
+                  *(ROOT / 'locales').glob('*/pages/guides/*.html')]
+        for body in bodies:
+            text = body.read_text(encoding='utf-8')
+            for shot in screens.SHOT_IMG.finditer(text):
+                figure = text[:shot.start()].rpartition('<figure')[2]
+                self.assertTrue(
+                    figure.startswith(' class="shot"') and '</figure>' not in figure,
+                    f'{body.relative_to(ROOT)}: {shot.group(2)} is not in a '
+                    f'<figure class="shot">')
+
+
 if __name__ == '__main__':
     unittest.main()

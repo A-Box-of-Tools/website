@@ -1,0 +1,212 @@
+#
+# AI Session Viewer & Redactor - Portuguese.
+#
+# Overrides for tools/ai-session-viewer/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Sessão" é como o Claude Code e o Codex chamam uma conversa com o agente, e
+# "etiqueta" é a mesma palavra do Tarjador de texto para IA. O que se faz com os
+# segredos é "tirar"; "tarjar" fica para o nome e para a busca.
+#
+
+name = "Visualizador e tarjador de sessões de IA"
+heading = "Visualizador&nbsp;de&nbsp;sessões&nbsp;de&nbsp;IA <span class=\"h1-kw\">&mdash; leia uma sessão do Claude Code ou do Codex, e tire os segredos</span>"
+tagline = "Abra um arquivo de sessão, leia-o como uma conversa e salve uma cópia sem as chaves, as senhas e os nomes que estão nele."
+
+title = "Visualizador de sessões do Claude Code e do Codex &mdash; tire os segredos"
+description = "Abra um arquivo JSONL de sessão do Claude Code ou do Codex e leia-o como uma conversa. Encontra chaves de API, senhas, e-mails e nomes, deixa você conferir cada um e salva uma cópia tarjada em JSONL, Markdown ou HTML. Nada é enviado."
+og_title = "Leia uma sessão de programação com IA, e compartilhe-a sem os segredos"
+og_description = "Abre arquivos de sessão do Claude Code e do Codex no seu navegador, mostra o que parece uma chave, uma senha ou uma pessoa, e salva uma cópia sem eles."
+og_image_alt = "Visualizador e tarjador de sessões de IA - leia e tarje sessões de agentes, sem envio"
+
+pledge = """
+    Uma sessão guarda mais do que a conversa: os arquivos que um agente leu, a
+    saída de cada comando, os nomes das suas pastas e o que quer que tenha sido
+    colado nela. Esta página a lê com JavaScript nesta aba. Ela não tem função de
+    rede de espécie alguma, então a sessão não tem para onde ir."""
+
+live_hint = """
+      Não acredite na nossa palavra: abra as ferramentas do desenvolvedor, olhe a
+      aba Rede e abra uma sessão. Nenhuma requisição carrega um caractere dela. Ou
+      desligue a internet primeiro e faça assim mesmo."""
+
+read_first = """
+, <code>src/redact.js</code> para como cada string de cada linha é
+      examinada, e <code>src/shared/sensitive-text.js</code> para os padrões em
+      si."""
+
+howto_heading = "Como compartilhar uma sessão de programação com IA sem compartilhar as suas chaves"
+
+card = """
+            Leia uma sessão do Claude Code ou do Codex como uma conversa, veja as
+            chaves e os nomes nela, e salve uma cópia sem eles."""
+
+[words]
+plural = "arquivos de sessão"
+choose = "um arquivo de sessão"
+
+[[facts]]
+text = "Sem envio"
+
+[[facts]]
+text = "Sem conta"
+
+[[facts]]
+text = "Nada nela é executado"
+
+[[facts]]
+text = "Funciona offline"
+
+[[facts]]
+text = "Código aberto"
+
+[[privacy]]
+title = "O processamento acontece neste navegador."
+body = "A ferramenta processa entradas e resultados no navegador. Seu código não os envia para processamento. Content-Security-Policy limita recursos e destinos, mas hosts permitidos podem receber solicitações: ela não inspeciona o conteúdo nem prova sozinha que nada é enviado. Compare código e solicitações da operação ou conclua a operação local desconectado."
+
+[[privacy]]
+title = "Uma transcrição é mostrada como texto, nunca como página."
+body = """
+ O que um agente leu veio de sites e do código
+      de outras pessoas, e parte disso pode ter sido escrita para fazer alguma coisa
+      ao ser exibida. Tudo o que há numa sessão é posto nesta página como caracteres
+      simples. Nenhum link nela funciona, nenhuma imagem nela é carregada, e nenhum
+      HTML nela vira HTML."""
+
+[[privacy]]
+title = "A cópia salva é examinada antes de chegar a você."
+body = """
+ Depois da substituição, o texto pronto é
+      examinado de novo em busca de cada valor que você marcou. Se algum ainda
+      estiver lá, a página diz qual e não salva nada."""
+
+[[privacy]]
+title = "O que o Google carrega, e o que não chega até ele."
+body = """
+ Os scripts de publicidade
+      e de medição vêm do Google. Nenhum deles recebe um caractere da sua sessão, a
+      contagem do que foi encontrado ou o nome do arquivo. Toda linha que lê uma
+      sessão é servida desta origem e está listada no repositório."""
+
+[[privacy]]
+title = "Funciona offline."
+body = """
+ Desligue a rede e a ferramenta continua
+      igualzinha, porque nunca houve uma etapa de rede nela. Essa é a prova mais
+      simples de todas."""
+
+[[howto]]
+title = "Escolha o arquivo da sessão."
+body = """
+ O Claude Code os guarda em
+      <code>~/.claude/projects/</code> e o Codex em
+      <code>~/.codex/sessions/</code>. Cada sessão é um arquivo
+      <code>.jsonl</code>."""
+
+[[howto]]
+title = "Percorra o que foi encontrado."
+body = """
+ Chaves, senhas, números de cartão e de
+      documento e endereços de e-mail já vêm marcados. Nomes, endereços e alguns
+      telefones são palpites: aparecem identificados assim e ficam para você
+      decidir, com as palavras em volta de cada um à mostra."""
+
+[[howto]]
+title = "Leia, e acrescente o que escapou."
+body = """
+ A conversa fica abaixo da lista, com cada
+      substituição destacada nela. Selecione o nome de um cliente ou de um projeto
+      e tire isso também."""
+
+[[howto]]
+title = "Salve a cópia."
+body = """
+ Em JSONL, para um programa que lê sessões; em
+      Markdown, para uma issue ou um documento; ou como uma única página da web que
+      qualquer pessoa pode abrir. O arquivo original não é alterado."""
+
+[[faq]]
+q = "A minha sessão é enviada para algum lugar?"
+a = """
+        Não. O arquivo é lido por JavaScript nesta aba, e a página não tem função de
+        rede de espécie alguma. A <code>Content-Security-Policy</code> dela lista
+        todos os endereços que ela pode contatar, e nenhum deles pertence a este
+        site. Desconecte da internet e ela continua funcionando."""
+
+[[faq]]
+q = "Ela encontra todos os segredos?"
+a = """
+        Não, e nada que funcione procurando padrões consegue. Ela reconhece as
+        chaves de uns vinte serviços pelo jeito como começam, valores escritos ao
+        lado de uma palavra como <code>password</code> ou <code>token</code>,
+        blocos de chave privada, senhas dentro de endereços da web e números com
+        dígito verificador. Uma senha mencionada numa frase, o nome de um cliente ou
+        um projeto que ninguém deveria conhecer se parecem com qualquer outra
+        palavra. É por isso que a conversa está na mesma página que a lista: leia-a,
+        e acrescente o que escapou."""
+
+[[faq]]
+q = "Quais arquivos de sessão ela abre?"
+a = """
+        Os arquivos <code>.jsonl</code> que o Claude Code e o Codex gravam, incluindo
+        o formato mais antigo do Codex, e uma lista simples de mensagens com
+        <code>role</code> e <code>content</code>, como a maioria das APIs de chat
+        usa. Os registros que ela não reconhece são contados, mantidos na cópia em
+        JSONL e examinados como todo o resto."""
+
+[[faq]]
+q = "Ela só limpa as mensagens?"
+a = """
+        Não. Um arquivo de sessão muitas vezes guarda a mesma saída de ferramenta
+        duas vezes, uma na mensagem e outra num campo ao lado, junto com a sua pasta
+        de trabalho e o branch em que você estava. Cada string de cada registro é
+        examinada e substituída, apareça ou não na conversa."""
+
+[[faq]]
+q = "O que acontece com as capturas de tela da sessão?"
+a = """
+        Elas são removidas da cópia em JSONL a menos que você desmarque a caixa, e
+        nunca são gravadas nas cópias em Markdown ou HTML. Uma captura de tela pode
+        mostrar qualquer coisa que estivesse na sua tela, e esta página não consegue
+        ler uma imagem para conferir. Os blocos de raciocínio criptografados são
+        removidos pelo mesmo motivo."""
+
+[[faq]]
+q = "Por que etiquetas em vez de retângulos pretos?"
+a = """
+        Porque a conversa ainda precisa fazer sentido. O mesmo endereço é
+        <code>[EMAIL_1]</code> todas as vezes e um segundo é
+        <code>[EMAIL_2]</code>, então quem lê consegue distinguir duas pessoas sem
+        saber quem é nenhuma delas."""
+
+[[faq]]
+q = "Achei uma chave de verdade ali. Removê-la basta?"
+a = """
+        Não. Troque-a com quem a emitiu. Ela foi enviada a um provedor de modelo
+        junto com o resto da conversa e continua no arquivo original no seu disco,
+        além de qualquer backup dele. Uma cópia limpa só impede que ela vá mais
+        longe."""
+
+[[faq]]
+q = "É grátis, e preciso de conta?"
+a = """
+        É grátis, e não há conta, nem login, nem período de teste. O site exibe
+        publicidade, e é ela que paga a conta; os anúncios não recebem nada sobre a
+        sua sessão."""
+
+[schema]
+description = "Leia arquivos de sessão do Claude Code e do Codex como uma conversa, encontre neles chaves de API, senhas e dados pessoais, e salve uma cópia tarjada em JSONL, Markdown ou HTML. Roda no navegador e nada é enviado."
+features = [
+  "Abre arquivos JSONL de sessão do Claude Code e do Codex como uma conversa legível",
+  "Encontra chaves de API, chaves privadas, senhas, números de cartão e de documento, e-mails e telefones",
+  "Mostra cada achado com as palavras em volta, e indica quais são palpites",
+  "Substitui o mesmo valor pela mesma etiqueta no arquivo inteiro",
+  "Examina cada string de cada registro, não só as mensagens",
+  "Salva uma cópia tarjada em JSONL, Markdown ou uma única página da web",
+  "Examina a cópia pronta de novo antes de salvá-la",
+  "Funciona offline; sem envio, sem conta",
+]
+
+[picker]
+title = "Arraste um arquivo de sessão para cá"
+hint = "ou clique para procurar &mdash; um .jsonl do Claude Code ou do Codex"

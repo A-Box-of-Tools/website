@@ -1,0 +1,181 @@
+<!--
+  tools/ai-session-viewer/body.html, in Simplified Chinese.
+
+  Every id, class, option value, data-phrase key and brace placeholder is the
+  same in every language. 句子内部不换行。[EMAIL_1] 这样的标签写死在代码里，照抄。
+-->
+<main id="main">
+  <!-- 第 1 步 | 会话文件 -->
+  <section class="card">
+    <h2><span class="step">1</span> 选一个会话文件</h2>
+    <p class="card-lede">
+      Claude Code 或 Codex 写出的 <code>.jsonl</code> 文件，在这里打开，像对话一样阅读。文件不会运行，里面的任何东西也不会。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>文件在哪里</summary>
+      <p>Claude Code 把每次会话存成一个文件，放在 <code>~/.claude/projects/</code> 下面以项目命名的文件夹里。Codex 按日期存在 <code>~/.codex/sessions/</code> 下面。在 Windows 上，<code>~</code> 就是你的用户文件夹。这两个文件夹都以点开头，文件对话框可能不显示它们：把路径打进文件名那一栏，或者在 Mac 上按 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- 第 2 步 | 找到了什么 -->
+  <section class="card">
+    <h2><span class="step">2</span> 核对找到的内容</h2>
+    <p class="card-lede">
+      勾选的每个值，在整个文件里都会换成 <code>[EMAIL_1]</code> 这样的标签，每次都是同一个。
+    </p>
+    <!-- 不是 card-lede：构建会把那种段落折到标题后面，而模式找不全这件事必须摆在读者眼前。 -->
+    <p class="path-note">它找的是看起来私密的内容，不可能知道所有私密的内容。所以请读一遍第 3 步里的对话，把漏掉的加上。它靠称谓、街道、“密码”这类词来找，而这些词只认中文和英文。其他语言里的姓名、街道地址和密码，请自己加上。没写国家区号的电话号码也常常会漏。</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">全部勾选</button>
+        <button type="button" id="tick-none" class="ghost">全部取消</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">还要去掉什么</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">添加</button>
+    </form>
+    <p id="term-note" class="field-note">人名、项目、客户都行，大小写要一致。也可以在对话里选中一些字，再按“去掉我选中的内容”。</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 第 3 步 | 对话 -->
+  <section class="card">
+    <h2><span class="step">3</span> 读一遍对话</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> 工具调用和输出</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> 思考过程</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> 指令和系统消息</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> 显示替换之后的样子</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">搜索对话</label>
+        <input type="search" id="search" placeholder="搜索对话" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">去掉我选中的内容</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="对话"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>显示更多</button></p>
+  </section>
+
+  <!-- 第 4 步 | 副本 -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> 存一份不带它们的副本</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">保存格式</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL，和原来的格式一样</option>
+          <option value="markdown">Markdown，用来阅读或粘贴</option>
+          <option value="html">网页，任何浏览器都能打开</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          去掉图片和加密数据
+        </label>
+        <p id="unseal-note" class="field-note">截图和加密块里什么都可能有，而这里没有任何东西能读懂它们来检查。</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">保存副本</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">文件里要是有过密钥或密码，请找签发方换掉。从副本里去掉它，并不能把它从已经去过的地方收回来。</p>
+  </section>
+
+  <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">这个文件读不出来：{detail}</span>
+    <span data-phrase="read.not-session">这个文件不是会话。这一页读的是 Claude Code 和 Codex 写出的 JSON Lines 文件，每行一条记录。</span>
+    <span data-phrase="read.no-messages">这个文件是 JSON，但里面没有这一页找得到的对话。</span>
+    <span data-phrase="read.empty">这个文件是空的。</span>
+    <span data-phrase="read.scanning">正在查找私密内容…</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">消息列表</span>
+    <span data-phrase="file.note">{format}。消息：{messages}。留在文件里但没有显示的其他记录：{other}。{broken}</span>
+    <span data-phrase="file.broken">不是有效 JSON、按文字保留的行：{count}。</span>
+
+    <span data-phrase="found.empty">找到的内容会列在这里。</span>
+    <span data-phrase="found.none">这里没有内容符合任何模式。这并不能证明里面没有私密内容，分享之前请通读一遍。</span>
+    <span data-phrase="found.count">共 {total} 项，勾选 {ticked} 项</span>
+    <span data-phrase="found.guess">猜测</span>
+    <span data-phrase="found.times.one">1 次</span>
+    <span data-phrase="found.times.many">{count} 次</span>
+    <span data-phrase="found.rest">找到但没有列出：{count}。它们是否勾选，规则和上面一样，“全部勾选”和“全部取消”对它们同样有效。</span>
+
+    <span data-phrase="kind.term">你添加的</span>
+    <span data-phrase="kind.key">私钥</span>
+    <span data-phrase="kind.token">API 密钥和令牌</span>
+    <span data-phrase="kind.password">密码和机密</span>
+    <span data-phrase="kind.id">证件号码</span>
+    <span data-phrase="kind.card">银行卡号</span>
+    <span data-phrase="kind.account">银行账号</span>
+    <span data-phrase="kind.email">邮箱地址</span>
+    <span data-phrase="kind.phone">电话号码</span>
+    <span data-phrase="kind.address">住址</span>
+    <span data-phrase="kind.name">姓名</span>
+    <span data-phrase="kind.user">文件路径里的账户名</span>
+    <span data-phrase="kind.ip">IP 地址</span>
+
+    <span data-phrase="term.early">请先选一个会话文件。</span>
+    <span data-phrase="term.missing">这个文件里没有这个内容，所以没什么可去掉的。</span>
+    <span data-phrase="term.short">请至少输入两个字符。只有一个的话，几乎处处都会匹配。</span>
+    <span data-phrase="term.selection">请先在对话里选中一些字。</span>
+
+    <span data-phrase="role.user">你</span>
+    <span data-phrase="role.assistant">智能体</span>
+    <span data-phrase="role.system">系统</span>
+    <span data-phrase="role.tool">工具输出</span>
+    <span data-phrase="role.thinking">智能体，思考中</span>
+    <span data-phrase="role.call">工具调用：{name}</span>
+    <span data-phrase="role.result">{name} 的输出</span>
+    <span data-phrase="view.picture">一张图片，这一页不显示。</span>
+    <span data-phrase="view.count">共 {total} 条，显示 {shown} 条</span>
+    <span data-phrase="view.empty">对话会显示在这里。</span>
+    <span data-phrase="view.none">没有符合的内容。</span>
+    <span data-phrase="view.whole">显示全部：还有 {count} 个字符</span>
+
+    <span data-phrase="format-note.jsonl">每条记录都在，结构不变。能读原始文件的程序就能读它。</span>
+    <span data-phrase="format-note.document">只写入第 3 步里设为显示的内容。不想要工具调用或思考过程，就在那里关掉。</span>
+    <span data-phrase="document.title">智能体会话</span>
+    <span data-phrase="save.working">正在写入…</span>
+    <span data-phrase="save.done">已保存，并且又搜了一遍：勾选的 {count} 个值，一个都不在里面。</span>
+    <span data-phrase="save.nothing">已保存。没有勾选任何内容，所以什么都没有替换。</span>
+    <span data-phrase="save.left">副本没有保存。替换之后，里面仍然找得到这些内容：{values}。请取消勾选，或者添加它们更长的写法，然后再试一次。</span>
+
+    <!-- 实时网络检查的结论，显示在承诺那一栏。 -->
+    <span data-phrase="net.clean">你的会话没有去任何地方。加载了 {total} 个文件。{platform}</span>
+    <span data-phrase="net.dirty">有东西联系了 {hosts}，而这个工具从不这么做。{platform}</span>
+    <span data-phrase="net.platform.one">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+    <span data-phrase="net.platform.many">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+  </div>
+</main>

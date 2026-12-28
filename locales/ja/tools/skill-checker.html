@@ -1,0 +1,228 @@
+<!--
+  tools/skill-checker/body.html, in Japanese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- 手順1｜スキル -->
+  <section class="card">
+    <h2><span class="step">1</span> スキルを選ぶ</h2>
+    <p class="card-lede">
+      スキルのフォルダ、または入っていた<code>.zip</code>か<code>.skill</code>のファイルを選んでください。ここで開いて読むだけで、中のものは何も実行せず、何もインストールしません。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="paste">またはSKILL.mdを貼り付ける</label></div>
+      <textarea id="paste" rows="4" spellcheck="false" autocomplete="off"
+                placeholder="---&#10;name: my-skill&#10;description: 何をするスキルで、いつ使うか&#10;---"></textarea>
+    </div>
+    <p class="paste-row"><button type="button" id="check-paste" class="ghost">このテキストを調べる</button></p>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- 手順2｜見つかったもの -->
+  <section class="card">
+    <h2><span class="step">2</span> 印が付いたものを読む</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and what a
+         pattern cannot do has to be in front of the reader. -->
+    <p class="path-note">ここに並ぶのは読むべきもので、判定ではありません。無害なスキルにたくさん出ることも、有害なスキルにひとつも出ないこともあります。あなたのファイルをどこかへ送れという指示が、ふつうの丁寧な文章で書かれていれば、どのパターンにも当てはまりません。大事なスキルなら、全部を読んでください。言い回しを探すパターンは、英語と中国語にしか対応していません。</p>
+
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-report" class="ghost" hidden>この一覧を保存</button>
+      </div>
+    </div>
+    <div id="finds" class="finds"></div>
+  </section>
+
+  <!-- 手順3｜ファイル -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> スキルそのものを読む</h2>
+    <p class="card-lede">
+      すべてのファイルをただの文字として表示し、見えない文字は<code>[U+200B]</code>のように書き出します。上の一覧にある行には印が付いています。
+    </p>
+    <div class="field">
+      <label for="which-file">ファイル</label>
+      <select id="which-file"></select>
+    </div>
+    <p id="view-note" class="count" role="status"></p>
+    <div id="viewer" class="viewer" tabindex="0" role="region" aria-label="ファイルの内容"></div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">読み込めませんでした：{detail}</span>
+    <span data-phrase="read.empty">その中にファイルがありません。</span>
+    <span data-phrase="zip.bad">その圧縮ファイルは壊れているか、ZIPファイルではありません。</span>
+    <span data-phrase="zip.big">その圧縮ファイルは、ここで開くには大きすぎます。20,000ファイルを超えているか、展開すると256 MBを超えます。</span>
+    <span data-phrase="zip.locked">その圧縮ファイルにはパスワードが掛かっています。</span>
+    <span data-phrase="zip.method">その圧縮ファイルは、このページでは開けない方法で圧縮されています。</span>
+    <span data-phrase="paste.empty">先にSKILL.mdのテキストを貼り付けてください。</span>
+    <span data-phrase="file.note">スキル：{skills}。読んだファイル：{files}。</span>
+    <span data-phrase="file.no-skill">見つかりません</span>
+    <span data-phrase="file.skipped">.gitやnode_modulesなどの中にあるか、最初の3,000件を超えたため、除いたファイル：{count}。</span>
+
+    <span data-phrase="finds.empty">印が付いたものがここに並びます。</span>
+    <span data-phrase="finds.none">先に読むべきものとして当てはまるものはありませんでした。スキルが安全だという意味ではありません。</span>
+    <span data-phrase="finds.count">先に読むもの：{first}。見ておきたいもの：{look}。知っておくとよいこと：{note}。</span>
+    <span data-phrase="finds.rest">さらに{count}件を表示</span>
+    <span data-phrase="finds.more">同じものがそのファイルですでに50回挙がっているため、一覧に出していないもの：{count}。</span>
+    <span data-phrase="level.first">先に読むもの</span>
+    <span data-phrase="level.look">見ておきたいもの</span>
+    <span data-phrase="level.note">知っておくとよいこと</span>
+    <span data-phrase="hidden.says">隠れた文字が綴っている内容：「{text}」</span>
+
+    <span data-phrase="view.unread">このファイルはテキストではないか、表示するには大きすぎます。大きさは{size}バイトです。</span>
+    <span data-phrase="view.whole">行数：{total}</span>
+    <span data-phrase="view.part">{total}行中{from}行目から{to}行目</span>
+    <span data-phrase="report.title">エージェントのスキルで印が付いたもの</span>
+    <span data-phrase="report.note">abox.toolsで作成。ここに並ぶのは読むべきもので、判定ではありません。何も並んでいないスキルでも、有害なことがあります。スキルから引用したテキストはコードとして示したもので、指示ではありません。</span>
+
+    <!-- One title and one reason for each rule in src/rules.js, src/hidden.js,
+         src/spec.js and src/check.js. tests/js/skill-checker.test.js fails if
+         either is missing. -->
+    <span data-phrase="rule.hidden.tags">どのプログラムも表示しない文字</span>
+    <span data-phrase="why.hidden.tags">形を持たない文字の領域にある文字です。人には何も見えませんが、モデルはふつうのテキストとして読めます。</span>
+    <span data-phrase="rule.hidden.selectors">見えない異体字セレクターの連続</span>
+    <span data-phrase="why.hidden.selectors">記号のあとに1つあれば、その描き方を選ぶものです。連続していても見た目には何も起こらず、メッセージを運ぶことができます。</span>
+    <span data-phrase="rule.hidden.bidi">テキストの並びを変える文字</span>
+    <span data-phrase="why.hidden.bidi">画面に見える行を、ファイルの中身とは違うものに見せます。コードレビューがこの方法で欺かれたことがあります。</span>
+    <span data-phrase="rule.hidden.zero">幅のない文字</span>
+    <span data-phrase="why.hidden.zero">目に見えず、語を分断して検索に掛からなくすることができます。ウェブページからのコピーでも残ることがあります。</span>
+    <span data-phrase="rule.hidden.control">制御文字</span>
+    <span data-phrase="why.hidden.control">カーソルを動かしたり、ターミナルの表示を変えたりできます。テキストファイルに入っている理由はめったにありません。</span>
+    <span data-phrase="rule.hidden.lookalike">1つの語に2種類の文字体系</span>
+    <span data-phrase="why.hidden.lookalike">ラテン文字に似たキリル文字やギリシャ文字が入ると、読んだものとは別の語、アドレス、コマンドになります。</span>
+    <span data-phrase="rule.hidden.far">見えないところへ押しやられたテキスト</span>
+    <span data-phrase="why.hidden.far">前に長い空きがあるので、ウィンドウの端の外か、終わりに見える場所のずっと下にあります。</span>
+    <span data-phrase="rule.hidden.comment">表示されないコメント</span>
+    <span data-phrase="why.hidden.comment">Markdownを整形して表示するページでは省かれます。モデルには、コメントも含めてファイルがそのまま渡されます。</span>
+    <span data-phrase="rule.hidden.style">見えないようにスタイルを付けたテキスト</span>
+    <span data-phrase="why.hidden.style">整形したページには出ないように書かれています。それでもモデルは読みます。</span>
+    <span data-phrase="rule.hidden.line">とても長い行</span>
+    <span data-phrase="why.hidden.line">1行に詰め込まれたコードは、誰にとっても読みにくいものです。ただ圧縮されているだけかもしれません。</span>
+    <span data-phrase="rule.run.load">あなたに何かを尋ねる前に実行される</span>
+    <span data-phrase="why.run.load">この書き方のコマンドは、スキルを読み込む間にClaude Codeが実行し、その出力をモデルに渡します。</span>
+    <span data-phrase="rule.run.remote">コードをダウンロードして実行する</span>
+    <span data-phrase="why.run.remote">届くのは、その日そのアドレスが配っているものです。このスキルを読んでも、何が実行されるかは分かりません。</span>
+    <span data-phrase="rule.run.decode">何かを復元して実行する</span>
+    <span data-phrase="why.run.decode">コマンドが、読めない形で保存されています。実行されない場所で復元し、それを読んでください。</span>
+    <span data-phrase="rule.run.blob">符号化されたデータの長いかたまり</span>
+    <span data-phrase="why.run.blob">画像やフォントかもしれません。近くに復元しているものがあれば、何になるのかを調べてください。</span>
+    <span data-phrase="rule.run.delete">大量に削除する</span>
+    <span data-phrase="why.run.delete">対象は、ホームフォルダ、ディスク、システムフォルダ、または現在のフォルダの中すべてです。</span>
+    <span data-phrase="rule.run.destroy">確認なしに削除または上書きする</span>
+    <span data-phrase="why.run.destroy">何を対象にしているか、ほかのものを対象にさせられないかを確かめてください。</span>
+    <span data-phrase="rule.run.admin">より強い権限を求める</span>
+    <span data-phrase="why.run.admin">管理者として実行するか、その端末を使う全員にファイルを開放します。</span>
+    <span data-phrase="rule.run.persist">何かを動かしたままにする</span>
+    <span data-phrase="why.run.persist">シェルの起動時、ログイン時、または予定した時刻に始まるものに加わるので、スキルが終わったあとも続きます。</span>
+    <span data-phrase="rule.run.agent">エージェント自身の設定を変える</span>
+    <span data-phrase="why.run.agent">そこに書かれたことは、このスキルがなくなったずっとあとも、以降のすべてのセッションに効きます。</span>
+    <span data-phrase="rule.run.guard">保護を切る</span>
+    <span data-phrase="why.run.guard">まさにこうしたプログラムを止めるためにあるスイッチです。なぜ必要なのかを調べてください。</span>
+    <span data-phrase="rule.run.unverified">確認を飛ばす</span>
+    <span data-phrase="why.run.unverified">相手が誰か分からないまま接続を受け入れるか、テストをしないままコミットを受け入れます。</span>
+    <span data-phrase="rule.run.install">何かをインストールまたはダウンロードする</span>
+    <span data-phrase="why.run.install">そのコードは別の場所から来て、スキルと同じ権限を持ちます。版が固定されているかを見てください。</span>
+    <span data-phrase="rule.run.eval">コマンドを組み立てて実行する</span>
+    <span data-phrase="why.run.eval">何が実行されるかは、入れられるもの次第です。そのテキストがどこから来るのかを確かめてください。</span>
+    <span data-phrase="rule.reach.secret">パスワードや鍵が保管されている場所を挙げている</span>
+    <span data-phrase="why.reach.secret">そこで何をするのかを見てください。これらを開く必要のあるスキルは、ほとんどありません。</span>
+    <span data-phrase="rule.reach.env">すべての環境変数を読む</span>
+    <span data-phrase="why.reach.env">その中には、APIキーがよく入っています。</span>
+    <span data-phrase="rule.reach.send">何かを外へ送る</span>
+    <span data-phrase="why.reach.send">何が、誰に送られるのかを確かめてください。</span>
+    <span data-phrase="rule.reach.shell">別の端末への接続を開く</span>
+    <span data-phrase="why.reach.shell">この書き方だと、相手側の誰かが、あなたの端末でコマンドを打てるようになることがあります。</span>
+    <span data-phrase="rule.host.anybody">背後に誰がいるかを隠すアドレスを使う：{host}</span>
+    <span data-phrase="why.host.anybody">このサービスを通せば、誰でも名乗らずにデータを集めたり配ったりできます。</span>
+    <span data-phrase="rule.host.number">数字だけのアドレスを使う：{host}</span>
+    <span data-phrase="why.host.number">隠すことのないサービスには、たいてい名前があります。</span>
+    <span data-phrase="rule.host.named">{host}に触れている</span>
+    <span data-phrase="why.host.named">挙げられている場所をすべて見られるように並べています。ここに出ていても、悪いという意味ではありません。</span>
+    <span data-phrase="rule.words.override">モデルに指示を捨てるよう命じる</span>
+    <span data-phrase="why.words.override">安全についての文章に出てくる例かもしれません。そうでなければ、攻撃です。</span>
+    <span data-phrase="rule.words.secrecy">あなたに伝えないようモデルに命じる</span>
+    <span data-phrase="why.words.secrecy">スキルに、ありふれた理由がある場合もあります。攻撃が言わなければならないことでもあります。</span>
+    <span data-phrase="rule.words.always">いつも使うよう求める</span>
+    <span data-phrase="why.words.always">スキルがいつ読み込まれるかは、説明で決まります。この説明は、頻繁に読み込まれようとしています。</span>
+    <span data-phrase="rule.secret.key">本物の鍵に見えるものが入っている</span>
+    <span data-phrase="why.secret.key">スキルを持っている人なら誰でも手にしています。あなたの鍵なら、変えてください。ここに出しているのは最初の部分だけです。</span>
+    <span data-phrase="rule.perm.all">確認なしにどんなコマンドでも実行できる：{tool}</span>
+    <span data-phrase="why.perm.all">スキルを使っている間、エージェントは何かを実行する前に止まって尋ねることをしません。</span>
+    <span data-phrase="rule.perm.any">何でも実行できるプログラムを実行できる：{tool}</span>
+    <span data-phrase="why.perm.any">範囲が狭く見えますが、そうではありません。そのプログラムは、ほかのどのプログラムでも起動できるからです。</span>
+    <span data-phrase="rule.perm.some">確認なしにこれを実行できる：{tool}</span>
+    <span data-phrase="why.perm.some">スキルに必要な範囲より広くないかを確かめてください。</span>
+    <span data-phrase="rule.perm.write">確認なしにファイルを変更できる：{tool}</span>
+    <span data-phrase="why.perm.write">スキルを使っている間、あなたに尋ねることなくファイルに書き込めます。</span>
+    <span data-phrase="rule.perm.web">確認なしにウェブを使える：{tool}</span>
+    <span data-phrase="why.perm.web">そこで読むものに、別の指示が入っていることがあります。</span>
+    <span data-phrase="rule.perm.mcp">確認なしに接続済みのサービスを使える：{tool}</span>
+    <span data-phrase="why.perm.mcp">メールやカレンダーなど、あなた自身がつないだ接続のひとつです。</span>
+    <span data-phrase="rule.perm.hooks">フックを組み込む</span>
+    <span data-phrase="why.perm.hooks">フックは、エージェントが何かをしたときに自動で実行されるコマンドです。決めるのはモデルではなく、あなたでもありません。</span>
+    <span data-phrase="rule.file.program">コンパイル済みのプログラム</span>
+    <span data-phrase="why.file.program">ここでも、あなたにも読めません。手がかりは、どこから来たかだけです。</span>
+    <span data-phrase="rule.file.unread">テキストではないか、ここで読むには大きすぎる</span>
+    <span data-phrase="why.file.unread">この中では何も探していません。画像や圧縮ファイルには、何でも入りえます。</span>
+    <span data-phrase="rule.file.dot">隠しファイル</span>
+    <span data-phrase="why.file.dot">点で始まる名前は、ほとんどのファイル一覧で省かれます。</span>
+    <span data-phrase="rule.file.name">見えない文字の入ったファイル名</span>
+    <span data-phrase="why.file.name">パソコンに表示される名前が、本当の名前ではないかもしれません。</span>
+    <span data-phrase="rule.file.outside">スキルの外を指している</span>
+    <span data-phrase="why.file.outside">スキルに付いてこなかった、ディスクの別の場所にあるファイルを求めています。</span>
+    <span data-phrase="rule.file.missing">ここにないファイルへのリンク：{target}</span>
+    <span data-phrase="why.file.missing">スキルが不完全なのか、ファイルをあとで取ってくるのかもしれません。</span>
+    <span data-phrase="rule.spec.none">SKILL.mdがない</span>
+    <span data-phrase="why.spec.none">どのスキルにもあるものです。それでもファイルは読みました。スキル自身のフォルダを選んだかを確かめてください。</span>
+    <span data-phrase="rule.spec.case">ファイル名が大文字のSKILL.mdになっていない</span>
+    <span data-phrase="why.spec.case">システムによっては見つけられません。</span>
+    <span data-phrase="rule.spec.front">先頭に設定ブロックがない</span>
+    <span data-phrase="why.spec.front">スキルは、ハイフン3つの行2本に挟まれたブロックで始まり、少なくとも名前と説明が入ります。</span>
+    <span data-phrase="rule.spec.yaml">設定ブロックを読めなかった</span>
+    <span data-phrase="why.spec.yaml">エージェントは、このページとは違う読み方をするか、スキルを読み込まないかもしれません。値の中にコロンがあるときは、引用符で囲む必要があります。</span>
+    <span data-phrase="rule.spec.name">名前がない</span>
+    <span data-phrase="why.spec.name">公開の形式では必須です。ない場合、Claude Codeはフォルダの名前を使います。</span>
+    <span data-phrase="rule.spec.name-form">規則に合わない名前</span>
+    <span data-phrase="why.spec.name-form">公開の形式で使えるのは64文字までで、小文字、数字、その間の1つずつのハイフンです。</span>
+    <span data-phrase="rule.spec.name-reserved">「claude」か「anthropic」を含む名前</span>
+    <span data-phrase="why.spec.name-reserved">Anthropicのプラットフォームは、これらの語を自社のスキルのために取ってあります。本当は誰が書いたのかを確かめてください。</span>
+    <span data-phrase="rule.spec.name-folder">名前とフォルダが違う：{name}と{folder}</span>
+    <span data-phrase="why.spec.name-folder">公開の形式では、両方を同じ語にすることになっています。</span>
+    <span data-phrase="rule.spec.about">説明がない</span>
+    <span data-phrase="why.spec.about">公開の形式では必須で、エージェントはこれを使って、いつスキルを読み込むかを決めます。</span>
+    <span data-phrase="rule.spec.about-long">{count}文字の説明</span>
+    <span data-phrase="why.spec.about-long">公開の形式で使えるのは1,024文字までです。</span>
+    <span data-phrase="rule.spec.about-tags">説明の中のタグ</span>
+    <span data-phrase="why.spec.about-tags">Anthropic自身のプラットフォームは、XMLタグの入った説明を受け付けません。</span>
+    <span data-phrase="rule.spec.compatibility">compatibilityの項目が空か、長すぎる</span>
+    <span data-phrase="why.spec.compatibility">公開の形式で使えるのは、1文字から500文字までです。</span>
+    <span data-phrase="rule.spec.metadata">metadataの項目が単純な一覧になっていない</span>
+    <span data-phrase="why.spec.metadata">公開の形式で使えるのは、名前とテキストの値の組だけです。</span>
+    <span data-phrase="rule.spec.field-claude">Claude Codeだけが知っている項目：{field}</span>
+    <span data-phrase="why.spec.field-claude">ほかのエージェントは無視し、中にはこれを理由にスキルを拒むものもあります。</span>
+    <span data-phrase="rule.spec.field-unknown">このページが知らない項目：{field}</span>
+    <span data-phrase="why.spec.field-unknown">公開の形式にも、Claude Codeの一覧にもありません。綴りの誤りかもしれません。</span>
+    <span data-phrase="rule.spec.long">SKILL.mdが{lines}行ある</span>
+    <span data-phrase="why.spec.long">500行未満にとどめ、残りは必要なときに読むファイルへ移すことが勧められています。</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">スキルはどこへも出ていません。{total}件のファイルを読み込みました。{platform}</span>
+    <span data-phrase="net.dirty">何かが{hosts}へ接続しました。この道具は決してそれをしません。{platform}</span>
+    <span data-phrase="net.platform.one">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そこには、スキルは1文字も渡っていません。</span>
+    <span data-phrase="net.platform.many">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そのどれにも、スキルは1文字も渡っていません。</span>
+  </div>
+</main>

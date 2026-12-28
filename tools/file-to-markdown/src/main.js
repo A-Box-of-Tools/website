@@ -1,6 +1,6 @@
 /** UI wiring and application state. */
 
-import { phrase } from './shared/phrases.js';
+import { phrase, sentences } from './shared/phrases.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
@@ -45,6 +45,10 @@ const picker = wireFilePicker({
   example: makeExample,
 });
 
+// Choosing again replaces what was open, so a language switch must not bring the
+// earlier files back beside it. See shared/lang-keep.js.
+$('file-input').dataset.languageReplace = '1';
+
 // Page marks are the one thing that is decided while reading.
 el.marks.addEventListener('change', () => {
   if (results.some((each) => each.kind === 'pdf')) run(el.which.value);
@@ -79,7 +83,7 @@ async function run(keep = '0') {
     }
     const faults = done.filter((each) => each.fault);
     results = done.filter((each) => !each.fault);
-    if (faults.length) showLoadError(faults.map((each) => `${each.file.name}: ${each.fault}`).join(' '));
+    if (faults.length) showLoadError(sentences(faults.map((each) => `${each.file.name}: ${each.fault}`)));
     if (!results.length) picker.waiting();
     list(keep);
     draw();
@@ -120,7 +124,7 @@ function draw() {
   el.saveAll.hidden = results.length < 2;
   el.result.value = text.length > SHOWN ? text.slice(0, SHOWN) : text;
   el.copy.disabled = !text;
-  el.save.disabled = !text;
+  el.save.hidden = !text;
   const words = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[\p{L}\p{N}]+/gu)?.length ?? 0;
   el.summary.textContent = now ? phrase('result.count', { words: count(words), characters: count(text.length) }) : phrase('result.empty');
   el.notes.replaceChildren(...[

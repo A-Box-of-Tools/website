@@ -1,0 +1,110 @@
+  <section>
+    <h2>Die kurze Antwort</h2>
+    <p>
+      Besorgen Sie die Originaldatei, kein Bildschirmfoto. Öffnen Sie den
+      <a href="../../content-credentials-pruefen/">Content-Credentials-Prüfer</a>,
+      und legen Sie sie dort ab. Hat das Bild ein signiertes Protokoll, sehen
+      Sie, wer es signiert hat, ob darin steht, dass KI verwendet wurde, und ob
+      das Bild seitdem geändert wurde. Hat es keines, wissen Sie noch nichts, und
+      der nächste Schritt ist herauszufinden, wo das Bild zuerst erschienen ist.
+    </p>
+    <figure class="shot">
+      <img src="/screens/check-if-an-image-was-made-with-ai/answer.webp"
+           alt="Die Antwort für eine gezeichnete Landschaft: Das Bild ist unverändert, aber von jemand Unbekanntem signiert. Neben der Frage, ob es mit KI gemacht wurde, steht Ja, laut Protokoll hat eine KI dieses Bild erzeugt. Der Name des Unterzeichners ist als nicht bestätigt gekennzeichnet." loading="lazy">
+      <figcaption>Das Beispiel auf der Seite. Laut seinem Protokoll hat eine KI es erzeugt, und die Seite fügt hinzu, dass der Unterzeichner nicht auf der offiziellen Liste steht. Das Bild und beide Unterzeichner sind erfunden.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>1. Lesen, was die Datei sagt</h2>
+    <p>
+      Content Credentials sind ein Protokoll in der Datei, nach einem offenen
+      Standard namens C2PA. Das Programm, das das Bild gemacht hat, schreibt
+      hinein, was es getan hat, und signiert es. Drei Dinge entscheiden, was das
+      Protokoll wert ist:
+    </p>
+    <ul>
+      <li>
+        <strong>Passt die Signatur noch?</strong> Wurde das Bild danach von einem
+        Programm geändert, das nicht signiert, passt sie nicht mehr.
+      </li>
+      <li>
+        <strong>Steht der Unterzeichner auf der Vertrauensliste?</strong> Wenn
+        nicht, ist der Name nur eine Behauptung. Jeder kann ein Zertifikat mit
+        einem beliebigen Namen erstellen.
+      </li>
+      <li>
+        <strong>Was steht darin über KI?</strong> &bdquo;Erzeugt&ldquo; und
+        &bdquo;für einen Teil verwendet&ldquo; sind verschiedene Antworten. Wer
+        mit KI einen Laternenpfahl aus einem Urlaubsfoto entfernt, macht daraus
+        kein erfundenes Bild.
+      </li>
+    </ul>
+    <p>
+      Manche Dateien haben kein signiertes Protokoll, aber eine unsignierte Notiz
+      oder die Einstellungen des Generators, der sie gemacht hat. Das ist ein
+      guter Hinweis. Ein Beweis ist es nicht, weil jeder das hineinschreiben
+      kann.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Wenn nichts darin steht, hören Sie nicht dort auf</h2>
+    <p>
+      Keine Content Credentials heißt nicht: keine KI. Die meisten Bilder haben
+      keine, Fotografien eingeschlossen. Und sie gehen leicht verloren: Ein
+      Bildschirmfoto hat sie nie, und viele Chat-Apps und soziale Netzwerke
+      erzeugen eine kleinere Kopie und lassen sie weg. Wenn man Ihnen eine Kopie
+      geschickt hat, bitten Sie um die Originaldatei, und prüfen Sie diese.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Nach der ersten Kopie suchen</h2>
+    <p>
+      Woher ein Bild kommt, verrät Ihnen meist mehr als seine Pixel. Suchen Sie es
+      mit einer umgekehrten Bildersuche, die das Bild allerdings an den
+      Suchmaschinenbetreiber sendet. Achten Sie auf den ältesten Treffer und die
+      größte Fassung. Wer hat es zuerst veröffentlicht, und steht dort, woher es
+      stammt? Soll es ein Ereignis zeigen, gibt es dann andere Bilder davon, von
+      anderen Leuten an anderen Stellen aufgenommen?
+    </p>
+  </section>
+
+  <section>
+    <h2>4. Genau hinsehen, sich aber nicht darauf verlassen</h2>
+    <p>
+      Schrift auf Schildern, die nicht ganz Schrift ist, eine Hand, die mit dem
+      verschmilzt, was sie hält, eine Spiegelung, die nicht passt, zweimal
+      dasselbe Gesicht in einer Menge: Das kann ein erzeugtes Bild verraten. Ein
+      Bild ohne all das kann trotzdem erzeugt sein, und gute Generatoren machen
+      jedes Jahr weniger solcher Fehler. Auch echte Fotos zeigen seltsame Hände,
+      vor allem nach starker Komprimierung.
+    </p>
+  </section>
+
+  <section>
+    <h2>Warum nicht einfach ein KI-Detektor?</h2>
+    <p>
+      Ein Detektor sieht sich das Bild an und nennt Ihnen einen Prozentwert. Der
+      ist eine Vermutung aufgrund der Bilder, mit denen er trainiert wurde.
+      Detektoren übersehen Bilder neuerer Generatoren, und sie halten echte Fotos
+      für Fälschungen, umso häufiger, wenn diese verkleinert oder komprimiert
+      wurden. Wenn jemand wegen der Antwort eine Stelle, eine Note oder den guten
+      Ruf verlieren könnte, reicht ein Prozentwert nicht. Bei den meisten
+      Detektoren müssen Sie das Bild außerdem hochladen.
+    </p>
+  </section>
+
+  <section>
+    <h2>Wenn man Ihren eigenen Bildern glauben soll</h2>
+    <p>
+      Schalten Sie Content Credentials in Ihrer Kamera oder Ihrem
+      Bearbeitungsprogramm ein, falls es sie dort gibt, und bewahren Sie die
+      Originaldatei auf. Verschicken Sie diese Datei und kein Bildschirmfoto. Wenn
+      Sie vor dem Veröffentlichen die
+      <a href="../exif-und-gps-daten-entfernen/">versteckten Angaben</a> eines
+      Fotos entfernen, können die Content Credentials mit verschwinden. Behalten
+      Sie also eine Kopie, die sie noch hat.
+    </p>
+  </section>

@@ -1,0 +1,190 @@
+<!--
+  tools/ai-session-viewer/body.html, in French.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Étape 1 &mdash; le fichier de session -->
+  <section class="card">
+    <h2><span class="step">1</span> Choisissez un fichier de session</h2>
+    <p class="card-lede">
+      Un fichier <code>.jsonl</code> écrit par Claude Code ou Codex, ouvert ici
+      et lu comme une conversation. Il n'est pas exécuté, et rien de ce qu'il
+      contient ne l'est.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>Où sont les fichiers</summary>
+      <p>Claude Code garde un fichier par session sous <code>~/.claude/projects/</code>, dans un dossier qui porte le nom du projet. Codex les range par date sous <code>~/.codex/sessions/</code>. Sous Windows, <code>~</code> est votre dossier utilisateur. Les deux dossiers commencent par un point, une fenêtre de sélection de fichiers peut donc les masquer&nbsp;: saisissez le chemin dans son champ de nom, ou appuyez sur <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> sur un Mac.</p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Étape 2 &mdash; ce qui a été trouvé -->
+  <section class="card">
+    <h2><span class="step">2</span> Vérifiez ce qui a été trouvé</h2>
+    <p class="card-lede">
+      Chaque valeur cochée est remplacée partout dans le fichier par une
+      étiquette comme <code>[EMAIL_1]</code>, la même à chaque fois.
+    </p>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">Cette page trouve ce qui a l'air privé. Elle ne peut pas connaître tout ce qui l'est&nbsp;: lisez donc la conversation à l'étape 3 et ajoutez ce qui a été manqué. Les mots qui lui servent d'indices n'existent qu'en anglais et en chinois. Dans un texte en français, elle manque donc aussi &laquo;&nbsp;Monsieur Dupont&nbsp;&raquo;, &laquo;&nbsp;Mot de passe&nbsp;:&nbsp;&raquo; et les adresses&nbsp;: ajoutez-les vous-même. Les numéros de téléphone sans indicatif de pays lui échappent souvent aussi.</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">Tout cocher</button>
+        <button type="button" id="tick-none" class="ghost">Tout décocher</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Autre chose à retirer</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Ajouter</button>
+    </form>
+    <p id="term-note" class="field-note">Un nom, un projet, un client. Les majuscules et les minuscules doivent correspondre. Vous pouvez aussi sélectionner des mots dans la conversation et appuyer sur &laquo;&nbsp;Retirer ma sélection&nbsp;&raquo;.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Étape 3 &mdash; la conversation -->
+  <section class="card">
+    <h2><span class="step">3</span> Lisez la conversation</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> Appels d'outils et leur sortie</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> Raisonnement</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> Instructions et messages système</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> Afficher avec les remplacements faits</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">Rechercher dans la conversation</label>
+        <input type="search" id="search" placeholder="Rechercher dans la conversation" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">Retirer ma sélection</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="La conversation"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>Afficher plus</button></p>
+  </section>
+
+  <!-- Étape 4 &mdash; la copie -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> Enregistrez une copie sans tout cela</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">Enregistrer en</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL, le format d'origine</option>
+          <option value="markdown">Markdown, à lire ou à coller</option>
+          <option value="html">Une page web, à ouvrir dans n'importe quel navigateur</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          Retirer les images et les données scellées
+        </label>
+        <p id="unseal-note" class="field-note">Une capture d'écran ou un bloc chiffré peut contenir n'importe quoi, et rien ici ne sait les lire pour vérifier.</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">Enregistrer la copie</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">Si une clé ou un mot de passe se trouvait dans le fichier, changez-le auprès de qui l'a émis. Le retirer d'une copie ne le reprend nulle part où il est déjà passé.</p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">Ce fichier n'a pas pu être lu&nbsp;: {detail}</span>
+    <span data-phrase="read.not-session">Ce fichier n'est pas une session. Cette page lit les fichiers JSON Lines qu'écrivent Claude Code et Codex, un enregistrement par ligne.</span>
+    <span data-phrase="read.no-messages">Ce fichier est du JSON, mais il ne contient aucune conversation que cette page sache trouver.</span>
+    <span data-phrase="read.empty">Ce fichier est vide.</span>
+    <span data-phrase="read.scanning">Recherche d'éléments privés&hellip;</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">Une liste de messages</span>
+    <span data-phrase="file.note">{format}. Messages&nbsp;: {messages}. Autres enregistrements gardés dans le fichier et non affichés&nbsp;: {other}. {broken}</span>
+    <span data-phrase="file.broken">Lignes qui ne sont pas du JSON valide, gardées comme texte&nbsp;: {count}.</span>
+
+    <span data-phrase="found.empty">Ce qui a été trouvé sera listé ici.</span>
+    <span data-phrase="found.none">Rien ici ne correspond à un motif. Cela ne prouve pas qu'il n'y a rien de privé dedans&nbsp;: relisez tout avant de partager.</span>
+    <span data-phrase="found.count">Cochés&nbsp;: {ticked} sur {total}</span>
+    <span data-phrase="found.guess">une supposition</span>
+    <span data-phrase="found.times.one">une fois</span>
+    <span data-phrase="found.times.many">{count} fois</span>
+    <span data-phrase="found.rest">Trouvés et non listés&nbsp;: {count}. Ils sont cochés ou non selon la même règle, et &laquo;&nbsp;Tout cocher&nbsp;&raquo; et &laquo;&nbsp;Tout décocher&nbsp;&raquo; agissent aussi sur eux.</span>
+
+    <span data-phrase="kind.term">Ajoutés par vous</span>
+    <span data-phrase="kind.key">Clés privées</span>
+    <span data-phrase="kind.token">Clés d'API et jetons</span>
+    <span data-phrase="kind.password">Mots de passe et secrets</span>
+    <span data-phrase="kind.id">Numéros d'identité</span>
+    <span data-phrase="kind.card">Numéros de carte</span>
+    <span data-phrase="kind.account">Comptes bancaires</span>
+    <span data-phrase="kind.email">Adresses e-mail</span>
+    <span data-phrase="kind.phone">Numéros de téléphone</span>
+    <span data-phrase="kind.address">Adresses postales</span>
+    <span data-phrase="kind.name">Noms</span>
+    <span data-phrase="kind.user">Noms de compte dans des chemins de fichiers</span>
+    <span data-phrase="kind.ip">Adresses IP</span>
+
+    <span data-phrase="term.early">Choisissez d'abord un fichier de session.</span>
+    <span data-phrase="term.missing">Cela ne figure nulle part dans ce fichier&nbsp;: il n'y a rien à retirer.</span>
+    <span data-phrase="term.short">Deux caractères au moins, s'il vous plaît. Un seul correspondrait à presque tout.</span>
+    <span data-phrase="term.selection">Sélectionnez d'abord des mots dans la conversation.</span>
+
+    <span data-phrase="role.user">Vous</span>
+    <span data-phrase="role.assistant">Agent</span>
+    <span data-phrase="role.system">Système</span>
+    <span data-phrase="role.tool">Sortie d'outil</span>
+    <span data-phrase="role.thinking">Agent, raisonnement</span>
+    <span data-phrase="role.call">Appel d'outil&nbsp;: {name}</span>
+    <span data-phrase="role.result">Sortie de {name}</span>
+    <span data-phrase="view.picture">Une image, que cette page n'affiche pas.</span>
+    <span data-phrase="view.count">Affichés&nbsp;: {shown} sur {total}</span>
+    <span data-phrase="view.empty">La conversation sera affichée ici.</span>
+    <span data-phrase="view.none">Rien ne correspond.</span>
+    <span data-phrase="view.whole">Tout afficher&nbsp;: {count} caractères de plus</span>
+
+    <span data-phrase="format-note.jsonl">Tous les enregistrements, avec leur structure. Un programme qui lit l'original lit ceci.</span>
+    <span data-phrase="format-note.document">Seul ce que l'étape 3 est réglée pour afficher est écrit&nbsp;: désactivez-y les appels d'outils ou le raisonnement pour les laisser de côté.</span>
+    <span data-phrase="document.title">Session d'agent</span>
+    <span data-phrase="save.working">Écriture&hellip;</span>
+    <span data-phrase="save.done">Enregistré, et fouillé de nouveau&nbsp;: aucune des valeurs cochées ({count}) ne s'y trouve.</span>
+    <span data-phrase="save.nothing">Enregistré. Rien n'était coché, rien n'a donc été remplacé.</span>
+    <span data-phrase="save.left">La copie n'a pas été enregistrée. Après remplacement, ceci s'y trouvait encore&nbsp;: {values}. Décochez ces valeurs, ou ajoutez-en une forme plus longue, et réessayez.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">votre session n'est allée nulle part. {total} fichiers chargés. {platform}</span>
+    <span data-phrase="net.dirty">quelque chose a contacté {hosts}, ce que cet outil ne fait jamais. {platform}</span>
+    <span data-phrase="net.platform.one">Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôte&nbsp;; aucun d'eux n'en a reçu un caractère.</span>
+    <span data-phrase="net.platform.many">Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôtes&nbsp;; aucun d'eux n'en a reçu un caractère.</span>
+  </div>
+</main>

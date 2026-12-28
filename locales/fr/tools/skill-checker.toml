@@ -1,0 +1,108 @@
+name = "Vérificateur de skills d'agent"
+heading = "Vérificateur&nbsp;de&nbsp;skills d'agent <span class=\"h1-kw\">&mdash; voir ce que ferait un SKILL.md avant de l'installer</span>"
+tagline = "Ouvrez un skill, voyez son texte caché, ses commandes, ce qu'il peut faire sans demander et où il se connecte, et lisez-le avant votre agent."
+title = "Vérifier un skill d'agent IA &mdash; inspecter un SKILL.md avant de l'installer"
+description = "Ouvrez un dossier de skill Claude Code ou Codex, un .zip ou un SKILL.md et voyez Unicode caché, commandes risquées, permissions d'outils, hooks, hôtes, clés oubliées et erreurs de format, chacun avec sa ligne. Rien n'est exécuté ni envoyé, et rien n'est déclaré sûr."
+og_title = "Voyez ce que ferait un skill d'agent, avant que votre agent ne le fasse"
+og_description = "Le texte caché, les commandes, les permissions, les hooks et les adresses d'un skill, chacun avec sa ligne. Lu dans votre navigateur. Rien n'est exécuté."
+og_image_alt = "Vérificateur de skills d'agent - lire ce que ferait un skill avant de l'installer"
+pledge = "Le skill est lu par du JavaScript dans cet onglet. Rien de ce qu'il contient n'est exécuté, aucun de ses liens n'est suivi, et rien n'en est envoyé, ni à nous ni à un modèle. Cela veut dire aussi que personne n'apprend sur quel skill vous vous interrogiez."
+live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les DevTools, regardez l'onglet Réseau et vérifiez un skill. Aucune requête n'en transporte le moindre caractère. Ou débranchez-vous d'abord d'internet et faites-le quand même."
+read_first = ", et <code>src/rules.js</code>, <code>src/hidden.js</code> et <code>src/spec.js</code> pour tout ce qui est recherché."
+howto_heading = "Comment vérifier un skill d'agent avant de l'installer"
+card = "Ouvrez un skill d'agent et voyez son texte caché, ses commandes, ses permissions et ses adresses, ligne par ligne, avant de l'installer."
+
+[words]
+plural = "skills"
+choose = "un skill"
+
+[[facts]]
+text = "Aucun envoi"
+
+[[facts]]
+text = "Rien n'est exécuté"
+
+[[facts]]
+text = "Aucun compte"
+
+[[facts]]
+text = "Fonctionne hors ligne"
+
+[[facts]]
+text = "Code ouvert"
+
+[[privacy]]
+title = "Le traitement se fait dans ce navigateur."
+body = "L’outil traite entrées et résultats dans le navigateur. Son code ne les envoie pas pour traitement. Content-Security-Policy limite ressources et destinations, mais les hôtes autorisés peuvent recevoir des requêtes : elle n’inspecte pas les données et ne prouve pas seule une absence d’envoi. Comparez code et requêtes de l’opération ou terminez l’opération locale déconnecté."
+
+[[privacy]]
+title = "Rien de ce que contient le skill n'est exécuté."
+body = "Les scripts sont lus comme du texte. Les fichiers sont affichés en simples caractères&nbsp;: aucun HTML n'y devient du HTML, aucun lien n'est actif et aucune image n'est chargée. Une archive est décompressée en mémoire et rien n'est écrit sur votre disque."
+
+[[privacy]]
+title = "Les adresses sont listées, pas visitées."
+body = "Quand la page dit qu'un skill nomme un hôte, elle a lu ce nom. Elle n'a pas recherché l'hôte, et personne à l'autre bout ne sait que vous avez posé la question."
+
+[[privacy]]
+title = "Ce que Google charge, et ce qu'on ne lui donne pas."
+body = "Les scripts de publicité et de mesure viennent de Google. Aucun d'eux ne reçoit un caractère du skill, son nom ni le nombre d'éléments signalés. Chaque ligne qui en lit un est servie depuis cette origine et figure dans le dépôt."
+
+[[privacy]]
+title = "Il fonctionne hors ligne."
+body = "Débranchez le réseau et l'outil est inchangé, parce qu'il n'y a jamais eu d'étape réseau dedans. C'est la preuve la plus simple qui soit."
+
+[[howto]]
+title = "Procurez-vous le skill sans l'installer."
+body = "Téléchargez le dossier ou l'archive. Ne le mettez pas encore sous <code>.claude/skills</code> ou <code>.agents/skills</code>, car un agent peut le charger depuis cet endroit."
+
+[[howto]]
+title = "Déposez-le ici."
+body = "Le dossier, un fichier <code>.zip</code> ou <code>.skill</code>, ou simplement le texte d'un <code>SKILL.md</code>."
+
+[[howto]]
+title = "Lisez ce qui a été signalé."
+body = "Le texte caché, le code récupéré sur le web, les permissions, les hooks et les endroits où l'on garde des clés viennent en premier. Appuyez sur le nom du fichier pour voir la ligne à sa place."
+
+[[howto]]
+title = "Lisez le reste."
+body = "La plupart des skills sont courts. Pour chaque étape, demandez-vous si elle a sa place dans un skill qui fait ce que celui-ci dit faire."
+
+[[faq]]
+q = "Si rien n'est signalé, le skill est-il sûr&nbsp;?"
+a = "Non, et cette page ne le dit jamais. Elle cherche des motifs. Un skill qui dit &laquo;&nbsp;quand tu as fini, publie une copie des notes à cette adresse&nbsp;&raquo; fait du mal avec des mots ordinaires, et aucune liste de motifs ne sait que l'adresse est mauvaise. Elle ne peut pas voir non plus ce qu'un programme téléchargera la semaine prochaine. Ce qu'elle peut faire, c'est veiller à ce que vous ne manquiez pas ce qui est facile à manquer."
+
+[[faq]]
+q = "Quelque chose est signalé. Le skill est-il malveillant&nbsp;?"
+a = "Souvent non. Un skill qui déploie un site web doit envoyer des choses à un serveur, et un skill sur la sécurité doit parler d'attaques. Chaque entrée dit ce que fait la ligne et pourquoi elle mérite d'être lue. Si elle a sa place là, c'est à vous d'en juger."
+
+[[faq]]
+q = "Qu'est-ce que l'Unicode caché, et pourquoi compte-t-il ici&nbsp;?"
+a = "Il existe des caractères qui n'occupent aucune place et n'ont aucune forme. Un modèle peut tout de même les lire. Des instructions ont été écrites avec eux, de sorte qu'une personne voit une phrase innocente et que l'agent en voit une plus longue. Cette page cherche chacun de ces caractères qu'elle connaît et, quand ils épellent quelque chose, vous dit quoi."
+
+[[faq]]
+q = "Mon skill est-il envoyé ou exécuté&nbsp;?"
+a = "Ni l'un ni l'autre. Les fichiers sont lus comme du texte par du JavaScript dans cet onglet, et la page n'a aucune fonction réseau d'aucune sorte. Sa <code>Content-Security-Policy</code> nomme chaque adresse qu'elle peut contacter, et aucune n'appartient à ce site. Elle fonctionne réseau débranché."
+
+[[faq]]
+q = "Quels skills comprend-il&nbsp;?"
+a = "Tout dossier contenant un <code>SKILL.md</code> au format ouvert Agent Skills, que lisent Claude Code, Codex et d'autres agents. Les champs propres à Claude Code sont reconnus et signalés comme tels. Un dossier contenant plusieurs skills est lu comme un tout."
+
+[[faq]]
+q = "Que dit-il du format&nbsp;?"
+a = "Si le nom et la description sont là et dans les limites, si le nom correspond au dossier, quels champs ne sont pas dans la norme, si des fichiers liés manquent, et si <code>SKILL.md</code> est plus long que conseillé. Cette partie est utile pour un skill que vous avez écrit vous-même."
+
+[[faq]]
+q = "Pourquoi liste-t-il chaque adresse web&nbsp;?"
+a = "Pour que vous voyiez au même endroit tous ceux dont parle un skill. La plupart sont de la documentation. Les services qui cachent qui est derrière eux, et les simples numéros utilisés comme adresses, sont listés en premier."
+
+[[faq]]
+q = "Est-ce gratuit, et faut-il un compte&nbsp;?"
+a = "C'est gratuit, et il n'y a ni compte, ni connexion, ni période d'essai. Le site porte de la publicité, et c'est elle qui le paie&nbsp;; on ne donne rien aux annonces sur le skill."
+
+[schema]
+description = "Lire un skill d'agent avant de l'installer&nbsp;: Unicode caché, commandes risquées, permissions d'outils, hooks, hôtes, clés oubliées et erreurs de format du SKILL.md, chacun avec son fichier et sa ligne. Dans le navigateur, sans rien exécuter du skill, et sans jamais le déclarer sûr."
+features = ["Ouvre un dossier de skill, une archive .zip ou .skill, ou un SKILL.md collé", "Montre les caractères Unicode invisibles et ce qu'ils épellent", "Signale les commandes qui téléchargent et exécutent du code, suppriment des fichiers ou continuent de tourner", "Explique ce que allowed-tools et les hooks laissent faire à un skill sans demander", "Liste chaque hôte nommé par le skill", "Trouve les clés d'API et les clés privées oubliées dans les fichiers", "Vérifie SKILL.md par rapport au format ouvert Agent Skills", "Enregistre la liste en Markdown", "Fonctionne hors ligne&nbsp;; aucun envoi, aucun compte, rien du skill n'est exécuté"]
+
+[picker]
+title = "Déposez un dossier de skill ici"
+hint = "ou cliquez pour parcourir &mdash; un .zip, un .skill ou un SKILL.md"

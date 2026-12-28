@@ -1,0 +1,90 @@
+<!--
+  tools/file-to-markdown/body.html, in Portuguese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Passo 1 &mdash; os arquivos -->
+  <section class="card">
+    <h2><span class="step">1</span> Escolha um arquivo</h2>
+    <p class="card-lede">
+      Um PDF, um documento do Word ou uma pasta de trabalho do Excel, ou vários de
+      uma vez. Eles são lidos neste dispositivo.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">A ferramenta lê texto, não imagens. Uma página digitalizada não tem texto, então nada sai dela, e imagens, gráficos e escrita à mão ficam para trás.</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>Marcar onde começa cada página de um PDF</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Passo 2 &mdash; o Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Pegue o Markdown</h2>
+    <p class="card-lede">
+      Títulos, listas, tabelas, links e negrito são escritos em Markdown. Os
+      arquivos do Word dizem o que é o quê. Num PDF isso é deduzido do tamanho e do
+      lugar das letras, então dê uma olhada.
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">Arquivo</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">Copiar</button>
+        <button type="button" id="download" class="ghost" hidden>Salvar como .md</button>
+        <button type="button" id="download-all" class="ghost" hidden>Salvar tudo num ZIP</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">O Markdown</label>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!-- As frases da própria ferramenta, lidas por shared/js/phrases.js. -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}: página {page} de {of}</span>
+    <span data-phrase="read.locked">este arquivo tem senha. Retire-a primeiro.</span>
+    <span data-phrase="read.old">este é um arquivo .doc ou .xls antigo, ou um com senha. Abra-o no Word ou no Excel e salve como .docx ou .xlsx, sem senha.</span>
+    <span data-phrase="read.kind">isto não é um PDF, um .docx nem um .xlsx.</span>
+    <span data-phrase="read.damaged">este arquivo está danificado ou incompleto, e não foi possível lê-lo.</span>
+    <span data-phrase="read.nopages">não há páginas neste PDF.</span>
+    <span data-phrase="read.big">este arquivo é grande demais para abrir numa aba do navegador.</span>
+
+    <span data-phrase="result.empty">O Markdown aparece aqui.</span>
+    <span data-phrase="result.count">Palavras: {words}. Caracteres: {characters}.</span>
+    <span data-phrase="copy.done">Copiado</span>
+    <span data-phrase="copy.selected">Aperte Ctrl ou &#8984; e C</span>
+
+    <span data-phrase="note.pdf.scan">Não há texto neste PDF. Provavelmente é uma digitalização, que é a imagem de uma página, e esta página não consegue ler imagens.</span>
+    <span data-phrase="note.pdf.empty">Estas páginas não têm texto, e provavelmente são digitalizações ou imagens: {pages}.</span>
+    <span data-phrase="note.pdf.unreadable">Alguns caracteres usam uma fonte que não diz quais letras eles são. Eles estão faltando.</span>
+    <span data-phrase="note.pdf.repeated">Linhas repetidas na borda das páginas, como números de página, deixadas de fora: {count}.</span>
+    <span data-phrase="note.word.pictures">Imagens deixadas de fora: {count}. Onde uma delas tinha descrição, a descrição está no texto.</span>
+    <span data-phrase="note.word.deleted">Exclusões controladas deixadas de fora: {count}.</span>
+    <span data-phrase="note.word.hidden">Trechos de texto oculto deixados de fora, que o Word também não mostra: {count}.</span>
+    <span data-phrase="note.word.comments">Comentários deixados de fora: {count}.</span>
+    <span data-phrase="note.word.equations">Equações escritas como caracteres simples, então confira: {count}.</span>
+    <span data-phrase="note.excel.sheets">Planilhas ocultas deixadas de fora: {count}.</span>
+    <span data-phrase="note.excel.rows">Linhas ocultas deixadas de fora: {count}.</span>
+    <span data-phrase="note.excel.merged">Células mescladas, em que só a primeira célula tem o texto: {count}.</span>
+    <span data-phrase="note.excel.cut">Linhas deixadas de fora no fim, porque a pasta de trabalho tem mais de 300.000 células: {count}.</span>
+    <span data-phrase="note.long">Só o começo é mostrado aqui. Copiar e salvar levam tudo.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">O seu arquivo não foi a lugar nenhum. {total} arquivos carregados. {platform}</span>
+    <span data-phrase="net.dirty">Alguma coisa contatou {hosts}, e esta ferramenta nunca faz isso. {platform}</span>
+    <span data-phrase="net.platform.one">Os scripts do próprio site para publicidade e medição vieram de {hosts} host; ele não recebeu uma palavra do seu arquivo.</span>
+    <span data-phrase="net.platform.many">Os scripts do próprio site para publicidade e medição vieram de {hosts} hosts; nenhum deles recebeu uma palavra do seu arquivo.</span>
+  </div>
+</main>

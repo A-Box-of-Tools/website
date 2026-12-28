@@ -1,0 +1,140 @@
+<!--
+  tools/compare-files/body.html, in Japanese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- 手順1｜2つの版 -->
+  <section class="card">
+    <h2><span class="step">1</span> 2つの版を選ぶ</h2>
+    <p class="card-lede">
+      PDFを2つ、または画像を2つ。両方を一度にドロップしても、枠に1つずつ入れてもかまいません。どちらもこの端末から出ません。
+    </p>
+
+    <div class="slots">
+      <div class="slot">
+        {% include "partials/file-picker.html" %}
+        <p id="name-a" class="file-name" role="status"></p>
+      </div>
+      <div class="slot">
+        <input type="file" id="file-input-b" class="visually-hidden" accept="{{ tool.picker.accept }}">
+        <label id="dropzone-b" class="dropzone" for="file-input-b">
+          <span class="dropzone-title">変更後：新しい版</span>
+          <span class="dropzone-hint">またはクリックして選択｜同じ種類のファイル</span>
+        </label>
+        <p id="name-b" class="file-name" role="status"></p>
+      </div>
+    </div>
+    <p class="swap-row"><button type="button" id="swap" class="ghost" hidden>変更前と変更後を入れ替える</button></p>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 手順2｜変更 -->
+  <section class="card">
+    <h2><span class="step">2</span> 何が変わったかを見る</h2>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-list" class="ghost" hidden>この一覧を保存</button>
+        <button type="button" id="download-picture" class="ghost" hidden>印付きの画像を保存</button>
+      </div>
+    </div>
+    <p id="compare-note" class="field-summary" role="status"></p>
+    <div id="tolerance-row" class="field" hidden>
+      <label for="tolerance">色の小さな違いを無視する</label>
+      <input type="range" id="tolerance" min="0" max="96" step="4" value="16">
+    </div>
+    <ol id="changes" class="changes"></ol>
+  </section>
+
+  <!-- 手順3｜2つを並べて -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> 両方を見る</h2>
+    <!-- Not a card-lede: somebody who takes the drawing for the page would
+         miss a change to a signature or a colour, so it stays in view. -->
+    <p id="map-note" class="path-note" hidden>これは単語の配置図で、ページの見た目ではありません。比較するのは、単語、その順序、どの画像が使われているかです。フォント、色、線、署名、画像の中身は比較しません。</p>
+    <fieldset id="views" class="views" hidden>
+      <legend class="visually-hidden">2つの画像の見せ方</legend>
+      <label><input type="radio" name="view" value="beside" checked> 左右に並べる</label>
+      <label><input type="radio" name="view" value="over"> 重ねる</label>
+      <label><input type="radio" name="view" value="mask"> 違いだけ</label>
+    </fieldset>
+    <div id="wipe-row" class="field" hidden>
+      <label for="wipe">左からここまでが変更前</label>
+      <input type="range" id="wipe" min="0" max="100" value="50">
+    </div>
+    <div id="sheets" class="sheets beside" hidden>
+      <figure id="hold-a">
+        <figcaption id="label-a"></figcaption>
+        <p id="turn-a" class="turn" hidden>
+          <button type="button" id="back-a" class="ghost" aria-label="変更前：前のページ">&lsaquo;</button>
+          <button type="button" id="next-a" class="ghost" aria-label="変更前：次のページ">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-a" role="img"></canvas>
+      </figure>
+      <figure id="hold-b">
+        <figcaption id="label-b"></figcaption>
+        <p id="turn-b" class="turn" hidden>
+          <button type="button" id="back-b" class="ghost" aria-label="変更後：前のページ">&lsaquo;</button>
+          <button type="button" id="next-b" class="ghost" aria-label="変更後：次のページ">&rsaquo;</button>
+        </p>
+        <canvas id="sheet-b" role="img"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.busy">読み込み中&hellip;</span>
+    <span data-phrase="read.page">{of}ページ中{done}ページ目を読み込み中&hellip;</span>
+    <span data-phrase="read.locked">このPDFにはパスワードが掛かっています。先に外してから比較してください。</span>
+    <span data-phrase="read.notpdf">読み込めるPDFではありません。壊れているのかもしれません。</span>
+    <span data-phrase="read.nopages">このPDFにはページがありません。</span>
+    <span data-phrase="read.notimage">PDFでも、このブラウザで開ける画像でもありません。</span>
+    <span data-phrase="read.big">この画像は5000万画素を超えていて、ここで比較するには大きすぎます。</span>
+    <span data-phrase="read.failed">このファイルは読み込めませんでした。</span>
+    <span data-phrase="name.pages">ページ数：{count}</span>
+
+    <span data-phrase="compare.empty">変更がここに並びます。</span>
+    <span data-phrase="compare.one">比較する相手の版を選んでください。</span>
+    <span data-phrase="compare.kinds">片方がPDFで、もう片方が画像です。同じ種類のものを2つ選んでください。</span>
+    <span data-phrase="compare.count">見つかった変更：{count}。</span>
+    <span data-phrase="compare.same-words">すべての単語が、同じ順序で一致しています。</span>
+    <span data-phrase="compare.nowords">比較する単語がありません。</span>
+    <span data-phrase="compare.boxes">違う場所：{count}。合わせて画像の{share}です。</span>
+    <span data-phrase="compare.same-pixels">すべての画素が同じです。</span>
+    <span data-phrase="compare.same-near">下で無視している量を超える違いはありません。正確に比較するには、スライダーを左に動かしてください。</span>
+
+    <span data-phrase="note.scan">少なくとも片方のPDFに、テキストがありません。おそらくスキャン、つまりページの写真です。代わりに、ページを画像として比較してください。</span>
+    <span data-phrase="note.unreadable">どの文字なのかを示さないフォントが使われている箇所があり、そこの変更は見落とすことがあります。</span>
+    <span data-phrase="note.scaled">2つ目の画像を1つ目に合わせてサイズ変更したので、細い縁が小さな違いとして出ることがあります。</span>
+    <span data-phrase="note.lined">行が増減していたので、残りをずらして位置をそろえてから比較しました。それでできる隙間も、違いに含まれます。</span>
+    <span data-phrase="note.size">2つの大きさが違います。左上の角を基準に比較しています。</span>
+
+    <span data-phrase="kind.changed">変更</span>
+    <span data-phrase="kind.removed">削除</span>
+    <span data-phrase="kind.added">追加</span>
+    <span data-phrase="kind.moved">移動</span>
+    <span data-phrase="kind.picture-gone">画像の削除または差し替え</span>
+    <span data-phrase="kind.picture-new">画像の追加、または同じ場所の新しい画像</span>
+    <span data-phrase="list.page">{page}ページ</span>
+    <span data-phrase="list.pages">変更前は{a}ページ、変更後は{b}ページ</span>
+    <span data-phrase="list.box">{width}&times;{height}画素、左から{x}、上から{y}</span>
+    <span data-phrase="list.more">さらに{count}件を表示</span>
+    <span data-phrase="sheet.page">{name}、{of}ページ中{page}ページ目</span>
+    <span data-phrase="sheet.mask">違う部分（赤）</span>
+    <span data-phrase="save.failed">印付きの画像が大きすぎて、このブラウザでは保存できません。</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">ファイルはどこへも出ていません。{total}件のファイルを読み込みました。{platform}</span>
+    <span data-phrase="net.dirty">何かが{hosts}へ接続しました。この道具は決してそれをしません。{platform}</span>
+    <span data-phrase="net.platform.one">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そこには、ファイルの中の1語も渡っていません。</span>
+    <span data-phrase="net.platform.many">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そのどれにも、ファイルの中の1語も渡っていません。</span>
+  </div>
+</main>

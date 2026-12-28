@@ -1,0 +1,20 @@
+#
+# 指南：查一张图片是不是 AI 做的 - 简体中文。
+#
+# Overrides for pages/guides/check-if-an-image-was-made-with-ai/page.toml. Prose in the .html
+# beside this file. Written in Chinese rather than translated out of the
+# English; the house style is at the top of locales/zh/locale.toml.
+#
+
+nav = "查图片是不是 AI 做的"
+title = "怎么判断一张图片是不是 AI 生成的"
+description = "该试什么，按什么顺序，每个答案又值多少：内容凭据、文件里留下的备注、找到最早的那一份，以及为什么 AI 检测器给出的百分比不算证据。"
+
+heading = "怎么判断一张图片是不是 AI 生成的"
+lede = "有时候文件会告诉你。有些 AI 生成器会给图片签名，并在记录里写明是 AI 做的，几秒钟就能查到。文件什么都没说的时候，没有哪个工具能给你确定的答案。不过一张图片从哪里来，你仍然能查出不少。"
+
+updated = "2026年12月28日"
+
+og_title = "怎么判断一张图片是不是 AI 生成的"
+og_description = "该试什么，按什么顺序，每个答案又值多少。"
+og_image_alt = "abox.tools - 从不碰服务器的工具"

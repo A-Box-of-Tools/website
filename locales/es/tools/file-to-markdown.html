@@ -1,0 +1,94 @@
+<!--
+  tools/file-to-markdown/body.html, in Spanish.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- Paso 1 &mdash; los archivos -->
+  <section class="card">
+    <h2><span class="step">1</span> Elige un archivo</h2>
+    <p class="card-lede">
+      Un PDF, un documento de Word o un libro de Excel, o varios a la vez. Se
+      leen en este dispositivo.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">Lee texto, no imágenes. Una página escaneada no tiene texto, así que de ella no sale nada, y las imágenes, los gráficos y lo escrito a mano se quedan atrás.</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>Marcar dónde empieza cada página de un PDF</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Paso 2 &mdash; el Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Llévate el Markdown</h2>
+    <p class="card-lede">
+      Los títulos, las listas, las tablas, los enlaces y la negrita se escriben
+      en Markdown. Los archivos de Word dicen qué es cada cosa. En un PDF se
+      deduce del tamaño y la posición de las letras, así que repásalo.
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">Archivo</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">Copiar</button>
+        <button type="button" id="download" class="ghost" hidden>Guardar como .md</button>
+        <button type="button" id="download-all" class="ghost" hidden>Guardar todo en un ZIP</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">El Markdown</label>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}: página {page} de {of}</span>
+    <span data-phrase="read.locked">este archivo tiene contraseña. Quítasela primero.</span>
+    <span data-phrase="read.old">este es un archivo antiguo .doc o .xls, o uno con contraseña. Ábrelo en Word o Excel y guárdalo como .docx o .xlsx, sin contraseña.</span>
+    <span data-phrase="read.kind">esto no es un archivo PDF, .docx ni .xlsx.</span>
+    <span data-phrase="read.damaged">este archivo está dañado o incompleto, y no se ha podido leer.</span>
+    <span data-phrase="read.nopages">este PDF no tiene páginas.</span>
+    <span data-phrase="read.big">este archivo es demasiado grande para abrirlo en una pestaña del navegador.</span>
+
+    <span data-phrase="result.empty">Aquí aparecerá el Markdown.</span>
+    <span data-phrase="result.count">Palabras: {words}. Caracteres: {characters}.</span>
+    <span data-phrase="copy.done">Copiado</span>
+    <span data-phrase="copy.selected">Pulsa Ctrl o &#8984; y C</span>
+
+    <span data-phrase="note.pdf.scan">No hay texto en este PDF. Probablemente es un escaneo, que es una imagen de una página, y esta página no puede leer imágenes.</span>
+    <span data-phrase="note.pdf.empty">Páginas sin texto, que probablemente son escaneos o imágenes: {pages}.</span>
+    <span data-phrase="note.pdf.unreadable">Algunos caracteres usan una tipografía que no dice qué letras son. Faltan en el resultado.</span>
+    <span data-phrase="note.pdf.repeated">Líneas repetidas en el borde de las páginas, como los números de página, que se han dejado fuera: {count}.</span>
+    <span data-phrase="note.word.pictures">Imágenes que se han dejado fuera: {count}. Donde había una descripción, la descripción está en el texto.</span>
+    <span data-phrase="note.word.deleted">Eliminaciones con control de cambios que se han dejado fuera: {count}.</span>
+    <span data-phrase="note.word.hidden">Fragmentos de texto oculto que se han dejado fuera y que Word tampoco muestra: {count}.</span>
+    <span data-phrase="note.word.comments">Comentarios que se han dejado fuera: {count}.</span>
+    <span data-phrase="note.word.equations">Ecuaciones escritas como caracteres corrientes, así que revísalas: {count}.</span>
+    <span data-phrase="note.excel.sheets">Hojas ocultas que se han dejado fuera: {count}.</span>
+    <span data-phrase="note.excel.rows">Filas ocultas que se han dejado fuera: {count}.</span>
+    <span data-phrase="note.excel.merged">Celdas combinadas, en las que solo la primera celda tiene el texto: {count}.</span>
+    <span data-phrase="note.excel.cut">Filas que se han dejado fuera al final, porque el libro tiene más de 300.000 celdas: {count}.</span>
+    <span data-phrase="note.long">Aquí solo se muestra el principio. Al copiar y al guardar se incluye todo.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">tu archivo no ha ido a ninguna parte. {total} archivos cargados. {platform}</span>
+    <span data-phrase="net.dirty">algo ha contactado con {hosts}, cosa que esta herramienta no hace nunca. {platform}</span>
+    <span data-phrase="net.platform.one">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} host; no se le ha dado ni una palabra de tu archivo.</span>
+    <span data-phrase="net.platform.many">Los scripts propios de la página para publicidad y medición se han cargado desde {hosts} hosts; a ninguno se le ha dado ni una palabra de tu archivo.</span>
+  </div>
+</main>

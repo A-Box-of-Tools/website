@@ -1,0 +1,107 @@
+  <section>
+    <h2>La réponse courte</h2>
+    <p>
+      Collez le texte dans
+      <a href="../../caviarder-un-texte-pour-l-ia/">Caviarder un texte pour l'IA</a>,
+      lisez la version propre, et copiez-la dans le chat. Quand la réponse
+      arrive, collez-la dans la dernière zone de la même page. Les étiquettes
+      redeviennent les vrais mots. Gardez l'onglet ouvert entre-temps.
+    </p>
+  </section>
+
+  <section>
+    <h2>Pourquoi une étiquette et pas un blanc</h2>
+    <p>
+      Supprimer les noms est la première idée qui vient, et elle gâche la
+      réponse. &laquo;&nbsp;___ a dit à ___ que ___ avait payé&nbsp;&raquo; n'est pas une phrase sur
+      laquelle on puisse vous aider. Une étiquette garde la forme&nbsp;:
+      <code>[NAME_1]</code> a dit à <code>[NAME_2]</code> que
+      <code>[NAME_1]</code> avait payé. Le modèle peut suivre, et vous pouvez
+      revenir en arrière.
+    </p>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/clean.webp"
+           alt="Une lettre au sujet d'un dépôt de garantie, avec des étiquettes comme NAME_1, ADDRESS_1 et PHONE_1 là où se trouvaient les noms, la rue et le numéro." loading="lazy">
+      <figcaption>Ce que reçoit le modèle. Le propriétaire porte la même étiquette les deux fois où il est mentionné.</figcaption>
+    </figure>
+    <p>
+      Cela ne marche que si la même personne reçoit toujours la même étiquette,
+      dans le premier message comme dans le cinquième. À la main, c'est
+      fastidieux, et c'est l'essentiel de ce à quoi sert l'outil.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ce qu'il trouve, et ce qu'il manque</h2>
+    <p>
+      Tout ce qui a une forme fixe est trouvé de façon fiable&nbsp;: les adresses
+      e-mail, les numéros de carte, les comptes bancaires, les numéros de
+      téléphone avec indicatif de pays, les numéros d'identité dont le chiffre de contrôle
+      est juste, et les clés d'API.
+    </p>
+    <p>
+      Les noms, c'est autre chose. Rien dans l'orthographe de &laquo;&nbsp;Mark&nbsp;&raquo; ou de
+      &laquo;&nbsp;Lin&nbsp;&raquo; ne dit qu'il y a là une personne. L'outil trouve un nom après un
+      titre de civilité, une formule d'appel, une signature ou un intitulé, et
+      le propose comme une supposition. Un nom au milieu d'une phrase est
+      généralement manqué, et les noms chinois le sont plus souvent, parce que le
+      chinois ne met pas d'espaces entre les mots. Dans toute autre langue, y
+      compris en français, ni les noms ni les adresses ne sont trouvés&nbsp;:
+      ajoutez-les vous-même. Une fois que vous avez ajouté
+      un nom, il est remplacé partout où il apparaît.
+    </p>
+    <p>
+      Lisez donc le texte propre une fois avant de le copier. Cela prend une
+      minute, et c'est cette étape qui fait le travail.
+    </p>
+  </section>
+
+  <section>
+    <h2>Rétablir la réponse</h2>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/restored.webp"
+           alt="Une réponse collée dans la page avec ses étiquettes et, en dessous, la même réponse où les noms, l'adresse et le numéro de compte ont été remis et marqués." loading="lazy">
+      <figcaption>Les mots que la page a remis sont marqués, pour que vous puissiez les vérifier.</figcaption>
+    </figure>
+    <p>
+      Les modèles modifient parfois une étiquette&nbsp;: ils perdent les crochets, ou
+      mettent une barre oblique inverse devant le tiret bas. Ces formes sont
+      reconnues. Si le modèle en invente une, un <code>[NAME_4]</code> dans une
+      lettre où il n'y a que deux personnes, la page le dit et vous la laisse.
+    </p>
+    <p>
+      Si vous n'aurez pas la réponse aujourd'hui, enregistrez les étiquettes dans
+      un fichier avant de fermer l'onglet. Ce fichier est la liste de tout ce que
+      vous avez retiré&nbsp;: sa place est donc là où est celle de l'original, et pas
+      dans le même dossier que la version que vous partagez.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ce que retirer les noms ne fait pas</h2>
+    <ul>
+      <li>
+        <strong>Cela ne rend pas le texte anonyme.</strong> Une fonction, une
+        ville et une date peuvent désigner une seule personne. Si c'est
+        l'histoire elle-même qui est le secret, une étiquette ne le gardera pas.
+      </li>
+      <li>
+        <strong>Cela ne change pas ce que le service conserve.</strong> Le texte
+        que vous collez est stocké selon les conditions, quelles qu'elles soient,
+        que vous avez avec lui. Pour en savoir plus&nbsp;:
+        <a href="../est-il-sur-d-envoyer-ses-fichiers-a-une-ia/">Est-il sûr
+        d'envoyer ses fichiers à une IA&nbsp;?</a>
+      </li>
+      <li>
+        <strong>Cela ne remplace pas un règlement.</strong> Si votre travail
+        interdit de mettre des documents de clients dans un chat, retirer les
+        noms suffit peut-être, ou peut-être pas. Demandez à qui a écrit la règle.
+      </li>
+      <li>
+        <strong>Cela ne lit ni les images ni les pièces jointes.</strong> Pour
+        une capture d'écran, il faut le
+        <a href="../../caviarder-une-image/">Caviardage d'image</a>, et pour un
+        PDF, le <a href="../../caviarder-un-pdf/">Caviardeur de PDF</a>.
+      </li>
+    </ul>
+  </section>

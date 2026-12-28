@@ -1,0 +1,24 @@
+#
+# Ratgeber: Text ohne Namen in eine KI einfügen - German.
+#
+# Wie im Werkzeug steht hier offen, dass Anreden und Stichwörter nur auf
+# Englisch und Chinesisch erkannt werden; siehe den Kommentar in
+# locales/de/tools/redact-for-ai.toml.
+#
+
+nav = "Text ohne Namen in eine KI einfügen"
+title = "Text ohne Namen und persönliche Angaben in ChatGPT einfügen"
+description = "Wie Sie Namen, Telefon- und Kontonummern gegen Platzhalter tauschen, bevor Sie ChatGPT, Claude oder DeepSeek fragen, wie die echten Wörter in die Antwort zurückkommen und was Ihnen kein Werkzeug abnehmen kann."
+
+heading = "So fügen Sie Text in eine KI ein, ohne ihr die Namen zu geben"
+lede = """
+    Sie brauchen Hilfe bei einer E-Mail, und darin kommt ein Kunde vor. Wer das
+    ist, muss das Modell nicht wissen. Hier steht, wie Sie fragen, ohne es zu
+    verraten, wie Sie eine Antwort mit den richtigen Namen bekommen und was es
+    nicht leistet, die Namen herauszunehmen."""
+
+updated = "28. Dezember 2026"
+
+og_title = "So fügen Sie Text in eine KI ein, ohne ihr die Namen zu geben"
+og_description = "Private Angaben gegen Platzhalter tauschen, die Frage stellen und in der Antwort aus den Platzhaltern wieder Namen machen."
+og_image_alt = "abox.tools - Werkzeuge, die ohne Server auskommen"
