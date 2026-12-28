@@ -184,7 +184,9 @@ function planned() {
   if (picture === 'encode' && !hasEncoder()) return null;
 
   let soundPlan = soundJob(sound, { decodable: soundDecodable });
-  if (el.dropAudio.checked && soundPlan !== 'none') soundPlan = 'dropped';
+  // The page ticks the box itself for a sound it cannot decode. That is not
+  // the visitor asking, so the plan keeps saying what the reason is.
+  if (el.dropAudio.checked && (soundPlan === 'copy' || soundPlan === 'encode')) soundPlan = 'dropped';
 
   const frame = outputFrame(video);
   const bitrate = pictureBitrate({

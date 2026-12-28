@@ -245,9 +245,10 @@ a = """
         when photographs are copied or edited. Check the order when filenames
         have restarted at 0001. Photos of
         different sizes are fine &mdash; "Match highest resolution" starts with
-        the widest width and tallest height, then limits the longest edge to
-        7680 pixels and rounds to even dimensions. Check the output-size summary;
-        very large originals can still be scaled down."""
+        the widest width and tallest height, then brings the frame down to
+        the largest one an H.264 video can hold, about 9 megapixels, and rounds
+        to even dimensions. A 12-megapixel phone photo is over that, so it is
+        scaled down a little. The output-size summary shows the result."""
 
 [[faq]]
 q = "Is there a limit on how many images, or how long the video can be?"

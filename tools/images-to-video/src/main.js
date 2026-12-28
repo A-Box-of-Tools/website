@@ -5,7 +5,7 @@ import { sizeText, durationText } from './shared/format.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { loadImages, decodeFull, releaseItem, sortItems, moveItem } from './images.js';
-import { drawFrame, resolveOutputSize } from './compose.js';
+import { drawFrame, isReduced, resolveOutputSize } from './compose.js';
 import { encodeToMp4, countFrames } from './encoder.js';
 import { recordToWebm } from './recorder.js';
 import { hasWebCodecs, hasMediaRecorder } from './support.js';
@@ -568,11 +568,14 @@ function currentFps() {
   return Math.min(FPS_MAX, Math.max(FPS_MIN, Math.round(raw)));
 }
 
+/** What the resolution controls ask for, as compose.js takes it. */
+const askedResolution = () => [el.resolution.value, items, {
+  width: Number(el.customWidth.value),
+  height: Number(el.customHeight.value),
+}];
+
 function currentSettings() {
-  const { width, height } = resolveOutputSize(el.resolution.value, items, {
-    width: Number(el.customWidth.value),
-    height: Number(el.customHeight.value),
-  });
+  const { width, height } = resolveOutputSize(...askedResolution());
 
   return {
     width,
@@ -611,7 +614,10 @@ function syncCustomControls() {
     el.fpsNote.textContent = '';
   }
 
-  if (el.resolution.value === 'auto') {
+  if (isReduced(...askedResolution())) {
+    const { width, height } = currentSettings();
+    el.resolutionNote.textContent = phrase('size.reduced', { width, height });
+  } else if (el.resolution.value === 'auto') {
     const { width, height } = currentSettings();
     el.resolutionNote.textContent = items.length
       ? phrase('size.matched', { width, height })

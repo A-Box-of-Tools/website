@@ -30,7 +30,7 @@ import {
   asFile, audioEntry, box, editList, fillBytes, fragmentedFile, full, largeBox, mvhd,
   plainFile, trak, u64be, visualEntry, zeros,
 } from './mp4-fixtures.js';
-import { ascii, concat, u32be } from './helpers.js';
+import { ascii, concat, u16be, u32be } from './helpers.js';
 
 /**
  * Kept from when every case ran against one copy from each duplicate group;
@@ -1068,6 +1068,25 @@ test('a length rounded up to the movie clock covers the track, and one rounded d
   assert.deepEqual(both.video.samples.map((sample) => sample.pts), [0, 3003, 1001, 2002, 5005, 4004]);
 });
 
+test('unevenly spaced frames are covered by an edit measured either way, and by nothing shorter', async () => {
+  // Four frames stored I P B P and shown I B P P, with a gap that changes
+  // halfway. Decoded, the gaps come to 80; shown, the last picture begins at
+  // 70 and ends at 100. ffmpeg writes the second number for a phone clip.
+  const uneven = { ...VIDEO, sizes: [100, 40, 30, 20], keyframes: [1],
+    duration: 80, deltas: [[2, 10], [2, 30]], compositions: [[1, 20], [1, 50], [1, 10], [1, 40]], cttsVersion: 1 };
+  const read = async (duration, mediaTime = 20) => demux(asFile(plainFile({ movieTimescale: VIDEO.timescale,
+    tracks: [{ ...uneven, editBoxes: editList([{ duration, mediaTime }]) }] }).bytes));
+  for (const duration of [80, 88, 90]) {
+    const { video } = await read(duration);
+    assert.deepEqual(video.samples.map((sample) => sample.pts), [0, 40, 10, 70]);
+    // How long it plays, which is what a caller measures the last frame by.
+    assert.equal(video.duration, 100);
+  }
+  for (const [duration, mediaTime] of [[79, 20], [102, 20], [80, 30], [80, 10]]) {
+    await assert.rejects(() => read(duration, mediaTime), UnsupportedTimeline);
+  }
+});
+
 /** Three packets of sound, a tenth of a second each, beside the six pictures. */
 const SOUND = {
   id: 2, handler: 'soun', entry: audioEntry('mp4a'), timescale: 48000,
@@ -1108,6 +1127,47 @@ test('a sound edit that starts on a packet is read without the packets in front 
     { ...SOUND, editBoxes: editList([{ duration: 200, mediaTime: 4800 }]) }] }).bytes), { timeline: 'media' });
   assert.equal(stored.audio.samples.length, 3);
   assert.equal(stored.audio.duration, 14400);
+});
+
+test('a sound edit rounded down to a millisecond clock still starts on its packet', async () => {
+  // A Matroska file remuxed: its priming packet is 1024 samples of 48 kHz,
+  // which is 21.3 ms, and the edit says 21. The packet goes, as it would have.
+  const primed = { ...SOUND, duration: 3072, deltas: [[3, 1024]] };
+  const read = (mediaTime, duration) => demux(asFile(plainFile({ tracks: [VIDEO,
+    { ...primed, editBoxes: editList([{ duration, mediaTime }]) }] }).bytes));
+  const { audio } = await read(1008, 43);
+  assert.deepEqual(audio.samples.map((sample) => sample.dts), [0, 1024]);
+  assert.equal(audio.duration, 2048);
+  // A whole tick early leaves sound that would be lost, and any amount late
+  // hides sound in the packet that would be handed over.
+  for (const mediaTime of [976, 1025, 1040]) {
+    await assert.rejects(() => read(mediaTime, 43), UnsupportedTimeline);
+  }
+});
+
+test('QuickTime sound is described the way an MP4 describes it', async () => {
+  // An iPhone's MOV: a version 1 entry, 16 bytes longer, with the `esds`
+  // inside a `wave`. Version 2 is 36 bytes longer and moves the numbers.
+  const esds = full('esds', 0, 0, new Uint8Array([3, 1, 2]));
+  const wave = box('wave', box('frma', ascii('mp4a')), box('mp4a', zeros(4)), esds, zeros(8));
+  const head = (version, channels, rate) => concat(zeros(6), u16be(1), u16be(version), zeros(6),
+    u16be(channels), u16be(16), u16be(0xfffe), u16be(0), u32be(rate));
+  const rate64 = new Uint8Array(8);
+  new DataView(rate64.buffer).setFloat64(0, 48000);
+  const plain = box('mp4a', head(0, 1, 48000 * 65536).map((byte, i) => (i === 20 || i === 21 ? 0 : byte)), esds);
+  for (const entry of [
+    box('mp4a', head(1, 1, 48000 * 65536), zeros(16), wave),
+    box('mp4a', head(2, 3, 65536), u32be(72), rate64, u32be(1), zeros(20), wave),
+  ]) {
+    const { audio } = await demux(asFile(plainFile({ tracks: [VIDEO, { ...SOUND, entry }] }).bytes));
+    assert.deepEqual(audio.sampleEntry, plain);
+    assert.equal(audio.channels, 1);
+    assert.equal(audio.sampleRate, 48000);
+  }
+  // Nothing recognisable inside is carried as it was found.
+  const odd = box('mp4a', head(1, 2, 48000 * 65536), zeros(16));
+  const { audio } = await demux(asFile(plainFile({ tracks: [VIDEO, { ...SOUND, entry: odd }] }).bytes));
+  assert.deepEqual(audio.sampleEntry, odd);
 });
 
 test('a sound edit that hides part of a packet, or anything but the start, is still refused', async () => {

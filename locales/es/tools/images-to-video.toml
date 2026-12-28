@@ -163,7 +163,7 @@ a = """
 
 [[faq]]
 q = "¿Puedo hacer un timelapse con fotos?"
-a = " Sí, y es el mismo trabajo que una secuencia de render: deja cada foto en un solo fotograma y elige una cadencia. A 30 fps, cada treinta fotos son un segundo de vídeo; a 12 fps, esas mismas fotos duran dos segundos y medio. <br><br> «Ordenar por fecha» usa las fechas de modificación de los archivos, que pueden cambiar al copiar o editar las fotos. Comprueba el orden cuando los nombres de archivo hayan vuelto a empezar en 0001. Las fotos de distintos tamaños no son un problema, porque «Igualar la resolución más alta» parte de la mayor anchura y la mayor altura, luego limita el lado más largo a 7680 píxeles y redondea a dimensiones pares. Comprueba el resumen del tamaño de salida; los originales muy grandes aún pueden reducirse."
+a = " Sí, y es el mismo trabajo que una secuencia de render: deja cada foto en un solo fotograma y elige una cadencia. A 30 fps, cada treinta fotos son un segundo de vídeo; a 12 fps, esas mismas fotos duran dos segundos y medio. <br><br> «Ordenar por fecha» usa las fechas de modificación de los archivos, que pueden cambiar al copiar o editar las fotos. Comprueba el orden cuando los nombres de archivo hayan vuelto a empezar en 0001. Las fotos de distintos tamaños no son un problema, porque «Igualar la resolución más alta» parte de la mayor anchura y la mayor altura, luego reduce el fotograma al mayor que admite un vídeo H.264, unos 9 megapíxeles, y redondea a dimensiones pares. Una foto de móvil de 12 megapíxeles lo supera, así que se reduce un poco. El resumen del tamaño de salida muestra el resultado."
 
 [[faq]]
 q = "¿Hay algún límite de cuántas imágenes o de cuánto puede durar el vídeo?"
