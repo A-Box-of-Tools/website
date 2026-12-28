@@ -1,0 +1,179 @@
+<main id="main">
+  <!-- Step 1 &mdash; the session file -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose a session file</h2>
+    <p class="card-lede">
+      A <code>.jsonl</code> file written by Claude Code or Codex, opened here
+      and read as a conversation. It is not run, and nothing in it is.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>Where the files are</summary>
+      <p>Claude Code keeps one file per session under <code>~/.claude/projects/</code>, in a folder named after the project. Codex keeps them by date under <code>~/.codex/sessions/</code>. On Windows, <code>~</code> is your user folder. Both folders start with a dot, so a file dialog may hide them: type the path into its name box, or on a Mac press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- Step 2 &mdash; what was found -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Check what was found</h2>
+    <p class="card-lede">
+      Each ticked value is replaced everywhere in the file by a label such as
+      <code>[EMAIL_1]</code>, the same label each time.
+    </p>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">This finds what looks private. It cannot know everything that is, so read the conversation in step 3 and add what it missed.</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">Tick all</button>
+        <button type="button" id="tick-none" class="ghost">Tick none</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Something else to take out</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Add</button>
+    </form>
+    <p id="term-note" class="field-note">A name, a project, a customer. Upper and lower case have to match. You can also select words in the conversation and press &ldquo;Take out what I selected&rdquo;.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Step 3 &mdash; the conversation -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> Read the conversation</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> Tool calls and their output</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> Thinking</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> Instructions and system messages</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> Show it with the replacements made</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">Search the conversation</label>
+        <input type="search" id="search" placeholder="Search the conversation" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">Take out what I selected</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="The conversation"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>Show more</button></p>
+  </section>
+
+  <!-- Step 4 &mdash; the copy -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> Save a copy without them</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">Save it as</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL, the same format it came in</option>
+          <option value="markdown">Markdown, to read or paste</option>
+          <option value="html">A web page, to open in any browser</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          Remove pictures and sealed data
+        </label>
+        <p id="unseal-note" class="field-note">A screenshot or an encrypted block can hold anything, and nothing here can read one to check it.</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">Save the copy</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">If a key or a password was in the file, change it with whoever issued it. Taking it out of a copy does not take it back from anywhere it has already been.</p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">That file could not be read: {detail}</span>
+    <span data-phrase="read.not-session">That file is not a session. This page reads the JSON Lines files Claude Code and Codex write, one record to a line.</span>
+    <span data-phrase="read.no-messages">That file is JSON, but there is no conversation in it that this page knows how to find.</span>
+    <span data-phrase="read.empty">That file is empty.</span>
+    <span data-phrase="read.scanning">Looking for private things&hellip;</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">A list of messages</span>
+    <span data-phrase="file.note">{format}. Messages: {messages}. Other records kept in the file and not shown: {other}. {broken}</span>
+    <span data-phrase="file.broken">Lines that are not valid JSON, kept as text: {count}.</span>
+
+    <span data-phrase="found.none">Nothing here matches a pattern. That is not proof there is nothing private in it: read it through before you share it.</span>
+    <span data-phrase="found.count">{ticked} of {total} ticked</span>
+    <span data-phrase="found.guess">a guess</span>
+    <span data-phrase="found.times.one">once</span>
+    <span data-phrase="found.times.many">{count} times</span>
+    <span data-phrase="found.rest">Found and not listed: {count}. They are ticked or not by the same rule, and Tick all and Tick none reach them.</span>
+
+    <span data-phrase="kind.term">Added by you</span>
+    <span data-phrase="kind.key">Private keys</span>
+    <span data-phrase="kind.token">API keys and tokens</span>
+    <span data-phrase="kind.password">Passwords and secrets</span>
+    <span data-phrase="kind.id">Identity numbers</span>
+    <span data-phrase="kind.card">Card numbers</span>
+    <span data-phrase="kind.account">Bank accounts</span>
+    <span data-phrase="kind.email">Email addresses</span>
+    <span data-phrase="kind.phone">Phone numbers</span>
+    <span data-phrase="kind.address">Street addresses</span>
+    <span data-phrase="kind.name">Names</span>
+    <span data-phrase="kind.user">Account names in file paths</span>
+    <span data-phrase="kind.ip">IP addresses</span>
+
+    <span data-phrase="term.missing">That is not anywhere in this file, so there is nothing to take out.</span>
+    <span data-phrase="term.short">Two characters or more, please. One would match nearly everything.</span>
+    <span data-phrase="term.selection">Select some words in the conversation first.</span>
+
+    <span data-phrase="role.user">You</span>
+    <span data-phrase="role.assistant">Agent</span>
+    <span data-phrase="role.system">System</span>
+    <span data-phrase="role.tool">Tool output</span>
+    <span data-phrase="role.thinking">Agent, thinking</span>
+    <span data-phrase="role.call">Tool call: {name}</span>
+    <span data-phrase="role.result">Output of {name}</span>
+    <span data-phrase="view.picture">A picture, which this page does not show.</span>
+    <span data-phrase="view.count">Showing {shown} of {total}</span>
+    <span data-phrase="view.none">Nothing matches that.</span>
+    <span data-phrase="view.whole">Show all of it: {count} more characters</span>
+
+    <span data-phrase="format-note.jsonl">Every record, with the shape kept. A program that reads the original reads this.</span>
+    <span data-phrase="format-note.document">Only what step 3 is set to show is written, so switch the tool calls or the thinking off there to leave them out.</span>
+    <span data-phrase="document.title">Agent session</span>
+    <span data-phrase="save.working">Writing&hellip;</span>
+    <span data-phrase="save.done">Saved, and searched again: none of the {count} ticked values is in it.</span>
+    <span data-phrase="save.nothing">Saved. Nothing was ticked, so nothing was replaced.</span>
+    <span data-phrase="save.left">The copy was not saved. After replacing, these could still be found in it: {values}. Untick them, or add a longer form of them, and try again.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">your session has gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given a character of it.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given a character of it.</span>
+  </div>
+</main>

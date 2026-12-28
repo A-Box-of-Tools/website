@@ -459,7 +459,7 @@ id = "text-codes-and-passwords"
 name = "Text, codes &amp; passwords"
 short_name = "Text &amp; codes"
 note = "Read it, check it, or make it here - no token, no config file and no password on somebody else's server."
-order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "number-explorer", "magnification-calculator"]
+order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "ai-session-viewer", "number-explorer", "magnification-calculator"]
 
 [[hub.categories]]
 id = "connect-devices"
@@ -635,6 +635,7 @@ order = [
   "trim-an-audio-file",
   "make-a-qr-code",
   "verify-a-file-checksum",
+  "share-an-ai-coding-session",
   "turn-a-video-into-a-gif",
   "convert-a-gif-to-mp4",
   "split-a-gif-into-frames",

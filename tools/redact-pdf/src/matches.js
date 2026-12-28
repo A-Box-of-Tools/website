@@ -22,6 +22,8 @@
  * was a phone number would be doing the one thing worse than missing one.
  */
 
+import { luhn, mod97 } from './shared/check-digits.js';
+
 /** Letters and digits in any script, for deciding where a word ends. */
 const WORD = /[\p{L}\p{N}_]/u;
 
@@ -221,45 +223,4 @@ export function mergeRanges(ranges) {
   }
 
   return out;
-}
-
-/* -------------------------------------------------------------- arithmetic */
-
-/** The check digit every payment card carries, which is what separates a card
- *  number from sixteen digits that are not one. */
-export function luhn(digits) {
-  if (digits.length < 13 || digits.length > 19) return false;
-
-  let sum = 0;
-  let double = false;
-  for (let at = digits.length - 1; at >= 0; at -= 1) {
-    let value = digits.charCodeAt(at) - 48;
-    if (value < 0 || value > 9) return false;
-    if (double) {
-      value *= 2;
-      if (value > 9) value -= 9;
-    }
-    sum += value;
-    double = !double;
-  }
-  return sum % 10 === 0;
-}
-
-/** An IBAN's checksum: move the country code to the end, spell the letters as
- *  numbers, and the whole thing modulo 97 has to be 1. */
-export function mod97(account) {
-  if (account.length < 15 || account.length > 34) return false;
-  if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(account)) return false;
-
-  const moved = account.slice(4) + account.slice(0, 4);
-  let remainder = 0;
-  for (const character of moved) {
-    const value = /\d/.test(character)
-      ? character
-      : String(character.charCodeAt(0) - 55);
-    for (const digit of value) {
-      remainder = (remainder * 10 + Number(digit)) % 97;
-    }
-  }
-  return remainder === 1;
 }
