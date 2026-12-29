@@ -1,0 +1,219 @@
+# Pressing play on three phones on the count of three never works. Here the
+# file is copied to each device first and "play" is an appointment: every
+# device knows how its clock differs from the starting one, waits for the
+# same moment, and is nudged back if it wanders.
+#
+# The page is honest about the limit. Phones and Bluetooth speakers add
+# delays no web page can see, so there is a slider for the last few
+# hundredths, and the claim is a room that sounds together rather than a
+# stereo pair.
+slug = "synced-playback"
+name = "Synced Playback"
+heading = "Synced Playback <span class=\"h1-kw\">&mdash; the same song or video on every device at once</span>"
+tagline = "Play one song or video on several phones, tablets and computers in step. Copy the file from one device to the rest, press play once, and fill the room."
+icon = "&#128266;"
+favicon = "&#128266;"
+glyph = "speaker"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files"]
+lastmod = "2026-12-29"
+
+title = "Play the Same Audio or Video on Several Devices in Sync"
+description = "Play one local song or video on several phones and computers at the same moment. The file is copied directly between them over Wi-Fi. No app, no account, no streaming service."
+og_title = "Every phone in the room, one song"
+og_description = "Play the same local song or video on several devices in step. Copied directly over your Wi-Fi, with no app and no streaming account."
+og_image_alt = "Synced Playback - the same song or video on every device at once"
+og_card = "Press play once. Every device joins in."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate synced-playback room namespace. It carries WebRTC
+  descriptions and candidates, never a file, its name or what is
+  playing. Opt-in discovery uses a separate socket and lists only the
+  random invitation code. Only host candidates are accepted, with no
+  STUN, TURN or relay. WebRTC traffic is outside CSP's connect-src
+  vocabulary. media-src carries blob: because the file is played from
+  memory."""
+pledge = """
+    The song or video you choose is copied straight from your device to
+    the others over encrypted connections, and each one plays its own
+    copy. Nothing is uploaded or streamed from a server. Connecting uses
+    an internet introduction service that sees setup metadata, never the
+    file or its name. The copies live in the open pages and are gone
+    when those close."""
+pledge_line = "The file goes <strong>directly from your device to the others</strong>, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "A local audio or video file copied from one approved browser to others over encrypted WebRTC and played in step. Internet introductions carry setup metadata, never the file or its name."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. The file and the playback controls travel over
+      encrypted WebRTC directly between the devices. The Network panel
+      and CSP alone do not inspect that peer traffic. The site frame has
+      its usual third-party resources."""
+read_first = """
+, <code>src/sync.js</code> for how the clocks are compared and how a
+      player is nudged back into step, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to play music on several phones at the same time"
+card = "Play one local song or video on several devices at the same moment, copied directly over your own Wi-Fi."
+
+[room]
+host_heading = "Start from this device"
+host_lede = "Do this on the device that has the song or video."
+host_start = "Start and show a QR code"
+guest_heading = "Join in with this device"
+guest_lede = "Scan the QR code on the device that started, or enter its code here."
+guest_start = "Join and get ready to play"
+code_example = "play-k7m2q4xw3n5pabcd"
+note_example = "For example, the kitchen tablet"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+# blob: because the chosen or received file is played from memory.
+"media-src" = ["'self'", "blob:"]
+
+[words]
+plural = "songs and videos"
+choose = "a song or video"
+analytics_extra = ", and the tool does not pass files or file names to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "No streaming account"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to six devices can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "Each device receives a full copy of the file."
+body = """
+      The file you choose is sent to every device you let in, with its
+      name, and played from that page's memory. The page offers no
+      button to save it, but a person who controls a device can keep
+      what it receives. Share only what you may share."""
+[[privacy]]
+title = "Playback commands and clock readings cross as well."
+body = """
+      The starting device sends when to play, pause and jump. The others
+      compare clocks with it twice a minute. These readings say only how
+      long each page has been open. Volume and the earlier or later
+      setting stay on each device."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      The file and the playback controls travel over encrypted WebRTC
+      connections made directly between the browsers. Only host
+      connection addresses are accepted, no public STUN server is
+      configured, and there is no relay, so nothing passes through a
+      server on the way. The devices need a network on which they can
+      reach each other: the same Wi-Fi, Ethernet or phone hotspot.
+      Guest-network isolation, firewalls, VPN routes and browser
+      local-network permissions can prevent a connection. Host addresses
+      can include public interfaces or follow a VPN route, so this does
+      not prove that traffic stays inside a building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a file, its name or what is playing. No room content is
+      written to storage. Cloudflare, which runs the service, keeps
+      connection logs for seven days containing request metadata such as
+      the code, address and time. Internet access is needed to connect,
+      and not after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass files
+      or file names to them, but scripts running in the page can read
+      its address and same-page state, including a link code. Treat the
+      expected device's request and your approval as the admission step."""
+
+[[howto]]
+title = "Start on the device with the file."
+body = " Choose Start, then Choose a song or video. The file has to be on that device; links and streaming services do not work."
+[[howto]]
+title = "Join from the others."
+body = " Scan the QR code with each phone or tablet and press Join. Approve each one. The file is copied to it, and the list shows when it is ready."
+[[howto]]
+title = "Press play once."
+body = " Choose Play everywhere. All devices start together after a short pause. Pausing and moving through the file also apply to all of them."
+[[howto]]
+title = "Match the speakers."
+body = " Stand between two devices. If one sounds late, usually a Bluetooth speaker, move its Earlier or later slider until the echo closes up."
+[[howto]]
+title = "Set the volume."
+body = " Each device has its own volume."
+
+[[faq]]
+q = "How exact is the timing?"
+a = "The page keeps players within a few hundredths of a second of each other, which sounds together across a room. Side by side you may hear a slight echo or thickening. It is not made for left and right stereo speakers, where a thousandth of a second matters."
+[[faq]]
+q = "Why is my Bluetooth speaker late?"
+a = "Bluetooth holds the sound back, often by 100 to 300 milliseconds, and does not reliably tell the page by how much. Use the Earlier or later slider on the device that is connected to it. The setting stays on that device."
+[[faq]]
+q = "Can I play Spotify, YouTube or a web address?"
+a = "No. It plays files you have on the starting device, such as an MP3 or a video you recorded. Streaming services do not let a page copy or control what they play."
+[[faq]]
+q = "Which files work?"
+a = "Whatever every device's browser can play. MP3, M4A and MP4 with H.264 video work almost everywhere. FLAC, OGG, WebM and HEVC video depend on the device, and the list says when one cannot play the file. A file can be up to 2 GB, though phones may run out of memory well before that."
+[[faq]]
+q = "Can somebody join in the middle of a song?"
+a = "Yes. The file is copied first, and the device then starts at the right place by itself."
+[[faq]]
+q = "Do the phones have to stay awake?"
+a = "Yes. Keep the page open and the screen on. The page asks the browser to keep the screen from switching off, and a phone that sleeps anyway catches up when it wakes."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a file, its name or what is playing, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "MultimediaApplication"
+description = "Play one local audio or video file on several devices in sync over local Wi-Fi, copied directly between browsers."
+features = ["Play a local song or video on up to seven devices together", "File copied directly between devices with no upload", "Clock comparison and continuous drift correction", "Per-device adjustment for Bluetooth delay", "Late joiners start at the right place", "Play, pause, jump and repeat from one device"]

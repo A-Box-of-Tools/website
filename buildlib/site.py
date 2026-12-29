@@ -534,6 +534,11 @@ def app_manifest(site, url, name, description, direction, icons):
 # Tools
 
 
+# What each [room] table says: who starts, who joins, and on which device.
+ROOM_KEYS = ('host_heading', 'host_lede', 'host_start', 'guest_heading',
+             'guest_lede', 'guest_start', 'code_example', 'note_example')
+
+
 def load_tool(path, site):
     """Read one tools/<slug>/tool.toml and fill in what follows from it."""
     tool = load_toml(path)
@@ -557,6 +562,15 @@ def load_tool(path, site):
     if relay and 'peer-transport' not in tool.get('js_parts', []):
         raise ConfigError(f'{path}: supports_relay requires peer-transport in js_parts')
     tool['supports_relay'] = relay
+    # The words partials/paired-room.html needs from the tool, checked here so
+    # that a missing one is named by its file rather than found in a template.
+    room = tool.setdefault('room', {})
+    if room:
+        absent = [key for key in ROOM_KEYS if key not in room]
+        if absent:
+            raise ConfigError(f'{path}: [room] needs {", ".join(absent)}')
+        if 'peer-room-ui' not in tool.get('js_parts', []):
+            raise ConfigError(f'{path}: [room] requires peer-room-ui in js_parts')
     tool['info_tips'] = wants_info_tips(tool)
 
     for key in ('plural', 'choose'):

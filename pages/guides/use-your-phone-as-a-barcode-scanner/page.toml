@@ -1,0 +1,17 @@
+# The two things that go wrong are the spreadsheet mangling the digits and
+# somebody expecting a keyboard wedge, so both get a section.
+slug = "guides/use-your-phone-as-a-barcode-scanner"
+kind = "guide"
+nav = "Using a phone as a barcode scanner"
+group = "doing-the-job"
+tool = "barcode-to-computer"
+title = "How to Use Your Phone as a Barcode Scanner for a Computer"
+description = "Scan barcodes with your phone into a list on your computer, count stock and save a CSV."
+heading = "How to use your phone as a barcode scanner for a computer"
+lede = "For a stocktake, a shelf of books or a box of serial numbers, a phone reads codes well enough that buying a scanner is not worth it. The phone does the reading and the computer keeps the list."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "Your phone is already a barcode scanner"
+og_description = "Scan with the phone, collect on the computer, save as CSV. For stocktakes, books and serial numbers."
+og_image_alt = "abox.tools - using a phone as a barcode scanner"

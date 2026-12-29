@@ -1,0 +1,17 @@
+# Two different jobs share the tool, talking and collecting. The guide splits
+# on that first because the choice cannot be changed once the room is open.
+slug = "guides/start-a-chat-room-on-your-wifi"
+kind = "guide"
+nav = "Starting a chat room on your Wi-Fi"
+group = "doing-the-job"
+tool = "wifi-chat"
+title = "How to Start a Chat Room on Your Own Wi-Fi, Without Accounts"
+description = "Share messages and files with everyone in the room by QR code, with no phone numbers."
+heading = "How to start a chat room on your own Wi-Fi"
+lede = "A class, a workshop, a family at a table: everybody needs the same link, or you need a photo from each of them. A group chat would mean collecting phone numbers. A room on your own Wi-Fi needs a QR code."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "A group chat with no phone numbers"
+og_description = "Messages and files for the people in the room. Join by QR code, or collect files in a private inbox."
+og_image_alt = "abox.tools - starting a chat room on your Wi-Fi"

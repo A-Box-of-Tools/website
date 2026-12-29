@@ -185,7 +185,7 @@ with the steps that bite marked.
    `[ui.tool]` in `config/site.toml` for something the whole frame says), read
    back with `phrase()` from `shared/js/phrases.js`, which every tool ships. A
    module too deep to reach the DOM returns a *key* and lets the caller
-   resolve it — `qr-barcode-reader/src/camera.js` is the worked example.
+   resolve it — `shared/js/code-camera.js` is the worked example.
 3. **A `./shared/` import may sit in any module, `main.js` or a tested leaf.**
    The build copies shared modules into `src/shared/` at build time; that path
    does not exist in the source tree, and the JavaScript tests import leaf

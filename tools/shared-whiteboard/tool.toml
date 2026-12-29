@@ -1,0 +1,224 @@
+# A whiteboard for people who are already in the same room: sketch on the
+# phone, show it on the projector. It is deliberately not a workspace. There
+# is no board to come back to tomorrow, because that would need somewhere to
+# keep it.
+#
+# Strokes travel as points, not as pictures, so each screen draws its own
+# sharp copy. The device that starts the board decides their order, which is
+# what makes an eraser remove the same thing on every screen.
+slug = "shared-whiteboard"
+name = "Shared Whiteboard"
+heading = "Shared Whiteboard <span class=\"h1-kw\">&mdash; several devices, one drawing</span>"
+tagline = "Draw together on one board from several phones, tablets and computers on your Wi-Fi. Sketch on a phone and show it on the big screen, then save it as a picture. No accounts."
+icon = "&#128397;&#65039;"
+favicon = "&#128397;"
+glyph = "pencil-line"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "download"]
+lastmod = "2026-12-29"
+
+title = "Shared Whiteboard Over Wi-Fi &mdash; Draw Together, No Account"
+description = "One whiteboard on several devices at once. Draw with a finger, pen or mouse, mark up a picture together, and save it as PNG. Runs over your own Wi-Fi with no account."
+og_title = "One whiteboard, every screen in the room"
+og_description = "Draw on a phone and see it on the big screen as you draw. Runs directly between devices on your Wi-Fi, with no account."
+og_image_alt = "Shared Whiteboard - several devices, one drawing"
+og_card = "Draw on the phone. Watch it on the wall."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate shared-whiteboard room namespace. It carries WebRTC
+  descriptions and candidates, never a drawing or a picture. Opt-in
+  discovery uses a separate socket and lists only the random invitation
+  code. Only host candidates are accepted, with no STUN, TURN or relay.
+  WebRTC traffic is outside CSP's connect-src vocabulary."""
+pledge = """
+    What you draw goes over encrypted connections made directly between
+    the device that started the board and each device that joined. No
+    server stores the board or passes it on. Connecting uses an internet
+    introduction service that sees setup metadata, never a stroke or a
+    picture. The board lives in the open pages and is gone when they
+    close, unless you save it."""
+pledge_line = "Drawings go <strong>directly between your devices</strong>, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "Several approved browsers draw on one board over encrypted WebRTC, passed on by the device that started it. Internet introductions carry setup metadata, never drawings or pictures."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Strokes and pictures travel over encrypted WebRTC
+      directly between the devices. The Network panel and CSP alone do
+      not inspect that peer traffic. The site frame has its usual
+      third-party resources."""
+read_first = """
+, <code>src/board.js</code> for the strokes and their order,
+      <code>src/main.js</code> for who may change what, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to share a whiteboard between devices"
+card = "Draw on one board from several devices at once, over your own Wi-Fi. Mark up a picture together and save the result."
+
+[room]
+host_heading = "Start a board"
+host_lede = "The big screen is a good place to start it."
+host_start = "Start and show a QR code"
+guest_heading = "Join a board"
+guest_lede = "Scan the QR code on the device that started the board, or enter its code here."
+guest_start = "Join the board"
+code_example = "board-k7m2q4xw3n5pabcd"
+note_example = "For example, Sam&rsquo;s tablet"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "drawings"
+choose = "a picture"
+analytics_extra = ", and the tool does not pass drawings or pictures to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+[[facts]]
+mark = "&#10007;"
+text = "Board not kept"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to eight devices can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "Everyone connected sees the whole board."
+body = """
+      A device that joins receives everything already drawn, and the
+      picture underneath if there is one. Each device can undo only its
+      own strokes. The device that started the board can clear it, or
+      keep drawing to itself."""
+[[privacy]]
+title = "A picture is sent as a new, smaller copy."
+body = """
+      A picture you put underneath is shown from your own file on your
+      device. The others receive a fresh JPEG of it, no larger than the
+      board can show, without the location or other details stored in
+      the original."""
+[[privacy]]
+title = "The board is not kept."
+body = """
+      It exists in the memory of the open pages. Stopping leaves it on
+      each screen until that page is closed or reloaded. Save as PNG
+      writes it to a file on the device where you press it."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Strokes and pictures travel over encrypted WebRTC connections made
+      directly between the browsers. Only host connection addresses are
+      accepted, no public STUN server is configured, and there is no
+      relay, so nothing passes through a server on the way. The devices
+      need a network on which they can reach each other: the same Wi-Fi,
+      Ethernet or phone hotspot. Guest-network isolation, firewalls, VPN
+      routes and browser local-network permissions can prevent a
+      connection. Host addresses can include public interfaces or follow
+      a VPN route, so this does not prove that traffic stays inside a
+      building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a drawing or a picture. No room content is written to
+      storage. Cloudflare, which runs the service, keeps connection logs
+      for seven days containing request metadata such as the code,
+      address and time. Internet access is needed to connect, and not
+      after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      drawings or pictures to them, but scripts running in the page can
+      read its address and same-page state, including a link code. Treat
+      the expected device's request and your approval as the admission
+      step."""
+
+[[howto]]
+title = "Start the board."
+body = " Open this page on the device everyone can see, such as the computer on the projector, and choose Start."
+[[howto]]
+title = "Join from other devices."
+body = " Scan the QR code with each phone or tablet and press Join. Approve them as they ask."
+[[howto]]
+title = "Draw."
+body = " Use a finger, a pen or a mouse. Everyone sees each line while it is being drawn. Pen, marker, straight line, box, oval and eraser each come in several thicknesses."
+[[howto]]
+title = "Mark up a picture."
+body = " The device that started the board can put a photo or a screenshot underneath. The eraser removes ink and leaves the picture alone."
+[[howto]]
+title = "Save it."
+body = " Choose Save as PNG on any connected device before closing the page."
+
+[[faq]]
+q = "How many devices can draw at once?"
+a = "Nine: the one that starts the board and up to eight that join. Everyone can draw at the same time."
+[[faq]]
+q = "Can I stop others from drawing?"
+a = "Yes. Turn on Only this device can draw on the device that started the board. The others keep watching, and can draw again when you turn it off."
+[[faq]]
+q = "Can I put a PDF or a slide underneath?"
+a = "Pictures only. Save the page or slide as an image first, or take a screenshot of it."
+[[faq]]
+q = "Does it work with a stylus?"
+a = "Yes, a stylus works like a finger or a mouse. Line thickness does not follow pressure."
+[[faq]]
+q = "Can I come back to the board later?"
+a = "No. The board exists only while a page has it open. Save it as a PNG, and put that picture underneath a new board to go on from where you were."
+[[faq]]
+q = "What does undo take back?"
+a = "The last thing you drew yourself, and then the one before it. It never removes somebody else's work. Only the device that started the board can clear everything."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a drawing or a picture, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "DesignApplication"
+description = "A shared whiteboard for several devices on the same Wi-Fi, drawn directly between browsers with no account."
+features = ["Up to nine devices drawing on one board at the same time", "Lines appear on every screen while they are being drawn", "Pen, marker, line, box, oval and eraser", "Mark up a photo or screenshot together", "View-only mode for everyone but the starting device", "Save the board as a PNG"]

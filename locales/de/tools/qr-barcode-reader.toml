@@ -41,13 +41,13 @@ live_hint = """
       trennen Sie die Internetverbindung und lesen Sie den Code trotzdem."""
 
 read_first = """
-, <code>src/binarize.js</code>
-      und <code>src/detect.js</code> dafür, ein Symbol in einem Foto zu finden
+, <code>src/shared/code-binarize.js</code>
+      und <code>src/shared/code-detect.js</code> dafür, ein Symbol in einem Foto zu finden
       &mdash; der Schwellwert, die Suchmuster und die perspektivische
-      Entzerrung &mdash;, <code>src/qr-decode.js</code> fürs Zurücklesen,
-      <code>src/reed-solomon.js</code> fürs Reparieren des Falschgelesenen,
-      <code>src/linear.js</code> für die gestreiften und
-      <code>src/camera.js</code>, das jede Zeile dieser Seite ist, die eine
+      Entzerrung &mdash;, <code>src/shared/code-qr-decode.js</code> fürs Zurücklesen,
+      <code>src/shared/code-reed-solomon.js</code> fürs Reparieren des Falschgelesenen,
+      <code>src/shared/code-linear.js</code> für die gestreiften und
+      <code>src/shared/code-camera.js</code>, das jede Zeile dieser Seite ist, die eine
       Kamera anfasst."""
 
 howto_heading = "So lesen Sie einen QR-Code, ohne das Bild hochzuladen"

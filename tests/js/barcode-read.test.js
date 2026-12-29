@@ -1,5 +1,5 @@
 /**
- * tools/qr-barcode-reader/src/linear.js - the striped barcodes, read back.
+ * shared/js/code-linear.js - the striped barcodes, read back.
  *
  * Same arrangement as qr-read.test.js: every symbol here is drawn by the
  * GENERATOR NEXT DOOR and read by this tool, so the two tables of patterns have
@@ -18,8 +18,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { makeBarcode } from '../../tools/qr-barcode/src/barcode.js';
-import { gs1Check, readLinear } from '../../tools/qr-barcode-reader/src/linear.js';
-import { scan } from '../../tools/qr-barcode-reader/src/scan.js';
+import { gs1Check, readLinear } from '../../shared/js/code-linear.js';
+import { scan } from '../../shared/js/code-scan.js';
 
 import { inverted, noisy, renderBars, rotate } from './code-pictures.js';
 

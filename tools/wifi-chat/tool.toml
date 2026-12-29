@@ -1,0 +1,229 @@
+# Share Text & Files sends one thing to one device. This is for a room of
+# people: a class, a meeting, a family table, where a link or a photo should
+# reach everybody and nobody wants to trade phone numbers first.
+#
+# The device that starts the room is the room. It decides who comes in,
+# gives every message its place, and holds the files until somebody asks for
+# them, so there is no history anywhere once its page is closed. The inbox
+# kind is the same room with the relaying turned off.
+slug = "wifi-chat"
+name = "Wi-Fi Chat Room"
+heading = "Wi-Fi Chat Room <span class=\"h1-kw\">&mdash; messages and files for everyone in the room</span>"
+tagline = "Open a room on one device and let everyone nearby join with a QR code. Send messages and files to the whole room, or collect them in an inbox only you can see. No accounts."
+icon = "&#128172;"
+favicon = "&#128172;"
+glyph = "messages-square"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "format", "download"]
+lastmod = "2026-12-29"
+
+title = "Local Wi-Fi Chat Room &mdash; Send Messages and Files, No Account"
+description = "Start a chat room on your own Wi-Fi and share messages and files with everyone in the room. Join by QR code. No account, no phone number, no app, nothing uploaded."
+og_title = "A chat room for the people in the room"
+og_description = "Messages and files for everyone on your Wi-Fi. Join by QR code, with no account and no phone number, and nothing kept afterwards."
+og_image_alt = "Wi-Fi Chat Room - messages and files for everyone in the room"
+og_card = "Scan the code. You are in the room."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate wifi-chat room namespace. It carries WebRTC descriptions and
+  candidates, never a name, a message or a file. Opt-in discovery uses a
+  separate socket and lists only the random invitation code. Only host
+  candidates are accepted, with no STUN, TURN or relay. WebRTC traffic
+  is outside CSP's connect-src vocabulary."""
+pledge = """
+    Messages and files go over encrypted connections made directly
+    between the device that started the room and each device in it. No
+    server stores or passes them on. Connecting uses an internet
+    introduction service that sees setup metadata, never a name, a
+    message or a file. When the starting device closes its page, the
+    room and its history are gone; each device keeps only what is on its
+    own page and what it saved."""
+pledge_line = "Messages go <strong>directly between the devices in the room</strong>, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "Group messages and files between approved browsers on a shared network, passed on by the device that started the room over encrypted WebRTC. Internet introductions carry setup metadata, never messages or files."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Names, messages and files travel over encrypted WebRTC
+      directly between the devices. The Network panel and CSP alone do
+      not inspect that peer traffic. The site frame has its usual
+      third-party resources."""
+read_first = """
+, <code>src/log.js</code> for how messages keep one order,
+      <code>src/main.js</code> for what the starting device passes on
+      and what it keeps to itself in an inbox, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to start a chat room on your Wi-Fi"
+card = "Open a room, let people nearby join with a QR code, and share messages and files with all of them. Or run it as an inbox only you can read."
+
+[room]
+host_heading = "Start a room"
+host_lede = "The room lives on this device, so keep this page open."
+host_start = "Start and show a QR code"
+guest_heading = "Join a room"
+guest_lede = "Scan the QR code on the device that started the room, or enter its code here."
+guest_start = "Join the room"
+code_example = "chat-k7m2q4xw3n5pabcd"
+note_example = "The name others will see"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "messages and files"
+choose = "a file"
+analytics_extra = ", and the tool does not pass names, messages or files to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "No account or phone number"
+[[facts]]
+mark = "&#10007;"
+text = "No history kept"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to twelve devices can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "In a group chat, everybody in the room sees everything."
+body = """
+      The device that starts the room passes each message on to the
+      others, with the name its writer joined with and the time. A
+      device that joins later receives the conversation so far, up to
+      the last 500 entries. Names are typed by the people who use them
+      and are not checked."""
+[[privacy]]
+title = "In an inbox, only the starting device sees what the others send."
+body = """
+      A device that joins an inbox is told so. It sees its own messages
+      and whatever the starting device writes, and nothing that other
+      devices send, including who they are. The starting device can
+      keep, save or pass on what it receives, as anybody can with
+      anything they are sent."""
+[[privacy]]
+title = "Files wait on the starting device until somebody saves them."
+body = """
+      A file is sent once, to the device that started the room, and held
+      in its page's memory. Other devices receive it only when they
+      choose Save file. One file can be up to 512 MB and the room can
+      hold 1 GB. All of it is discarded when the page is closed."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Names, messages and files travel over encrypted WebRTC connections
+      made directly between the browsers. Only host connection addresses
+      are accepted, no public STUN server is configured, and there is no
+      relay, so nothing passes through a server on the way. The devices
+      need a network on which they can reach each other: the same Wi-Fi,
+      Ethernet or phone hotspot. Guest-network isolation, firewalls, VPN
+      routes and browser local-network permissions can prevent a
+      connection. Host addresses can include public interfaces or follow
+      a VPN route, so this does not prove that traffic stays inside a
+      building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a name, a message or a file. No room content is written to
+      storage. Cloudflare, which runs the service, keeps connection logs
+      for seven days containing request metadata such as the code,
+      address and time. Internet access is needed to connect, and not
+      after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      names, messages or files to them, but scripts running in the page
+      can read its address and same-page state, including a link code.
+      Treat the expected device's request and your approval as the
+      admission step."""
+
+[[howto]]
+title = "Choose the kind of room."
+body = " On the device that will stay open, pick Group chat for a conversation everybody sees, or Inbox to collect things only you should see."
+[[howto]]
+title = "Start and show the QR code."
+body = " Put the code on a projector or pass the device round. People can also open the invitation link."
+[[howto]]
+title = "Let people in."
+body = " Each person types the name others should see and presses Join. Approve them as they ask, or turn approval off before starting if anyone with the code may come in."
+[[howto]]
+title = "Write and send files."
+body = " Type a message, paste a picture, or drop files onto the room. Each person saves the files they want."
+[[howto]]
+title = "Close the room."
+body = " Choose Stop when you are done. What is already on each page stays readable until that page is closed, and there is no copy anywhere else."
+
+[[faq]]
+q = "Is there a record of the conversation afterwards?"
+a = "Not on any server, because none ever had it. Each device keeps what is on its page until the page is closed or reloaded. Anybody in the room can copy text, save files or take a screenshot, so treat it like speaking in a room with those people in it."
+[[faq]]
+q = "How many people can join?"
+a = "Twelve devices besides the one that starts the room. The starting device sends every message to each of them itself, which is why there is a limit."
+[[faq]]
+q = "What happens if the starting device leaves?"
+a = "The room closes for everyone, because it lives in that page. Keep it open and the screen on. Other devices can come and go, and one that drops out rejoins by itself."
+[[faq]]
+q = "Can people join from another network or from home?"
+a = "No. Every device has to reach the starting device directly on the same Wi-Fi, Ethernet or phone hotspot. For two devices on different networks, Share Text & Files can use an encrypted relay."
+[[faq]]
+q = "How do I collect files from a class or a group?"
+a = "Choose Inbox before starting. Everyone who joins can send you messages and files, and none of them sees what the others sent. Save the files you want before closing the page."
+[[faq]]
+q = "Is it encrypted from end to end?"
+a = "Every connection is encrypted between the starting device and each other device. In a group chat the starting device reads messages in order to pass them on, so it is a member of the conversation, not a blind go-between."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a name, a message or a file, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "CommunicationApplication"
+description = "An account-free chat room for devices on the same Wi-Fi, with group messages, file sharing and a private inbox mode."
+features = ["Join by QR code with no account or phone number", "Group messages and files for up to twelve joined devices", "Inbox mode where only the starting device sees what is sent", "Files are downloaded only by the people who want them", "The starting device approves who joins", "Nothing is stored on a server"]

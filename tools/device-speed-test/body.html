@@ -1,0 +1,73 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="test-card" class="work-card" aria-labelledby="test-heading" hidden>
+    <h2 id="test-heading">Measure the connection</h2>
+    <div class="settings">
+      <div class="field">
+        <label for="place">Where this device is (optional)</label>
+        <input type="text" id="place" maxlength="60" autocomplete="off" placeholder="For example, the bedroom" data-no-remember>
+      </div>
+      <div class="field">
+        <label for="plan">Your internet plan, in Mbps (optional)</label>
+        <input type="number" id="plan" min="0" max="100000" inputmode="numeric" placeholder="500">
+      </div>
+    </div>
+    <div class="run-row">
+      <button type="button" id="run" class="primary big">Run the test</button>
+      <button type="button" id="cancel" class="ghost danger" hidden>Stop the test</button>
+      <output id="live" class="live-rate" hidden></output>
+    </div>
+    <p id="run-status" class="room-status" role="status" aria-live="polite"></p>
+    <div id="figures" hidden>
+      <dl class="figures">
+        <div class="figure-main"><dt>To this device</dt><dd id="figure-down"></dd></div>
+        <div class="figure-main"><dt>From this device</dt><dd id="figure-up"></dd></div>
+        <div><dt>Round trip, idle</dt><dd id="figure-idle"></dd></div>
+        <div><dt>Round trip, busy</dt><dd id="figure-busy"></dd></div>
+        <div><dt>Jitter</dt><dd id="figure-jitter"></dd></div>
+        <div><dt>Packets lost</dt><dd id="figure-loss"></dd></div>
+      </dl>
+      <p id="verdict" class="verdict"></p>
+      <p class="path-note">When both devices are on Wi-Fi, everything crosses the air twice: once to the router and once back. One device alone can be about twice as fast to the router. Browsers also limit this kind of connection, so a wired network can be faster than any figure shown here.</p>
+    </div>
+    <section id="history-panel" hidden aria-labelledby="history-heading">
+      <h3 id="history-heading">Runs so far</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Place</th><th scope="col">Time</th><th scope="col">To this device</th><th scope="col">From this device</th><th scope="col">Round trip</th><th scope="col">Lost</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <button type="button" id="save" class="ghost">Save as CSV</button>
+    </section>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="run.ready">Ready. Keep both pages open and in front while the test runs. It takes about twenty seconds.</span>
+    <span data-phrase="run.answering">The other device is running a test.</span>
+    <span data-phrase="run.done">Finished. Move a device and run it again to compare rooms.</span>
+    <span data-phrase="run.busy">The other device is already running a test. Wait for it to finish.</span>
+    <span data-phrase="run.stopped">Test stopped.</span>
+    <span data-phrase="run.lost">The test stopped because the connection was lost.</span>
+    <span data-phrase="phase.asking">Asking the other device&hellip;</span>
+    <span data-phrase="phase.latency">Timing small packets&hellip;</span>
+    <span data-phrase="phase.send">Sending to the other device&hellip;</span>
+    <span data-phrase="phase.receive">Receiving from the other device&hellip;</span>
+    <span data-phrase="unit.mbps">{n} Mbps</span>
+    <span data-phrase="unit.ms">{n} ms</span>
+    <span data-phrase="unit.percent">{n}%</span>
+    <span data-phrase="unit.none">&ndash;</span>
+    <span data-phrase="history.unnamed">Not named</span>
+    <span data-phrase="verdict.loss">Packets are being lost. Calls and games will stutter here however fast the figures look. Move closer to the router, or try its other band.</span>
+    <span data-phrase="verdict.queue">The network is quick when idle and slow to answer when busy. A large download here will make calls and games lag.</span>
+    <span data-phrase="verdict.plan-ok">These two devices reach each other faster than your {plan} Mbps plan. If the internet feels slow here, look at the internet connection rather than the Wi-Fi.</span>
+    <span data-phrase="verdict.plan-slow">These two devices reach each other more slowly than your {plan} Mbps plan. Wi-Fi may be what limits this spot, especially if one of the devices is wired.</span>
+    <span data-phrase="verdict.fast">A fast local connection. Large files and 4K video between these devices will be comfortable.</span>
+    <span data-phrase="verdict.good">A good local connection. It carries 4K video and moves a gigabyte in a few minutes or less.</span>
+    <span data-phrase="verdict.fair">Enough for HD video and calls. Large files will take a while.</span>
+    <span data-phrase="verdict.slow">A slow local connection. Try moving closer to the router, or its 5 GHz or 6 GHz band.</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the encrypted test traffic are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

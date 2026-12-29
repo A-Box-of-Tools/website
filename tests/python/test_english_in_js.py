@@ -78,21 +78,29 @@ BASELINE = {
     # says to a visitor is already in its #phrases block. It was five until the
     # built toddler went and took figures.js's path commands with it.
     'compare-heights': 4,
+    # The name of a barcode and a phrase key template.
+    'barcode-to-computer': 2,
+    # A selector.
+    'camera-monitor': 1,
     'compress-image': 2,
     'compress-pdf': 4,
     'compress-video': 0,
     # Names inside a picture file and the C2PA standard's own terms, not sentences.
     'content-credentials': 2,
     'convert-to-mp4': 0,
+    # A filename template.
+    'remote-shutter': 1,
+    # A custom property for the style sheet.
+    'presentation-remote': 1,
+    'device-speed-test': 0,
     'rotate-video': 0,
     'crop-video': 0,
     # Two internal keys, a DOM id, a clock format and the fixed-width layout
     # of a line in the text report. File identity replaced the filename key.
     'dicom-viewer': 5,
-    # Three lines of PDF syntax, two CSS class names, an aspect ratio, a
-    # filename template. The quad invariant now lives in the shared geometry
-    # module alongside the detector, because the receipt tool uses it too.
-    'document-scanner': 6,
+    # Two CSS class names, an aspect ratio and a filename template. The writer
+    # and its PDF syntax are in shared/js, with the geometry and the detector.
+    'document-scanner': 4,
     # One invariant check remains in each speed module. Validated editor
     # settings keep both from reaching a visitor; the clock now uses shared format.
     'edit-audio': 2,
@@ -152,12 +160,10 @@ BASELINE = {
     'pdf-to-csv': 2,
     'protect-pdf': 0,
     'qr-barcode': 2,
-    # None of these thirteen reaches a reader. Six are qr-decode.js's
-    # diagnostics, which detect.js catches and turns into a null; two are
-    # camera.js's and main.js's markers, which are likewise swallowed by
-    # their callers; two are a symbology's published name; and three are a
-    # digit pair, a CSS selector and a key template.
-    'qr-barcode-reader': 13,
+    # None of these four reaches a reader: a marker its caller swallows, a
+    # symbology's published name, a CSS selector and a key template. The
+    # reader's own diagnostics went with it into shared/js.
+    'qr-barcode-reader': 4,
     # The MIME To header in the downloaded email file. Its value comes from
     # the visitor, and its name is protocol syntax rather than interface text.
     'receipt-invoice-extractor': 1,
@@ -175,10 +181,14 @@ BASELINE = {
     'remote-camera': 2,
     # The key template that picks between two whole sentences.
     'reverse-video': 1,
+    # Two filename templates and an angle for the style sheet.
+    'scan-to-computer': 3,
     # The random invitation-code template and the rendezvous URL template.
     # Both are protocol syntax; visitor-facing text comes from phrase keys.
     'share-tab': 2,
     'share-text': 1,
+    # A phrase key template.
+    'shared-whiteboard': 1,
     # The made-up skill behind "Try an example", two templates that join pieces
     # of the visitor's own file, and the two keys of a group's reason.
     'skill-checker': 5,
@@ -189,6 +199,8 @@ BASELINE = {
     'stitch-tables': 0,
     # An internal marker for an impossible mode, and a viewBox attribute.
     'svg-to-image': 2,
+    # A clock format.
+    'synced-playback': 1,
     'text-diff': 3,
     'timelapse-video': 0,
     # A filename template, a clock format, two CSS percentages and three class
@@ -206,6 +218,8 @@ BASELINE = {
     'walkie-talkie': 0,
     'watermark-pdf': 0,
     'webp-to-jpg': 0,
+    # A file's own name and size, joined.
+    'wifi-chat': 1,
     'xml-formatter': 0,
     # Both are inside the sample document, not the interface: the comment
     # the YAML example carries so that losing it can be seen, and a value

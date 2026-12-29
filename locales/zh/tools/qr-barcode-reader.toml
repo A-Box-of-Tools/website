@@ -36,11 +36,11 @@ live_hint = """
       照样把码读出来。"""
 
 read_first = """
-，其中 <code>src/binarize.js</code> 和 \
-      <code>src/detect.js</code> 负责在照片里找到符号，也就是阈值、定位图形和\
-      透视变换；<code>src/qr-decode.js</code> 负责把它读回来；\
-      <code>src/reed-solomon.js</code> 负责修补读错的地方；\
-      <code>src/linear.js</code> 负责那些带条纹的；而 <code>src/camera.js</code> \
+，其中 <code>src/shared/code-binarize.js</code> 和 \
+      <code>src/shared/code-detect.js</code> 负责在照片里找到符号，也就是阈值、定位图形和\
+      透视变换；<code>src/shared/code-qr-decode.js</code> 负责把它读回来；\
+      <code>src/shared/code-reed-solomon.js</code> 负责修补读错的地方；\
+      <code>src/shared/code-linear.js</code> 负责那些带条纹的；而 <code>src/shared/code-camera.js</code> \
       就是这一页里所有碰到摄像头的行。"""
 
 howto_heading = "怎样不上传图片就读出二维码"

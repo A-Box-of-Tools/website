@@ -3,9 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeQr } from '../../shared/js/qr.js';
-import { scan } from '../../tools/qr-barcode-reader/src/scan.js';
-import { describe } from '../../tools/qr-barcode-reader/src/payload.js';
-import { session } from '../../tools/qr-barcode-reader/src/camera.js';
+import { scan } from '../../shared/js/code-scan.js';
+import { describe } from '../../shared/js/code-payload.js';
+import { session } from '../../shared/js/code-camera.js';
 import { renderQr } from './code-pictures.js';
 
 const say = (key) => key;

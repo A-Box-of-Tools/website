@@ -165,6 +165,14 @@
     <p>
       <a href="../partager-du-texte/">Partager du texte et des fichiers</a> ouvre une connexion de découverte à l’accueil et une autre au partage. Les noms sont regroupés par IPv4 publique ou sous-réseau IPv6 et origine de page ; c’est une aide à la découverte, pas une preuve du même réseau physique. Le rendez-vous voit noms, IP, horaires et négociation, jamais texte ni fichiers partagés. Les noms publiés vivent sur les connexions ouvertes sans stockage durable. Direct ordinaire utilise les STUN publics de Google et Cloudflare, qui voient l’adresse de la requête. Réseau local limite Direct aux adresses hôtes sans STUN ni TURN. Cloud relay est un choix distinct fait par l’hôte avant le partage et accepté par le lecteur avant la connexion. Tous les modes nécessitent le service public de mise en relation pour établir la connexion. Cloudflare conserve sept jours les métadonnées de connexion du rendez-vous pour le partage, la caméra et la voix ; nous pouvons lire ces journaux par visiteur. Les copies déjà faites par le destinataire restent les siennes après fermeture de l’onglet source.
     </p>
+
+    <h3>Dix outils qui se connectent uniquement en direct</h3>
+    <p>
+      Folder Sync, Scan to Computer, Barcode to Computer, Wi-Fi Chat Room, Remote Shutter, Camera Monitor, Presentation Remote, Shared Whiteboard, Synced Playback et Device Speed Test sont distincts des cinq outils ci-dessus. Ils relient les navigateurs directement, sur un réseau accessible aux deux appareils, et n’ont aucun relais. Démarrer une session, la rejoindre ou en chercher une ouvre une connexion à notre service de mise en relation, ce qui nécessite un accès à Internet. Ce service voit les codes d’invitation, les adresses IP, les heures et les messages d’établissement WebRTC. Il ne reçoit pas les fichiers, numérisations, codes, messages, photos, vidéos, sons, diapositives ou dessins que les appareils échangent. Cloudflare conserve les journaux de métadonnées de connexion pendant sept jours.
+    </p>
+    <p>
+      Par défaut, l’hôte approuve chaque appareil qui se connecte. Dans tous ces outils sauf Folder Sync, il peut désactiver l’approbation avant de démarrer, et toute personne ayant le lien peut alors se connecter. Une session n’est affichée aux autres appareils que si l’hôte le choisit, et seul son code d’invitation aléatoire est affiché. L’accès à la caméra ou au microphone n’est demandé que sur un appareil dont l’utilisateur démarre ou rejoint la session comme caméra ou scanner. Un navigateur approuvé conserve un reçu d’approbation aléatoire dans le stockage local afin de pouvoir revenir à la même session. Ce qu’un appareil reçoit reste dans la page ouverte jusqu’à l’enregistrement ou la fermeture de la page, sauf pour Folder Sync, qui écrit dans le dossier choisi. Les personnes avec qui vous vous connectez peuvent conserver ou enregistrer ce qu’elles reçoivent.
+    </p>
   </section>
 
   <section>

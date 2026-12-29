@@ -165,6 +165,14 @@
     <p>
       <a href="../share-text/">Share Text &amp; Files</a> opens a discovery connection on its start page and another connection when sharing. Names are grouped by public IPv4 address or IPv6 subnet and page origin; this is a discovery hint, not proof of the same physical network. The rendezvous sees names, IP addresses, connection times and negotiation messages, never shared text or files. Advertised names live on open connections without durable storage. Ordinary Direct uses public STUN servers from Google and Cloudflare, which learn the address used for those requests. Local network restricts Direct to host addresses without STUN or TURN. Cloud relay is a separate choice made by the host before sharing and accepted by the reader before connecting. All choices need the public rendezvous for setup. Cloudflare keeps seven-day connection metadata logs for the share, camera and voice rendezvous; these are per-visitor service logs we can read. Content copied or downloaded by a recipient remains theirs after the source tab closes.
     </p>
+
+    <h3>Ten tools that only connect directly</h3>
+    <p>
+      Folder Sync, Scan to Computer, Barcode to Computer, Wi-Fi Chat Room, Remote Shutter, Camera Monitor, Presentation Remote, Shared Whiteboard, Synced Playback and Device Speed Test are separate from the five tools above. They connect browsers directly over a network both devices can reach, and they have no relay. Starting or joining a session, or looking for one, opens a connection to our rendezvous, which needs internet access. The rendezvous sees invitation codes, IP addresses, times and WebRTC setup messages. It does not receive the files, scans, codes, messages, photos, video, sound, slides or drawings that the devices exchange. Cloudflare retains connection metadata logs for seven days.
+    </p>
+    <p>
+      The host approves each joining device by default. Every one of these tools except Folder Sync lets the host turn approval off before starting, and then anyone with the link can join. A session is listed for other devices only if the host chooses that, and only its random invitation code is listed. Camera or microphone access is requested only on a device whose user starts or joins as a camera or scanner. An approved browser keeps a random approval receipt in local storage so that it can return to the same session. What a device receives stays in the open page until it is saved or the page closes, except that Folder Sync writes to the folder you chose. The people you connect with can keep or record what they receive.
+    </p>
   </section>
 
   <section>

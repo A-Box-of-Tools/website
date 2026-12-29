@@ -21,6 +21,8 @@ file at the root of the site. build.py is one function per kind of page, and
 these three were sitting in the middle of it answering a different question.
 """
 
+import re
+
 from buildlib import agents
 from buildlib import i18n
 from buildlib import landing
@@ -210,6 +212,49 @@ def rule_pages_note(tool):
     }))
 
 
+# How long a tool's description may run in llms.txt, in characters, before its
+# last sentences are left off. An agent is given one fetch of that file and
+# tests/python/test_build.py holds it under 30,000 characters, so every tool
+# added takes its room from the ones already listed. What goes is the detail
+# at the end of the longest entries, because the page an entry links to, and
+# the index.md beside it, explain all of it at length; what an index has to
+# carry is enough to choose that page by. The guide index is not shortened: it
+# was split off so that the guides could keep their descriptions whole.
+INDEX_TOOL_CHARS = 300
+
+# A sentence that says there is no upload and says nothing else. The
+# introduction of llms.txt says it once for every tool, and forty repetitions
+# were most of what stood between the file and its limit. It has to match the
+# whole sentence: "Nothing is uploaded and no camera frame is recorded" tells
+# an agent a second thing, and stays.
+ONLY_NO_UPLOAD = re.compile(
+    r'(?:(?:everything )?runs (?:entirely )?in (?:the|your) browser(?: and|;|,| with) )?'
+    r'(?:nothing is (?:ever )?uploaded|no upload)\.', re.IGNORECASE)
+
+# A sentence about what crosses a network is never the one left off, whatever
+# the length. It is where a tool says how it departs from that introduction,
+# and an index that dropped it would be claiming more than the page does.
+ABOUT_THE_NETWORK = re.compile(
+    r'\b(?:network|internet|online|servers?|relay|webrtc|fetch(?:es|ed)?|'
+    r'connect(?:s|ed|ion|ions)?|between (?:browsers|devices))\b', re.IGNORECASE)
+
+
+def shorten(description, limit):
+    """A description cut to about `limit` characters, whole sentences only.
+
+    The first sentence always stays, so an entry can still run past the limit:
+    a long description that says what a page is for is better than none.
+    """
+    first, *rest = re.split(r'(?<=[.!?]) (?=[A-Z"])', description)
+    rest = [said for said in rest if not ONLY_NO_UPLOAD.fullmatch(said)]
+    for said in reversed(rest[:]):
+        if len(' '.join([first, *rest])) <= limit:
+            break
+        if not ABOUT_THE_NETWORK.search(said):
+            rest.remove(said)
+    return ' '.join([first, *rest])
+
+
 def build_llms(out, templates, site, locales, tools, prose):
     """/llms.txt and its guide index, for a reader choosing the next fetch.
 
@@ -261,7 +306,8 @@ def build_llms(out, templates, site, locales, tools, prose):
             # it is the one that lets a task be matched to an address.
             'tools': [{'name': text(tool['name']),
                        'url': tool['url'],
-                       'description': text(tool['schema']['description'])
+                       'description': shorten(text(tool['schema']['description']),
+                                              INDEX_TOOL_CHARS)
                                       + rule_pages_note(tool)}
                       for tool in listed],
         })

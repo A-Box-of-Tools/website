@@ -1,0 +1,44 @@
+/* The two ways in, side by side until one is taken. Once a device has joined,
+   the card shrinks to its status and its Disconnect button, because the page
+   below it is what the visitor came for. */
+.room-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+.room-grid.room-single { grid-template-columns: minmax(0, 1fr); }
+.room-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.4rem; min-width: 0; }
+.room-card h2 { margin-top: 0; }
+.room-card .field { margin-bottom: 1rem; }
+.room-card input[type=text] { box-sizing: border-box; width: 100%; }
+.room-options { display: grid; gap: .8rem; margin-bottom: 1.2rem; }
+.room-status { margin: 1rem 0 0; min-height: 1.5em; overflow-wrap: anywhere; }
+.room-status[data-error=true] { color: var(--danger); }
+.room-find { flex-basis: 100%; }
+.room-find .field-note { margin-top: .5rem; }
+.room-invitation { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.2rem; margin-top: 1.2rem; }
+.room-invitation[hidden] { display: none; }
+.room-invitation canvas { width: min(13rem, 100%); height: auto; border-radius: 6px; image-rendering: pixelated; }
+.room-invitation > div { flex: 1 1 16rem; min-width: 0; }
+.room-invitation p { margin-top: 0; }
+.room-invitation input { font-family: monospace; font-size: .85rem; }
+.room[data-linked=true] .room-card { padding: .7rem 1rem; }
+.room[data-linked=true] #room-guest-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.room[data-linked=true] #room-guest-panel h2 { display: none; }
+.room[data-linked=true] #room-guest-panel .room-status { order: -1; margin: 0; min-height: 0; }
+.room[data-linked=true] #room-guest-stop { font-size: .9rem; padding: .5rem .9rem; }
+
+/* The tool's own half, which has nothing to show until a device is linked. */
+.work-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.4rem; margin-bottom: 1.5rem; min-width: 0; }
+.work-card > h2:first-child { margin-top: 0; }
+.work-card[hidden] { display: none; }
+@media (max-width: 760px) {
+  .room-grid { grid-template-columns: minmax(0, 1fr); }
+  .room-card, .work-card { padding: 1rem; }
+}
+/* On a phone that arrived by scanning the code, the button matters and the
+   fields are already filled in. */
+.room-single #room-guest-start { min-width: 12rem; }
+.work-card .run-row { margin-top: 1.2rem; }
+.work-card .run-row output { font-weight: 700; }
+.room[data-linked=true] #room-guest-panel > .card-note { display: none; }
+/* The empty half of the row would leave its gap behind. */
+.room[data-role=host] [data-pairing-actions=host], .room[data-role=guest] [data-pairing-actions=join] { display: none; }
+.work-card h2, .room h2 { font-size: 1.15rem; }
+.empty-note { color: var(--text-dim); font-size: .92rem; }

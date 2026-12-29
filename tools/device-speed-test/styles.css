@@ -1,0 +1,12 @@
+.figures { display: grid; gap: .8rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.2rem 0 0; }
+.figures > div { background: var(--surface-2); border-radius: var(--radius); padding: .8rem 1rem; }
+.figures .figure-main { grid-column: span 2; }
+.figures dt { color: var(--text-dim); font-size: .85rem; }
+.figures dd { font-size: 1.2rem; font-variant-numeric: tabular-nums; font-weight: 700; margin: .2rem 0 0; }
+.figures .figure-main dd { font-size: 2rem; }
+.verdict { font-weight: 600; margin: 1rem 0 .5rem; }
+.live-rate { font-size: 1.3rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.table-scroll { margin-bottom: 1rem; overflow-x: auto; }
+.table-scroll table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+.table-scroll th, .table-scroll td { border-top: 1px solid var(--border); padding: .5rem .6rem; text-align: start; white-space: nowrap; }
+@media (max-width: 600px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figures .figure-main dd { font-size: 1.5rem; } }

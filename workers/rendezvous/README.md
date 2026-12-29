@@ -1,8 +1,8 @@
 # The rendezvous
 
 The one server component anything on this site has. `/share-text/`, `/folder-sync/`,
-`/share-tab/`, `/remote-camera/`, `/walkie-talkie/`, and `/voice-oncall/` connect
-browsers over WebRTC.
+`/share-tab/`, `/remote-camera/`, `/walkie-talkie/`, `/voice-oncall/` and the nine
+tools built on `shared/js/peer-room.js` connect browsers over WebRTC.
 Direct is the default. An explicit Cloud relay option routes encrypted peer
 traffic through Cloudflare TURN, using short-lived credentials from this Worker.
 Text and files, tab video, camera frames, and voice stay on the peer connection. A direct
@@ -176,6 +176,18 @@ the host's approval; the worker carries none of them.
 As with the tab namespace, deploy this allowlist update before publishing the
 static page. It adds no class, binding, migration, storage or secret, and an
 older worker refuses the unknown tool with 400 before any socket opens.
+
+### The namespaces of the tools on `peer-room.js`
+
+Barcode to Computer, Camera Monitor, Device Speed Test, Presentation Remote,
+Remote Shutter, Scan to Computer, Shared Whiteboard, Synced Playback and Wi-Fi
+Chat Room each use the room protocol under their own slug, so each has rooms and
+a directory of its own. All nine are Direct only for the reason Folder Sync is,
+and `relay.js` leaves them out in the same way. The worker carries their
+introductions and none of what they exchange.
+
+`TOOLS` in `discovery.js` is the allowlist. Deploy it before publishing the
+static pages. It adds no class, binding, migration, storage or secret.
 
 ### The host digest
 

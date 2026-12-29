@@ -31,7 +31,7 @@ live_hint = """
 read_first = """
 ，四个角是怎么在没有模型的情况下找出来的，\
       看 <code>src/shared/document-detect.js</code>；摆正在 <code>src/shared/document-warp.js</code>；不匀的光是\
-      怎么被除掉的，看 <code>src/clean.js</code>。"""
+      怎么被除掉的，看 <code>src/shared/scan-clean.js</code>。"""
 
 howto_heading = "怎么用手机摄像头扫描文档"
 
@@ -76,7 +76,7 @@ body = """\
  扫描件是人发给别人的东西，\
       通常还是因为某个单位要。除了页面本身，PDF 里写进去的只有这个工具的名字，\
       你要是打了标题，就再加一个标题。没有创建日期，没有作者，没有序列号，也没有\
-      任何从你的时钟、文件名或者电脑推出来的东西。看 <code>src/document.js</code>。"""
+      任何从你的时钟、文件名或者电脑推出来的东西。看 <code>src/shared/scan-document.js</code>。"""
 
 [[privacy]]
 title = "这里没有任何东西去取任何东西。"

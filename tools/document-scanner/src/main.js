@@ -10,7 +10,7 @@ import {
   clampPoint, copyQuad, outputSize, pageAspect, reorderCorners, scaleQuad, wholeFrame,
 } from './shared/document-geometry.js';
 import { turnQuad, warpPage } from './shared/document-warp.js';
-import { cleanPage } from './clean.js';
+import { cleanPage } from './shared/scan-clean.js';
 import { writeScan } from './write-scan.js';
 import {
   coverage, errorDetail, fileSummary, matchPaper, photoBatch, ratioText, scanQuality, sizeText, snapshotPages,

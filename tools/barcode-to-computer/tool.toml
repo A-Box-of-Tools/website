@@ -1,0 +1,217 @@
+# The sibling tool, the QR and barcode reader, reads one code and explains
+# it. This one is for the fiftieth: a phone that keeps reading, and a
+# computer that keeps the list.
+#
+# A web page cannot type into another program, so it does not pretend to be
+# a keyboard wedge. What it can do is hold a clean list, count repeats and
+# write a CSV that a spreadsheet opens without mangling the digits.
+slug = "barcode-to-computer"
+name = "Barcode to Computer"
+heading = "Barcode to Computer <span class=\"h1-kw\">&mdash; use your phone as a barcode scanner</span>"
+tagline = "Scan with your phone and watch the codes land in a list on your computer. Count stock, collect ISBNs or serial numbers, then save the list as CSV. No app and no upload."
+icon = "&#128230;"
+favicon = "&#128230;"
+glyph = "barcode"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "code-binarize", "code-detect", "code-linear", "code-payload", "code-qr-decode", "code-reed-solomon", "code-scan", "code-sightings", "code-camera", "download"]
+lastmod = "2026-12-29"
+
+title = "Phone as Barcode Scanner for Your Computer &mdash; No App, CSV Export"
+description = "Turn your phone into a wireless barcode and QR scanner for your computer. Codes appear in a list, repeats are counted, and you save a CSV. No app, no account, no upload."
+og_title = "Your phone is the barcode scanner"
+og_description = "Scan with a phone, get the list on your computer, and save it as CSV. No app, no account, nothing uploaded."
+og_image_alt = "Barcode to Computer - use your phone as a barcode scanner"
+og_card = "Scan with the phone. The list is on the computer."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate barcode-to-computer room namespace. It carries WebRTC
+  descriptions and candidates, never a code you scan or a picture from
+  the camera. Opt-in discovery uses a separate socket and lists only the
+  random invitation code. Only host candidates are accepted, with no
+  STUN, TURN or relay. WebRTC traffic is outside CSP's connect-src
+  vocabulary."""
+pledge = """
+    Your phone reads each code itself and sends only the text of it to
+    your computer, over an encrypted connection made directly between
+    the two. Camera pictures never leave the phone. Connecting them uses
+    an internet introduction service that sees setup metadata, never a
+    code or a picture. The list lives in the page on your computer until
+    you save it or close the page."""
+pledge_line = "Camera pictures <strong>stay on the phone</strong>, and codes go straight to your computer, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "Barcode and QR reading on a phone, with the text sent directly to an approved computer over encrypted WebRTC. Camera pictures never leave the phone. Internet introductions carry setup metadata, never codes."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Scanned codes travel over encrypted WebRTC directly
+      between the devices. The Network panel and CSP alone do not
+      inspect that peer traffic. The site frame has its usual
+      third-party resources."""
+read_first = """
+, <code>src/camera-reader.js</code> for how a code is read on the
+      phone, <code>src/list.js</code> for counting and the CSV, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to use your phone as a barcode scanner for a computer"
+card = "Scan barcodes and QR codes with your phone and collect them in a list on your computer. Counts repeats and saves a CSV."
+
+[room]
+host_heading = "Collect codes on this device"
+host_lede = "Do this on the computer that should hold the list."
+host_start = "Start and show a QR code"
+guest_heading = "Scan with this device"
+guest_lede = "Point the phone&rsquo;s camera app at the QR code on the computer, or enter its code here."
+guest_start = "Join and open the camera"
+code_example = "scan-k7m2q4xw3n5pabcd"
+note_example = "For example, the stock room phone"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "codes"
+choose = "a barcode"
+analytics_extra = ", and the tool does not pass scanned codes or camera pictures to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10003;"
+text = "Camera pictures stay on the phone"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to four phones can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "The phone reads the code and sends only its text."
+body = """
+      The camera opens when you join, after your browser has asked you.
+      Each frame is examined on the phone, by the browser's own barcode
+      detector where there is one and by this page's reader otherwise.
+      What crosses to the computer is the text of a code, the kind of
+      symbol and a random number that stops it being counted twice. No
+      picture is sent or kept."""
+[[privacy]]
+title = "The list stays in the computer's page until you save it."
+body = """
+      Codes are held in memory and are gone when the page is closed or
+      reloaded. Save as CSV writes a file on that computer. Copy each
+      code as it arrives is off until you turn it on, and then replaces
+      the clipboard with every scan."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Scanned codes travel over encrypted WebRTC connections made
+      directly between the browsers. Only host connection addresses are
+      accepted, no public STUN server is configured, and there is no
+      relay, so nothing passes through a server on the way. The devices
+      need a network on which they can reach each other: the same Wi-Fi,
+      Ethernet or phone hotspot. Guest-network isolation, firewalls, VPN
+      routes and browser local-network permissions can prevent a
+      connection. Host addresses can include public interfaces or follow
+      a VPN route, so this does not prove that traffic stays inside a
+      building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a code you scan or a picture from the camera. No room content
+      is written to storage. Cloudflare, which runs the service, keeps
+      connection logs for seven days containing request metadata such as
+      the code, address and time. Internet access is needed to connect,
+      and not after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      scanned codes or camera pictures to them, but scripts running in
+      the page can read its address and same-page state, including a
+      link code. Treat the expected device's request and your approval
+      as the admission step."""
+
+[[howto]]
+title = "Start on the computer."
+body = " Open this page on the computer that should hold the list and choose Start. It shows a QR code."
+[[howto]]
+title = "Join from the phone."
+body = " Point the phone's camera app at that QR code, open the link, press Join and allow the camera. Then approve the phone on the computer."
+[[howto]]
+title = "Scan."
+body = " Hold each barcode inside the frame until the phone beeps. The code appears at the top of the list on the computer. Turn on the light in a dark store room, or type a code that is too damaged to read."
+[[howto]]
+title = "Choose what repeats mean."
+body = " Add one to its count suits a stocktake. Add another row keeps every scan. Ignore it gives a list of different items."
+[[howto]]
+title = "Save the list."
+body = " Choose Save as CSV to open it in Excel, Numbers or Google Sheets, or Copy all codes to paste them somewhere else."
+
+[[faq]]
+q = "Which codes can it read?"
+a = "QR codes, EAN-13 and EAN-8, UPC-A and UPC-E, ITF-14, Interleaved 2 of 5, Code 128 and Code 39 in every browser with a camera. Where the phone's browser has a barcode detector of its own, as Chrome on Android does, it can also read Data Matrix, PDF417, Aztec, Code 93 and Codabar. ISBNs are EAN-13 codes."
+[[faq]]
+q = "Can it type codes into another program, like a USB scanner?"
+a = "No. A web page cannot press keys in other programs. Turn on Copy each code as it arrives and paste with Ctrl+V, or save the whole list as CSV and import it. If you need codes typed straight into a till or a warehouse program, a USB or Bluetooth scanner is the right tool."
+[[faq]]
+q = "Can two people scan at once?"
+a = "Yes. Up to four phones can join one computer, and the CSV says which device each code came from, using the note it joined with."
+[[faq]]
+q = "What happens if the phone loses its connection?"
+a = "Codes you scan wait on the phone and are sent when it reconnects, which it tries by itself. Each scan carries a number of its own, so none is counted twice. Keep the phone's page open until it says they are on the computer."
+[[faq]]
+q = "Why do my barcodes look like 9.78E+12 in Excel?"
+a = "Excel treats a long run of digits as a number, rounds it and drops leading zeros. Keep long numbers whole in Excel is on by default and writes each of them so that Excel keeps it as text. Turn it off if another program will import the file."
+[[faq]]
+q = "Are my camera pictures sent anywhere?"
+a = "No. Frames are read on the phone and discarded. Only the text of a code goes to your computer, directly and encrypted."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a code you scan or a picture from the camera, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "BusinessApplication"
+description = "Use a phone camera as a wireless barcode and QR scanner that collects codes in a list on a computer, with counting and CSV export."
+features = ["Reads QR, EAN, UPC, ITF, Code 128 and Code 39 on the phone", "Codes appear in a list on the computer at once", "Counts repeated codes for stocktaking", "Exports CSV that keeps long numbers whole in Excel", "Up to four phones scanning into one list", "Scans made while disconnected are sent on reconnection"]

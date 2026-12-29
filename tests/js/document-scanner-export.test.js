@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { writeScan } from '../../tools/document-scanner/src/write-scan.js';
-import { encodeImage, encodePage } from '../../tools/document-scanner/src/encode.js';
-import { buildDocument } from '../../tools/document-scanner/src/document.js';
+import { encodeImage, encodePage } from '../../shared/js/scan-encode.js';
+import { buildDocument } from '../../shared/js/scan-document.js';
 import { errorDetail, fileSummary, photoBatch, snapshotPages } from '../../tools/document-scanner/src/pages.js';
 
 const immediate = async () => {};

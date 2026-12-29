@@ -38,7 +38,7 @@ live_hint = """
 read_first = """
 , <code>src/shared/document-detect.js</code> dafür, wie die Ecken
       ohne jedes Modell gefunden werden, <code>src/shared/document-warp.js</code> für das
-      Geraderücken und <code>src/clean.js</code> dafür, wie das ungleichmäßige
+      Geraderücken und <code>src/shared/scan-clean.js</code> dafür, wie das ungleichmäßige
       Licht herausgeteilt wird."""
 
 howto_heading = "So scannen Sie ein Dokument mit der Handykamera"
@@ -91,7 +91,7 @@ body = """
       Name dieses Werkzeugs, und ein Titel, wenn Sie einen eintippen. Kein
       Erstellungsdatum, kein Autor, keine Seriennummer und nichts, was aus Ihrer
       Uhr, Ihren Dateinamen oder Ihrem Rechner abgeleitet wäre. Siehe
-      <code>src/document.js</code>."""
+      <code>src/shared/scan-document.js</code>."""
 
 [[privacy]]
 title = "Hier ruft nichts irgendetwas ab."

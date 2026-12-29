@@ -38,13 +38,13 @@ live_hint = """
       el código igualmente."""
 
 read_first = """
-, <code>src/binarize.js</code>
-      y <code>src/detect.js</code> para encontrar un símbolo dentro de una
+, <code>src/shared/code-binarize.js</code>
+      y <code>src/shared/code-detect.js</code> para encontrar un símbolo dentro de una
       fotografía &mdash; el umbral, los patrones de búsqueda y la corrección de
-      la perspectiva &mdash;, <code>src/qr-decode.js</code> para volver a
-      leerlo, <code>src/reed-solomon.js</code> para reparar lo que se leyó mal,
-      <code>src/linear.js</code> para los de rayas y
-      <code>src/camera.js</code>, que es cada línea de esta página que toca una
+      la perspectiva &mdash;, <code>src/shared/code-qr-decode.js</code> para volver a
+      leerlo, <code>src/shared/code-reed-solomon.js</code> para reparar lo que se leyó mal,
+      <code>src/shared/code-linear.js</code> para los de rayas y
+      <code>src/shared/code-camera.js</code>, que es cada línea de esta página que toca una
       cámara."""
 
 howto_heading = "Cómo leer un código QR sin subir la imagen"

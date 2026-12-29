@@ -1,0 +1,226 @@
+# Remote Camera shows one camera to one or more viewers. This turns it
+# round: many cameras, one screen, and the screen speaks up when something
+# changes. Old phones in a drawer become the cameras.
+#
+# It says in plain words that it is not a safety device, next to the
+# pictures and not only in the terms, because the people most likely to want
+# it are watching somebody small.
+slug = "camera-monitor"
+name = "Camera Monitor"
+heading = "Camera Monitor <span class=\"h1-kw\">&mdash; several phones watching, one screen</span>"
+tagline = "Turn spare phones into cameras and watch them all on one screen, with an alert when something moves or makes a sound. For pets, a sleeping baby or a 3D printer. Nothing leaves your network."
+icon = "&#128249;"
+favicon = "&#128249;"
+glyph = "cctv"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "code-camera"]
+lastmod = "2026-12-29"
+
+title = "Watch Several Phone Cameras on One Screen &mdash; Pet and Baby Monitor"
+description = "Use old phones as cameras and see up to six on one screen, with movement and sound alerts. Direct over your own Wi-Fi: no app, no account, no cloud recording."
+og_title = "Old phones, one screen, every room"
+og_description = "Watch up to six phone cameras at once with movement and sound alerts, directly over your own Wi-Fi. No cloud and no account."
+og_image_alt = "Camera Monitor - several phones watching, one screen"
+og_card = "Old phones become cameras. One screen sees them all."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate camera-monitor room namespace. It carries WebRTC descriptions
+  and candidates, never a picture or a sound from a camera. Opt-in
+  discovery uses a separate socket and lists only the random invitation
+  code. Only host candidates are accepted, with no STUN, TURN or relay.
+  WebRTC traffic is outside CSP's connect-src vocabulary."""
+pledge = """
+    Each phone sends its picture and sound straight to the monitoring
+    device over an encrypted connection. Nothing is recorded and nothing
+    passes through a server, so there is no cloud account to be broken
+    into. Connecting uses an internet introduction service that sees
+    setup metadata, never a picture or a sound. Movement and sound are
+    detected on the monitoring device itself."""
+pledge_line = "Pictures and sound go <strong>directly from each camera to your screen</strong>, encrypted, and are never recorded. An introduction service connects the browsers."
+md_note = "Live pictures and sound from up to six approved camera devices to one monitoring browser over encrypted WebRTC, with alerts worked out on that device. Nothing is recorded. Internet introductions carry setup metadata, never media."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Live pictures and sound travel over encrypted WebRTC
+      directly between the devices. The Network panel and CSP alone do
+      not inspect that peer traffic. The site frame has its usual
+      third-party resources."""
+read_first = """
+, <code>src/watch.js</code> for how movement and sound are noticed,
+      <code>src/main.js</code> for what happens when a camera drops out,
+      and <code>src/shared/peer-room.js</code> for the approval that
+      comes before anything else. The introduction service is published
+      beside the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to monitor several cameras with old phones"
+card = "Watch up to six spare phones as cameras on one screen, with alerts for movement and sound. Direct over your Wi-Fi, never recorded."
+
+[room]
+host_heading = "Watch on this device"
+host_lede = "Do this on the screen you will keep near you."
+host_start = "Start and show a QR code"
+guest_heading = "Use this device as a camera"
+guest_lede = "Scan the QR code on the monitoring screen, or enter its code here."
+guest_start = "Join and open the camera"
+code_example = "watch-k7m2q4xw3n5pabcd"
+note_example = "For example, the nursery"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "cameras"
+choose = "a camera"
+analytics_extra = ", and the tool does not pass camera pictures or sound to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "Nothing recorded"
+[[facts]]
+mark = "&#10003;"
+text = "Alerts worked out on your device"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to six cameras can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "A camera sends only after you start it there and it is approved."
+body = """
+      The camera, and the microphone unless you turn it off, open on a
+      phone when somebody presses Join on that phone and the browser's
+      own question is answered. The monitoring screen cannot switch on a
+      camera by itself. The phone shows that it is live, and Disconnect
+      there stops it at once. Tell the people in the room that a camera
+      is running."""
+[[privacy]]
+title = "Nothing is recorded or stored."
+body = """
+      Pictures and sound are shown as they arrive and then gone. The
+      list of alerts holds a time, a kind and a camera's name, and is
+      discarded when the page is closed. There are no recordings to look
+      back at and none to steal."""
+[[privacy]]
+title = "Alerts are worked out on the monitoring device."
+body = """
+      Four times a second the page shrinks each picture to 32 by 24 dots
+      and compares it with the one before, and measures how loud the
+      sound is. That happens in the page on your screen. No picture is
+      recognised or described, and nothing about it is sent anywhere."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Live pictures and sound travel over encrypted WebRTC connections
+      made directly between the browsers. Only host connection addresses
+      are accepted, no public STUN server is configured, and there is no
+      relay, so nothing passes through a server on the way. The devices
+      need a network on which they can reach each other: the same Wi-Fi,
+      Ethernet or phone hotspot. Guest-network isolation, firewalls, VPN
+      routes and browser local-network permissions can prevent a
+      connection. Host addresses can include public interfaces or follow
+      a VPN route, so this does not prove that traffic stays inside a
+      building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a picture or a sound from a camera. No room content is
+      written to storage. Cloudflare, which runs the service, keeps
+      connection logs for seven days containing request metadata such as
+      the code, address and time. Internet access is needed to connect,
+      and not after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      camera pictures or sound to them, but scripts running in the page
+      can read its address and same-page state, including a link code.
+      Treat the expected device's request and your approval as the
+      admission step."""
+
+[[howto]]
+title = "Start on the screen you will watch."
+body = " Open this page on a tablet, a computer or your own phone and choose Start."
+[[howto]]
+title = "Set up each camera."
+body = " On a spare phone, scan the QR code, give it a name such as Nursery, press Join and allow the camera. Approve it on your screen. Repeat for up to six phones."
+[[howto]]
+title = "Plug the phones in and place them."
+body = " Video uses a lot of battery. Keep the page open and in front; Darken the screen makes it black without stopping the camera."
+[[howto]]
+title = "Choose what should alert you."
+body = " Set how sensitive movement and sound alerts are, and test them before you rely on them. Press Listen on a camera to hear the room."
+[[howto]]
+title = "Watch for lost cameras."
+body = " If a camera drops out, its picture is marked and the screen sounds an alarm. It comes back by itself when it can."
+
+[[faq]]
+q = "Is this safe to use as a baby monitor?"
+a = "It is a convenience and not a safety device. A phone can overheat, lock itself, run out of battery or lose the Wi-Fi, and then there is no picture. The screen sounds an alarm when a camera drops out, but only while its own page is open and its sound is on. Do not rely on it alone, and never leave a cable or a phone within a child's reach."
+[[faq]]
+q = "Can I watch from work or on mobile data?"
+a = "No. The cameras connect directly over your own network, so the screen has to be on it too. Remote Camera, also in this box, can show one camera over the internet through an encrypted relay."
+[[faq]]
+q = "Does it record?"
+a = "No. It shows what is happening now and lists when something moved or made a sound. If you need recordings, use a camera made for that."
+[[faq]]
+q = "Will I get a notification with the screen off?"
+a = "No. Alerts are a sound and a coloured frame on the open page. Keep that page in front with the volume up. The page asks the browser to keep the screen on."
+[[faq]]
+q = "Why does it alert when nothing happened?"
+a = "A change of light, a curtain or a camera refocusing can look like movement. Choose Large movements only, and point the camera away from windows and screens. Even changes in brightness across the whole picture are left out."
+[[faq]]
+q = "How many cameras can I use?"
+a = "Six. Each one adds work for the screen and traffic on your Wi-Fi. If pictures stutter, use fewer cameras or move the screen closer to the router."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a picture or a sound from a camera, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "MultimediaApplication"
+description = "Watch up to six phone cameras on one screen over local Wi-Fi with movement and sound alerts, no recording and no cloud."
+features = ["Up to six phones as cameras on one screen", "Alerts for movement and sound with adjustable sensitivity", "Alarm when a camera drops out", "Listen to each camera separately", "Darkened screen on camera phones", "Nothing recorded and no cloud account"]

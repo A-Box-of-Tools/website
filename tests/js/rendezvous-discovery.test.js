@@ -335,6 +335,20 @@ test('a folder-sync room lists only in its own directory and is refused a relay'
   assert.equal(allowed.closed.code, 4413);
 });
 
+test('each tool on peer-room.js has rooms and a list of its own and is refused a relay', async () => {
+  for (const tool of ['barcode-to-computer', 'camera-monitor', 'device-speed-test', 'presentation-remote', 'remote-shutter',
+    'scan-to-computer', 'shared-whiteboard', 'synced-playback', 'wifi-chat']) {
+    const s = system(), address = '1.2.3.4';
+    const listed = await edgeSocket(s, `/discover?tool=${tool}`, address);
+    const offered = await edgeSocket(s, `/ws/offered?role=host&tool=${tool}&transport=direct&local=1&discover=1`, address);
+    await publish(s, listed, publication(offered), listed.deserializeAttachment().scope);
+    assert.deepEqual(shares(listed), { type: 'shares', tool, list: [{ code: 'offered', local: true }] });
+    s.env.RELAY_TOOLS = `share-text,${tool}`;
+    const relayed = await edgeSocket(s, `/ws/relayed?role=host&tool=${tool}&transport=relay`, address);
+    assert.equal(relayed.closed.code, 4413);
+  }
+});
+
 test('only cached non-local text rooms retain the viewer-only once-per-socket relay fallback', async () => {
   for (const tool of ['share-text', 'remote-camera', 'share-tab']) {
     const s = system(), address = '1.2.3.4';

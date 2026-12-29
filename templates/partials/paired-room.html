@@ -1,0 +1,96 @@
+<div id="room" class="room" data-role="">
+  <section id="room-nearby" class="paired-nearby" data-pairing-nearby aria-labelledby="room-nearby-heading">
+    <div class="paired-nearby-head"><h2 id="room-nearby-heading">{{ ui.tool.room_nearby }}</h2></div>
+    {% include "partials/paired-discovery-group.html" %}
+    <details class="paired-network info-fold">
+      <summary>{{ ui.tool.transport_label }}</summary>
+      <p>{{ ui.tool.room_network }}</p>
+      <h3>{{ ui.tool.pairing_hotspot_heading }}</h3>
+      <ol>
+        <li>{{ ui.tool.pairing_hotspot_enable }}</li>
+        <li>{{ ui.tool.pairing_hotspot_join }}</li>
+      </ol>
+      <p>{{ ui.tool.pairing_hotspot_limits }}</p>
+      <p class="paired-network-links"><a href="https://support.apple.com/111785">iPhone / iPad</a><a href="https://support.google.com/android/answer/9059108">Android</a></p>
+    </details>
+    <div class="room-find">
+      <button type="button" id="room-find" class="ghost" aria-describedby="room-find-help">{{ ui.tool.room_find }}</button>
+      <p id="room-find-help" class="field-note">{{ ui.tool.room_find_help }}</p>
+    </div>
+    <div id="room-nearby-panel" hidden>
+      <p id="room-nearby-status" role="status" aria-live="polite"></p>
+      <ul id="room-nearby-list" class="paired-nearby-list"></ul>
+      <div class="paired-actions">
+        <button type="button" id="room-refresh" class="ghost">{{ ui.tool.room_refresh }}</button>
+        <button type="button" id="room-close" class="ghost">{{ ui.tool.room_close }}</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="room-setup" class="room-grid" data-pairing-setup>
+    <section id="room-host-panel" class="room-card" aria-labelledby="room-host-heading">
+      <h2 id="room-host-heading">{{ tool.room.host_heading }}</h2>
+      <p class="card-lede">{{ tool.room.host_lede }}</p>
+      <div id="room-host-options" class="room-options">
+        <label class="check"><input type="checkbox" id="room-approval" checked data-no-remember><span><strong>{{ ui.tool.approval_required }}</strong><span class="check-note">{{ ui.tool.room_approval_help }}</span></span></label>
+        <label class="check"><input type="checkbox" id="room-discoverable" data-no-remember><span><strong>{{ ui.tool.room_list }}</strong></span></label>
+      </div>
+      <div class="run-row">
+        <div class="paired-start-row" data-pairing-actions="host">
+          <button type="button" id="room-host-start" class="primary big">{{ tool.room.host_start }}</button>
+        </div>
+        <button type="button" id="room-host-stop" class="ghost danger" hidden>{{ ui.tool.room_stop }}</button>
+      </div>
+      <p id="room-host-status" class="room-status" role="status" aria-live="polite"></p>
+      <p id="room-listing-status" class="room-status" role="status" aria-live="polite" hidden></p>
+      {% include "partials/paired-request-sound.html" %}
+      <div role="region" id="room-requests" class="paired-requests paired-host-requests" hidden aria-labelledby="room-requests-heading" data-pairing-requests>
+        <h3 id="room-requests-heading">{{ ui.tool.approval_pending }}</h3>
+        <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        <ul id="room-request-list" aria-live="polite"></ul>
+      </div>
+      <div id="room-invitation" class="room-invitation" hidden>
+        <canvas id="room-qr" role="img" aria-label="{{ ui.tool.room_qr | e }}"></canvas>
+        <div>
+          <p>{{ ui.tool.room_scan }}</p>
+          <div class="field">
+            <label for="room-link">{{ ui.tool.room_link }}</label>
+            <input type="text" id="room-link" readonly spellcheck="false" dir="ltr" data-no-remember>
+          </div>
+          <div class="run-row">
+            <button type="button" id="room-copy" class="ghost">{{ ui.tool.room_copy }}</button>
+            <span id="room-copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div id="room-members-panel" hidden>
+        <h3>{{ ui.tool.room_members }}</h3>
+        <ul id="room-members" class="paired-nearby-list"></ul>
+      </div>
+    </section>
+
+    <section id="room-guest-panel" class="room-card" aria-labelledby="room-guest-heading">
+      <h2 id="room-guest-heading">{{ tool.room.guest_heading }}</h2>
+      <div id="room-guest-fields">
+        <p class="card-lede">{{ tool.room.guest_lede }}</p>
+        <div class="field">
+          <label for="room-code">{{ ui.tool.room_code }}</label>
+          <input type="text" id="room-code" maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" placeholder="{{ tool.room.code_example | e }}" data-no-remember>
+        </div>
+        <div class="field">
+          <label for="room-note">{{ ui.tool.room_note }}</label>
+          <input type="text" id="room-note" maxlength="80" autocomplete="off" placeholder="{{ tool.room.note_example | e }}">
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="paired-start-row" data-pairing-actions="join">
+          <button type="button" id="room-guest-start" class="primary big">{{ tool.room.guest_start }}</button>
+        </div>
+        <button type="button" id="room-guest-stop" class="ghost danger" hidden>{{ ui.tool.room_leave }}</button>
+      </div>
+      <p id="room-guest-status" class="room-status" role="status" aria-live="polite"></p>
+      <button type="button" id="room-show-host" class="ghost" hidden>{{ ui.tool.room_show_host }}</button>
+    </section>
+  </div>
+</div>
+{% include "partials/paired-approval-prompt.html" %}

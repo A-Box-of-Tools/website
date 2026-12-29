@@ -597,7 +597,8 @@ foreach ($config in Get-ChildItem -Path (Join-Path $PSScriptRoot 'tools') -Filte
     }
   }
 
-  $cardFooter = if ($slug -in @('share-text', 'folder-sync', 'remote-camera', 'share-tab', 'walkie-talkie', 'voice-oncall')) {
+  $cardFooter = if ($slug -in @('share-text', 'folder-sync', 'remote-camera', 'share-tab', 'walkie-talkie', 'voice-oncall',
+      'barcode-to-computer', 'camera-monitor', 'device-speed-test', 'presentation-remote', 'remote-shutter', 'scan-to-computer', 'shared-whiteboard', 'synced-playback', 'wifi-chat')) {
     'Encrypted sharing | No accounts | Open source'
   } else { $footer }
 

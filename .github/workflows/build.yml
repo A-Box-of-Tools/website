@@ -448,12 +448,23 @@ jobs:
       # The eight frozen languages are not built at all - they are copied into
       # production from A-Box-of-Tools/translations by the publish step below,
       # and nothing a build writes links to them.
+      #
+      # Seven languages of ninety tools went over that number too. Most of it
+      # was each tool's modules written again for every language, so the copy
+      # handed over has one of each and a `_redirects` file that answers for
+      # the rest. `_site` itself is not touched: see scripts/slim_preview.py.
+      - name: Make a copy small enough to preview
+        if: env.PREVIEWS == 'true'
+        run: |
+          cp -a _site _preview
+          python scripts/slim_preview.py _preview
+
       - name: Hand the build to the preview
         if: env.PREVIEWS == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: site-preview
-          path: _site/
+          path: _preview/
           include-hidden-files: true
           retention-days: 1
 

@@ -22,10 +22,10 @@
  * this one would mean missing the next four.
  */
 
-import { blur, globalBinarize, grayscale, invert, localBinarize } from './binarize.js';
-import { readQr } from './detect.js';
-import { readLinear } from './linear.js';
-import { describe } from './payload.js';
+import { blur, globalBinarize, grayscale, invert, localBinarize } from './code-binarize.js';
+import { readQr } from './code-detect.js';
+import { readLinear } from './code-linear.js';
+import { describe } from './code-payload.js';
 
 /**
  * Look for a code in one picture.

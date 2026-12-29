@@ -1,8 +1,8 @@
 /**
  * The two passes over the pixels: straightening the page out of the photograph
  * (shared/js/document-warp.js), and dividing the light out of it
- * afterwards (src/clean.js). The bit packing that turns the result into a
- * document is at the bottom (src/encode.js).
+ * afterwards (shared/js/scan-clean.js). The bit packing that turns the result into a
+ * document is at the bottom (shared/js/scan-encode.js).
  *
  * WHAT EACH HALF IS PROTECTED AGAINST
  *
@@ -25,8 +25,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { turnQuad, warpPage } from '../../shared/js/document-warp.js';
-import { cleanPage, levels, sauvola, toLuma } from '../../tools/document-scanner/src/clean.js';
-import { deflate, packMono } from '../../tools/document-scanner/src/encode.js';
+import { cleanPage, levels, sauvola, toLuma } from '../../shared/js/scan-clean.js';
+import { deflate, packMono } from '../../shared/js/scan-encode.js';
 import { homography, project } from '../../shared/js/document-geometry.js';
 
 function noise(seed = 11) {

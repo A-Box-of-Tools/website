@@ -1,0 +1,215 @@
+# Every speed test on the web measures the way to somebody's server. This
+# one measures the way between two devices in the same building, which is
+# what decides how a file copy, a TV stream or a game over Wi-Fi feels, and
+# what tells slow Wi-Fi apart from a slow internet line.
+#
+# The figures come from bytes that arrived, never from bytes handed to a
+# buffer. The page says what they cannot show: two devices on Wi-Fi share
+# the air twice over, and a browser has a ceiling of its own.
+slug = "device-speed-test"
+name = "Device Speed Test"
+heading = "Device Speed Test <span class=\"h1-kw\">&mdash; how fast is the Wi-Fi between two devices</span>"
+tagline = "Open this page on two devices and measure the real speed, delay and packet loss between them. The test data goes straight from one to the other and never touches the internet."
+icon = "&#9201;"
+favicon = "&#9201;"
+glyph = "gauge"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "table-data", "download"]
+lastmod = "2026-12-29"
+
+title = "Local Network Speed Test &mdash; Wi-Fi Speed Between Two Devices"
+description = "Measure the real Wi-Fi or LAN speed between two devices in the browser: throughput both ways, latency, jitter and packet loss. No app, no server in the middle."
+og_title = "How fast is your own Wi-Fi?"
+og_description = "Measure real speed, delay and packet loss between two devices at home, straight from browser to browser. Nothing to install."
+og_image_alt = "Device Speed Test - how fast is the Wi-Fi between two devices"
+og_card = "Two devices, one network, the speed between them."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate device-speed-test room namespace. It carries WebRTC
+  descriptions and candidates, never a measurement or any test data.
+  Opt-in discovery uses a separate socket and lists only the random
+  invitation code. Only host candidates are accepted, with no STUN, TURN
+  or relay. WebRTC traffic is outside CSP's connect-src vocabulary."""
+pledge = """
+    The test sends random bytes straight from one of your devices to the
+    other over an encrypted connection, and counts what arrives. No
+    server takes part in the measurement, so it uses none of your
+    internet allowance. Connecting the two devices uses an internet
+    introduction service that sees setup metadata, never the test or its
+    results. The results stay on the two pages and disappear when you
+    close them."""
+pledge_line = "The test runs <strong>directly between your two devices</strong>. No server is measured and nothing is uploaded; an introduction service connects the browsers."
+md_note = "Throughput, latency, jitter and loss measured directly between two approved browsers on a shared network. Internet introductions carry setup metadata, never test data or results."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Random test data and the resulting figures travel over
+      encrypted WebRTC directly between the devices. The Network panel
+      and CSP alone do not inspect that peer traffic. The site frame has
+      its usual third-party resources."""
+read_first = """
+, <code>src/probe.js</code> for what is sent and who counts it,
+      <code>src/measure.js</code> for the arithmetic, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to test the Wi-Fi speed between two devices"
+card = "Measure real speed, delay and packet loss between two devices on your own network. Finds out whether slow means the Wi-Fi or the internet."
+
+[room]
+host_heading = "Start a speed test"
+host_lede = "Do this on either device. The computer is usually easiest."
+host_start = "Start and show a QR code"
+guest_heading = "Join a speed test"
+guest_lede = "Scan the QR code on the other device, or enter its code here."
+guest_start = "Join the test"
+code_example = "speed-k7m2q4xw3n5pabcd"
+note_example = "For example, my phone"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "speeds"
+choose = "two devices"
+analytics_extra = ", and the tool does not pass measurements or place names to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "No internet data used by the test"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. One device can be connected at a time. You
+      can turn approval off before starting, and then anyone who has the
+      link or code joins at once. The joining browser keeps a random
+      approval receipt so it can come back to the same session after a
+      dropped connection. Stopping, or disconnecting that device,
+      revokes it."""
+[[privacy]]
+title = "The test data is random and thrown away."
+body = """
+      Each run sends freshly generated random bytes for about six
+      seconds in each direction, plus small numbered packets that are
+      timed. The receiving page counts them and drops them. A run on a
+      fast network can move more than a gigabyte between the two
+      devices. That traffic stays on the route between them, but on a
+      phone hotspot or a metered network link it may still count."""
+[[privacy]]
+title = "Results stay on the two pages."
+body = """
+      Both devices show the figures of each run, with the optional place
+      name you typed. Neither page stores them, and closing or reloading
+      a page clears its list. Save as CSV writes the list to a file on
+      that device."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Random test data and the resulting figures travel over encrypted
+      WebRTC connections made directly between the browsers. Only host
+      connection addresses are accepted, no public STUN server is
+      configured, and there is no relay, so nothing passes through a
+      server on the way. The devices need a network on which they can
+      reach each other: the same Wi-Fi, Ethernet or phone hotspot.
+      Guest-network isolation, firewalls, VPN routes and browser
+      local-network permissions can prevent a connection. Host addresses
+      can include public interfaces or follow a VPN route, so this does
+      not prove that traffic stays inside a building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a measurement or any test data. No room content is written to
+      storage. Cloudflare, which runs the service, keeps connection logs
+      for seven days containing request metadata such as the code,
+      address and time. Internet access is needed to connect, and not
+      after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      measurements or place names to them, but scripts running in the
+      page can read its address and same-page state, including a link
+      code. Treat the expected device's request and your approval as the
+      admission step."""
+
+[[howto]]
+title = "Open this page on both devices."
+body = " Use any current browser. Put both devices on the network you want to test, and keep internet access available for the introduction."
+[[howto]]
+title = "Start on one, join from the other."
+body = " Choose Start on one device and scan its QR code with the other, or type the code. Approve the request you recognise."
+[[howto]]
+title = "Run the test."
+body = " Press Run the test on either device and keep both screens on. It times small packets first, then sends as fast as it can one way and then the other. It takes about twenty seconds."
+[[howto]]
+title = "Move and run it again."
+body = " Give each spot a name, such as the bedroom, before each run. The list keeps every result side by side, and Save as CSV keeps it for later."
+
+[[faq]]
+q = "Is this the same as an internet speed test?"
+a = "No. An internet speed test measures the way from one device to a server somewhere else. This one measures only the way between two devices on your own network. If this figure is high and an internet test is low, the internet connection is what is slow. If this one is low, look at the Wi-Fi first."
+[[faq]]
+q = "Why is the result lower than what my router promises?"
+a = "The number on the box is a radio rate shared by everything on that channel, and real transfers reach perhaps half of it. When both devices are on Wi-Fi, each byte also crosses the air twice: up to the router and down again. Put one device on a network cable to measure one Wi-Fi hop alone."
+[[faq]]
+q = "How accurate is it?"
+a = "Good for comparing rooms, bands and routers, and for spotting trouble. Browsers encrypt this traffic and limit how fast one connection can go, often to a few hundred megabits per second and lower on older phones, so a gigabit network will read lower than it is. Run it two or three times and compare."
+[[faq]]
+q = "What do jitter, loss and the busy round trip mean?"
+a = "The round trip is how long a small packet takes to go there and back. Jitter is how much that changes from one packet to the next. Loss is the share that never came back. The busy round trip is the delay while a large transfer is running; if it is many times the idle one, calls and games will lag whenever somebody downloads something."
+[[faq]]
+q = "Does the test use my internet data?"
+a = "The test traffic goes from device to device and does not pass through the internet. Loading this page and introducing the two browsers uses a small amount, like opening any other page."
+[[faq]]
+q = "Can I test a phone against a smart TV or console?"
+a = "Only if it has a browser that supports WebRTC, which most televisions and consoles do not. Test a phone or laptop held next to the television instead: it uses the same air."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a measurement or any test data, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "UtilitiesApplication"
+description = "Measure throughput, latency, jitter and packet loss directly between two devices on the same network, from browser to browser."
+features = ["Throughput measured in both directions at the receiver", "Idle and busy round-trip time, jitter and packet loss", "Compare rooms by name and save results as CSV", "Compares the result with your internet plan", "Runs directly between two browsers with no server in the measurement"]

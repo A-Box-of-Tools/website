@@ -38,11 +38,11 @@ live_hint = """
 
 read_first = """
 、写真の中からシンボルを見つける\
-      <code>src/binarize.js</code>と<code>src/detect.js</code>（しきい値、\
+      <code>src/shared/code-binarize.js</code>と<code>src/shared/code-detect.js</code>（しきい値、\
       切り出し用の位置検出パターン、そして射影変換）、読み戻す\
-      <code>src/qr-decode.js</code>、読み違えたところを直す\
-      <code>src/reed-solomon.js</code>、縞模様のほうの<code>src/linear.js</code>、\
-      そしてこのページでカメラに触れる行のすべてである<code>src/camera.js</code>です。"""
+      <code>src/shared/code-qr-decode.js</code>、読み違えたところを直す\
+      <code>src/shared/code-reed-solomon.js</code>、縞模様のほうの<code>src/shared/code-linear.js</code>、\
+      そしてこのページでカメラに触れる行のすべてである<code>src/shared/code-camera.js</code>です。"""
 
 howto_heading = "画像をアップロードせずにQRコードを読む手順"
 

@@ -21,7 +21,10 @@ const RECHECK_INTERVAL = 10000;
 const AUTH_TIMEOUT = 8000;
 
 const DEFAULT_TOOL = "share-text";
-const TOOLS = new Set([DEFAULT_TOOL, "folder-sync", "remote-camera", "share-tab", "voice-oncall", "walkie-talkie"]);
+// The second line is the tools built on shared/js/peer-room.js. They take a room
+// and a listing exactly as Folder Sync does, and none of them may ask for relay.
+const TOOLS = new Set([DEFAULT_TOOL, "folder-sync", "remote-camera", "share-tab", "voice-oncall", "walkie-talkie",
+  "barcode-to-computer", "scan-to-computer", "presentation-remote", "remote-shutter", "camera-monitor", "synced-playback", "wifi-chat", "shared-whiteboard", "device-speed-test"]);
 const LISTEN_KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
 export function rendezvousTool(value) {

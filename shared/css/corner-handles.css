@@ -58,6 +58,9 @@
   position: absolute;
   width: 26px;
   height: 26px;
+  /* The frame gives every button a thumb's height, which stretches a circle
+     into an egg. The whole photograph is the target, so this needs no floor. */
+  min-height: 0;
   margin: -13px 0 0 -13px;
   padding: 0;
   border: 2px solid #fff;

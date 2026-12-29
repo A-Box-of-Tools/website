@@ -1,0 +1,20 @@
+.viewfinder { background: #000; border-radius: var(--radius); margin: 0 auto; max-width: 34rem; overflow: hidden; position: relative; }
+.viewfinder video { display: block; max-height: 60vh; min-height: 12rem; object-fit: cover; width: 100%; }
+.viewfinder-guide { border: 2px solid rgb(255 255 255 / 75%); border-radius: 10px; inset: 25% 10%; pointer-events: none; position: absolute; }
+.viewfinder.hit .viewfinder-guide { border-color: var(--ok); border-width: 5px; }
+.viewfinder.paused video { opacity: .35; }
+.camera-error { margin-top: 1rem; }
+.scan-last { font-family: monospace; font-size: 1.2rem; margin: 1rem 0 0; min-height: 1.5em; overflow-wrap: anywhere; }
+.add-code { align-items: end; display: flex; gap: .6rem; }
+.add-code .field { flex: 1; margin: 0; min-width: 0; }
+.add-code input { box-sizing: border-box; width: 100%; }
+#phone-code { margin-top: 1.2rem; }
+.list-options { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1rem; }
+.table-scroll { margin: 1rem 0; max-height: 28rem; overflow: auto; }
+.table-scroll table { border-collapse: collapse; font-size: .92rem; width: 100%; }
+.table-scroll th { background: var(--surface); position: sticky; top: 0; }
+.table-scroll th, .table-scroll td { border-bottom: 1px solid var(--border); padding: .45rem .6rem; text-align: start; white-space: nowrap; }
+.table-scroll .code-text { font-family: monospace; overflow-wrap: anywhere; white-space: normal; }
+.table-scroll input { width: 5.5rem; }
+tr.fresh td { background: var(--surface-2); }
+.list-total { color: var(--text-dim); }

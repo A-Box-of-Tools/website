@@ -34,7 +34,7 @@ css_parts = ["checks", "notes", "form", "corner-handles"]
 # beside it because the archive stores a checksum per entry. The corner finder,
 # the straightening and the corner handles are shared with the ID card copier,
 # which does the same to the two sides of a card.
-js_parts = ["document-detect", "document-geometry", "document-warp", "corner-handles", "file-picker", "zip", "crc32", "pdf-page-writer", "message-box", "example-document", "example-statement", "example-photo", "image-input", "errors", "ordered-loads"]
+js_parts = ["document-detect", "document-geometry", "document-warp", "corner-handles", "file-picker", "zip", "crc32", "pdf-page-writer", "message-box", "example-document", "example-statement", "example-photo", "image-input", "errors", "ordered-loads", "scan-clean", "scan-encode", "scan-document"]
 # Where a finished result can be carried without being saved first: the row of
 # links shared/handoff.js shows beside the download once there is one. Slugs of
 # tools whose picker takes what this page produces; checked against the tools
@@ -86,7 +86,7 @@ live_hint = """
 read_first = """
 , <code>src/shared/document-detect.js</code> for how the corners are
       found without a model of any kind, <code>src/shared/document-warp.js</code> for the
-      straightening, and <code>src/clean.js</code> for how the uneven light is
+      straightening, and <code>src/shared/scan-clean.js</code> for how the uneven light is
       divided out."""
 
 # --- the written half of the page --------------------------------------------
@@ -152,7 +152,7 @@ body = """
       it. The only thing written into the PDF besides the pages themselves is the
       name of this tool, and a title if you type one. There is no creation date,
       no author, no serial number and nothing derived from your clock, your
-      filenames or your computer &mdash; see <code>src/document.js</code>."""
+      filenames or your computer &mdash; see <code>src/shared/scan-document.js</code>."""
 
 [[privacy]]
 title = "Nothing here fetches anything."

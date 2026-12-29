@@ -1,0 +1,60 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="stage" class="work-card" aria-labelledby="stage-heading" hidden>
+    <h2 id="stage-heading">Camera</h2>
+    <div id="frame" class="frame">
+      <video id="view" muted playsinline autoplay aria-label="What the camera sees"></video>
+      <span id="count" class="count" role="timer" aria-live="assertive"></span>
+    </div>
+    <p id="shutter-status" class="room-status" role="status" aria-live="polite"></p>
+    <div id="remote-controls">
+      <div class="run-row">
+        <button type="button" id="shoot" class="primary shoot">Take the photo</button>
+        <div class="delay-field"><label for="delay">Timer</label>
+          <select id="delay"><option value="0">Off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+        <button type="button" id="flip" class="ghost">Other camera</button>
+        <label class="check" id="torch-row" hidden><input type="checkbox" id="torch" data-no-remember> Light</label>
+      </div>
+      <div id="zoom-row" class="field zoom" hidden><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="2" step="0.1" data-no-remember></div>
+      <p><label class="check"><input type="checkbox" id="auto-save"> Save every photo on this device as it arrives</label></p>
+    </div>
+    <div id="camera-controls" class="run-row"><button type="button" id="flip-here" class="ghost">Other camera</button></div>
+  </section>
+
+  <section id="photos-panel" class="work-card" aria-labelledby="photos-heading" hidden>
+    <h2 id="photos-heading">Photos</h2>
+    <ul id="photos" class="photos"></ul>
+    <p id="photos-dropped" class="empty-note" hidden>Only the last 30 photos are kept in this page. Save the ones you want.</p>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="heading.camera">This device is the camera</span>
+    <span data-phrase="heading.remote">Remote</span>
+    <span data-phrase="shutter.take">Take the photo</span>
+    <span data-phrase="shutter.cancel">Cancel</span>
+    <span data-phrase="shutter.starting">Waiting for the picture&hellip;</span>
+    <span data-phrase="shutter.ready">Ready. The photo is taken by the other device at its full size.</span>
+    <span data-phrase="shutter.lost">Connection to the camera lost.</span>
+    <span data-phrase="camera.waiting">Place this device, then join from the one you will hold.</span>
+    <span data-phrase="camera.linked">The other device can see this picture and take the photo.</span>
+    <span data-phrase="photo.taking">Taking the photo&hellip;</span>
+    <span data-phrase="photo.sending">Sending the photo&hellip;</span>
+    <span data-phrase="photo.sent">Photos sent: {n}</span>
+    <span data-phrase="photo.receiving">Receiving the photo&hellip; {percent}%</span>
+    <span data-phrase="photo.arrived">The photo is here, at the camera&rsquo;s full size.</span>
+    <span data-phrase="photo.arrived-frame">The photo is here. That browser gives web pages a video frame, not a full still photo.</span>
+    <span data-phrase="photo.failed">The camera did not take the photo. Try again.</span>
+    <span data-phrase="photo.unsent">The photo did not get across. It is still on the camera device.</span>
+    <span data-phrase="photo.save">Save</span>
+    <span data-phrase="photo.save-name">Save {name}</span>
+    <span data-phrase="camera.insecure">The camera needs a secure page. Open this one over https.</span>
+    <span data-phrase="camera.unsupported">This browser gives web pages no camera.</span>
+    <span data-phrase="camera.denied">The camera is blocked for this page. Allow it in the browser&rsquo;s site settings, then try again.</span>
+    <span data-phrase="camera.none">No camera was found on that device.</span>
+    <span data-phrase="camera.busy">The camera stopped, or another app is using it. Stop and start again.</span>
+    <span data-phrase="camera.failed">The camera did not start. Try again.</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup, the live view and the photos are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>
