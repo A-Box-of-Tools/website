@@ -13,7 +13,7 @@
  *
  * BLOCKS, THEN TABLES
  *
- * Within each region layout.js found, lines are walked top to bottom and cut
+ * Within each region pdf-layout.js found, lines are walked top to bottom and cut
  * into blocks wherever something ends a table: a heading (a line in a size of
  * its own), a stretch of empty paper, or a line whose pieces stop lining up
  * with the ones above it. A block with at least two lines of structure - two
@@ -44,8 +44,8 @@
  * lying across them, not a column, and is dropped.
  */
 
-import { chunksOf, isBodySized, median, splitRegions } from './layout.js';
-import { isData, looksNumeric } from './values.js';
+import { chunksOf, isBodySized, median, splitRegions } from './pdf-layout.js';
+import { isData, looksNumeric } from './table-values.js';
 
 /** Two edges this close, in points, are the same edge. Wider than the rounding
  *  in any real producer, narrower than any gap between two columns. */

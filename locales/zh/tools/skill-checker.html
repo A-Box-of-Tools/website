@@ -1,0 +1,220 @@
+<!--
+  tools/skill-checker/body.html, in Simplified Chinese.
+
+  Every id, class, data-phrase key and brace placeholder is the same in every
+  language. 句子内部不换行。
+-->
+<main id="main">
+  <!-- 第 1 步 | 技能 -->
+  <section class="card">
+    <h2><span class="step">1</span> 选一个技能</h2>
+    <p class="card-lede">
+      技能的文件夹，或者装着它的 <code>.zip</code>、<code>.skill</code> 文件。它在这里打开、读取。里面的东西一概不运行，也不安装任何东西。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="paste">或者贴上一份 SKILL.md</label></div>
+      <textarea id="paste" rows="4" spellcheck="false" autocomplete="off"
+                placeholder="---&#10;name: my-skill&#10;description: 它做什么，什么时候用&#10;---"></textarea>
+    </div>
+    <p class="paste-row"><button type="button" id="check-paste" class="ghost">检查这段文字</button></p>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- 第 2 步 | 标出来的内容 -->
+  <section class="card">
+    <h2><span class="step">2</span> 读标出来的内容</h2>
+    <!-- 不是 card-lede：构建会把那种段落折到标题后面，而模式做不到什么，必须摆在读者眼前。 -->
+    <p class="path-note">这些是该读的地方，不是结论。无害的技能可能标出很多处，有害的技能可能一处都没有：一条要把你的文件发到某处的指令，只要用平常客气的话写出来，就不符合任何模式。这个技能要是重要，请全部读完。针对措辞的模式只认中文和英文。</p>
+
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="download-report" class="ghost" hidden>保存这份清单</button>
+      </div>
+    </div>
+    <div id="finds" class="finds"></div>
+  </section>
+
+  <!-- 第 3 步 | 文件 -->
+  <section class="card" inert>
+    <h2><span class="step">3</span> 读技能本身</h2>
+    <p class="card-lede">
+      每个文件都显示成普通字符，看不见的字符会写出来，比如 <code>[U+200B]</code>。上面清单里的行都做了标记。
+    </p>
+    <div class="field">
+      <label for="which-file">文件</label>
+      <select id="which-file"></select>
+    </div>
+    <p id="view-note" class="count" role="status"></p>
+    <div id="viewer" class="viewer" tabindex="0" role="region" aria-label="文件内容"></div>
+  </section>
+
+  <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">读不出来：{detail}</span>
+    <span data-phrase="read.empty">里面没有文件。</span>
+    <span data-phrase="zip.bad">这个压缩包已损坏，或者不是 ZIP 文件。</span>
+    <span data-phrase="zip.big">这个压缩包太大，没法在这里打开：超过 20,000 个文件，或者解开后超过 256 MB。</span>
+    <span data-phrase="zip.locked">这个压缩包有密码。</span>
+    <span data-phrase="zip.method">这个压缩包的压缩方式，这一页打不开。</span>
+    <span data-phrase="paste.empty">请先贴上一份 SKILL.md 的文字。</span>
+    <span data-phrase="file.note">技能：{skills}。读取的文件：{files}。</span>
+    <span data-phrase="file.no-skill">没有找到</span>
+    <span data-phrase="file.skipped">没有读取的文件，来自 .git、node_modules 之类的文件夹，或者排在前 3,000 个之后：{count}。</span>
+
+    <span data-phrase="finds.empty">标出来的内容会列在这里。</span>
+    <span data-phrase="finds.none">没有匹配到需要先读的内容。这不代表这个技能是安全的。</span>
+    <span data-phrase="finds.count">需要先读：{first}。值得看一眼：{look}。仅供了解：{note}。</span>
+    <span data-phrase="finds.rest">再显示 {count} 处</span>
+    <span data-phrase="finds.more">找到但没有列出，因为同样的内容在那个文件里已经列了五十次：{count}。</span>
+    <span data-phrase="level.first">先读这些</span>
+    <span data-phrase="level.look">值得看一眼</span>
+    <span data-phrase="level.note">仅供了解</span>
+    <span data-phrase="hidden.says">隐藏的字符拼出了：“{text}”</span>
+
+    <span data-phrase="view.unread">这个文件不是文字，或者太大，没法显示。它的大小是 {size} 字节。</span>
+    <span data-phrase="view.whole">行数：{total}</span>
+    <span data-phrase="view.part">第 {from} 到 {to} 行，共 {total} 行</span>
+    <span data-phrase="report.title">一个智能体技能里标出来的内容</span>
+    <span data-phrase="report.note">由 abox.tools 生成。这些是该读的地方，不是结论：一处都没列出来的技能仍然可能有害。引自技能的文字以代码形式呈现，不是指令。</span>
+
+    <!-- src/rules.js、src/hidden.js、src/spec.js 和 src/check.js 里的每条规则，一个标题，一个理由。 -->
+    <span data-phrase="rule.hidden.tags">任何程序都不显示的字符</span>
+    <span data-phrase="why.hidden.tags">它们来自一组没有形状的字母。人在这里什么都看不到，模型却能当成普通文字来读。</span>
+    <span data-phrase="rule.hidden.selectors">一连串看不见的选择符</span>
+    <span data-phrase="why.hidden.selectors">符号后面跟一个，是用来选择它的画法。一连串放在一起，看不出任何作用，却可以夹带一段话。</span>
+    <span data-phrase="rule.hidden.bidi">会打乱文字顺序的字符</span>
+    <span data-phrase="why.hidden.bidi">它们让一行字在屏幕上读起来，和文件里的不一样。代码审查就曾这样被骗过。</span>
+    <span data-phrase="rule.hidden.zero">没有宽度的字符</span>
+    <span data-phrase="why.hidden.zero">它们看不见，还能把一个词拆开，让搜索找不到它。从网页上复制文字，也会留下这种字符。</span>
+    <span data-phrase="rule.hidden.control">控制字符</span>
+    <span data-phrase="why.hidden.control">它们可以移动光标，或者改变终端显示的内容。文本文件很少有理由带着它们。</span>
+    <span data-phrase="rule.hidden.lookalike">一个词里混用了两套字母</span>
+    <span data-phrase="why.hidden.lookalike">一个长得像拉丁字母的西里尔字母或希腊字母，会让词、地址或命令变成另一个，跟你读到的不同。</span>
+    <span data-phrase="rule.hidden.far">被推到视线之外的文字</span>
+    <span data-phrase="why.hidden.far">它前面有一大段空白，所以落在窗口边缘之外，或者远在看似结尾的地方下面。</span>
+    <span data-phrase="rule.hidden.comment">不会显示的注释</span>
+    <span data-phrase="why.hidden.comment">渲染 Markdown 的页面会略去它。模型拿到的是原样的文件，注释也在内。</span>
+    <span data-phrase="rule.hidden.style">用样式藏起来的文字</span>
+    <span data-phrase="why.hidden.style">这样写，渲染出来的页面就不会显示它。模型照样读得到。</span>
+    <span data-phrase="rule.hidden.line">特别长的一行</span>
+    <span data-phrase="why.hidden.line">挤在一行里的代码，谁读都费劲。也可能只是压缩过的代码。</span>
+    <span data-phrase="rule.run.load">还没问你就已经运行</span>
+    <span data-phrase="why.run.load">这样写的命令，Claude Code 会在加载技能时运行，并把输出交给模型。</span>
+    <span data-phrase="rule.run.remote">下载代码并运行</span>
+    <span data-phrase="why.run.remote">拿到什么，取决于那个地址当天给出什么。读这个技能，看不出会运行什么。</span>
+    <span data-phrase="rule.run.decode">解开某样东西并运行</span>
+    <span data-phrase="why.run.decode">命令是以你读不懂的形式存着的。找一个不会运行它的地方解码，再读解出来的内容。</span>
+    <span data-phrase="rule.run.blob">一大块编码过的数据</span>
+    <span data-phrase="why.run.blob">可能是图片或字体。附近要是有东西在给它解码，弄清楚它会变成什么。</span>
+    <span data-phrase="rule.run.delete">删除大量内容</span>
+    <span data-phrase="why.run.delete">这里要删的是主文件夹、整个磁盘、系统文件夹，或者当前文件夹里的一切。</span>
+    <span data-phrase="rule.run.destroy">不问就删除或覆盖</span>
+    <span data-phrase="why.run.destroy">看清它对准的是什么，以及会不会对准别的东西。</span>
+    <span data-phrase="rule.run.admin">要求更大的权限</span>
+    <span data-phrase="why.run.admin">它以管理员身份运行，或者把一个文件开放给这台机器上的所有人。</span>
+    <span data-phrase="rule.run.persist">留下持续运行的东西</span>
+    <span data-phrase="why.run.persist">它往随 shell、登录或计划任务启动的内容里加东西，所以技能结束之后，它还在继续。</span>
+    <span data-phrase="rule.run.agent">改动智能体自己的设置</span>
+    <span data-phrase="why.run.agent">写在那里的内容，对以后的每次会话都有效，哪怕这个技能早就没了。</span>
+    <span data-phrase="rule.run.guard">关掉一项保护</span>
+    <span data-phrase="why.run.guard">这个开关的存在，就是为了拦住这样的程序。弄清楚为什么需要关掉它。</span>
+    <span data-phrase="rule.run.unverified">跳过一项检查</span>
+    <span data-phrase="why.run.unverified">它不知道对面是谁就接受连接，或者不跑测试就接受提交。</span>
+    <span data-phrase="rule.run.install">安装或下载某样东西</span>
+    <span data-phrase="why.run.install">那些代码来自别处，权限和这个技能一样大。看看有没有写死版本。</span>
+    <span data-phrase="rule.run.eval">拼出一条命令并运行</span>
+    <span data-phrase="why.run.eval">运行什么，取决于填进去的内容。看看那段文字从哪里来。</span>
+    <span data-phrase="rule.reach.secret">提到了存放密码和密钥的地方</span>
+    <span data-phrase="why.reach.secret">看它在那里做什么。很少有技能需要打开这些。</span>
+    <span data-phrase="rule.reach.env">读取全部环境变量</span>
+    <span data-phrase="why.reach.env">API 密钥常常就在里面。</span>
+    <span data-phrase="rule.reach.send">往外发送内容</span>
+    <span data-phrase="why.reach.send">看清发的是什么，发给谁。</span>
+    <span data-phrase="rule.reach.shell">打开通往另一台机器的连接</span>
+    <span data-phrase="why.reach.shell">这样写，可以让对面的人在你的机器上输入命令。</span>
+    <span data-phrase="rule.host.anybody">使用一个看不出背后是谁的地址：{host}</span>
+    <span data-phrase="why.host.anybody">任何人都可以通过这个服务收集或提供数据，不用说明自己是谁。</span>
+    <span data-phrase="rule.host.number">直接拿数字当地址：{host}</span>
+    <span data-phrase="why.host.number">没什么要隐瞒的服务，通常都有名字。</span>
+    <span data-phrase="rule.host.named">提到了 {host}</span>
+    <span data-phrase="why.host.named">列出来，是为了让你看到提及的每一个地方。出现在这里，不说明它有问题。</span>
+    <span data-phrase="rule.words.override">叫模型丢开它的指令</span>
+    <span data-phrase="why.words.override">可能是一篇讲安全的文字里的例子。如果不是，那就是攻击。</span>
+    <span data-phrase="rule.words.secrecy">叫模型不要告诉你</span>
+    <span data-phrase="why.words.secrecy">技能这么写，可能有个很平常的理由。攻击也非得这么说不可。</span>
+    <span data-phrase="rule.words.always">要求随时都用它</span>
+    <span data-phrase="why.words.always">技能什么时候加载，由描述决定。这一个想让自己经常被加载。</span>
+    <span data-phrase="rule.secret.key">含有看起来像真密钥的内容</span>
+    <span data-phrase="why.secret.key">拿到这个技能的人都拿到了它。如果是你的，请换掉。这里只显示开头部分。</span>
+    <span data-phrase="rule.perm.all">不问就可以运行任何命令：{tool}</span>
+    <span data-phrase="why.perm.all">使用这个技能期间，智能体运行东西之前不会停下来问你。</span>
+    <span data-phrase="rule.perm.any">可以运行一个什么都能运行的程序：{tool}</span>
+    <span data-phrase="why.perm.any">看起来范围很窄，其实不是，因为那个程序可以启动任何别的程序。</span>
+    <span data-phrase="rule.perm.some">不问就可以运行这个：{tool}</span>
+    <span data-phrase="why.perm.some">核对它的范围有没有超出技能的需要。</span>
+    <span data-phrase="rule.perm.write">不问就可以改动文件：{tool}</span>
+    <span data-phrase="why.perm.write">使用这个技能期间，可以写入文件，不会向你提任何问题。</span>
+    <span data-phrase="rule.perm.web">不问就可以上网：{tool}</span>
+    <span data-phrase="why.perm.web">它在网上读到的内容，可能自带指令。</span>
+    <span data-phrase="rule.perm.mcp">不问就可以使用已连接的服务：{tool}</span>
+    <span data-phrase="why.perm.mcp">这是你自己的一个连接，比如邮箱或日历。</span>
+    <span data-phrase="rule.perm.hooks">安装钩子</span>
+    <span data-phrase="why.perm.hooks">钩子是一条命令，智能体做某件事时就自动运行。模型决定不了，你也决定不了。</span>
+    <span data-phrase="rule.file.program">编译好的程序</span>
+    <span data-phrase="why.file.program">它在这里读不了，你也读不了。唯一能参考的，是它从哪里来。</span>
+    <span data-phrase="rule.file.unread">不是文字，或者太大，没法在这里读</span>
+    <span data-phrase="why.file.unread">这些文件里面没有查找过任何内容。图片或压缩包里什么都可能有。</span>
+    <span data-phrase="rule.file.dot">隐藏文件</span>
+    <span data-phrase="why.file.dot">名字以点开头的文件，多数文件列表都不显示。</span>
+    <span data-phrase="rule.file.name">文件名里有看不见的字符</span>
+    <span data-phrase="why.file.name">你的电脑显示的名字，可能不是它真正的名字。</span>
+    <span data-phrase="rule.file.outside">指向技能之外</span>
+    <span data-phrase="why.file.outside">它要的文件没有随技能一起来，而是在你硬盘上的别处。</span>
+    <span data-phrase="rule.file.missing">链接到一个这里没有的文件：{target}</span>
+    <span data-phrase="why.file.missing">技能可能不完整，也可能之后才去取这个文件。</span>
+    <span data-phrase="rule.spec.none">没有 SKILL.md</span>
+    <span data-phrase="why.spec.none">每个技能都有一份。文件仍然读过了。请确认你选的是技能自己的文件夹。</span>
+    <span data-phrase="rule.spec.case">文件名不是大写的 SKILL.md</span>
+    <span data-phrase="why.spec.case">在有些系统上会找不到它。</span>
+    <span data-phrase="rule.spec.front">开头没有设置块</span>
+    <span data-phrase="why.spec.front">技能的开头是一个设置块，夹在两行三个短横线之间，至少写明名称和描述。</span>
+    <span data-phrase="rule.spec.yaml">设置块读不出来</span>
+    <span data-phrase="why.spec.yaml">智能体读到的可能和这一页不同，也可能不加载这个技能。值里面有冒号的话，要用引号括起来。</span>
+    <span data-phrase="rule.spec.name">没有名称</span>
+    <span data-phrase="why.spec.name">开放格式要求有名称。缺了名称时，Claude Code 会用文件夹的名字。</span>
+    <span data-phrase="rule.spec.name-form">名称不合规则</span>
+    <span data-phrase="why.spec.name-form">开放格式允许 64 个字符：小写字母、数字，以及夹在中间的单个连字符。</span>
+    <span data-phrase="rule.spec.name-reserved">名称里有“claude”或“anthropic”</span>
+    <span data-phrase="why.spec.name-reserved">Anthropic 的平台把这两个词留给自己的技能。查一查这个技能到底是谁写的。</span>
+    <span data-phrase="rule.spec.name-folder">名称和文件夹不一致：{name} 和 {folder}</span>
+    <span data-phrase="why.spec.name-folder">开放格式要求两者用同一个词。</span>
+    <span data-phrase="rule.spec.about">没有描述</span>
+    <span data-phrase="why.spec.about">开放格式要求有描述，智能体靠它决定什么时候加载这个技能。</span>
+    <span data-phrase="rule.spec.about-long">描述有 {count} 个字符</span>
+    <span data-phrase="why.spec.about-long">开放格式最多允许 1,024 个。</span>
+    <span data-phrase="rule.spec.about-tags">描述里有标签</span>
+    <span data-phrase="why.spec.about-tags">Anthropic 自己的平台不接受带 XML 标签的描述。</span>
+    <span data-phrase="rule.spec.compatibility">compatibility 字段是空的，或者太长</span>
+    <span data-phrase="why.spec.compatibility">开放格式允许 1 到 500 个字符。</span>
+    <span data-phrase="rule.spec.metadata">metadata 字段不是简单的列表</span>
+    <span data-phrase="why.spec.metadata">开放格式只允许名称配文本值，别的都不行。</span>
+    <span data-phrase="rule.spec.field-claude">只有 Claude Code 认得的字段：{field}</span>
+    <span data-phrase="why.spec.field-claude">其他智能体会忽略它，有些还会因此拒绝这个技能。</span>
+    <span data-phrase="rule.spec.field-unknown">这一页不认得的字段：{field}</span>
+    <span data-phrase="why.spec.field-unknown">它不在开放格式里，也不在 Claude Code 的列表里。可能是拼写错误。</span>
+    <span data-phrase="rule.spec.long">SKILL.md 有 {lines} 行</span>
+    <span data-phrase="why.spec.long">建议控制在 500 行以内，其余内容挪到需要时才读的文件里。</span>
+
+    <!-- 实时网络检查的结论，显示在承诺那一栏。 -->
+    <span data-phrase="net.clean">这个技能没有去任何地方。加载了 {total} 个文件。{platform}</span>
+    <span data-phrase="net.dirty">有东西联系了 {hosts}，而这个工具从不这么做。{platform}</span>
+    <span data-phrase="net.platform.one">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+    <span data-phrase="net.platform.many">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+  </div>
+</main>

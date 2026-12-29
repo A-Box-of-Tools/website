@@ -26,6 +26,7 @@ browser and uploads nothing; how the site around them is built is in the
 | [Image Stacker](stack-images/) | `/stack-images/` | Average a steady burst, take the median for a clear background, or lighten a night-sky sequence. |
 | [Image Redactor](redact-image/) | `/redact-image/` | What you cover is deleted from the file, not covered up in it. |
 | [EXIF Viewer & Remover](exif-editor/) | `/exif-editor/` | See what a photo says about you. Then take it out. |
+| [Content Credentials Checker](content-credentials/) | `/content-credentials/` | Read the signed record some pictures carry: who signed it, whether AI was used, and whether anything was changed since. Your picture stays on your device. |
 | [DICOM Viewer](dicom-viewer/) | `/dicom-viewer/` | CT, MR, X-ray and ultrasound, with the window, the header and the measurements. |
 | [Image to ICO](image-to-ico/) | `/image-to-ico/` | One picture in. Every size a browser, Windows or a Mac asks for, out. |
 | [Image to Data URI](image-to-data-uri/) | `/image-to-data-uri/` | The whole picture as one line of text. Paste it straight into CSS or HTML. |
@@ -53,7 +54,9 @@ browser and uploads nothing; how the site around them is built is in the
 | [PDF Protector](protect-pdf/) | `/protect-pdf/` | Lock a document you would rather not hand to a website in order to lock it. |
 | [PDF Watermark](watermark-pdf/) | `/watermark-pdf/` | A scan that says where it went is a scan that cannot quietly go somewhere else. |
 | [PDF Redactor](redact-pdf/) | `/redact-pdf/` | The letters are deleted from the file, and the file is searched afterwards to prove it. |
+| [Compare PDFs and Images](compare-files/) | `/compare-files/` | Give it the version you sent and the version you got back. It lists every changed word in a PDF, or marks every changed part of a picture. |
 | [PDF to CSV](pdf-to-csv/) | `/pdf-to-csv/` | Turn detected text-based PDF tables into rows a spreadsheet can open. |
+| [File to Markdown](file-to-markdown/) | `/file-to-markdown/` | Turn a PDF, a Word document or a spreadsheet into clean Markdown for your notes or for an AI. Headings, lists and tables included. |
 | [Receipt & Invoice Extractor](receipt-invoice-extractor/) | `/receipt-invoice-extractor/` | Read photos, review fields and crops, then prepare compressed attachments and totals for your email app. |
 | [Images to PDF](images-to-pdf/) | `/images-to-pdf/` | Put your pictures into one document. |
 | [Document Scanner](document-scanner/) | `/document-scanner/` | Photograph the page. Get back something that looks scanned. |
@@ -71,6 +74,9 @@ browser and uploads nothing; how the site around them is built is in the
 | [QR & Barcode Reader](qr-barcode-reader/) | `/qr-barcode-reader/` | Point it at a code, or drop a picture of one. It is read here, and nowhere else. |
 | [Hash & Checksum](hash-checksum/) | `/hash-checksum/` | Check a download against the number the publisher printed, without sending it to anyone. |
 | [Password & Passphrase Generator](password-generator/) | `/password-generator/` | Made here, by your own browser, and never sent anywhere. Nothing is stored and there is no history. |
+| [Agent Skill Checker](skill-checker/) | `/skill-checker/` | Open a skill, see its hidden text, its commands, what it may do without asking and where it connects, and read it before your agent does. |
+| [AI Session Viewer & Redactor](ai-session-viewer/) | `/ai-session-viewer/` | Open a session file, read it as a conversation, and save a copy without the keys, passwords and names in it. |
+| [Redact Text for AI](redact-for-ai/) | `/redact-for-ai/` | Swap names, phones, emails and account numbers for labels before you paste, then turn the labels back into the real words in the reply. |
 | [Number Explorer](number-explorer/) | `/number-explorer/` | Type any number and watch it grow: a stack of books, a pour of water, a sky of stars, a pile of sand, a very long count. |
 | [Magnification Calculator](magnification-calculator/) | `/magnification-calculator/` | Type the numbers printed on a telescope, binoculars, a microscope or a magnifying glass, and see the view they give, to scale. |
 | [Share Text & Files](share-text/) | `/share-text/` | Share text and files from your open browser, encrypted. Direct is the default; Cloud relay is an optional route when devices cannot connect directly. |

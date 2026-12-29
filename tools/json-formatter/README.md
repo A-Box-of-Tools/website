@@ -214,3 +214,9 @@ each side; counts still cover the whole conversion. This remains a lossy
 mapping: original key names, empty-value distinctions, and the existing XML
 type and mixed-content limitations cannot be reconstructed. No lossless
 key/value representation is implied by the warning.
+
+## For agents
+
+`src/agent.js` offers one tool to an agent in the browser through WebMCP. It works
+on the text the agent passes, and neither reads nor changes what is on the page.
+See "Tools an agent can call" in [docs/deploying.md](../../docs/deploying.md).

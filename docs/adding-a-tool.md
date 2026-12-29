@@ -119,8 +119,11 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/image-list.js` | `js_parts = ["image-list"]` | a list of pictures to work through in order: decoded once for a thumbnail and their size, sorted, reordered, re-decoded one at a time |
 | `templates/partials/file-picker.html` | `{% include %}` in `body.html` | the drop-zone markup |
 | `shared/js/url-import.js` + its CSS | `[picker.urls]` | the "add from a web address" panel |
+| `shared/js/agent-tools.js` | `js_parts = ["agent-tools"]` | one thing the page can do, offered to an agent in the browser through WebMCP. It is given the agent's own input only, never what the visitor has on the page; see "Tools an agent can call" in [deploying.md](deploying.md) |
 | `shared/js/zip.js` | `js_parts = ["zip"]` | the stored-only archive writer |
+| `shared/js/zip-read.js` | `js_parts = ["zip-read"]` | the archive reader: the list of files, and the bytes of one within its stated size |
 | `shared/js/crc32.js` | `js_parts = ["crc32"]` | the CRC the ZIP and PNG writers need |
+| `shared/js/diff.js` | `js_parts = ["diff"]` | the shortest edit between two sequences: lines, words, or rows of pixels |
 | `shared/js/md5.js` | `js_parts = ["md5", "hash-blocks"]` | MD5, which `crypto.subtle` does not implement: the checksum tool prints one because half the download pages on the internet still do, and the PDF unlocker derives a document's key through one; imports `hash-blocks` |
 | `shared/js/hash-blocks.js` | `js_parts = ["hash-blocks"]` | the block filling, padding and length counting every hash function does identically; `md5` imports it, and the checksum tool's three SHA implementations reach it from `src/` |
 | `shared/js/pdf-objects.js` | `js_parts = ["pdf-objects"]` | the PDF object grammar |
@@ -136,6 +139,9 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/pdf-strings.js` | `js_parts = ["pdf-strings"]` | a text string as characters, and back again |
 | `shared/js/pdf-fonts.js` | `js_parts = ["pdf-fonts"]` | a page's fonts: which bytes are which characters, and how wide each one is; imports `pdf-base14` and `pdf-content` |
 | `shared/js/pdf-text.js` | `js_parts = ["pdf-text"]` | where every word on a page is — the text in reading order, and for each character the glyph that drew it and where on the paper it landed; imports `pdf-content`, `pdf-fonts` and `pdf-strings` |
+| `shared/js/pdf-layout.js` | `js_parts = ["pdf-layout"]` | a page's lines as pieces with gaps between them, and the page split into the regions a reader sees; imports `pdf-text` |
+| `shared/js/pdf-tables.js` | `js_parts = ["pdf-tables"]` | which of those lines make a table, where its columns are, and which cell each piece lands in; imports `pdf-layout` and `table-values` |
+| `shared/js/table-values.js` | `js_parts = ["table-values"]` | dates and amounts as a printed table writes them, with the day-or-month and comma-or-point questions settled for a document as a whole |
 | `shared/js/mp4-reader.js` | `js_parts = ["mp4-reader"]` | the MP4/MOV reader: every sample, where it is and when it shows |
 | `shared/js/mp4-boxes.js` | `js_parts = ["mp4-boxes"]` | the bytes an MP4 is built out of: big-endian integers, four-character types, a box round a payload; both writers import it |
 | `shared/js/mp4-writer.js` | `js_parts = ["mp4-writer"]` | the MP4 writer for tracks being copied: two tracks, interleaved, sample entries as bytes; imports `mp4-boxes` |
@@ -163,6 +169,8 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/frame-canvas.js` | `js_parts = ["frame-canvas"]` | the canvas a video's frames are drawn into at the output size, turned the way the file asks; `readBack` for a tool that reads the pixels out again |
 | `shared/js/format.js` | `js_parts = ["format"]` | sizes, durations and the m:ss.mmm clock as words, in the tiers and decimals the tool names |
 | `shared/js/svg-text.js` | `js_parts = ["svg-text"]` | BOM/declaration-aware SVG text detection; consumers that promise byte preservation keep the original bytes for output |
+| `shared/js/sensitive-text.js` | `js_parts = ["sensitive-text", "check-digits"]` | keys, passwords, numbers and personal details in a text, each marked as recognised or guessed, and the numbered labels written in their place |
+| `shared/js/check-digits.js` | `js_parts = ["check-digits"]` | the arithmetic behind a card number, an IBAN and a Chinese identity number |
 | `shared/js/clipboard-feedback.js` | `js_parts = ["clipboard-feedback"]` | awaited clipboard feedback with captured-value ownership, manual selection and retired timers |
 | `shared/js/message-box.js` | `js_parts = ["message-box"]` | the error line under the drop zone, or any line that is either saying something or hidden |
 | `shared/js/download.js` | `js_parts = ["download"]` | a download that starts now, or a link that follows the latest result |
@@ -468,9 +476,10 @@ their meaning.
 
 ## A vendored engine
 
-A codec nobody here wrote goes in `tools/<slug>/vendor/`, and only one tool has
-one: `/heic-to-jpg/`, which carries `libheif` because HEIC is the one picture
-format a browser will not decode. `src/` is for code written in this repository
+A codec nobody here wrote goes in `tools/<slug>/vendor/`. Three tools have one:
+`/heic-to-jpg/` carries `libheif`, because HEIC is the one picture format a
+browser will not decode, `/receipt-invoice-extractor/` carries Tesseract, and
+`/content-credentials/` carries the C2PA library. `src/` is for code written in this repository
 and is read, minified and token-checked as such; `vendor/` is a different kind
 of file and gets a different door.
 
@@ -487,12 +496,16 @@ remembered:
 - **Precached with everything else.** Every file in the folder goes into the
   tool's service worker list, so a tool carrying an engine still works with the
   network unplugged. An engine downloaded on first use is not an offline tool.
+  The exception is `vendor/on-demand/`, which is copied and not precached. It is
+  for an engine most visitors to that page never need: `/content-credentials/`
+  loads 4.5 MB only when a picture has a record to check. The page must then say
+  that it works offline after the first use, and not simply "works offline".
 - **The licence rides along.** Vendoring is only honest if what the thing is and
   what it is licensed under arrive with it, so the whole folder ships and the
   page links to it.
 
-Everything in the folder is copied and everything is cached. There is no list to
-keep in step, and a file that is in there but not wanted is a file that should
+Everything in the folder is copied, and everything outside `on-demand/` is
+cached. There is no list to keep in step, and a file that is in there but not wanted is a file that should
 not have been committed.
 
 The argument about *when* an engine is worth vendoring, and what it costs the

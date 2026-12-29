@@ -1,0 +1,261 @@
+#
+# Redact Text for AI
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# The half that other redactors leave out is the way back. Taking a name out of
+# a letter is easy; the trouble starts when the answer arrives full of
+# [NAME_1], and somebody has to put the names in by hand. So the labels are kept
+# for as long as the tab is open, and the answer goes through the same page.
+#
+
+slug = "redact-for-ai"
+name = "Redact Text for AI"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "Redact&nbsp;Text&nbsp;for&nbsp;AI <span class=\"h1-kw\">&mdash; hide names and numbers from ChatGPT, and put them back in its answer</span>"
+tagline = "Swap names, phones, emails and account numbers for labels before you paste, then turn the labels back into the real words in the reply."
+icon = "&#127917;"    # the mark beside the page heading
+favicon = "&#127917;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "arrow-right-left"
+category = "text-codes-and-passwords"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "beyond"
+
+css_parts = ["form", "panes", "checks", "notes"]
+
+# sensitive-text is the detector, shared because every page that looks for
+# private things in text should find the same ones; check-digits is what it
+# tests card and account numbers with.
+js_parts = ["file-picker", "text-import", "message-box", "download", "clipboard-feedback", "sensitive-text", "check-digits"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "Redact Text Before Pasting It into ChatGPT &mdash; and Restore the Answer"
+description = "Replace names, phone numbers, emails, addresses and account numbers with labels like [NAME_1] before you paste text into ChatGPT, Claude or DeepSeek, then paste the answer back to restore the real words. Runs in your browser, no upload."
+og_title = "Hide the private parts before you ask an AI, and get them back in the answer"
+og_description = "Names, numbers and addresses become labels before you paste. Paste the reply back and the real words return. All of it happens in your browser."
+og_image_alt = "Redact Text for AI - swap private details for labels, and put them back in the answer"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "Names and numbers become labels before you paste, and come back in the answer."
+
+csp_note = """
+  This tool needs no directive of its own. It fetches nothing: the text is
+  typed or pasted, the labels live in this tab, and the one file it can save is
+  a blob: download, which needs no permission."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    The point of this page is to stop a name reaching somebody else's server, so
+    it would be a poor joke if it sent one to ours. Your text is searched by
+    JavaScript in this tab. There is no network feature in it, no model behind
+    it, and no copy kept when you close it."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      paste something. Not one request carries a character of it. Or unplug from
+      the internet first and do it anyway."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+ and <code>src/labels.js</code> for how a label is given out and how
+      the answer gets its words back, and
+      <code>src/shared/sensitive-text.js</code> for the patterns themselves."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to use ChatGPT without giving it anybody's details"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            Swap names, phones and account numbers for labels before you paste
+            into an AI, and put them back in its answer."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "texts"
+choose = "a text"
+analytics_extra = """, and nothing
+  that was found in your text"""
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10007;"
+text = "No model involved"
+
+[[facts]]
+mark = "&#10003;"
+text = "Works offline"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "The list of who is who never leaves the tab."
+body = """
+ Which label stands for which person is
+      held in memory, and closing the tab forgets it. It is written down only if
+      you press &ldquo;Save the labels&rdquo;, and then only into a file on your
+      own disk."""
+
+[[privacy]]
+title = "What you paste elsewhere is up to elsewhere."
+body = """
+ This page takes the details out. What the AI
+      service does with the text that is left is between you and that service,
+      and a story can identify somebody with every name removed."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed a character
+      of your text or a count of what was found. Every line that reads it is
+      served from this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline."
+body = """
+ Disconnect from the network and the tool
+      is unchanged, because there was never a network step in it. That is the
+      simplest proof of all."""
+
+[[howto]]
+title = "Paste your text."
+body = """
+ An email, a contract clause, a support ticket,
+      a spreadsheet row. Or drop a text file."""
+
+[[howto]]
+title = "Check the list, and read the clean text."
+body = """
+ Everything found is replaced to begin with.
+      Untick what the AI needs to know, and add what was missed: type it, or
+      select it in the clean text."""
+
+[[howto]]
+title = "Copy it into the AI."
+body = """
+ A line at the end asks the model to leave the
+      labels as they are. Keep this tab open."""
+
+[[howto]]
+title = "Paste the answer back."
+body = """
+ The labels turn into the real words again,
+      with each one marked so you can see what was put where. For a second
+      question, change the text above: the same person keeps the same label."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "Is my text sent anywhere?"
+a = """
+        No. It is searched by JavaScript in this tab, and the page has no
+        network feature of any kind. Its <code>Content-Security-Policy</code>
+        names every address it may contact, none of which belongs to this
+        site. Disconnect from the internet and it still works."""
+
+[[faq]]
+q = "Will it find every name?"
+a = """
+        No. It looks for patterns, and nothing about the letters of a name says
+        that it is one. It finds a name after a title, a greeting, a signature
+        or a label such as <code>Name:</code>, and in Chinese after words such
+        as &#22995;&#21517; or before &#20808;&#29983;. Those cues are in English
+        and Chinese only. In any other language names are missed, and so are
+        street addresses, so add them yourself. A name in the middle of a
+        sentence is usually missed. Numbers with a fixed shape, such as cards,
+        bank accounts, identity numbers and email addresses, are found far more
+        reliably. Read the clean text before you copy it."""
+
+[[faq]]
+q = "Why labels, and not just blanks?"
+a = """
+        Because the model has to know who is who. If a letter mentions a tenant
+        and a landlord, two blanks make one person of them, while
+        <code>[NAME_1]</code> and <code>[NAME_2]</code> keep them apart. The
+        labels are also what lets the answer be turned back."""
+
+[[faq]]
+q = "What if the AI changes a label?"
+a = """
+        Models do bend them a little. This page recognises a label with its
+        brackets missing, with Chinese brackets, in small letters, or with a
+        backslash before the underscore. If the answer holds a label that was
+        never handed out, the page says so and leaves it alone."""
+
+[[faq]]
+q = "Can I ask a second question about the same people?"
+a = """
+        Yes. Change the text in step 1. A value that has been copied once keeps
+        its label until you close the tab or press Start over, and it is found
+        in the new text wherever it stands."""
+
+[[faq]]
+q = "What if I close the tab before the answer comes?"
+a = """
+        The labels are gone, unless you saved them. Under the answer there is a
+        button that writes them to a file, and another that opens the file
+        again. That file holds everything you took out, so treat it like the
+        original."""
+
+[[faq]]
+q = "Is the text anonymous afterwards?"
+a = """
+        Not necessarily. &ldquo;The mayor of a small town who resigned in
+        May&rdquo; is one person, with no name in the sentence. This page takes
+        out details; whether what is left still points at somebody is a
+        judgement for you, and for work covered by a policy or a law, for
+        whoever is responsible for it."""
+
+[[faq]]
+q = "Is it free, and do I need an account?"
+a = """
+        It is free, and there is no account, no sign-in and no trial. The site
+        carries advertising, which is what pays for it; the ads are not given
+        anything about your text."""
+
+[schema]
+category = "UtilitiesApplication"
+description = "Replace names, phone numbers, email addresses, street addresses and account numbers with consistent labels before pasting text into an AI chat, and restore the real words in the answer. Runs in the browser and nothing is uploaded."
+features = [
+  "Finds emails, phone numbers, card, bank and identity numbers, keys and passwords",
+  "Suggests names and street addresses, in English and Chinese, and marks them as guesses",
+  "Gives the same value the same label everywhere, across several messages",
+  "Lets you keep any value, or add your own words to replace",
+  "Puts the real words back in the AI's answer, even where a label was altered",
+  "Points out labels the model made up",
+  "Saves and opens the list of labels as a private file",
+  "Runs offline; no upload, no account",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js.
+[picker]
+accept = ".txt,.md,.csv,.json,.log,.eml,.html,.xml,text/*,application/json"
+multiple = false
+title = "Drop a text file here"
+hint = "or click to browse &mdash; or just paste below"
+example = false

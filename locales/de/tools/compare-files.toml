@@ -1,0 +1,191 @@
+#
+# PDFs & Bilder vergleichen - German.
+#
+# Overrides for tools/compare-files/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Vorher" und "Nachher" sind die beiden Fassungen, überall gleich benannt, auf
+# den Feldern, den Schaltflächen und in der Liste. Verglichen werden bei PDFs
+# die Wörter und nicht das Aussehen; kein Satz hier darf das verwischen.
+#
+
+name = "PDFs & Bilder vergleichen"
+heading = "PDFs&nbsp;&amp;&nbsp;Bilder vergleichen <span class=\"h1-kw\">&mdash; sehen, was sich zwischen zwei Fassungen geändert hat</span>"
+tagline = "Geben Sie die Fassung hinein, die Sie geschickt haben, und die, die Sie zurückbekommen haben. Bei einem PDF wird jedes geänderte Wort aufgelistet, bei einem Bild jeder geänderte Teil markiert."
+
+title = "Zwei PDFs oder Bilder vergleichen &mdash; jede Änderung finden, ohne Upload"
+description = "Vergleichen Sie zwei Fassungen eines PDFs oder Bildes im Browser. Sie sehen jedes geänderte, hinzugefügte, entfernte oder verschobene Wort mit seiner Seite oder jeden abweichenden Teil eines Bildes, umrahmt und nummeriert. Nichts wird hochgeladen."
+og_title = "Zwei Fassungen eines PDFs oder Bildes vergleichen, ohne eine davon hochzuladen"
+og_description = "Jedes geänderte Wort in einem PDF, nach Seiten aufgelistet. Jeder geänderte Teil eines Bildes, umrahmt. Alles in Ihrem Browser."
+og_image_alt = "Zwei PDFs oder zwei Bilder im Browser vergleichen"
+
+pledge = """
+    Beide Dateien werden von JavaScript in diesem Tab geöffnet und verglichen.
+    Verglichen werden Verträge, Angebote und Entwürfe, die noch nicht
+    veröffentlicht sind, und immer paarweise. Deshalb wird keine der beiden
+    Fassungen irgendwohin geschickt."""
+
+live_hint = """
+      Sie müssen uns nicht glauben. Öffnen Sie die DevTools, sehen Sie im Tab
+      &bdquo;Netzwerk&ldquo; zu und vergleichen Sie zwei Dateien. Keine einzige
+      Anfrage trägt ein Wort aus einer von beiden. Oder trennen Sie vorher die
+      Internetverbindung und tun Sie es trotzdem."""
+
+read_first = """
+ sowie <code>src/compare-words.js</code> und
+      <code>src/compare-pixels.js</code> für die beiden Vergleiche."""
+
+howto_heading = "So vergleichen Sie zwei Fassungen eines PDFs oder Bildes"
+
+card = """
+            Zwei Fassungen eines PDFs oder Bildes und jede Änderung dazwischen,
+            aufgelistet und markiert."""
+
+[words]
+plural = "Dateien"
+choose = "zwei Dateien"
+
+[[facts]]
+text = "Kein Upload"
+
+[[facts]]
+text = "Keine Seitengrenze"
+
+[[facts]]
+text = "Kein Konto"
+
+[[facts]]
+text = "Funktioniert offline"
+
+[[facts]]
+text = "Quelloffen"
+
+[[privacy]]
+title = "Die Verarbeitung findet in diesem Browser statt."
+body = "Dieses Werkzeug verarbeitet Eingaben und Ergebnisse im Browser. Sein Verarbeitungscode lädt sie nicht zur Verarbeitung hoch. Content-Security-Policy begrenzt Ressourcen und Verbindungsziele; erlaubte Hosts können jedoch Anfragen empfangen. Die Richtlinie prüft keine Nutzdaten und beweist allein keine ausbleibende Übertragung. Vergleichen Sie Quelltext und konkrete Anfragen oder führen Sie die lokale Operation ohne Verbindung aus."
+
+[[privacy]]
+title = "Keine der beiden Dateien wird verändert."
+body = """
+ Beide werden nur gelesen. Die Liste und das
+      markierte Bild sind neue Dateien, die entstehen, wenn Sie sie
+      anfordern."""
+
+[[privacy]]
+title = "Was Google lädt und was Google nicht bekommt."
+body = """
+ Die Werbe- und
+      Messskripte kommen von Google. Keinem davon wird ein Wort, ein Pixel, ein
+      Dateiname oder die Zahl der Änderungen übergeben. Jede Zeile, die eine
+      Datei liest, kommt von dieser Domain selbst und steht im Repository."""
+
+[[privacy]]
+title = "Es funktioniert offline."
+body = """
+ Trennen Sie die Netzverbindung, und das
+      Werkzeug bleibt unverändert, weil darin nie ein Schritt über das Netz
+      vorgesehen war. Einen einfacheren Beweis gibt es nicht."""
+
+[[howto]]
+title = "Legen Sie beide Fassungen ab."
+body = """
+ Die alte links und die neue rechts, oder beide
+      zusammen. Tauschen Sie sie, wenn sie verkehrt herum gelandet sind."""
+
+[[howto]]
+title = "Lesen Sie die Liste."
+body = """
+ Bei einem PDF ist jeder Eintrag ein Wort oder
+      eine Passage, die geändert, hinzugefügt, entfernt oder verschoben wurde. Bei
+      einem Bild ist jeder eine nummerierte Stelle."""
+
+[[howto]]
+title = "Drücken Sie auf einen, um ihn zu sehen."
+body = """
+ Beide Fassungen öffnen sich an dieser Stelle,
+      und die Änderung ist auf jeder markiert."""
+
+[[howto]]
+title = "Speichern Sie, was Sie brauchen."
+body = """
+ Die Liste als Textdatei oder das neue Bild mit
+      seinen Rahmen."""
+
+[[faq]]
+q = "Was genau wird bei einem PDF verglichen?"
+a = """
+        Die Wörter, der Reihe nach, und ob die Bilder auf den Seiten ausgetauscht
+        wurden. Das findet eine geänderte Zahl, eine gestrichene Klausel und einen
+        Absatz, der gewandert ist. Es sieht keine geänderte Schrift oder Farbe,
+        keinen Strich, der durch etwas gezogen wurde, keine Unterschrift und nichts
+        innerhalb eines Bildes. Kommt es darauf an, speichern Sie die Seiten als
+        Bilder und vergleichen Sie diese hier."""
+
+[[faq]]
+q = "Warum ist die Seite so schlicht gezeichnet?"
+a = """
+        Ein PDF genau so zu zeichnen, wie es aussieht, braucht ein großes eigenes
+        Programm, und das hat diese Website nicht. Die Zeichnung setzt jedes Wort
+        an seine Stelle, damit Sie es finden. Wie die Seite aussieht, sehen Sie,
+        wenn Sie die Datei selbst öffnen."""
+
+[[faq]]
+q = "Ein Absatz ist auf die nächste Seite gerutscht. Wird alles danach markiert?"
+a = """
+        Nein. Die Wörter werden als ein langer Text verglichen, ein Zeilen- oder
+        Seitenumbruch an einer neuen Stelle ist also keine Änderung."""
+
+[[faq]]
+q = "Kann es gescannte Dokumente vergleichen?"
+a = """
+        Ein Scan ist ein Bild einer Seite, ohne Wörter darin, und die Seite sagt
+        Ihnen, wenn Sie ihr so etwas gegeben haben. Speichern Sie jede Seite als
+        Bild und vergleichen Sie diese. Zwei Scans desselben Blatts liegen nie
+        genau übereinander, rechnen Sie also mit vielen kleinen
+        Abweichungen."""
+
+[[faq]]
+q = "Warum sind Teile meines Bildes markiert, die für mich gleich aussehen?"
+a = """
+        Wird ein JPEG neu gespeichert, ändert sich fast jedes Pixel ein wenig. Der
+        Regler legt fest, wie viel davon ignoriert wird. Schieben Sie ihn nach
+        rechts, bis nur noch echte Änderungen übrig sind, oder ganz nach links, um
+        alles zu sehen."""
+
+[[faq]]
+q = "Was, wenn die beiden Bilder nicht gleich groß sind?"
+a = """
+        Haben sie dieselbe Form, wird das zweite an das erste angepasst. Sind
+        Pixelzeilen hinzugekommen, etwa weil auf einer Webseite ein Banner erscheint,
+        wird der Rest zuerst wieder in Deckung gebracht. Andernfalls werden sie von
+        der oberen linken Ecke aus verglichen, und die Seite sagt das."""
+
+[[faq]]
+q = "Werden meine Dateien hochgeladen?"
+a = """
+        Nein. Sie werden von JavaScript in diesem Tab gelesen, und die Seite hat
+        keinerlei Netzfunktion. Es funktioniert mit gezogenem Netzstecker."""
+
+[[faq]]
+q = "Ist das kostenlos, und gibt es eine Grenze?"
+a = """
+        Es ist kostenlos, ohne Konto und ohne Seitengrenze. Ein Bild darf bis zu
+        50 Millionen Pixel haben. Die Seite trägt Werbung, und die bezahlt sie; die
+        Werbung bekommt nichts über Ihre Dateien."""
+
+[schema]
+description = "Zwei Fassungen eines PDFs anhand ihrer Wörter oder zwei Bilder anhand ihrer Pixel vergleichen. Listet geänderten, hinzugefügten, entfernten und verschobenen Text mit Seitenzahlen auf und markiert die Teile eines Bildes, die abweichen. Läuft im Browser; kein Upload."
+features = [
+  "Listet jede geänderte, hinzugefügte, entfernte und verschobene Passage eines PDFs mit ihrer Seite auf",
+  "Lässt sich von Text nicht verwirren, der in eine andere Zeile oder auf eine andere Seite rutscht",
+  "Bemerkt Bilder, die in einem PDF ausgetauscht wurden",
+  "Umrahmt und nummeriert jeden Teil eines Bildes, der abweicht",
+  "Bringt Bildschirmfotos in Deckung, wenn Pixelzeilen hinzugekommen oder weggefallen sind",
+  "Nebeneinander, übereinander oder nur die Unterschiede",
+  "Speichert die Liste oder das Bild mit seinen Markierungen",
+  "Läuft offline; kein Upload und kein Konto",
+]
+
+[picker]
+title = "Vorher: die alte Fassung"
+hint = "oder klicken zum Auswählen &mdash; ein PDF oder ein Bild"

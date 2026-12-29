@@ -1,0 +1,153 @@
+<!--
+  tools/redact-for-ai/body.html, in Simplified Chinese.
+
+  Every id, class, data-phrase key and brace placeholder is the same in every
+  language. 句子内部不换行。[NAME_1] 这样的标签写死在代码里，照抄。
+-->
+<main id="main">
+  <!-- 第 1 步 | 文本 -->
+  <section class="card">
+    <h2><span class="step">1</span> 贴上你想发出去的内容</h2>
+
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="input">你的文本</label></div>
+      <textarea id="input" data-language-text rows="11" spellcheck="false" autocomplete="off"
+                placeholder="贴一封邮件、一份合同，或者一个带着别人信息的问题，也可以把文本文件拖到上面。"></textarea>
+    </div>
+
+    <div class="toolbar">
+      <p class="count"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="sample" class="ghost">试个例子</button>
+        <button type="button" id="start-over" class="ghost danger" hidden>重新开始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 2 步 | 找到了什么 -->
+  <section class="card">
+    <h2><span class="step">2</span> 核对要替换的内容</h2>
+    <!-- 不是 card-lede：构建会把那种段落折到标题后面，而模式找不全这件事必须摆在读者眼前。 -->
+    <p class="path-note">它找的是看起来私密的内容，而且确实会漏。人名漏得最多，中文的姓名和地址尤其如此。请通读第 3 步里脱敏后的文本，把漏掉的加上。它靠称谓、街道、“密码”这类词来找，而这些词只认中文和英文。其他语言里的姓名、街道地址和密码，请自己加上。没写国家区号的电话号码也常常会漏。</p>
+
+    <p id="found-count" class="count" role="status"></p>
+    <ul id="found" class="found"></ul>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">还要替换什么</label>
+        <input type="text" id="term" data-language-text autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">添加</button>
+    </form>
+    <p id="term-note" class="field-note">人名、公司、项目都行，写法要和文本里一模一样。</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 第 3 步 | 脱敏后的文本 -->
+  <section class="card">
+    <h2><span class="step">3</span> 复制脱敏后的文本</h2>
+    <p class="card-lede">
+      同一个人、同一个号码，到处都是同一个标签，所以模型仍然分得清谁做了什么。把它贴进 ChatGPT、Claude、DeepSeek 或者别的 AI。
+    </p>
+
+    <div id="cleaned" class="paper" tabindex="0" role="region" aria-label="脱敏后的文本"></div>
+    <p id="clean-error" class="error" role="alert" hidden></p>
+
+    <div class="run-row">
+      <button type="button" id="copy-clean" class="primary big" disabled>复制脱敏后的文本</button>
+      <button type="button" id="take-selection" class="ghost">替换我选中的内容</button>
+      <p id="clean-note" class="count" role="status"></p>
+    </div>
+    <label class="check ask" for="ask">
+      <input type="checkbox" id="ask" checked>
+      加一行话，请 AI 不要改动标签
+    </label>
+  </section>
+
+  <!-- 第 4 步 | 回答 -->
+  <section class="card">
+    <h2><span class="step">4</span> 把真正的词放回回答里</h2>
+    <p class="card-lede">
+      贴上回答。里面的标签会换回它们代表的内容，就在这个标签页里完成。
+    </p>
+
+    <div class="pane">
+      <div class="pane-head"><label for="answer">AI 的回答</label></div>
+      <textarea id="answer" data-language-text rows="8" spellcheck="false" autocomplete="off"
+                placeholder="把回答贴到这里。"></textarea>
+    </div>
+    <p class="example-row"><button type="button" id="example-answer" class="ghost" hidden>用一段编造的回答</button></p>
+
+    <p id="restored-note" class="count" role="status"></p>
+    <div id="restored" class="paper" tabindex="0" role="region" aria-label="换回真正的词之后的回答"></div>
+    <p id="unknown-note" class="path-note" role="status" hidden></p>
+    <div class="run-row">
+      <button type="button" id="copy-restored" class="primary" disabled>复制回答</button>
+    </div>
+
+    <details class="info-fold later">
+      <summary>打算过一阵再回来</summary>
+      <p>哪个标签代表什么，只记在这个标签页里，关掉就忘了。要是回答得等一阵，就先把标签存成文件，等回答来了再在这里打开。你拿掉的东西全在那个文件里，原文该放在哪儿，它就该放在哪儿。</p>
+    </details>
+    <div class="run-row later-row">
+      <button type="button" id="save-labels" class="ghost">保存标签</button>
+      <button type="button" id="choose-labels" class="ghost">打开保存的标签</button>
+      <input type="file" id="open-labels" aria-label="打开保存的标签" accept=".json,application/json" hidden>
+      <p id="labels-note" class="count" role="status"></p>
+    </div>
+    <p id="labels-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 工具自己的句子，由 shared/js/phrases.js 读回去。 -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="found.empty">找到的内容会列在这里。</span>
+    <span data-phrase="found.none">这里没有内容符合任何模式。这并不能证明里面没有私密内容，发送之前请通读一遍。</span>
+    <span data-phrase="found.count">共 {total} 项，替换 {ticked} 项</span>
+    <span data-phrase="found.guess">猜测</span>
+
+    <span data-phrase="kind.term">你添加的</span>
+    <span data-phrase="kind.key">私钥</span>
+    <span data-phrase="kind.token">API 密钥或令牌</span>
+    <span data-phrase="kind.password">密码或机密</span>
+    <span data-phrase="kind.id">证件号码</span>
+    <span data-phrase="kind.card">银行卡号</span>
+    <span data-phrase="kind.account">银行账号</span>
+    <span data-phrase="kind.email">邮箱地址</span>
+    <span data-phrase="kind.phone">电话号码</span>
+    <span data-phrase="kind.address">住址</span>
+    <span data-phrase="kind.name">姓名</span>
+    <span data-phrase="kind.user">文件路径里的账户名</span>
+    <span data-phrase="kind.ip">IP 地址</span>
+
+    <span data-phrase="term.missing">你的文本里没有这个内容，所以没什么可替换的。</span>
+    <span data-phrase="term.short">请至少输入两个字符。只有一个的话，几乎处处都会匹配。</span>
+    <span data-phrase="term.selection">请先在脱敏后的文本里选中一些字。</span>
+
+    <span data-phrase="shown.part">这里只显示开头部分。复制时会复制全部。</span>
+    <span data-phrase="ask.line">方括号里的词，比如 [NAME_1]，代表我隐去的信息。请把每一个都原样保留，不要改动写法。</span>
+    <span data-phrase="clean.copied">请别关这个标签页，它之后要把真正的词换回来。</span>
+    <span data-phrase="clean.left">还不能复制。替换之后，文本里仍然找得到这些内容：{values}。请取消勾选，或者添加它们更长的写法。</span>
+    <span data-phrase="copy.done">已复制</span>
+    <span data-phrase="copy.selected">浏览器拒绝复制，所以文本已经选中。请按 Ctrl+C，Mac 上按 Cmd+C。</span>
+
+    <span data-phrase="restored.count">换回的标签：{count}</span>
+    <span data-phrase="restored.none">这段回答里没有你的标签。</span>
+    <span data-phrase="restored.unknown">这些看起来像标签，但这里从没发放过，所以原样留着：{labels}。可能是模型编出来的，也可能来自一个已经关掉的标签页。</span>
+
+    <span data-phrase="labels.nothing">还没有替换任何内容，所以没有标签可保存。</span>
+    <span data-phrase="labels.saved">已保存。文件里有真正的词，请妥善保管，不要外传。</span>
+    <span data-phrase="labels.opened">可用的标签：{count}</span>
+    <span data-phrase="labels.format">这不是本页保存的标签文件。</span>
+    <span data-phrase="labels.clash">文件里有一个标签，和这里正在用的同名，含义却不同。请按“重新开始”，再打开一次。</span>
+
+    <!-- 实时网络检查的结论，显示在承诺那一栏。 -->
+    <span data-phrase="net.clean">你的文本没有去任何地方。加载了 {total} 个文件。{platform}</span>
+    <span data-phrase="net.dirty">有东西联系了 {hosts}，而这个工具从不这么做。{platform}</span>
+    <span data-phrase="net.platform.one">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+    <span data-phrase="net.platform.many">本站自己用于广告和统计的脚本来自 {hosts} 个主机，它们谁也没拿到其中的一个字。</span>
+  </div>
+</main>

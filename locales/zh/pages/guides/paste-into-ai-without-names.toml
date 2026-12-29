@@ -1,0 +1,20 @@
+#
+# 指南：问 AI 之前先隐去姓名 - 简体中文。
+#
+# Overrides for pages/guides/paste-into-ai-without-names/page.toml. Prose in the .html
+# beside this file. Written in Chinese rather than translated out of the
+# English; the house style is at the top of locales/zh/locale.toml.
+#
+
+nav = "把文本贴给 AI，不带姓名"
+title = "怎么把文本贴给 ChatGPT，又不带姓名和个人信息"
+description = "问 ChatGPT、Claude 或 DeepSeek 之前，怎么把姓名、电话和账号换成标签，怎么在回答里换回真正的词，以及哪些东西工具没法替你拿掉。"
+
+heading = "怎么把文本贴给 AI，又不把姓名交出去"
+lede = "你想让 AI 帮忙看一封邮件，邮件里有个客户。模型不需要知道是谁。下面说怎么问而不说出名字，怎么拿到一份名字都对的回答，以及去掉名字做不到什么。"
+
+updated = "2026年12月28日"
+
+og_title = "怎么把文本贴给 AI，又不把姓名交出去"
+og_description = "把私密的部分换成标签，提出问题，再在回答里把标签变回名字。"
+og_image_alt = "abox.tools - 从不碰服务器的工具"

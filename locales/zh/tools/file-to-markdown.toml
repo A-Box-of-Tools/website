@@ -1,0 +1,130 @@
+#
+# File to Markdown - 简体中文。
+#
+# Overrides for tools/file-to-markdown/tool.toml. Only words: the slug, the
+# category, the icon and the list of shared parts stay where they are.
+#
+# 改话术时守住：PDF 里的标题和表格是推断出来的，不是读出来的；扫描件里没有文字，
+# 什么都转不出来；留在外面的东西要说清楚。
+#
+
+name = "文件转 Markdown"
+heading = "文件转 Markdown <span class=\"h1-kw\">PDF、Word 和 Excel，不用上传</span>"
+tagline = "把 PDF、Word 文档或电子表格转成干净的 Markdown，拿去记笔记或者交给 AI。标题、列表和表格都在。"
+
+title = "文件转 Markdown | PDF、Word、Excel 转 .md，不上传"
+description = "在浏览器里把 PDF、.docx 或 .xlsx 转成 Markdown。保留标题、列表、表格、链接和脚注，并告诉你哪些内容没有带上。适合笔记、维基和 AI 提示词。扫描页里没有文字可转。什么都不上传。"
+og_title = "PDF、Word 和 Excel 转 Markdown，不用上传文件"
+og_description = "标题、列表、表格和链接都变成干净的 Markdown，拿去记笔记或者交给 AI。在你的浏览器里转换。"
+og_image_alt = "在浏览器里把 PDF、Word 和 Excel 文件转成 Markdown"
+
+pledge = "文件由这个标签页里的 JavaScript 打开和转换。想要 Markdown 的人，多半正要决定让 AI 看到什么。整份文件要是已经先发给了一个转换网站，这个决定就没多大意义了。"
+
+live_hint = "别听我们说。打开开发者工具，盯着网络面板，然后转换一个文件。没有任何一条请求带着其中的一个字。或者先断网，照样能转。"
+
+read_first = "，每种文件是怎么读的，看 <code>src/from-pdf.js</code>、<code>src/from-word.js</code> 和 <code>src/from-excel.js</code>。"
+
+howto_heading = "怎么把文件转成 Markdown"
+
+card = "把 PDF、Word 文档或电子表格变成干净的 Markdown，拿去记笔记或者交给 AI。"
+
+[words]
+plural = "文件"
+choose = "一个文件"
+
+[[facts]]
+text = "不上传"
+
+[[facts]]
+text = "不限页数"
+
+[[facts]]
+text = "不用注册"
+
+[[facts]]
+text = "断网也能用"
+
+[[facts]]
+text = "开源"
+
+[[privacy]]
+title = "处理在这个浏览器里完成。"
+body = "本工具在浏览器里处理输入和结果，处理代码不把它们上传去处理。Content-Security-Policy 限制可用资源和连接目的地，但已允许的主机仍可接收请求。策略不检查载荷，不能单独证明什么都没有发出。请把具体操作的请求与源码核对，或断网完成该本地操作。"
+
+[[privacy]]
+title = "文件里的东西不会运行，也不会当成网页显示。"
+body = "宏连打开都不会打开。结果是框里的纯文本。文档里写着的 HTML 都会转义，所以不管贴到哪里，它都还是文字。"
+
+[[privacy]]
+title = "谷歌加载了什么，又拿不到什么。"
+body = "广告和统计脚本来自谷歌。它们拿不到文件里的一个字，拿不到文件名，也不知道文件有多长。读取文件的每一行代码都由本站自己提供，也都列在仓库里。"
+
+[[privacy]]
+title = "断网也能用。"
+body = "断开网络，这个工具一点不变，因为它里面从来就没有联网这一步。这是最简单的证明。"
+
+[[howto]]
+title = "把文件拖进来。"
+body = "PDF、<code>.docx</code> 或 <code>.xlsx</code> 都行。一次放好几个，会一个接一个地转换。"
+
+[[howto]]
+title = "看看哪些内容没有带上。"
+body = "图片、批注、修订中删除的内容、隐藏的工作表，还有没有文字的页面，都会在结果上方写明数量。"
+
+[[howto]]
+title = "把结果过一遍。"
+body = "PDF 尤其要看，因为它的标题和表格是根据页面排版推断出来的。"
+
+[[howto]]
+title = "复制或者保存。"
+body = "存成 <code>.md</code> 文件，或者把全部结果放进一个 ZIP。"
+
+[[faq]]
+q = "扫描的 PDF 能转吗？"
+a = "不能。扫描件是一页纸的图片，而这一页读的是文字。整份 PDF 没有文字，或者其中几页没有，它都会告诉你。你的扫描仪或 PDF 软件要是能识别文字，先识别一遍，再转换新文件。"
+
+[[faq]]
+q = "它收哪些文件？"
+a = "PDF、Word（<code>.docx</code>）和 Excel（<code>.xlsx</code>）。带宏的也收，宏会被忽略。旧的 <code>.doc</code> 和 <code>.xls</code> 文件要先另存为新格式，有密码的要先去掉密码。"
+
+[[faq]]
+q = "标题或者表格为什么不对？"
+a = "PDF 并不说明哪里是标题、列表或者表格，它只有放在页面各个位置上的字。所以这些都是推断出来的：字大的算标题，对得齐的几块算表格。多数报告转出来效果不错，杂志页面和表单往往不行。手上有 Word 文件的话，改用它来转。"
+
+[[faq]]
+q = "图片和图表怎么处理？"
+a = "不会带上，但会计数。Word 文档里的图片如果有说明文字，那段说明会放在图片原来的位置。"
+
+[[faq]]
+q = "修订和批注怎么处理？"
+a = "你拿到的文档，相当于所有修订都已接受。删除的文字、隐藏的文字和批注都不带上，免得你一不小心交给别人，同时会告诉你各有多少。"
+
+[[faq]]
+q = "表格里的公式会保留吗？"
+a = "你拿到的是 Excel 随每个公式存下的结果，不是公式本身。日期写成年-月-日，百分数保留百分号。隐藏的工作表和行不带上，但会计数。"
+
+[[faq]]
+q = "我的文件会被上传吗？"
+a = "不会。转换它的是这个标签页里的 JavaScript，页面没有任何联网功能，拔掉网线也能用。你要是把结果贴进 AI 聊天，它就是在那一步离开你的设备的。"
+
+[[faq]]
+q = "免费吗？有限制吗？"
+a = "免费，不用账号，不限页数。一个工作簿最多转出 300,000 个单元格。本站靠广告养活，广告那边拿不到关于你文件的任何东西。"
+
+[schema]
+description = "在浏览器里把 PDF、.docx 和 .xlsx 文件转成 Markdown，包括标题、列表、表格、链接和脚注，并写明没有带上的每一类内容有多少。只读文字，不读扫描件。不上传。"
+features = [
+  "把 PDF、Word 和 Excel 文件转成 Markdown",
+  "保留标题、列表、表格、链接、脚注、粗体和斜体",
+  "接好断开的行、拆开的单词和跨页的段落",
+  "去掉页码和页眉页脚",
+  "不带上修订中删除的内容、隐藏文字和批注，并说明有多少",
+  "表格里的日期和百分数照日期和百分数来写",
+  "说明哪些页面没有文字",
+  "一次转换多个文件，存成一个 ZIP",
+  "断网可用，不上传，不注册",
+]
+
+[picker]
+title = "把 PDF、Word 或 Excel 文件拖到这里"
+hint = "或者点击选择 | .pdf、.docx、.xlsx"

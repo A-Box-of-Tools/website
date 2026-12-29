@@ -1,0 +1,20 @@
+#
+# Guía: pegar un texto en una IA sin decirle de quién habla - Spanish.
+#
+
+nav = "Pegar texto en una IA sin nombres"
+title = "Cómo pegar texto en ChatGPT sin nombres ni datos personales"
+description = "Cómo cambiar nombres, teléfonos y números de cuenta por etiquetas antes de preguntar a ChatGPT, Claude o DeepSeek, cómo recuperar las palabras reales en la respuesta y qué no puede quitar por ti una herramienta."
+
+heading = "Cómo pegar un texto en una IA sin darle los nombres"
+lede = """
+    Quieres ayuda con un correo, y en el correo hay un cliente. El modelo no
+    necesita saber quién es. Esto es cómo preguntar sin decirlo, cómo obtener una
+    respuesta con los nombres correctos y qué es lo que no se consigue quitando
+    los nombres."""
+
+updated = "28 de diciembre de 2026"
+
+og_title = "Cómo pegar un texto en una IA sin darle los nombres"
+og_description = "Cambia lo privado por etiquetas, haz tu pregunta y vuelve a convertir las etiquetas en nombres en la respuesta."
+og_image_alt = "abox.tools - herramientas que nunca tocan un servidor"

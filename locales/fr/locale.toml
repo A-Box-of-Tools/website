@@ -155,6 +155,18 @@ complete = true
 "guides/unlock-a-pdf" = "guides/deverrouiller-un-pdf"
 "guides/watermark-a-pdf" = "guides/ajouter-un-filigrane-a-un-pdf"
 "guides/what-20-converters-do-with-your-file" = "guides/ce-que-20-convertisseurs-font-de-vos-fichiers"
+"redact-for-ai" = "caviarder-un-texte-pour-l-ia"
+"content-credentials" = "verifier-les-content-credentials"
+"file-to-markdown" = "fichier-en-markdown"
+"compare-files" = "comparer-des-pdf-et-des-images"
+"ai-session-viewer" = "lecteur-de-sessions-ia"
+"skill-checker" = "verificateur-de-skills"
+"guides/paste-into-ai-without-names" = "guides/coller-un-texte-dans-une-ia-sans-les-noms"
+"guides/check-if-an-image-was-made-with-ai" = "guides/savoir-si-une-image-est-faite-par-une-ia"
+"guides/turn-a-document-into-markdown" = "guides/convertir-un-document-en-markdown"
+"guides/compare-two-versions-of-a-pdf" = "guides/comparer-deux-versions-d-un-pdf"
+"guides/share-an-ai-coding-session" = "guides/partager-une-session-de-codage-ia"
+"guides/check-an-agent-skill" = "guides/verifier-un-skill-d-agent"
 
 [hub]
 title = "abox.tools &mdash; Compression d’images et outils de navigateur gratuits"

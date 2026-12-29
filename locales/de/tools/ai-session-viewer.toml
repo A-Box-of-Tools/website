@@ -1,0 +1,221 @@
+#
+# KI-Sitzungs-Betrachter & -Schwärzer - German.
+#
+# Overrides for tools/ai-session-viewer/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Session" ist hier durchgehend die "Sitzung", der "Coding-Agent" heißt wie in
+# den anderen Ratgebern. "Auswählen" steht für das Häkchen in der Liste und
+# "markieren" für Text, den jemand mit der Maus hervorhebt; beides kommt im
+# selben Schritt vor und darf nicht dasselbe Wort bekommen.
+#
+
+name = "KI-Sitzungs-Betrachter & -Schwärzer"
+heading = "KI-Sitzungs-Betrachter <span class=\"h1-kw\">&mdash; eine Sitzung aus Claude Code oder Codex lesen und die Geheimnisse herausnehmen</span>"
+tagline = "Öffnen Sie eine Sitzungsdatei, lesen Sie sie als Gespräch, und speichern Sie eine Kopie ohne die Schlüssel, Passwörter und Namen darin."
+
+title = "Sitzungen aus Claude Code &amp; Codex ansehen &mdash; Geheimnisse schwärzen, ohne Upload"
+description = "Öffnen Sie eine JSONL-Sitzungsdatei aus Claude Code oder Codex und lesen Sie sie als Gespräch. Findet API-Schlüssel, Passwörter, E-Mail-Adressen und Namen, lässt Sie jeden Fund prüfen und speichert eine geschwärzte Kopie als JSONL, Markdown oder HTML. Kein Upload."
+og_title = "Eine KI-Coding-Sitzung lesen und ohne die Geheimnisse weitergeben"
+og_description = "Öffnet Sitzungsdateien aus Claude Code und Codex im Browser, zeigt, was nach einem Schlüssel, einem Passwort oder einer Person aussieht, und speichert eine Kopie ohne das."
+og_image_alt = "KI-Sitzungs-Betrachter und -Schwärzer - Agent-Sitzungen lesen und schwärzen, ohne Upload"
+
+pledge = """
+    Eine Sitzung enthält mehr als das Gespräch: die Dateien, die ein Agent
+    gelesen hat, die Ausgabe jedes Befehls, Ihre Ordnernamen und alles, was
+    eingefügt wurde. Diese Seite liest sie mit JavaScript in diesem Tab. Sie hat
+    keinerlei Netzfunktion, es gibt also keinen Ort, an den die Sitzung gehen
+    könnte."""
+
+live_hint = """
+      Sie müssen uns nicht glauben. Öffnen Sie die DevTools, sehen Sie im Tab
+      &bdquo;Netzwerk&ldquo; zu und öffnen Sie eine Sitzung. Keine einzige
+      Anfrage trägt ein Zeichen davon. Oder trennen Sie vorher die
+      Internetverbindung und tun Sie es trotzdem."""
+
+read_first = """
+ und <code>src/redact.js</code> dafür, wie jede Zeichenfolge jeder
+      Zeile durchsucht wird, sowie <code>src/shared/sensitive-text.js</code> für
+      die Muster selbst."""
+
+howto_heading = "So geben Sie eine KI-Coding-Sitzung weiter, ohne Ihre Schlüssel weiterzugeben"
+
+card = """
+            Eine Sitzung aus Claude Code oder Codex als Gespräch lesen, die
+            Schlüssel und Namen darin sehen und eine Kopie ohne sie speichern."""
+
+[words]
+plural = "Sitzungen"
+choose = "eine Sitzungsdatei"
+
+[[facts]]
+text = "Kein Upload"
+
+[[facts]]
+text = "Kein Konto"
+
+[[facts]]
+text = "Nichts darin wird ausgeführt"
+
+[[facts]]
+text = "Funktioniert offline"
+
+[[facts]]
+text = "Quelloffen"
+
+[[privacy]]
+title = "Die Verarbeitung findet in diesem Browser statt."
+body = "Dieses Werkzeug verarbeitet Eingaben und Ergebnisse im Browser. Sein Verarbeitungscode lädt sie nicht zur Verarbeitung hoch. Content-Security-Policy begrenzt Ressourcen und Verbindungsziele; erlaubte Hosts können jedoch Anfragen empfangen. Die Richtlinie prüft keine Nutzdaten und beweist allein keine ausbleibende Übertragung. Vergleichen Sie Quelltext und konkrete Anfragen oder führen Sie die lokale Operation ohne Verbindung aus."
+
+[[privacy]]
+title = "Ein Mitschnitt wird als Text gezeigt, nie als Seite."
+body = """
+ Was ein Agent gelesen hat, kam von Websites und
+      aus dem Code anderer Leute, und manches davon ist vielleicht so
+      geschrieben, dass es beim Anzeigen etwas tut. Alles in einer Sitzung kommt
+      als bloße Zeichen auf diese Seite. Kein Link darin ist aktiv, kein Bild darin
+      wird geladen, und kein HTML darin wird zu HTML."""
+
+[[privacy]]
+title = "Die gespeicherte Kopie wird durchsucht, bevor Sie sie bekommen."
+body = """
+ Nach dem Ersetzen wird der fertige Text noch
+      einmal nach jedem Wert durchsucht, den Sie ausgewählt haben. Steht einer noch
+      darin, sagt die Seite, welcher, und speichert nichts."""
+
+[[privacy]]
+title = "Was Google lädt und was Google nicht bekommt."
+body = """
+ Die Werbe- und
+      Messskripte kommen von Google. Keinem davon wird ein Zeichen Ihrer Sitzung
+      übergeben, eine Zahl, wie viel gefunden wurde, oder der Name der Datei. Jede
+      Zeile, die eine liest, kommt von dieser Domain selbst und steht im
+      Repository."""
+
+[[privacy]]
+title = "Es funktioniert offline."
+body = """
+ Trennen Sie die Netzverbindung, und das
+      Werkzeug bleibt unverändert, weil darin nie ein Schritt über das Netz
+      vorgesehen war. Einen einfacheren Beweis gibt es nicht."""
+
+[[howto]]
+title = "Wählen Sie die Sitzungsdatei."
+body = """
+ Claude Code bewahrt sie unter
+      <code>~/.claude/projects/</code> auf, Codex unter
+      <code>~/.codex/sessions/</code>. Jede ist eine einzelne
+      <code>.jsonl</code>-Datei."""
+
+[[howto]]
+title = "Gehen Sie durch, was gefunden wurde."
+body = """
+ Schlüssel, Passwörter, Karten- und
+      Ausweisnummern und E-Mail-Adressen sind schon für Sie ausgewählt. Namen,
+      Anschriften und manche Telefonnummern sind Vermutungen: Sie sind als solche
+      gekennzeichnet, bleiben Ihrer Entscheidung überlassen, und zu jeder sehen Sie
+      die Wörter ringsum."""
+
+[[howto]]
+title = "Lesen Sie es, und ergänzen Sie, was übersehen wurde."
+body = """
+ Das Gespräch steht unter der Liste, und jede
+      Ersetzung ist darin gekennzeichnet. Markieren Sie den Namen eines Kunden oder
+      eines Projekts, und nehmen Sie auch den heraus."""
+
+[[howto]]
+title = "Speichern Sie die Kopie."
+body = """
+ Als JSONL für ein Programm, das Sitzungen liest,
+      als Markdown für ein Issue oder ein Dokument, oder als eine einzelne
+      Webseite, die jeder öffnen kann. Die Originaldatei wird nicht
+      verändert."""
+
+[[faq]]
+q = "Wird meine Sitzung irgendwohin hochgeladen?"
+a = """
+        Nein. Die Datei wird von JavaScript in diesem Tab gelesen, und die Seite
+        hat keinerlei Netzfunktion. Ihre <code>Content-Security-Policy</code> nennt
+        jede Adresse, die sie kontaktieren darf, und keine davon gehört zu dieser
+        Website. Trennen Sie die Internetverbindung, und es funktioniert
+        weiterhin."""
+
+[[faq]]
+q = "Findet es jedes Geheimnis?"
+a = """
+        Nein, und nichts, was nach Mustern sucht, kann das. Es erkennt die
+        Schlüssel von etwa zwanzig Diensten daran, wie sie beginnen, Werte neben
+        einem Wort wie <code>password</code> oder <code>token</code>, Blöcke mit
+        privaten Schlüsseln, Passwörter in Webadressen und Zahlen mit einer
+        Prüfziffer. Solche Stichwörter kennt es nur auf Englisch und Chinesisch,
+        &bdquo;Passwort:&ldquo; also nicht. Ein Passwort, das in einem Satz erwähnt wird, der Name eines
+        Kunden oder ein Projekt, von dem niemand wissen soll, sieht aus wie jedes
+        andere Wort. Deshalb steht das Gespräch auf derselben Seite wie die Liste:
+        Lesen Sie es, und ergänzen Sie, was übersehen wurde."""
+
+[[faq]]
+q = "Welche Sitzungsdateien kann es öffnen?"
+a = """
+        Die <code>.jsonl</code>-Dateien, die Claude Code und Codex schreiben, auch
+        im älteren Aufbau von Codex, und eine einfache Liste von Nachrichten mit
+        <code>role</code> und <code>content</code>, wie die meisten Chat-APIs sie
+        verwenden. Einträge, die es nicht kennt, werden gezählt, bleiben in der
+        JSONL-Kopie und werden durchsucht wie alles andere."""
+
+[[faq]]
+q = "Bereinigt es nur die Nachrichten?"
+a = """
+        Nein. Eine Sitzungsdatei enthält dieselbe Werkzeugausgabe oft zweimal,
+        einmal in der Nachricht und einmal in einem Feld daneben, dazu Ihren
+        Arbeitsordner und den Branch, auf dem Sie waren. Jede Zeichenfolge in jedem
+        Eintrag wird durchsucht und ersetzt, ob das Gespräch sie zeigt oder
+        nicht."""
+
+[[faq]]
+q = "Was geschieht mit Bildschirmfotos in der Sitzung?"
+a = """
+        Sie werden aus der JSONL-Kopie entfernt, solange Sie das Häkchen nicht
+        herausnehmen, und nie in die Kopien als Markdown oder HTML geschrieben. Ein
+        Bildschirmfoto kann alles zeigen, was auf Ihrem Bildschirm war, und diese
+        Seite kann kein Bild lesen, um es zu prüfen. Verschlüsselte Blöcke mit
+        Überlegungen des Modells werden aus demselben Grund entfernt."""
+
+[[faq]]
+q = "Warum Platzhalter und keine schwarzen Balken?"
+a = """
+        Weil das Gespräch weiterhin verständlich sein muss. Dieselbe Adresse ist
+        jedes Mal <code>[EMAIL_1]</code>, und eine zweite ist
+        <code>[EMAIL_2]</code>. Wer es liest, kann also zwei Personen
+        auseinanderhalten, ohne zu wissen, wer sie sind."""
+
+[[faq]]
+q = "Ich habe darin einen echten Schlüssel gefunden. Reicht es, ihn zu entfernen?"
+a = """
+        Nein. Ändern Sie ihn bei der Stelle, die ihn ausgegeben hat. Er wurde mit
+        dem Rest des Gesprächs an einen Modellanbieter geschickt und steht noch in
+        der Originaldatei auf Ihrem Datenträger und in jeder Sicherung davon. Eine
+        bereinigte Kopie verhindert nur, dass er sich weiter verbreitet."""
+
+[[faq]]
+q = "Ist das kostenlos, und brauche ich ein Konto?"
+a = """
+        Es ist kostenlos, und es gibt kein Konto, keine Anmeldung und keine
+        Testphase. Die Seite trägt Werbung, und die bezahlt sie; die Werbung
+        bekommt nichts über Ihre Sitzung."""
+
+[schema]
+description = "Sitzungsdateien aus Claude Code und Codex als Gespräch lesen, API-Schlüssel, Passwörter und persönliche Angaben darin finden und eine geschwärzte Kopie als JSONL, Markdown oder HTML speichern. Läuft im Browser, und nichts wird hochgeladen."
+features = [
+  "Öffnet JSONL-Sitzungsdateien aus Claude Code und Codex als lesbares Gespräch",
+  "Findet API-Schlüssel, private Schlüssel, Passwörter, Karten- und Ausweisnummern, E-Mail-Adressen und Telefonnummern",
+  "Zeigt jeden Fund mit den Wörtern ringsum und kennzeichnet, was eine Vermutung ist",
+  "Ersetzt denselben Wert überall in der Datei durch denselben Platzhalter",
+  "Durchsucht jede Zeichenfolge in jedem Eintrag, nicht nur die Nachrichten",
+  "Speichert eine geschwärzte Kopie als JSONL, Markdown oder einzelne Webseite",
+  "Durchsucht die fertige Kopie noch einmal, bevor sie gespeichert wird",
+  "Läuft offline; kein Upload, kein Konto",
+]
+
+[picker]
+title = "Eine Sitzungsdatei hier ablegen"
+hint = "oder klicken zum Auswählen &mdash; eine .jsonl aus Claude Code oder Codex"

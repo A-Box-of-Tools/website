@@ -1,0 +1,20 @@
+#
+# Guía: revisar una skill para agentes - Spanish.
+#
+
+nav = "Revisar una skill para agentes"
+title = "Cómo revisar una skill para agentes antes de instalarla"
+description = "Qué puede mandar hacer un SKILL.md a Claude Code o Codex, cómo se te oculta texto a ti y no al modelo, qué permisos buscar y por qué un análisis que no encuentra nada no significa que una skill sea segura."
+
+heading = "Cómo revisar una skill para agentes antes de instalarla"
+lede = """
+    Una skill es una carpeta de instrucciones que tu agente va a seguir usando
+    tus archivos, tus cuentas y tus permisos. Instalar una se parece más a
+    contratar a alguien que a descargar un documento. La mayoría se leen en cinco
+    minutos. Esto es en qué fijarse al leerlas."""
+
+updated = "28 de diciembre de 2026"
+
+og_title = "Cómo revisar una skill para agentes antes de instalarla"
+og_description = "Qué puede hacer una skill con tu acceso, qué puede llevar oculto y qué leer antes de dejar que un agente la siga."
+og_image_alt = "abox.tools - herramientas que nunca tocan un servidor"

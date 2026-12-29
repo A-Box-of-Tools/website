@@ -1,0 +1,141 @@
+  <section>
+    <h2>Die kurze Antwort</h2>
+    <p>
+      Öffnen Sie die Datei im
+      <a href="../../ki-sitzung-anzeigen/">KI-Sitzungs-Betrachter</a>, gehen Sie
+      die Liste der Funde durch, lesen Sie das Gespräch auf das hin, was das
+      Werkzeug nicht wissen konnte, und speichern Sie die Kopie. Verschicken Sie
+      die Kopie. War ein echter Schlüssel darin, ändern Sie auch diesen
+      Schlüssel.
+    </p>
+  </section>
+
+  <section>
+    <h2>Die Datei finden</h2>
+    <p>
+      Claude Code schreibt eine Datei pro Sitzung unter
+      <code>~/.claude/projects/</code>, in einen Ordner, der nach dem Ordner
+      benannt ist, in dem Sie gearbeitet haben, mit Bindestrichen statt der
+      Schrägstriche. Codex schreibt sie unter <code>~/.codex/sessions/</code>,
+      sortiert nach Jahren, Monaten und Tagen. Beide sind <code>.jsonl</code>: ein
+      Eintrag pro Zeile, der im Lauf der Sitzung angehängt wird. Die neueste Datei
+      ist meist die, die Sie wollen.
+    </p>
+    <p>
+      Die Ordner beginnen mit einem Punkt, ein Dateidialog zeigt sie also womöglich
+      nicht. Tippen Sie den Pfad in das Namensfeld des Dialogs, oder drücken Sie auf
+      einem Mac <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd>, um versteckte Ordner
+      anzuzeigen.
+    </p>
+  </section>
+
+  <section>
+    <h2>Was außer dem Gespräch darin steht</h2>
+    <ul>
+      <li>
+        <strong>Jede Datei, die der Agent gelesen hat</strong>, vollständig, auf dem
+        Stand, in dem er sie las. Hat er in <code>.env</code> nachgesehen, wie etwas
+        eingerichtet ist, steht der Inhalt von <code>.env</code> in der Sitzung.
+      </li>
+      <li>
+        <strong>Die Ausgabe jedes Befehls</strong>, auch derer, bei denen Sie nicht
+        zugesehen haben. Ausgaben von Umgebungsvariablen, Datenbankzeilen und
+        Stacktraces mit einer Adresse darin landen alle hier.
+      </li>
+      <li>
+        <strong>Ihre Ordner.</strong> Ein Pfad wie
+        <code>/Users/your.name/clients/their-name/</code> sagt auf fast jeder Zeile,
+        wer Sie sind und für wen Sie arbeiten.
+      </li>
+      <li>
+        <strong>Zweite Kopien.</strong> Die Ausgabe eines Werkzeugs wird oft zweimal
+        festgehalten, einmal als Nachricht und einmal in einem Feld daneben. Wer von
+        Hand in einem Texteditor aufräumt, findet meist nur die erste.
+      </li>
+      <li>
+        <strong>Bilder.</strong> Ein Bildschirmfoto, das Sie eingefügt haben, ist in
+        der Datei gespeichert und zeigt, was immer auf dem Bildschirm war.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Die Liste durchgehen</h2>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/found.webp"
+           alt="Die Liste der Funde in der Beispielsitzung, gruppiert in API-Schlüssel, Passwörter, E-Mail-Adressen, Telefonnummern, Namen und Kontonamen, jeweils mit einem Kästchen zum Ankreuzen und den Wörtern ringsum." loading="lazy">
+      <figcaption>Was die Beispielsitzung verrät. Eine Vermutung ist als solche gekennzeichnet und nicht für Sie ausgewählt.</figcaption>
+    </figure>
+    <p>
+      Was sich sicher oder fast sicher erkennen lässt, ist von Anfang an
+      ausgewählt: ein Schlüssel, der so beginnt, wie die Schlüssel seines Ausstellers
+      beginnen, ein Wert neben dem Wort <code>password</code>, eine Kartennummer,
+      deren Prüfziffer stimmt. Was nur wahrscheinlich ist, wird als Vermutung
+      gekennzeichnet und Ihnen überlassen. Namen sind immer Vermutungen, denn an der
+      Schreibweise eines Wortes ist nicht zu erkennen, dass jemand so heißt.
+    </p>
+    <p>
+      Wählen Sie einen Wert aus, wird er überall herausgenommen und nicht nur dort,
+      wo er aufgefallen ist. Ein Datenbankpasswort, das in einer Einstellungsdatei
+      gefunden wurde, ist auch aus der Fehlermeldung vierzig Zeilen später
+      verschwunden.
+    </p>
+  </section>
+
+  <section>
+    <h2>Was nur Sie finden können</h2>
+    <p>
+      Kein Muster weiß, dass der Name eines Projekts vertraulich ist, dass
+      &bdquo;die Filiale in Leeds&ldquo; einen Kunden erkennbar macht oder dass das
+      Passwort in einem Satz ohne das Wort &bdquo;Passwort&ldquo; stand. Lesen Sie
+      das Gespräch einmal ganz durch. Wenn Ihnen etwas auffällt, markieren Sie es und
+      drücken Sie auf &bdquo;Markiertes herausnehmen&ldquo;.
+    </p>
+    <p>
+      Schalten Sie dann &bdquo;Mit den Ersetzungen zeigen&ldquo; ein, und überfliegen
+      Sie es noch einmal mit den Augen der Person, die es bekommt. Was auf dem
+      Bildschirm steht, wird auch in der Datei stehen.
+    </p>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/replaced.webp"
+           alt="Das Beispielgespräch, in dem Platzhalter wie SECRET_1, EMAIL_1 und USER_1 stehen, wo der Schlüssel, die Adresse und der Kontoname waren." loading="lazy">
+      <figcaption>Derselbe Wert hat jedes Mal denselben Platzhalter, dem Gespräch lässt sich also weiterhin folgen.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Welches Format Sie speichern sollten</h2>
+    <p>
+      Wählen Sie <strong>JSONL</strong>, wenn ein Programm es lesen wird: ein
+      Fehlerbericht an die Leute, die den Agenten herstellen, oder ein eigenes
+      Skript. Jeder Eintrag bleibt erhalten, und nur die Werte, die Sie ausgewählt
+      haben, sind geändert. Wählen Sie <strong>Markdown</strong> für ein Issue oder
+      ein Dokument und <strong>eine Webseite</strong> für jemanden, der es nur lesen
+      will. Diese beiden enthalten nur, was die Seite gerade zeigt, eine lange
+      Sitzung wird also ohne die Werkzeugaufrufe sehr viel kürzer.
+    </p>
+  </section>
+
+  <section>
+    <h2>Wenn ein echter Schlüssel darin war</h2>
+    <p>
+      Ändern Sie ihn bei der Stelle, die ihn ausgegeben hat, ob Sie die Sitzung
+      teilen oder nicht. Er wurde als Teil des Gesprächs bereits an die Firma
+      geschickt, die das Modell betreibt, und er steht noch in der Originaldatei und
+      in jeder Sicherung Ihres Benutzerordners. Ihn aus einer Kopie herauszunehmen
+      verhindert, dass er sich weiter verbreitet. Erst ein neuer Schlüssel macht den
+      alten wertlos.
+    </p>
+  </section>
+
+  <section>
+    <h2>Warum nicht in einen Online-Betrachter einfügen</h2>
+    <p>
+      Weil die Datei, um die Sie sich sorgen, genau die ist, die Sie hochladen
+      würden. Das Werkzeug hier ist eine Seite mit JavaScript, die die Datei auf
+      Ihrem eigenen Gerät liest, und es funktioniert mit gezogenem Netzstecker. In
+      <a href="../ist-das-einfuegen-in-online-tools-sicher/">Ist es sicher, Text in
+      ein Online-Tool einzufügen?</a> steht, wie Sie eine solche Behauptung prüfen,
+      statt sie zu glauben.
+    </p>
+  </section>

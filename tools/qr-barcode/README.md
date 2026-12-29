@@ -216,3 +216,9 @@ node --test "tests/js/qr.test.js" "tests/js/barcode.test.js"
 
 Every QR level, every mode, and versions 1 through 40 go round that loop. So
 does every barcode symbology, in both directions.
+
+## For agents
+
+`src/agent.js` offers one tool to an agent in the browser through WebMCP. It works
+on the text the agent passes, and neither reads nor changes what is on the page.
+See "Tools an agent can call" in [docs/deploying.md](../../docs/deploying.md).

@@ -1,0 +1,108 @@
+name = "Lecteur et caviardeur de sessions IA"
+heading = "Lecteur&nbsp;de&nbsp;sessions&nbsp;IA <span class=\"h1-kw\">&mdash; lire une session Claude Code ou Codex, et en retirer les secrets</span>"
+tagline = "Ouvrez un fichier de session, lisez-le comme une conversation, et enregistrez une copie sans les clés, les mots de passe et les noms qu'il contient."
+title = "Lire une session Claude Code ou Codex &mdash; retirer les secrets, sans envoi"
+description = "Ouvrez un fichier de session JSONL de Claude Code ou de Codex et lisez-le comme une conversation. Trouve clés d'API, mots de passe, e-mails et noms, vous laisse vérifier chacun, et enregistre une copie caviardée en JSONL, Markdown ou HTML. Rien n'est envoyé."
+og_title = "Lire une session de codage IA, et la partager sans les secrets"
+og_description = "Ouvre les fichiers de session de Claude Code et de Codex dans votre navigateur, montre ce qui ressemble à une clé, à un mot de passe ou à une personne, et enregistre une copie sans eux."
+og_image_alt = "Lecteur et caviardeur de sessions IA - lire et caviarder des sessions d'agent, sans envoi"
+pledge = "Une session contient plus que la conversation&nbsp;: les fichiers qu'un agent a lus, la sortie de chaque commande, les noms de vos dossiers, et tout ce qui y a été collé. Cette page la lit avec du JavaScript dans cet onglet. Elle n'a aucune fonction réseau d'aucune sorte&nbsp;: la session n'a donc nulle part où aller."
+live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les DevTools, regardez l'onglet Réseau et ouvrez une session. Aucune requête n'en transporte le moindre caractère. Ou débranchez-vous d'abord d'internet et faites-le quand même."
+read_first = ", <code>src/redact.js</code> pour la façon dont chaque chaîne de chaque ligne est fouillée, et <code>src/shared/sensitive-text.js</code> pour les motifs eux-mêmes."
+howto_heading = "Comment partager une session de codage IA sans partager vos clés"
+card = "Lisez une session Claude Code ou Codex comme une conversation, voyez les clés et les noms qu'elle contient, et enregistrez une copie sans eux."
+
+[words]
+plural = "fichiers de session"
+choose = "un fichier de session"
+
+[[facts]]
+text = "Aucun envoi"
+
+[[facts]]
+text = "Aucun compte"
+
+[[facts]]
+text = "Rien n'en est exécuté"
+
+[[facts]]
+text = "Fonctionne hors ligne"
+
+[[facts]]
+text = "Code ouvert"
+
+[[privacy]]
+title = "Le traitement se fait dans ce navigateur."
+body = "L’outil traite entrées et résultats dans le navigateur. Son code ne les envoie pas pour traitement. Content-Security-Policy limite ressources et destinations, mais les hôtes autorisés peuvent recevoir des requêtes : elle n’inspecte pas les données et ne prouve pas seule une absence d’envoi. Comparez code et requêtes de l’opération ou terminez l’opération locale déconnecté."
+
+[[privacy]]
+title = "Une transcription est affichée comme du texte, jamais comme une page."
+body = "Ce qu'un agent a lu venait de sites web et du code d'autres personnes, et une partie peut être écrite pour agir quand on l'affiche. Tout ce que contient une session est mis sur cette page en simples caractères. Aucun lien n'y est actif, aucune image n'y est chargée, et aucun HTML n'y devient du HTML."
+
+[[privacy]]
+title = "La copie enregistrée est fouillée avant de vous être remise."
+body = "Après remplacement, le texte terminé est fouillé de nouveau à la recherche de chaque valeur que vous avez cochée. S'il en reste une, la page dit laquelle et n'enregistre rien."
+
+[[privacy]]
+title = "Ce que Google charge, et ce qu'on ne lui donne pas."
+body = "Les scripts de publicité et de mesure viennent de Google. Aucun d'eux ne reçoit un caractère de votre session, le nombre d'éléments trouvés ni le nom du fichier. Chaque ligne qui en lit un est servie depuis cette origine et figure dans le dépôt."
+
+[[privacy]]
+title = "Il fonctionne hors ligne."
+body = "Débranchez le réseau et l'outil est inchangé, parce qu'il n'y a jamais eu d'étape réseau dedans. C'est la preuve la plus simple qui soit."
+
+[[howto]]
+title = "Choisissez le fichier de session."
+body = "Claude Code les garde sous <code>~/.claude/projects/</code> et Codex sous <code>~/.codex/sessions/</code>. Chacun est un fichier <code>.jsonl</code>."
+
+[[howto]]
+title = "Parcourez ce qui a été trouvé."
+body = "Les clés, les mots de passe, les numéros de carte et d'identité et les adresses e-mail sont cochés pour vous. Les noms, les adresses postales et certains numéros de téléphone sont des suppositions&nbsp;: ils sont signalés comme tels et vous décidez, avec les mots qui entourent chacun sous les yeux."
+
+[[howto]]
+title = "Lisez la conversation, et ajoutez ce qui a été manqué."
+body = "Elle se trouve sous la liste, avec chaque remplacement marqué. Sélectionnez le nom d'un client ou celui d'un projet et retirez-le aussi."
+
+[[howto]]
+title = "Enregistrez la copie."
+body = "En JSONL, pour un programme qui lit des sessions&nbsp;; en Markdown, pour un ticket ou un document&nbsp;; ou en une seule page web que tout le monde peut ouvrir. Le fichier d'origine n'est pas modifié."
+
+[[faq]]
+q = "Ma session est-elle envoyée quelque part&nbsp;?"
+a = "Non. Le fichier est lu par du JavaScript dans cet onglet, et la page n'a aucune fonction réseau d'aucune sorte. Sa <code>Content-Security-Policy</code> nomme chaque adresse qu'elle peut contacter, et aucune n'appartient à ce site. Déconnectez-vous d'internet&nbsp;: elle fonctionne toujours."
+
+[[faq]]
+q = "Trouvera-t-il tous les secrets&nbsp;?"
+a = "Non, et rien de ce qui fonctionne en cherchant des motifs ne le peut. Il reconnaît les clés d'une vingtaine de services à la façon dont elles commencent, les valeurs écrites à côté d'un mot comme <code>password</code> ou <code>token</code>, les blocs de clé privée, les mots de passe dans des adresses web, et les numéros à chiffre de contrôle. Un mot de passe cité dans une phrase, le nom d'un client, ou un projet que personne n'est censé connaître ressemble à n'importe quel autre mot. C'est pourquoi la conversation est sur la même page que la liste&nbsp;: lisez-la, et ajoutez ce qui a été manqué."
+
+[[faq]]
+q = "Quels fichiers de session peut-il ouvrir&nbsp;?"
+a = "Les fichiers <code>.jsonl</code> qu'écrivent Claude Code et Codex, y compris l'ancienne disposition de Codex, et une simple liste de messages avec un <code>role</code> et un <code>content</code>, comme l'utilisent la plupart des API de chat. Les enregistrements qu'il ne reconnaît pas sont comptés, gardés dans la copie JSONL, et fouillés comme tout le reste."
+
+[[faq]]
+q = "Ne nettoie-t-il que les messages&nbsp;?"
+a = "Non. Un fichier de session contient souvent deux fois la même sortie d'outil, une fois dans le message et une fois dans un champ à côté, ainsi que votre dossier de travail et la branche où vous étiez. Chaque chaîne de chaque enregistrement est fouillée et remplacée, que la conversation l'affiche ou non."
+
+[[faq]]
+q = "Que deviennent les captures d'écran de la session&nbsp;?"
+a = "Elles sont retirées de la copie JSONL sauf si vous décochez la case, et ne sont jamais écrites dans les copies Markdown ou HTML. Une capture peut montrer tout ce qui était sur votre écran, et cette page ne sait pas lire une image pour vérifier. Les blocs de raisonnement chiffrés sont retirés pour la même raison."
+
+[[faq]]
+q = "Pourquoi des étiquettes plutôt que des rectangles noirs&nbsp;?"
+a = "Parce que la conversation doit garder un sens. La même adresse est <code>[EMAIL_1]</code> à chaque fois et une seconde est <code>[EMAIL_2]</code>&nbsp;: on peut donc distinguer deux personnes sans savoir qui est l'une ou l'autre."
+
+[[faq]]
+q = "J'y ai trouvé une vraie clé. La retirer suffit-il&nbsp;?"
+a = "Non. Changez-la auprès de qui l'a émise. Elle a été envoyée à un fournisseur de modèle avec le reste de la conversation et se trouve toujours dans le fichier d'origine sur votre disque, ainsi que dans toute sauvegarde de celui-ci. Une copie propre l'empêche seulement d'aller plus loin."
+
+[[faq]]
+q = "Est-ce gratuit, et faut-il un compte&nbsp;?"
+a = "C'est gratuit, et il n'y a ni compte, ni connexion, ni période d'essai. Le site porte de la publicité, et c'est elle qui le paie&nbsp;; on ne donne rien aux annonces sur votre session."
+
+[schema]
+description = "Lire les fichiers de session de Claude Code et de Codex comme une conversation, y trouver clés d'API, mots de passe et données personnelles, et enregistrer une copie caviardée en JSONL, Markdown ou HTML. Tout se fait dans le navigateur et rien n'est envoyé."
+features = ["Ouvre les fichiers de session JSONL de Claude Code et de Codex comme une conversation lisible", "Trouve clés d'API, clés privées, mots de passe, numéros de carte et d'identité, e-mails et numéros de téléphone", "Montre chaque élément trouvé avec les mots qui l'entourent, et signale lesquels sont des suppositions", "Remplace la même valeur par la même étiquette partout dans le fichier", "Fouille chaque chaîne de chaque enregistrement, pas seulement les messages", "Enregistre une copie caviardée en JSONL, en Markdown ou en une seule page web", "Fouille de nouveau la copie terminée avant de l'enregistrer", "Fonctionne hors ligne&nbsp;; aucun envoi, aucun compte"]
+
+[picker]
+title = "Déposez un fichier de session ici"
+hint = "ou cliquez pour parcourir &mdash; un .jsonl de Claude Code ou de Codex"

@@ -1,0 +1,108 @@
+name = "Caviarder un texte pour l'IA"
+heading = "Caviarder&nbsp;un&nbsp;texte&nbsp;pour&nbsp;l'IA <span class=\"h1-kw\">&mdash; cachez noms et numéros à ChatGPT, et retrouvez-les dans sa réponse</span>"
+tagline = "Remplacez noms, téléphones, adresses e-mail et numéros de compte par des étiquettes avant de coller, puis retransformez les étiquettes en vrais mots dans la réponse."
+title = "Caviarder un texte avant de le coller dans ChatGPT &mdash; et rétablir la réponse"
+description = "Remplacez noms, numéros de téléphone, e-mails, adresses et numéros de compte par des étiquettes comme [NAME_1] avant de coller un texte dans ChatGPT, Claude ou DeepSeek, puis collez la réponse pour rétablir les vrais mots. Dans votre navigateur, sans envoi."
+og_title = "Cachez ce qui est privé avant d'interroger une IA, et retrouvez-le dans la réponse"
+og_description = "Noms, numéros et adresses deviennent des étiquettes avant que vous colliez. Collez la réponse à son tour et les vrais mots reviennent. Tout se passe dans votre navigateur."
+og_image_alt = "Caviarder un texte pour l'IA - remplacer les détails privés par des étiquettes, et les rétablir dans la réponse"
+pledge = "Cette page existe pour empêcher un nom d'arriver sur le serveur de quelqu'un d'autre&nbsp;: ce serait une mauvaise plaisanterie qu'elle en envoie un au nôtre. Votre texte est fouillé par du JavaScript dans cet onglet. Il n'y a là aucune fonction réseau, aucun modèle derrière, et aucune copie conservée quand vous le fermez."
+live_hint = "Ne nous croyez pas sur parole&nbsp;: ouvrez les DevTools, regardez l'onglet Réseau et collez quelque chose. Aucune requête n'en transporte le moindre caractère. Ou débranchez-vous d'abord d'internet et faites-le quand même."
+read_first = ", <code>src/labels.js</code> pour la façon dont une étiquette est attribuée et dont la réponse retrouve ses mots, et <code>src/shared/sensitive-text.js</code> pour les motifs eux-mêmes."
+howto_heading = "Comment utiliser ChatGPT sans lui donner les coordonnées de personne"
+card = "Remplacez noms, téléphones et numéros de compte par des étiquettes avant de coller dans une IA, et rétablissez-les dans sa réponse."
+
+[words]
+plural = "textes"
+choose = "un texte"
+
+[[facts]]
+text = "Aucun envoi"
+
+[[facts]]
+text = "Aucun compte"
+
+[[facts]]
+text = "Aucun modèle en jeu"
+
+[[facts]]
+text = "Fonctionne hors ligne"
+
+[[facts]]
+text = "Code ouvert"
+
+[[privacy]]
+title = "Le traitement se fait dans ce navigateur."
+body = "L’outil traite entrées et résultats dans le navigateur. Son code ne les envoie pas pour traitement. Content-Security-Policy limite ressources et destinations, mais les hôtes autorisés peuvent recevoir des requêtes : elle n’inspecte pas les données et ne prouve pas seule une absence d’envoi. Comparez code et requêtes de l’opération ou terminez l’opération locale déconnecté."
+
+[[privacy]]
+title = "La liste de qui est qui ne quitte jamais l'onglet."
+body = "Ce que représente chaque étiquette est gardé en mémoire, et fermer l'onglet l'oublie. Ce n'est écrit quelque part que si vous appuyez sur &laquo;&nbsp;Enregistrer les étiquettes&nbsp;&raquo;, et alors seulement dans un fichier sur votre propre disque."
+
+[[privacy]]
+title = "Ce que vous collez ailleurs dépend de cet ailleurs."
+body = "Cette page retire les détails. Ce que le service d'IA fait du texte qui reste est une affaire entre vous et lui, et une histoire peut désigner quelqu'un même une fois tous les noms retirés."
+
+[[privacy]]
+title = "Ce que Google charge, et ce qu'on ne lui donne pas."
+body = "Les scripts de publicité et de mesure viennent de Google. Aucun d'eux ne reçoit un caractère de votre texte ni le nombre d'éléments trouvés. Chaque ligne qui le lit est servie depuis cette origine et figure dans le dépôt."
+
+[[privacy]]
+title = "Il fonctionne hors ligne."
+body = "Débranchez le réseau et l'outil est inchangé, parce qu'il n'y a jamais eu d'étape réseau dedans. C'est la preuve la plus simple qui soit."
+
+[[howto]]
+title = "Collez votre texte."
+body = "Un e-mail, une clause de contrat, un ticket d'assistance, une ligne de tableur. Ou déposez un fichier texte."
+
+[[howto]]
+title = "Vérifiez la liste, et lisez le texte propre."
+body = "Au départ, tout ce qui a été trouvé est remplacé. Décochez ce que l'IA a besoin de savoir, et ajoutez ce qui a été manqué&nbsp;: saisissez-le, ou sélectionnez-le dans le texte propre."
+
+[[howto]]
+title = "Copiez-le dans l'IA."
+body = "Une ligne à la fin demande au modèle de laisser les étiquettes telles quelles. Gardez cet onglet ouvert."
+
+[[howto]]
+title = "Collez la réponse ici."
+body = "Les étiquettes redeviennent les vrais mots, et chacun est marqué pour que vous voyiez ce qui a été mis où. Pour une deuxième question, changez le texte du haut&nbsp;: la même personne garde la même étiquette."
+
+[[faq]]
+q = "Mon texte est-il envoyé quelque part&nbsp;?"
+a = "Non. Il est fouillé par du JavaScript dans cet onglet, et la page n'a aucune fonction réseau d'aucune sorte. Sa <code>Content-Security-Policy</code> nomme chaque adresse qu'elle peut contacter, et aucune n'appartient à ce site. Déconnectez-vous d'internet&nbsp;: elle fonctionne toujours."
+
+[[faq]]
+q = "Trouvera-t-il tous les noms&nbsp;?"
+a = "Non. Il cherche des motifs, et rien dans les lettres d'un nom ne dit que c'en est un. Il trouve un nom après un titre de civilité, une formule d'appel, une signature ou un intitulé comme <code>Name:</code>, et en chinois après des mots comme &#22995;&#21517; ou avant &#20808;&#29983;. Ces indices n'existent qu'en anglais et en chinois. Dans toute autre langue, y compris en français, les noms et les adresses sont manqués&nbsp;: ajoutez-les vous-même. Un nom au milieu d'une phrase est généralement manqué. Les numéros à la forme fixe, comme les cartes, les comptes bancaires, les numéros d'identité, ainsi que les adresses e-mail, sont trouvés bien plus sûrement. Lisez le texte propre avant de le copier."
+
+[[faq]]
+q = "Pourquoi des étiquettes, et pas simplement des blancs&nbsp;?"
+a = "Parce que le modèle doit savoir qui est qui. Si une lettre parle d'un locataire et d'un propriétaire, deux blancs en font une seule personne, alors que <code>[NAME_1]</code> et <code>[NAME_2]</code> les distinguent. Ce sont aussi les étiquettes qui permettent de rétablir la réponse."
+
+[[faq]]
+q = "Et si l'IA modifie une étiquette&nbsp;?"
+a = "Les modèles les déforment parfois un peu. Cette page reconnaît une étiquette sans ses crochets, avec des crochets chinois, en minuscules, ou avec une barre oblique inverse devant le tiret bas. Si la réponse contient une étiquette qui n'a jamais été attribuée, la page le dit et n'y touche pas."
+
+[[faq]]
+q = "Puis-je poser une deuxième question sur les mêmes personnes&nbsp;?"
+a = "Oui. Changez le texte de l'étape 1. Une valeur copiée une fois garde son étiquette jusqu'à ce que vous fermiez l'onglet ou appuyiez sur &laquo;&nbsp;Tout recommencer&nbsp;&raquo;, et elle est retrouvée dans le nouveau texte où qu'elle soit."
+
+[[faq]]
+q = "Et si je ferme l'onglet avant l'arrivée de la réponse&nbsp;?"
+a = "Les étiquettes sont perdues, sauf si vous les avez enregistrées. Sous la réponse, un bouton les écrit dans un fichier et un autre rouvre ce fichier. Il contient tout ce que vous avez retiré&nbsp;: traitez-le comme l'original."
+
+[[faq]]
+q = "Le texte est-il anonyme ensuite&nbsp;?"
+a = "Pas nécessairement. &laquo;&nbsp;Le maire d'une petite ville qui a démissionné en mai&nbsp;&raquo; désigne une seule personne, sans aucun nom dans la phrase. Cette page retire des détails&nbsp;; savoir si ce qui reste désigne encore quelqu'un est à vous d'en juger et, pour un travail soumis à un règlement ou à une loi, à la personne qui en est responsable."
+
+[[faq]]
+q = "Est-ce gratuit, et faut-il un compte&nbsp;?"
+a = "C'est gratuit, et il n'y a ni compte, ni connexion, ni période d'essai. Le site porte de la publicité, et c'est elle qui le paie&nbsp;; on ne donne rien aux annonces sur votre texte."
+
+[schema]
+description = "Remplacer noms, numéros de téléphone, adresses e-mail, adresses postales et numéros de compte par des étiquettes cohérentes avant de coller un texte dans un chat IA, puis rétablir les vrais mots dans la réponse. Tout se fait dans le navigateur et rien n'est envoyé."
+features = ["Trouve les e-mails, les numéros de téléphone, de carte, de compte bancaire et d'identité, les clés et les mots de passe", "Propose des noms et des adresses postales, en anglais et en chinois, et les signale comme des suppositions", "Donne partout la même étiquette à la même valeur, d'un message à l'autre", "Laisse garder n'importe quelle valeur, ou ajouter ses propres mots à remplacer", "Remet les vrais mots dans la réponse de l'IA, même là où une étiquette a été modifiée", "Signale les étiquettes inventées par le modèle", "Enregistre et rouvre la liste des étiquettes sous forme de fichier privé", "Fonctionne hors ligne&nbsp;; aucun envoi, aucun compte"]
+
+[picker]
+title = "Déposez un fichier texte ici"
+hint = "ou cliquez pour parcourir &mdash; ou collez simplement ci-dessous"

@@ -1,0 +1,34 @@
+#
+# Guide: reading a skill before installing it.
+#
+# Written for somebody who has found a skill in a repository or a post and is
+# about to copy it into a folder their agent reads. The parts nobody tells them:
+# that a skill acts with their own access, that text can be hidden from them and
+# not from the model, and that a clean scan proves nothing.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/check-an-agent-skill"
+kind = "guide"
+nav = "Checking an agent skill"
+group = "doing-the-job"
+tool = "skill-checker"
+
+title = "How to Check an Agent Skill Before You Install It"
+description = "What a SKILL.md can make Claude Code or Codex do, how text is hidden from you and not from the model, which permissions to look for, and why a scan that finds nothing does not mean a skill is safe."
+
+heading = "How to check an agent skill before you install it"
+lede = """
+    A skill is a folder of instructions that your agent will follow, using your
+    files, your accounts and your permissions. Installing one is closer to
+    hiring somebody than to downloading a document. Most take five minutes to
+    read. This is what to read for."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to check an agent skill before you install it"
+og_description = "What a skill can do with your access, what can be hidden in one, and what to read before you let an agent follow it."
+og_image_alt = "abox.tools - tools that never touch a server"

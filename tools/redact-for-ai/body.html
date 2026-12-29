@@ -1,0 +1,155 @@
+<main id="main">
+  <!-- Step 1 &mdash; the text -->
+  <section class="card">
+    <h2><span class="step">1</span> Paste what you want to send</h2>
+
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="input">Your text</label></div>
+      <textarea id="input" data-language-text rows="11" spellcheck="false" autocomplete="off"
+                placeholder="Paste an email, a contract, a question with somebody's details in it - or drop a text file above."></textarea>
+    </div>
+
+    <div class="toolbar">
+      <p class="count"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="sample" class="ghost">Try an example</button>
+        <button type="button" id="start-over" class="ghost danger" hidden>Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2 &mdash; what was found -->
+  <section class="card">
+    <h2><span class="step">2</span> Check what is replaced</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">This finds what looks private, and it does miss things: names above all, and Chinese names and addresses most of all. Read the clean text in step 3 and add what it missed. The words it goes by, such as Dear, Street and Password, are English and Chinese only. In any other language, add names, street addresses and passwords yourself. Phone numbers written without a country code are often missed too.</p>
+
+    <p id="found-count" class="count" role="status"></p>
+    <ul id="found" class="found"></ul>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">Something else to replace</label>
+        <input type="text" id="term" data-language-text autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">Add</button>
+    </form>
+    <p id="term-note" class="field-note">A name, a company, a project, exactly as it is written in the text.</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Step 3 &mdash; the clean text -->
+  <section class="card">
+    <h2><span class="step">3</span> Copy the clean text</h2>
+    <p class="card-lede">
+      The same person or number has the same label everywhere, so the model can
+      still tell who did what. Paste this into ChatGPT, Claude, DeepSeek or any
+      other.
+    </p>
+
+    <div id="cleaned" class="paper" tabindex="0" role="region" aria-label="The clean text"></div>
+    <p id="clean-error" class="error" role="alert" hidden></p>
+
+    <div class="run-row">
+      <button type="button" id="copy-clean" class="primary big" disabled>Copy the clean text</button>
+      <button type="button" id="take-selection" class="ghost">Replace what I selected</button>
+      <p id="clean-note" class="count" role="status"></p>
+    </div>
+    <label class="check ask" for="ask">
+      <input type="checkbox" id="ask" checked>
+      Add a line asking the AI to leave the labels alone
+    </label>
+  </section>
+
+  <!-- Step 4 &mdash; the answer -->
+  <section class="card">
+    <h2><span class="step">4</span> Put the real words back in the answer</h2>
+    <p class="card-lede">
+      Paste the reply. The labels in it are swapped for what they stood for,
+      here in this tab.
+    </p>
+
+    <div class="pane">
+      <div class="pane-head"><label for="answer">The AI's answer</label></div>
+      <textarea id="answer" data-language-text rows="8" spellcheck="false" autocomplete="off"
+                placeholder="Paste the answer here."></textarea>
+    </div>
+    <p class="example-row"><button type="button" id="example-answer" class="ghost" hidden>Use a made-up answer</button></p>
+
+    <p id="restored-note" class="count" role="status"></p>
+    <div id="restored" class="paper" tabindex="0" role="region" aria-label="The answer with the real words back"></div>
+    <p id="unknown-note" class="path-note" role="status" hidden></p>
+    <div class="run-row">
+      <button type="button" id="copy-restored" class="primary" disabled>Copy the answer</button>
+    </div>
+
+    <details class="info-fold later">
+      <summary>Coming back to this later</summary>
+      <p>Which label stands for what is held in this tab only, and closing the tab forgets it. If the answer will take a while, save the labels to a file and open the file here when it comes. The file holds everything you took out, so keep it where you would keep the original.</p>
+    </details>
+    <div class="run-row later-row">
+      <button type="button" id="save-labels" class="ghost">Save the labels</button>
+      <button type="button" id="choose-labels" class="ghost">Open saved labels</button>
+      <input type="file" id="open-labels" aria-label="Open saved labels" accept=".json,application/json" hidden>
+      <p id="labels-note" class="count" role="status"></p>
+    </div>
+    <p id="labels-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="found.empty">What was found will be listed here.</span>
+    <span data-phrase="found.none">Nothing here matches a pattern. That is not proof there is nothing private in it, so read it through before you send it.</span>
+    <span data-phrase="found.count">{ticked} of {total} replaced</span>
+    <span data-phrase="found.guess">a guess</span>
+
+    <span data-phrase="kind.term">Added by you</span>
+    <span data-phrase="kind.key">Private key</span>
+    <span data-phrase="kind.token">API key or token</span>
+    <span data-phrase="kind.password">Password or secret</span>
+    <span data-phrase="kind.id">Identity number</span>
+    <span data-phrase="kind.card">Card number</span>
+    <span data-phrase="kind.account">Bank account</span>
+    <span data-phrase="kind.email">Email address</span>
+    <span data-phrase="kind.phone">Phone number</span>
+    <span data-phrase="kind.address">Street address</span>
+    <span data-phrase="kind.name">Name</span>
+    <span data-phrase="kind.user">Account name in a file path</span>
+    <span data-phrase="kind.ip">IP address</span>
+
+    <span data-phrase="term.missing">That is not anywhere in your text, so there is nothing to replace.</span>
+    <span data-phrase="term.short">Two characters or more, please. One would match nearly everything.</span>
+    <span data-phrase="term.selection">Select some words in the clean text first.</span>
+
+    <span data-phrase="shown.part">Only the beginning is shown. Copying takes all of it.</span>
+    <span data-phrase="ask.line">Words in square brackets, such as [NAME_1], stand for details I have left out. Keep each one exactly as it is written.</span>
+    <span data-phrase="clean.copied">Keep this tab open, so that it can put the real words back.</span>
+    <span data-phrase="clean.left">Not ready to copy. After replacing, these could still be found in the text: {values}. Untick them, or add a longer form of them.</span>
+    <span data-phrase="copy.done">Copied</span>
+    <span data-phrase="copy.selected">The browser refused to copy, so the text is selected: press Ctrl+C, or Cmd+C on a Mac.</span>
+
+    <span data-phrase="restored.count">Labels put back: {count}</span>
+    <span data-phrase="restored.none">There are no labels of yours in this answer.</span>
+    <span data-phrase="restored.unknown">These look like labels and were never handed out here, so they are left as they are: {labels}. The model may have made them up, or they are from a tab that has been closed.</span>
+
+    <span data-phrase="labels.nothing">Nothing has been replaced yet, so there are no labels to save.</span>
+    <span data-phrase="labels.saved">Saved. The file holds the real words, so keep it private.</span>
+    <span data-phrase="labels.opened">Labels ready: {count}</span>
+    <span data-phrase="labels.format">That is not a file of labels saved by this page.</span>
+    <span data-phrase="labels.clash">That file gives a different meaning to a label already in use here. Press Start over, and open it again.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">your text has gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given a character of it.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given a character of it.</span>
+  </div>
+</main>

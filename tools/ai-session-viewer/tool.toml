@@ -1,0 +1,271 @@
+#
+# AI Session Viewer & Redactor
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# Two jobs on one page, because nobody has the first without the second. A
+# session file is unreadable as it stands, so somebody who wants to share one
+# opens it here to see what is in it - and what is in it, very often, is a key
+# they pasted in March. The viewers that exist do not redact and the scrubbers
+# that exist are command-line programs that show you nothing.
+#
+# The transcript is untrusted: it is full of text from web pages and other
+# people's repositories. Nothing in it is ever made into markup on the page, and
+# src/write.js carries the same rule into the documents it saves.
+#
+
+slug = "ai-session-viewer"
+name = "AI Session Viewer & Redactor"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "AI&nbsp;Session&nbsp;Viewer <span class=\"h1-kw\">&mdash; read a Claude Code or Codex session, and take the secrets out</span>"
+tagline = "Open a session file, read it as a conversation, and save a copy without the keys, passwords and names in it."
+icon = "&#128172;"    # the mark beside the page heading
+favicon = "&#128172;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "scan-text"
+category = "text-codes-and-passwords"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "beyond"
+
+css_parts = ["form", "checks", "notes"]
+
+# sensitive-text is the detector, shared because every page that looks for
+# private things in text should find the same ones; check-digits is what it
+# tests card and account numbers with.
+js_parts = ["file-picker", "text-import", "message-box", "download", "errors", "cooperative-work", "sensitive-text", "check-digits"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "Claude Code &amp; Codex Session Viewer &mdash; Redact Secrets, No Upload"
+description = "Open a Claude Code or Codex session JSONL file and read it as a conversation. Finds API keys, passwords, emails and names, lets you check each one, and saves a redacted copy as JSONL, Markdown or HTML. Nothing is uploaded."
+og_title = "Read an AI coding session, and share it without the secrets"
+og_description = "Opens Claude Code and Codex session files in your browser, shows what looks like a key, a password or a person, and saves a copy without them."
+og_image_alt = "AI Session Viewer and Redactor - read and redact agent sessions, no upload"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "Read a Claude Code or Codex session, and save a copy without its secrets."
+
+csp_note = """
+  This tool needs no directive of its own. It fetches nothing and draws no
+  picture: the images inside a session are named and never decoded, so a
+  transcript cannot make the page load anything. The copy it saves is a blob:
+  download, which needs no permission."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    A session holds more than the conversation: the files an agent read, the
+    output of every command, your folder names, and whatever was pasted in. This
+    page reads it with JavaScript in this tab. It has no network feature of any
+    kind, so there is nowhere for it to go."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      open a session. Not one request carries a character of it. Or unplug from
+      the internet first and do it anyway."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+ and <code>src/redact.js</code> for how every string of every line is
+      searched, and <code>src/shared/sensitive-text.js</code> for the patterns
+      themselves."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to share an AI coding session without sharing your keys"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            Read a Claude Code or Codex session as a conversation, see the keys
+            and names in it, and save a copy without them."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "sessions"
+choose = "a session file"
+analytics_extra = """, and nothing
+  that was said or found in a session"""
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10007;"
+text = "Nothing in it is run"
+
+[[facts]]
+mark = "&#10003;"
+text = "Works offline"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "A transcript is shown as text, never as a page."
+body = """
+ What an agent read came from
+      websites and other people's code, and some of it may be written to do
+      something when it is displayed. Everything in a session is put on this
+      page as plain characters. No link in it is live, no picture in it is
+      loaded, and no HTML in it becomes HTML."""
+
+[[privacy]]
+title = "The saved copy is searched before you get it."
+body = """
+ After replacing, the finished text is
+      searched again for every value you ticked. If one is still there, the page
+      says which and saves nothing."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed a character
+      of your session, a count of what was found, or the file's name. Every line
+      that reads one is served from this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline."
+body = """
+ Disconnect from the network and the tool
+      is unchanged, because there was never a network step in it. That is the
+      simplest proof of all."""
+
+[[howto]]
+title = "Choose the session file."
+body = """
+ Claude Code keeps them under
+      <code>~/.claude/projects/</code> and Codex under
+      <code>~/.codex/sessions/</code>. Each is one <code>.jsonl</code> file."""
+
+[[howto]]
+title = "Go through what was found."
+body = """
+ Keys, passwords, card and identity numbers
+      and email addresses are ticked for you. Names, street addresses and some
+      phone numbers are guesses: they are marked as such and left for you to
+      decide, with the words around each one shown."""
+
+[[howto]]
+title = "Read it, and add what was missed."
+body = """
+ The conversation is below the list with
+      every replacement marked in it. Select a customer's name or a project's
+      and take that out too."""
+
+[[howto]]
+title = "Save the copy."
+body = """
+ As JSONL, for a program that reads sessions;
+      as Markdown, for an issue or a document; or as one web page anybody can
+      open. The original file is not changed."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "Is my session uploaded anywhere?"
+a = """
+        No. The file is read by JavaScript in this tab, and the page has no
+        network feature of any kind. Its <code>Content-Security-Policy</code>
+        names every address it may contact, none of which belongs to this
+        site. Disconnect from the internet and it still works."""
+
+[[faq]]
+q = "Will it find every secret?"
+a = """
+        No, and nothing that works by looking for patterns can. It recognises
+        the keys of about twenty services by how they begin, values written
+        next to a word like <code>password</code> or <code>token</code>,
+        private key blocks, passwords inside web addresses, and numbers with a
+        check digit. A password mentioned in a sentence, a customer's name, or
+        a project nobody is supposed to know about looks like any other word.
+        That is why the conversation is on the same page as the list: read it,
+        and add what was missed."""
+
+[[faq]]
+q = "Which session files can it open?"
+a = """
+        The <code>.jsonl</code> files Claude Code and Codex write, including the
+        older Codex layout, and a plain list of messages with a
+        <code>role</code> and <code>content</code> as most chat APIs use. Records
+        it does not recognise are counted, kept in the JSONL copy, and searched
+        like everything else."""
+
+[[faq]]
+q = "Does it only clean the messages?"
+a = """
+        No. A session file often holds the same tool output twice, once in the
+        message and once in a field beside it, along with your working folder
+        and the branch you were on. Every string in every record is searched and
+        replaced, whether or not the conversation shows it."""
+
+[[faq]]
+q = "What happens to screenshots in the session?"
+a = """
+        They are removed from the JSONL copy unless you untick the box, and
+        never written to the Markdown or HTML ones. A screenshot can show
+        anything that was on your screen, and this page cannot read a picture to
+        check. Encrypted reasoning blocks are removed for the same reason."""
+
+[[faq]]
+q = "Why labels rather than black boxes?"
+a = """
+        Because the conversation still has to make sense. The same address is
+        <code>[EMAIL_1]</code> every time and a second one is
+        <code>[EMAIL_2]</code>, so a reader can tell two people apart without
+        knowing who either is."""
+
+[[faq]]
+q = "I found a real key in there. Is removing it enough?"
+a = """
+        No. Change it with whoever issued it. It was sent to a model provider
+        with the rest of the conversation and is still in the original file on
+        your disk, along with any backup of it. A clean copy only stops it going
+        further."""
+
+[[faq]]
+q = "Is it free, and do I need an account?"
+a = """
+        It is free, and there is no account, no sign-in and no trial. The site
+        carries advertising, which is what pays for it; the ads are not given
+        anything about your session."""
+
+[schema]
+category = "DeveloperApplication"
+description = "Read Claude Code and Codex session files as a conversation, find API keys, passwords and personal details in them, and save a redacted copy as JSONL, Markdown or HTML. Runs in the browser and nothing is uploaded."
+features = [
+  "Opens Claude Code and Codex session JSONL files as a readable conversation",
+  "Finds API keys, private keys, passwords, card and identity numbers, emails and phone numbers",
+  "Shows every find with the words around it, and marks which are guesses",
+  "Replaces the same value with the same label everywhere in the file",
+  "Searches every string in every record, not only the messages",
+  "Saves a redacted copy as JSONL, Markdown or a single web page",
+  "Searches the finished copy again before it is saved",
+  "Runs offline; no upload, no account",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js.
+[picker]
+accept = ".jsonl,.ndjson,.json,.txt,application/json,application/x-ndjson,text/plain"
+multiple = false
+title = "Drop a session file here"
+hint = "or click to browse &mdash; a .jsonl from Claude Code or Codex"
+example = true

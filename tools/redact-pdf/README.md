@@ -238,7 +238,8 @@ a different job from taking words out of it.
 | `src/base14.js` | the encodings and metrics a PDF is allowed to leave out |
 | `src/fonts.js` | one font dictionary: bytes to characters, and characters to widths |
 | `src/text.js` | the page walk; every glyph, where it is and which bytes drew it |
-| `src/matches.js` | searching, the patterns, and the arithmetic behind two of them |
+| `src/matches.js` | searching, and the patterns |
+| `src/shared/check-digits.js` | the arithmetic behind two of those patterns: a card number's and an IBAN's own check digits, shared and copied in by the build |
 | `src/edit.js` | the removal, the kern that replaces it, and the black box |
 | `src/strings.js` | the text that is not on any page |
 | `src/redact.js` | applying a plan to the document and writing it out |

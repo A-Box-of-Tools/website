@@ -1,0 +1,136 @@
+  <section>
+    <h2>The short answer</h2>
+    <p>
+      Open the file in the
+      <a href="../../ai-session-viewer/">AI Session Viewer</a>, go through the
+      list of what it found, read the conversation for what it could not know,
+      and save the copy. Send the copy. If a real key was in there, change that
+      key as well.
+    </p>
+  </section>
+
+  <section>
+    <h2>Finding the file</h2>
+    <p>
+      Claude Code writes one file per session under
+      <code>~/.claude/projects/</code>, in a folder named after the folder you
+      were working in with the slashes turned into dashes. Codex writes them
+      under <code>~/.codex/sessions/</code>, sorted into years, months and
+      days. Both are <code>.jsonl</code>: one record on each line, added as the
+      session goes on. The newest file is usually the one you want.
+    </p>
+    <p>
+      The folders begin with a dot, so a file dialog may not show them. Type
+      the path into the dialog's name box, or on a Mac press
+      <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> to show hidden folders.
+    </p>
+  </section>
+
+  <section>
+    <h2>What is in it besides the conversation</h2>
+    <ul>
+      <li>
+        <strong>Every file the agent read</strong>, in full, at the moment it
+        read it. If it looked at <code>.env</code> to see how something was
+        configured, the contents of <code>.env</code> are in the session.
+      </li>
+      <li>
+        <strong>The output of every command</strong>, including the ones you did
+        not watch. Environment dumps, database rows and stack traces with an
+        address in them all land here.
+      </li>
+      <li>
+        <strong>Your folders.</strong> A path like
+        <code>/Users/your.name/clients/their-name/</code> says who you are and
+        who you work for, on nearly every line.
+      </li>
+      <li>
+        <strong>Second copies.</strong> A tool's output is often recorded
+        twice, once as the message and once in a field beside it. Cleaning up
+        by hand in a text editor tends to find the first.
+      </li>
+      <li>
+        <strong>Pictures.</strong> A screenshot you pasted is stored in the
+        file, and shows whatever was on the screen.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Going through the list</h2>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/found.webp"
+           alt="The list of what was found in the example session, grouped into API keys, passwords, email addresses, phone numbers, names and account names, each with a tick box and the words around it." loading="lazy">
+      <figcaption>What the example session gives away. A guess is marked as one, and is not ticked for you.</figcaption>
+    </figure>
+    <p>
+      Things that can be recognised for certain, or nearly, start out ticked: a
+      key that begins the way its issuer's keys begin, a value beside the word
+      <code>password</code>, a card number whose check digit is right. Things
+      that are only likely are marked as guesses and left to you. Names are
+      always guesses, because nothing about the spelling of a word says it is
+      somebody's name.
+    </p>
+    <p>
+      Ticking a value takes it out everywhere, not only where it was spotted. A
+      database password found in a settings file is also gone from the error
+      message forty lines later.
+    </p>
+  </section>
+
+  <section>
+    <h2>What only you can find</h2>
+    <p>
+      No pattern knows that a project's name is confidential, that
+      &ldquo;the Leeds office&rdquo; identifies a customer, or that the
+      password was given in a sentence without the word
+      &ldquo;password&rdquo;. Read the conversation through once. When you see
+      something, select it and press &ldquo;Take out what I selected&rdquo;.
+    </p>
+    <p>
+      Then turn on &ldquo;Show it with the replacements made&rdquo; and skim it
+      again as the person receiving it. What is on the screen is what will be
+      in the file.
+    </p>
+    <figure class="shot">
+      <img src="/screens/share-an-ai-coding-session/replaced.webp"
+           alt="The example conversation with labels such as SECRET_1, EMAIL_1 and USER_1 standing where the key, the address and the account name were." loading="lazy">
+      <figcaption>The same value has the same label every time, so the conversation can still be followed.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Which format to save</h2>
+    <p>
+      Choose <strong>JSONL</strong> when a program will read it: a bug report
+      to the people who make the agent, or a script of your own. Every record
+      is kept and only the values you ticked have changed. Choose
+      <strong>Markdown</strong> for an issue or a document, and
+      <strong>a web page</strong> for somebody who just wants to read it. Those
+      two hold only what you have the page set to show, so a long session gets
+      a great deal shorter with the tool calls switched off.
+    </p>
+  </section>
+
+  <section>
+    <h2>If there was a real key in it</h2>
+    <p>
+      Change it, with whoever issued it, whether or not you share the session.
+      It has already been sent to the company running the model as part of the
+      conversation, and it is still in the original file and in any backup of
+      your home folder. Taking it out of a copy stops it travelling further.
+      Only a new key makes the old one worthless.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why not paste it into an online viewer</h2>
+    <p>
+      Because the file you are worried about is the one you would be uploading.
+      The tool here is a page of JavaScript that reads the file on your own
+      machine, and it works with the network unplugged. See
+      <a href="../is-it-safe-to-paste-into-an-online-tool/">Is it safe to paste
+      into an online tool?</a> for how to check a claim like that rather than
+      believe it.
+    </p>
+  </section>

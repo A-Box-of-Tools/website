@@ -16,7 +16,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { phrase, fill, ltr } from '../../shared/js/phrases.js';
+import { phrase, fill, ltr, sentences } from '../../shared/js/phrases.js';
 import { readingLabel } from '../../shared/js/file-picker.js';
 
 const SELECTOR = /^#(phrases|frame-phrases) \[data-phrase="(.+)"\]$/;
@@ -120,4 +120,11 @@ test('fill looks up the values that are keys and leaves the rest alone', () => {
     fill({ reason: { key: 'read.short', values: { n: 3 } }, name: 'a.pdf', count: 0 }),
     { reason: 'only 3 bytes of it', name: 'a.pdf', count: 0 });
   assert.deepEqual(fill(), {});
+});
+
+test('sentences are joined with a space, except after a full-width mark', () => {
+  assert.equal(sentences(['One.', '', null, 'Two.', false]), 'One. Two.');
+  const stop = String.fromCharCode(0x3002);
+  assert.equal(sentences([`A${stop}`, `B${stop}`]), `A${stop}B${stop}`);
+  assert.equal(sentences([]), '');
 });

@@ -1,0 +1,113 @@
+  <section>
+    <h2>Die kurze Antwort</h2>
+    <p>
+      Fügen Sie den Text in
+      <a href="../../text-fuer-ki-schwaerzen/">Text für KI schwärzen</a> ein,
+      lesen Sie die bereinigte Fassung, und kopieren Sie diese in den Chat. Wenn
+      die Antwort kommt, fügen Sie sie in das letzte Feld derselben Seite ein.
+      Aus den Platzhaltern werden wieder die echten Wörter. Lassen Sie den Tab
+      in der Zwischenzeit offen.
+    </p>
+  </section>
+
+  <section>
+    <h2>Warum ein Platzhalter und keine Lücke</h2>
+    <p>
+      Die Namen zu löschen liegt nahe, und es verdirbt die Antwort. Bei
+      &bdquo;___ hat ___ gesagt, dass ___ bezahlt hat&ldquo; kann niemand helfen.
+      Ein Platzhalter erhält die Form: <code>[NAME_1]</code> hat
+      <code>[NAME_2]</code> gesagt, dass <code>[NAME_1]</code> bezahlt hat. Das
+      Modell kann dem folgen, und Sie können es zurückverwandeln.
+    </p>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/clean.webp"
+           alt="Ein Brief über eine Kaution, in dem Platzhalter wie NAME_1, ADDRESS_1 und PHONE_1 stehen, wo die Namen, die Straße und die Nummer waren." loading="lazy">
+      <figcaption>Was das Modell bekommt. Der Vermieter hat beide Male, wenn er erwähnt wird, denselben Platzhalter.</figcaption>
+    </figure>
+    <p>
+      Das geht nur auf, wenn dieselbe Person immer denselben Platzhalter
+      bekommt, in der ersten Nachricht und in der fünften. Von Hand ist das
+      mühsam, und zum größten Teil ist das Werkzeug genau dafür da.
+    </p>
+  </section>
+
+  <section>
+    <h2>Was es findet und was es übersieht</h2>
+    <p>
+      Alles mit einer festen Form wird zuverlässig gefunden: E-Mail-Adressen,
+      Kartennummern, Bankverbindungen, die meisten Telefonnummern mit
+      Ländervorwahl, Ausweisnummern, deren Prüfziffer aufgeht (deutsche kennt das
+      Werkzeug nicht), und API-Schlüssel.
+    </p>
+    <p>
+      Bei Namen ist das anders. An der Schreibweise von &bdquo;Mark&ldquo; oder
+      &bdquo;Lin&ldquo; ist nicht zu erkennen, dass da eine Person steht. Das
+      Werkzeug findet einen Namen nach einem Titel, einer Anrede, einer
+      Grußformel oder einer Beschriftung und bietet ihn als Vermutung an. Ein
+      Name mitten im Satz wird meist übersehen, und chinesische Namen werden
+      häufiger übersehen, weil im Chinesischen keine Leerzeichen zwischen den
+      Wörtern stehen. Haben Sie einen Namen einmal ergänzt, wird er überall
+      ersetzt, wo er vorkommt.
+      Anreden und Stichwörter kennt das Werkzeug nur auf Englisch und
+      Chinesisch. In einem deutschen Text übersieht es deshalb deutlich mehr:
+      &bdquo;Sehr geehrter Herr Müller&ldquo;, ein Passwort hinter
+      &bdquo;Passwort:&ldquo;, &bdquo;Musterstraße 12&ldquo; und eine
+      Telefonnummer ohne Ländervorwahl müssen Sie selbst ergänzen.
+    </p>
+    <p>
+      Lesen Sie den bereinigten Text also einmal durch, bevor Sie ihn kopieren.
+      Das dauert eine Minute, und es ist der Schritt, auf den es ankommt.
+    </p>
+  </section>
+
+  <section>
+    <h2>Die Antwort zurückverwandeln</h2>
+    <figure class="shot">
+      <img src="/screens/paste-into-ai-without-names/restored.webp"
+           alt="Eine Antwort, die mit ihren Platzhaltern in die Seite eingefügt wurde, und darunter dieselbe Antwort, in der die Namen, die Anschrift und die Kontonummer wieder eingesetzt und gekennzeichnet sind." loading="lazy">
+      <figcaption>Die Wörter, die die Seite eingesetzt hat, sind gekennzeichnet, damit Sie sie prüfen können.</figcaption>
+    </figure>
+    <p>
+      Modelle verändern einen Platzhalter manchmal: Sie lassen die Klammern weg
+      oder setzen einen Backslash vor den Unterstrich. Das wird erkannt. Erfindet
+      das Modell einen, etwa ein <code>[NAME_4]</code> in einem Brief mit zwei
+      Personen, sagt die Seite das und überlässt ihn Ihnen.
+    </p>
+    <p>
+      Wenn die Antwort heute nicht mehr kommt, speichern Sie die Platzhalter in
+      eine Datei, bevor Sie den Tab schließen. Diese Datei ist die Liste all
+      dessen, was Sie herausgenommen haben. Sie gehört also dorthin, wo das
+      Original hingehört, und nicht in denselben Ordner wie die Fassung, die Sie
+      weitergeben.
+    </p>
+  </section>
+
+  <section>
+    <h2>Was es nicht leistet, die Namen herauszunehmen</h2>
+    <ul>
+      <li>
+        <strong>Es macht den Text nicht anonym.</strong> Eine Berufsbezeichnung,
+        ein Ort und ein Datum können auf eine einzige Person deuten. Ist die
+        Geschichte selbst das Geheimnis, bewahrt ein Platzhalter es nicht.
+      </li>
+      <li>
+        <strong>Es ändert nichts daran, was der Dienst aufbewahrt.</strong> Der
+        Text, den Sie einfügen, wird zu den Bedingungen gespeichert, die Sie mit
+        ihm haben. Mehr dazu steht in
+        <a href="../ist-das-hochladen-von-dateien-zu-einer-ki-sicher/">Ist es
+        sicher, Dateien zu einer KI hochzuladen?</a>
+      </li>
+      <li>
+        <strong>Es ersetzt keine Richtlinie.</strong> Wenn bei Ihrer Arbeit gilt,
+        dass Kundenunterlagen nicht in einen Chat dürfen, genügt es dafür
+        vielleicht, die Namen zu entfernen, vielleicht auch nicht. Fragen Sie die
+        Person, die die Regel geschrieben hat.
+      </li>
+      <li>
+        <strong>Es liest keine Bilder und keine Anhänge.</strong> Ein
+        Bildschirmfoto braucht den
+        <a href="../../bild-schwaerzen/">Bild-Schwärzer</a>, ein PDF den
+        <a href="../../pdf-schwaerzen/">PDF-Schwärzer</a>.
+      </li>
+    </ul>
+  </section>

@@ -1,11 +1,12 @@
 /** UI wiring and application state. */
 
+import { offer as offerToAgents } from './agent.js';
 import { phrase } from './shared/phrases.js';
 import { downloadLink } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { textImport } from './shared/text-import.js';
-import { compareText, alignRows, changeBlocks, diffWords, formatUnified, splitLines } from './diff.js';
+import { compareText, alignRows, changeBlocks, diffWords, formatUnified, splitLines } from './shared/diff.js';
 import { SAMPLES } from './samples.js';
 import { tablePair } from './table-pipeline.js';
 
@@ -600,6 +601,8 @@ if (window.matchMedia('(max-width: 620px)').matches) el.view.value = 'unified';
 
 updateCounts();
 run();
+
+offerToAgents();
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();

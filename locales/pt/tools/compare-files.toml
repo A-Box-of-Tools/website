@@ -1,0 +1,183 @@
+#
+# Compare PDFs and Images - Portuguese.
+#
+# Overrides for tools/compare-files/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Antes" e "Depois" nomeiam as duas versões na página inteira, e as listas
+# falam delas com as mesmas palavras.
+#
+
+name = "Comparador de PDFs e imagens"
+heading = "Comparar&nbsp;PDFs&nbsp;e&nbsp;imagens <span class=\"h1-kw\">&mdash; veja o que mudou entre duas versões</span>"
+tagline = "Dê a versão que você mandou e a versão que recebeu de volta. A ferramenta lista cada palavra alterada num PDF, ou marca cada parte alterada de uma imagem."
+
+title = "Comparar dois PDFs ou imagens &mdash; ache cada mudança, sem envio"
+description = "Compare duas versões de um PDF ou de uma imagem no navegador. Veja cada palavra alterada, acrescentada, removida ou movida com a sua página, ou cada parte de uma imagem que difere, enquadrada e numerada. Nada é enviado."
+og_title = "Compare duas versões de um PDF ou de uma imagem, sem enviar nenhuma"
+og_description = "Cada palavra alterada num PDF, listada por página. Cada parte alterada de uma imagem, enquadrada. Feito no seu navegador."
+og_image_alt = "Compare dois PDFs ou duas imagens no navegador"
+
+pledge = """
+    Os dois arquivos são abertos e comparados por JavaScript nesta aba. O que as
+    pessoas comparam são contratos, propostas e projetos que ainda não saíram, e
+    sempre aos pares, então nenhuma das versões é enviada a lugar algum."""
+
+live_hint = """
+      Não acredite na nossa palavra: abra as ferramentas do desenvolvedor, olhe a
+      aba Rede e compare dois arquivos. Nenhuma requisição carrega uma palavra de
+      nenhum deles. Ou desligue a internet primeiro e faça assim mesmo."""
+
+read_first = """
+, e <code>src/compare-words.js</code> e
+      <code>src/compare-pixels.js</code> para as duas comparações."""
+
+howto_heading = "Como comparar duas versões de um PDF ou de uma imagem"
+
+card = """
+            Duas versões de um PDF ou de uma imagem, e cada mudança entre elas,
+            listada e marcada."""
+
+[words]
+plural = "arquivos"
+choose = "dois arquivos"
+
+[[facts]]
+text = "Sem envio"
+
+[[facts]]
+text = "Sem limite de páginas"
+
+[[facts]]
+text = "Sem conta"
+
+[[facts]]
+text = "Funciona offline"
+
+[[facts]]
+text = "Código aberto"
+
+[[privacy]]
+title = "O processamento acontece neste navegador."
+body = "A ferramenta processa entradas e resultados no navegador. Seu código não os envia para processamento. Content-Security-Policy limita recursos e destinos, mas hosts permitidos podem receber solicitações: ela não inspeciona o conteúdo nem prova sozinha que nada é enviado. Compare código e solicitações da operação ou conclua a operação local desconectado."
+
+[[privacy]]
+title = "Nenhum dos arquivos é alterado."
+body = """
+ Os dois são apenas lidos. A lista e a imagem
+      marcada são arquivos novos, criados quando você pede."""
+
+[[privacy]]
+title = "O que o Google carrega, e o que não chega até ele."
+body = """
+ Os scripts de publicidade
+      e de medição vêm do Google. Nenhum deles recebe uma palavra, um pixel, um nome
+      de arquivo ou a contagem de mudanças. Toda linha que lê um arquivo é servida
+      desta origem e está listada no repositório."""
+
+[[privacy]]
+title = "Funciona offline."
+body = """
+ Desligue a rede e a ferramenta continua
+      igualzinha, porque nunca houve uma etapa de rede nela. Essa é a prova mais
+      simples de todas."""
+
+[[howto]]
+title = "Arraste as duas versões."
+body = """
+ A antiga à esquerda e a nova à direita, ou as
+      duas juntas. Troque-as se ficaram ao contrário."""
+
+[[howto]]
+title = "Leia a lista."
+body = """
+ Num PDF, cada item é uma palavra ou um trecho
+      que foi alterado, acrescentado, removido ou movido. Numa imagem, cada um é um
+      lugar numerado."""
+
+[[howto]]
+title = "Aperte um item para vê-lo."
+body = """
+ As duas versões se abrem naquele lugar, com a
+      mudança marcada em cada uma."""
+
+[[howto]]
+title = "Salve o que precisar."
+body = """
+ A lista como arquivo de texto, ou a imagem
+      nova com os seus quadros."""
+
+[[faq]]
+q = "O que exatamente é comparado num PDF?"
+a = """
+        As palavras, na ordem, e se as imagens das páginas foram trocadas. Isso
+        encontra um número alterado, uma cláusula apagada e um parágrafo que mudou
+        de lugar. Não enxerga uma mudança de fonte ou de cor, um traço por cima de
+        algo, uma assinatura, nem nada que esteja dentro de uma imagem. Se isso
+        importa, salve as páginas como imagens e compare essas aqui."""
+
+[[faq]]
+q = "Por que a página é desenhada de um jeito tão simples?"
+a = """
+        Desenhar um PDF exatamente como ele é exige um programa grande só para isso,
+        e este site não traz um. O desenho põe cada palavra no lugar dela para que
+        você a encontre. Abra o arquivo em si para ver a aparência dele."""
+
+[[faq]]
+q = "Um parágrafo passou para a página seguinte. Tudo depois dele fica marcado?"
+a = """
+        Não. As palavras são comparadas como um só texto longo, então uma quebra de
+        linha ou de página em outro lugar não é uma mudança."""
+
+[[faq]]
+q = "Dá para comparar documentos digitalizados?"
+a = """
+        Uma digitalização é a imagem de uma página, sem palavras dentro, e a página
+        avisa quando foi isso que você entregou. Salve cada página como imagem e
+        compare essas. Duas digitalizações de uma mesma folha nunca ficam alinhadas
+        com exatidão, então espere muitas diferenças pequenas."""
+
+[[faq]]
+q = "Por que partes da minha imagem que me parecem iguais aparecem marcadas?"
+a = """
+        Salvar um JPEG de novo muda um pouco quase todos os pixels. O controle
+        deslizante define quanto disso é ignorado. Mova-o para a direita até só
+        sobrarem mudanças de verdade, ou todo para a esquerda para ver tudo."""
+
+[[faq]]
+q = "E se as duas imagens não tiverem o mesmo tamanho?"
+a = """
+        Se elas têm a mesma proporção, a segunda é redimensionada para coincidir. Se
+        foram acrescentadas linhas, como quando um banner aparece numa página da
+        web, o resto é realinhado primeiro. Caso contrário, elas são comparadas a
+        partir do canto superior esquerdo, e a página avisa."""
+
+[[faq]]
+q = "Os meus arquivos são enviados?"
+a = """
+        Não. Eles são lidos por JavaScript nesta aba, e a página não tem função de
+        rede de espécie alguma. Funciona com a rede desligada."""
+
+[[faq]]
+q = "É grátis, e tem limite?"
+a = """
+        É grátis, sem conta e sem limite de páginas. Uma imagem pode ter até 50
+        milhões de pixels. O site exibe publicidade, e é ela que paga a conta; os
+        anúncios não recebem nada sobre os seus arquivos."""
+
+[schema]
+description = "Compare duas versões de um PDF pelas palavras, ou duas imagens pelos pixels. Lista texto alterado, acrescentado, removido e movido com números de página, e marca as partes de uma imagem que diferem. Roda no navegador; sem envio."
+features = [
+  "Lista cada trecho alterado, acrescentado, removido e movido num PDF, com a sua página",
+  "Não se confunde com texto que passa para outra linha ou página",
+  "Percebe imagens que foram trocadas num PDF",
+  "Enquadra e numera cada parte de uma imagem que difere",
+  "Alinha capturas de tela quando linhas foram acrescentadas ou removidas",
+  "Lado a lado, uma sobre a outra, ou só as diferenças",
+  "Salva a lista, ou a imagem com as marcas",
+  "Funciona offline; sem envio e sem conta",
+]
+
+[picker]
+title = "Antes: a versão antiga"
+hint = "ou clique para procurar &mdash; um PDF ou uma imagem"

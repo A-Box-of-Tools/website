@@ -13,8 +13,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  contextOf, findPattern, findTerm, glyphsIn, luhn, mergeRanges, mod97, wordsOf,
+  contextOf, findPattern, findTerm, glyphsIn, mergeRanges, wordsOf,
 } from '../../tools/redact-pdf/src/matches.js';
+import { luhn, mod97 } from '../../shared/js/check-digits.js';
 import { PdfDocument } from '../../shared/js/pdf-reader.js';
 import { pagesOf, readPage } from '../../shared/js/pdf-text.js';
 import { ascii, buildPdf, streamObject } from './pdf-fixtures.js';

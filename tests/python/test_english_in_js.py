@@ -52,6 +52,10 @@ TOOLS = ROOT / 'tools'
 # Sentences left in each tool's JavaScript. Lower these as they are moved into
 # the markup; nothing may raise one. See the module docstring.
 BASELINE = {
+    # A timestamp template, the six turns of the made-up session behind "Try an
+    # example", which are what a transcript says and not what the page says,
+    # and the style sheet of the saved web page.
+    'ai-session-viewer': 8,
     'avif-to-jpg': 0,
     'base64': 0,
     # Not one of these is a sentence. Six are fragments of the SVG the three
@@ -65,6 +69,10 @@ BASELINE = {
     # reads the whole block into one object and hands it to view.js, and
     # surfaces.js and profile.js never see one.
     'business-profile-preview': 10,
+    # The made-up agreement behind "Try an example" and the PDF it is written
+    # into, colours and fonts for the canvas, and templates that join pieces of
+    # the visitor's own two files.
+    'compare-files': 12,
     # Not one of these is a sentence: three are fragments of the SVG the chart
     # writes and one is the filename of a vendored drawing. Everything this tool
     # says to a visitor is already in its #phrases block. It was five until the
@@ -73,6 +81,8 @@ BASELINE = {
     'compress-image': 2,
     'compress-pdf': 4,
     'compress-video': 0,
+    # Names inside a picture file and the C2PA standard's own terms, not sentences.
+    'content-credentials': 2,
     'convert-to-mp4': 0,
     'rotate-video': 0,
     'crop-video': 0,
@@ -88,6 +98,9 @@ BASELINE = {
     'edit-audio': 2,
     'exif-editor': 20,
     'extract-audio-from-video': 0,
+    # The made-up report behind "Try an example", the XML of the Word file it is
+    # in, and templates that join numbers, file names and Markdown signs.
+    'file-to-markdown': 15,
     # None is a sentence: the prefix of a file lane's channel name, the random
     # invitation-code template and a fingerprint cache key. Every word the
     # page shows comes from #phrases.
@@ -148,6 +161,9 @@ BASELINE = {
     # The MIME To header in the downloaded email file. Its value comes from
     # the visitor, and its name is protocol syntax rather than interface text.
     'receipt-invoice-extractor': 1,
+    # The letter behind "Try an example" and the answer to it, which are the
+    # visitor's side of the page, and the line that joins the text to a phrase.
+    'redact-for-ai': 3,
     # A key template, and a CSS class name the stage builds.
     'redact-image': 2,
     # Three Base-14 glyph tables from the PDF specification, four lines of
@@ -163,6 +179,9 @@ BASELINE = {
     # Both are protocol syntax; visitor-facing text comes from phrase keys.
     'share-tab': 2,
     'share-text': 1,
+    # The made-up skill behind "Try an example", two templates that join pieces
+    # of the visitor's own file, and the two keys of a group's reason.
+    'skill-checker': 5,
     # A filename template, one line of a template literal, and three markers the
     # reader throws internally and never shows.
     'split-gif': 2,

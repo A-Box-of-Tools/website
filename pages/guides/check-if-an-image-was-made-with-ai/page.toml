@@ -1,0 +1,33 @@
+#
+# Guide: finding out whether a picture was made with AI.
+#
+# The honest answer to the search is "often you cannot", and most pages that
+# rank for it sell a detector. What this has to give instead is an order to try
+# things in, with what each result is worth.
+#
+# Prose lives next door in body.html.
+#
+
+slug = "guides/check-if-an-image-was-made-with-ai"
+kind = "guide"
+nav = "Checking if an image was made with AI"
+group = "doing-the-job"
+tool = "content-credentials"
+
+title = "How to Check if an Image Was Made with AI"
+description = "What to try, in which order, and what each answer is worth: Content Credentials, notes left in the file, finding the first copy, and why an AI detector's percentage is not proof."
+
+heading = "How to check if an image was made with AI"
+lede = """
+    Sometimes the file tells you. Some AI generators sign their pictures and
+    write in the record that AI made them, and you can check that in a few
+    seconds. When the file says nothing, no tool can tell you for certain. But
+    you can still find out a good deal about where a picture came from."""
+
+updated = "28 December 2026"
+published = "2026-12-28"
+lastmod = "2026-12-28"
+
+og_title = "How to check if an image was made with AI"
+og_description = "What to try, in which order, and what each answer is worth."
+og_image_alt = "abox.tools - tools that never touch a server"

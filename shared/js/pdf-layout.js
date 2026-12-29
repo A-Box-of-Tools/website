@@ -2,7 +2,7 @@
  * A page's text as lines, the lines as pieces, and the page as regions.
  *
  * Everything here is about where text sits, and nothing is about what it says.
- * tables.js decides which of these lines make a table; this file only gets the
+ * pdf-tables.js decides which of these lines make a table; this file only gets the
  * page into a shape where that question can be asked one region at a time.
  *
  * WHY REGIONS COME FIRST
@@ -41,7 +41,7 @@
  * a phrase, a date, an amount - the thing a person would call a cell.
  */
 
-import { endOf } from './shared/pdf-text.js';
+import { endOf } from './pdf-text.js';
 
 /** How far apart two runs have to be, as a fraction of the type size, before
  *  they are two cells rather than two words of one. A word space is about a

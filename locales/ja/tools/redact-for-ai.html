@@ -1,0 +1,159 @@
+<!--
+  tools/redact-for-ai/body.html, in Japanese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- 手順1｜テキスト -->
+  <section class="card">
+    <h2><span class="step">1</span> 送りたいテキストを貼り付ける</h2>
+
+    {% include "partials/file-picker.html" %}
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <div class="pane text-pane">
+      <div class="pane-head"><label for="input">元のテキスト</label></div>
+      <textarea id="input" data-language-text rows="11" spellcheck="false" autocomplete="off"
+                placeholder="メール、契約書、誰かの個人情報が入った質問などを貼り付けてください。上にテキストファイルをドロップしてもかまいません。"></textarea>
+    </div>
+
+    <div class="toolbar">
+      <p class="count"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="sample" class="ghost">例を試す</button>
+        <button type="button" id="start-over" class="ghost danger" hidden>最初からやり直す</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手順2｜見つかったもの -->
+  <section class="card">
+    <h2><span class="step">2</span> 置き換えるものを確かめる</h2>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">私的に見えるものを探しますが、見落としはあります。とくに名前、なかでも中国語の名前と住所です。手順3の置き換え後のテキストを読み、見落とされたものを足してください。手がかりにする言葉は、英語と中国語のものだけです。日本語の文章では「佐藤様」、「パスワード：」、住所などを見落とすので、自分で足してください。国番号のない電話番号もよく見落とします。</p>
+
+    <p id="found-count" class="count" role="status"></p>
+    <ul id="found" class="found"></ul>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">ほかに置き換えるもの</label>
+        <input type="text" id="term" data-language-text autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">追加</button>
+    </form>
+    <p id="term-note" class="field-note">名前、会社、プロジェクトなどを、テキストに書かれているとおりに入力してください。</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 手順3｜置き換え後のテキスト -->
+  <section class="card">
+    <h2><span class="step">3</span> 置き換え後のテキストをコピーする</h2>
+    <p class="card-lede">
+      同じ人や番号にはどこでも同じラベルが付くので、誰が何をしたかはモデルにも分かります。ChatGPT、Claude、DeepSeekなど、どのAIにでも貼り付けてください。
+    </p>
+
+    <div id="cleaned" class="paper" tabindex="0" role="region" aria-label="置き換え後のテキスト"></div>
+    <p id="clean-error" class="error" role="alert" hidden></p>
+
+    <div class="run-row">
+      <button type="button" id="copy-clean" class="primary big" disabled>置き換え後のテキストをコピー</button>
+      <button type="button" id="take-selection" class="ghost">選択した部分を置き換える</button>
+      <p id="clean-note" class="count" role="status"></p>
+    </div>
+    <label class="check ask" for="ask">
+      <input type="checkbox" id="ask" checked>
+      ラベルに手を付けないようAIに頼む1行を加える
+    </label>
+  </section>
+
+  <!-- 手順4｜回答 -->
+  <section class="card">
+    <h2><span class="step">4</span> 回答の中に元の言葉を戻す</h2>
+    <p class="card-lede">
+      返事を貼り付けてください。中のラベルが、このタブの中で、それぞれが指していた言葉に入れ替わります。
+    </p>
+
+    <div class="pane">
+      <div class="pane-head"><label for="answer">AIの回答</label></div>
+      <textarea id="answer" data-language-text rows="8" spellcheck="false" autocomplete="off"
+                placeholder="回答をここに貼り付けてください。"></textarea>
+    </div>
+    <p class="example-row"><button type="button" id="example-answer" class="ghost" hidden>架空の回答を使う</button></p>
+
+    <p id="restored-note" class="count" role="status"></p>
+    <div id="restored" class="paper" tabindex="0" role="region" aria-label="元の言葉を戻した回答"></div>
+    <p id="unknown-note" class="path-note" role="status" hidden></p>
+    <div class="run-row">
+      <button type="button" id="copy-restored" class="primary" disabled>回答をコピー</button>
+    </div>
+
+    <details class="info-fold later">
+      <summary>あとで続きをする場合</summary>
+      <p>どのラベルが何を指すかは、このタブの中だけにあり、タブを閉じると忘れられます。回答に時間がかかりそうなら、ラベルをファイルに保存し、回答が来たらここでそのファイルを開いてください。ファイルには取り除いたものがすべて入っているので、元のテキストを置くのと同じ場所に保管してください。</p>
+    </details>
+    <div class="run-row later-row">
+      <button type="button" id="save-labels" class="ghost">ラベルを保存</button>
+      <button type="button" id="choose-labels" class="ghost">保存したラベルを開く</button>
+      <input type="file" id="open-labels" aria-label="保存したラベルを開く" accept=".json,application/json" hidden>
+      <p id="labels-note" class="count" role="status"></p>
+    </div>
+    <p id="labels-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="found.empty">見つかったものがここに並びます。</span>
+    <span data-phrase="found.none">ここにはパターンに当てはまるものがありません。私的なものがないという証明ではないので、送る前に読み通してください。</span>
+    <span data-phrase="found.count">{total}件中{ticked}件を置き換え</span>
+    <span data-phrase="found.guess">推測</span>
+
+    <span data-phrase="kind.term">あなたが追加</span>
+    <span data-phrase="kind.key">秘密鍵</span>
+    <span data-phrase="kind.token">APIキーまたはトークン</span>
+    <span data-phrase="kind.password">パスワードまたは秘密の値</span>
+    <span data-phrase="kind.id">身分証の番号</span>
+    <span data-phrase="kind.card">カード番号</span>
+    <span data-phrase="kind.account">銀行口座</span>
+    <span data-phrase="kind.email">メールアドレス</span>
+    <span data-phrase="kind.phone">電話番号</span>
+    <span data-phrase="kind.address">住所</span>
+    <span data-phrase="kind.name">名前</span>
+    <span data-phrase="kind.user">ファイルパスの中のアカウント名</span>
+    <span data-phrase="kind.ip">IPアドレス</span>
+
+    <span data-phrase="term.missing">それはテキストのどこにもないので、置き換えるものがありません。</span>
+    <span data-phrase="term.short">2文字以上で入力してください。1文字では、ほとんど何にでも当てはまってしまいます。</span>
+    <span data-phrase="term.selection">先に、置き換え後のテキストの中で言葉を選択してください。</span>
+
+    <span data-phrase="shown.part">表示しているのは最初の部分だけです。コピーすると全体が入ります。</span>
+    <span data-phrase="ask.line">[NAME_1]のように角括弧で囲まれた語は、伏せてある情報の代わりです。どれも、書かれているとおりにそのまま残してください。</span>
+    <span data-phrase="clean.copied">元の言葉を戻せるように、このタブは開いたままにしてください。</span>
+    <span data-phrase="clean.left">まだコピーできません。置き換えたあとも、次のものがテキストに残っていました：{values}。チェックを外すか、もっと長い形で追加してください。</span>
+    <span data-phrase="copy.done">コピーしました</span>
+    <span data-phrase="copy.selected">ブラウザがコピーを拒んだので、テキストを選択してあります。Ctrl+C、MacならCmd+Cを押してください。</span>
+
+    <span data-phrase="restored.count">元に戻したラベル：{count}</span>
+    <span data-phrase="restored.none">この回答には、あなたのラベルがありません。</span>
+    <span data-phrase="restored.unknown">次のものはラベルに見えますが、ここで割り当てたものではないので、そのまま残しています：{labels}。モデルが作り出したものか、すでに閉じたタブのものかもしれません。</span>
+
+    <span data-phrase="labels.nothing">まだ何も置き換えていないので、保存するラベルがありません。</span>
+    <span data-phrase="labels.saved">保存しました。ファイルには元の言葉が入っているので、人に見せないでください。</span>
+    <span data-phrase="labels.opened">使えるラベル：{count}</span>
+    <span data-phrase="labels.format">それは、このページが保存したラベルのファイルではありません。</span>
+    <span data-phrase="labels.clash">そのファイルは、ここですでに使っているラベルに別の意味を割り当てています。「最初からやり直す」を押してから、もう一度開いてください。</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">テキストはどこへも出ていません。{total}件のファイルを読み込みました。{platform}</span>
+    <span data-phrase="net.dirty">何かが{hosts}へ接続しました。この道具は決してそれをしません。{platform}</span>
+    <span data-phrase="net.platform.one">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そこには、テキストは1文字も渡っていません。</span>
+    <span data-phrase="net.platform.many">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そのどれにも、テキストは1文字も渡っていません。</span>
+  </div>
+</main>

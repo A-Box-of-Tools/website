@@ -1,0 +1,187 @@
+<!--
+  tools/ai-session-viewer/body.html, in Japanese.
+
+  Every id, class, name, option value, data-phrase key and brace placeholder
+  below is what the JavaScript reaches for, so they are the same in every
+  language. Only the words change.
+-->
+<main id="main">
+  <!-- 手順1｜セッションファイル -->
+  <section class="card">
+    <h2><span class="step">1</span> セッションファイルを選ぶ</h2>
+    <p class="card-lede">
+      Claude CodeかCodexが書いた<code>.jsonl</code>ファイルを、ここで開いて会話として読みます。ファイルも、その中のものも、何も実行しません。
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <details class="info-fold where">
+      <summary>ファイルのある場所</summary>
+      <p>Claude Codeは、セッションごとに1つのファイルを<code>~/.claude/projects/</code>の下の、プロジェクトの名前が付いたフォルダに置きます。Codexは<code>~/.codex/sessions/</code>の下に日付ごとに置きます。Windowsでは、<code>~</code>はユーザーフォルダのことです。どちらのフォルダも点で始まるので、ファイル選択の画面に出ないことがあります。名前の欄にパスを入力するか、Macなら<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd>を押してください。</p>
+    </details>
+
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="file-note" class="field-summary" role="status"></p>
+  </section>
+
+  <!-- 手順2｜見つかったもの -->
+  <section class="card">
+    <h2><span class="step">2</span> 見つかったものを確かめる</h2>
+    <p class="card-lede">
+      チェックした値は、ファイルのどこにあっても<code>[EMAIL_1]</code>のようなラベルに置き換えられます。同じ値には毎回同じラベルが付きます。
+    </p>
+    <!-- Not a card-lede: the build folds those behind the heading, and the
+         limit of what a pattern can find has to be in front of the reader. -->
+    <p class="path-note">私的に見えるものを探します。私的なものすべてを知ることはできないので、手順3の会話を読み、見落とされたものを足してください。手がかりにする言葉は、英語と中国語のものだけです。日本語の文章では「佐藤様」、「パスワード：」、住所などを見落とすので、自分で足してください。国番号のない電話番号もよく見落とします。</p>
+
+    <div class="toolbar">
+      <p id="found-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="tick-all" class="ghost">すべてチェック</button>
+        <button type="button" id="tick-none" class="ghost">すべて外す</button>
+      </div>
+    </div>
+
+    <div id="found" class="found"></div>
+
+    <form id="add-term" class="add-term">
+      <div class="field">
+        <label for="term">ほかに取り除くもの</label>
+        <input type="text" id="term" autocomplete="off" spellcheck="false" aria-describedby="term-note">
+      </div>
+      <button type="submit" class="ghost">追加</button>
+    </form>
+    <p id="term-note" class="field-note">名前、プロジェクト、顧客など。大文字と小文字は一致している必要があります。会話の中の言葉を選択して「選択した部分を取り除く」を押すこともできます。</p>
+    <p id="term-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- 手順3｜会話 -->
+  <section class="card">
+    <h2><span class="step">3</span> 会話を読む</h2>
+
+    <div class="view-options">
+      <label class="check" for="show-tools"><input type="checkbox" id="show-tools" checked> ツールの呼び出しとその出力</label>
+      <label class="check" for="show-thinking"><input type="checkbox" id="show-thinking" checked> 思考</label>
+      <label class="check" for="show-system"><input type="checkbox" id="show-system"> 指示とシステムメッセージ</label>
+      <label class="check" for="show-replaced"><input type="checkbox" id="show-replaced"> 置き換えた状態で表示</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="search" class="visually-hidden">会話を検索</label>
+        <input type="search" id="search" placeholder="会話を検索" autocomplete="off">
+      </div>
+      <p id="view-count" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="take-selection" class="ghost">選択した部分を取り除く</button>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="会話"></div>
+    <p class="more"><button type="button" id="more" class="ghost" hidden>もっと表示</button></p>
+  </section>
+
+  <!-- 手順4｜コピー -->
+  <section class="card" inert>
+    <h2><span class="step">4</span> 取り除いたコピーを保存する</h2>
+
+    <div class="settings">
+      <div class="field">
+        <label for="format">保存する形式</label>
+        <select id="format" aria-describedby="format-note">
+          <option value="jsonl" selected>JSONL｜元と同じ形式</option>
+          <option value="markdown">Markdown｜読む、貼り付ける</option>
+          <option value="html">ウェブページ｜どのブラウザでも開ける</option>
+        </select>
+        <p id="format-note" class="field-note"></p>
+      </div>
+      <div class="field checks" id="unseal-field">
+        <label class="check" for="unseal">
+          <input type="checkbox" id="unseal" checked aria-describedby="unseal-note">
+          画像と封じられたデータを取り除く
+        </label>
+        <p id="unseal-note" class="field-note">スクリーンショットや暗号化されたブロックには何でも入りえますし、ここにはそれを読んで確かめられるものがありません。</p>
+      </div>
+    </div>
+
+    <div class="run-row save-row">
+      <button type="button" id="download-copy" class="primary big">コピーを保存</button>
+      <p id="save-note" class="count" role="status"></p>
+    </div>
+    <p id="save-error" class="error" role="alert" hidden></p>
+    <p class="path-note">ファイルに鍵やパスワードが入っていたなら、発行元で変えてください。コピーから取り除いても、すでに渡ってしまった場所から取り戻せるわけではありません。</p>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.failed">そのファイルは読み込めませんでした：{detail}</span>
+    <span data-phrase="read.not-session">そのファイルはセッションではありません。このページが読むのは、Claude CodeとCodexが書く、1行に1つの記録が入ったJSON Linesファイルです。</span>
+    <span data-phrase="read.no-messages">そのファイルはJSONですが、このページが見つけられる形の会話が入っていません。</span>
+    <span data-phrase="read.empty">そのファイルは空です。</span>
+    <span data-phrase="read.scanning">私的なものを探しています&hellip;</span>
+
+    <span data-phrase="format.claude">Claude Code</span>
+    <span data-phrase="format.codex">Codex</span>
+    <span data-phrase="format.messages">メッセージの一覧</span>
+    <span data-phrase="file.note">{format}。メッセージ：{messages}。ファイルには残し、表示しないほかの記録：{other}。{broken}</span>
+    <span data-phrase="file.broken">有効なJSONではないため、テキストのまま残した行：{count}。</span>
+
+    <span data-phrase="found.empty">見つかったものがここに並びます。</span>
+    <span data-phrase="found.none">ここにはパターンに当てはまるものがありません。私的なものがないという証明ではないので、共有する前に読み通してください。</span>
+    <span data-phrase="found.count">{total}件中{ticked}件をチェック</span>
+    <span data-phrase="found.guess">推測</span>
+    <span data-phrase="found.times.one">1回</span>
+    <span data-phrase="found.times.many">{count}回</span>
+    <span data-phrase="found.rest">見つかったが一覧に出していないもの：{count}。同じ規則でチェックの有無が決まり、「すべてチェック」と「すべて外す」はこれらにも効きます。</span>
+
+    <span data-phrase="kind.term">あなたが追加</span>
+    <span data-phrase="kind.key">秘密鍵</span>
+    <span data-phrase="kind.token">APIキーとトークン</span>
+    <span data-phrase="kind.password">パスワードと秘密の値</span>
+    <span data-phrase="kind.id">身分証の番号</span>
+    <span data-phrase="kind.card">カード番号</span>
+    <span data-phrase="kind.account">銀行口座</span>
+    <span data-phrase="kind.email">メールアドレス</span>
+    <span data-phrase="kind.phone">電話番号</span>
+    <span data-phrase="kind.address">住所</span>
+    <span data-phrase="kind.name">名前</span>
+    <span data-phrase="kind.user">ファイルパスの中のアカウント名</span>
+    <span data-phrase="kind.ip">IPアドレス</span>
+
+    <span data-phrase="term.early">先にセッションファイルを選んでください。</span>
+    <span data-phrase="term.missing">それはこのファイルのどこにもないので、取り除くものがありません。</span>
+    <span data-phrase="term.short">2文字以上で入力してください。1文字では、ほとんど何にでも当てはまってしまいます。</span>
+    <span data-phrase="term.selection">先に、会話の中で言葉を選択してください。</span>
+
+    <span data-phrase="role.user">あなた</span>
+    <span data-phrase="role.assistant">エージェント</span>
+    <span data-phrase="role.system">システム</span>
+    <span data-phrase="role.tool">ツールの出力</span>
+    <span data-phrase="role.thinking">エージェントの思考</span>
+    <span data-phrase="role.call">ツールの呼び出し：{name}</span>
+    <span data-phrase="role.result">{name}の出力</span>
+    <span data-phrase="view.picture">画像です。このページでは表示しません。</span>
+    <span data-phrase="view.count">{total}件中{shown}件を表示</span>
+    <span data-phrase="view.empty">会話がここに表示されます。</span>
+    <span data-phrase="view.none">当てはまるものがありません。</span>
+    <span data-phrase="view.whole">全体を表示：残り{count}文字</span>
+
+    <span data-phrase="format-note.jsonl">すべての記録を、形を保ったまま書きます。元のファイルを読めるプログラムなら、これも読めます。</span>
+    <span data-phrase="format-note.document">書き込むのは、手順3で表示する設定になっているものだけです。ツールの呼び出しや思考を省きたいときは、そこで表示を切ってください。</span>
+    <span data-phrase="document.title">エージェントのセッション</span>
+    <span data-phrase="save.working">書き込み中&hellip;</span>
+    <span data-phrase="save.done">保存し、もう一度検索しました。チェックした値（{count}件）は、どれも入っていません。</span>
+    <span data-phrase="save.nothing">保存しました。何もチェックされていなかったので、何も置き換えていません。</span>
+    <span data-phrase="save.left">コピーは保存していません。置き換えたあとも、次のものが残っていました：{values}。チェックを外すか、もっと長い形で追加して、もう一度試してください。</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">セッションはどこへも出ていません。{total}件のファイルを読み込みました。{platform}</span>
+    <span data-phrase="net.dirty">何かが{hosts}へ接続しました。この道具は決してそれをしません。{platform}</span>
+    <span data-phrase="net.platform.one">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そこには、セッションは1文字も渡っていません。</span>
+    <span data-phrase="net.platform.many">広告・計測のためのページ自身のスクリプトが{hosts}のホストから読み込まれました。そのどれにも、セッションは1文字も渡っていません。</span>
+  </div>
+</main>

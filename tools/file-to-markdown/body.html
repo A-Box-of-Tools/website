@@ -1,0 +1,87 @@
+<main id="main">
+  <!-- Step 1 &mdash; the files -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose a file</h2>
+    <p class="card-lede">
+      A PDF, a Word document or an Excel workbook, or several at once. They are
+      read on this device.
+    </p>
+
+    {% include "partials/file-picker.html" %}
+
+    <!-- Not a card-lede: the build folds those behind the heading, and somebody
+         with a scan should not have to find out by trying. -->
+    <p class="path-note">It reads text, not pictures. A scanned page has no text in it, so nothing comes out, and pictures, charts and handwriting are left behind.</p>
+
+    <div class="field checks">
+      <label class="check"><input type="checkbox" id="marks"> <span>Mark where each page of a PDF begins</span></label>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Step 2 &mdash; the Markdown -->
+  <section class="card" inert>
+    <h2><span class="step">2</span> Take the Markdown</h2>
+    <p class="card-lede">
+      Headings, lists, tables, links and bold text are written as Markdown.
+      Word files say which is which. In a PDF it is worked out from the size and
+      place of the letters, so look it over.
+    </p>
+    <div id="which-row" class="field" hidden>
+      <label for="which">File</label>
+      <select id="which"></select>
+    </div>
+    <div class="toolbar">
+      <p id="summary" class="count" role="status"></p>
+      <div class="toolbar-actions">
+        <button type="button" id="copy" class="primary">Copy</button>
+        <button type="button" id="download" class="ghost" hidden>Save as .md</button>
+        <button type="button" id="download-all" class="ghost" hidden>Save all in a ZIP</button>
+      </div>
+    </div>
+    <ul id="notes" class="notes"></ul>
+    <label for="result" class="visually-hidden">The Markdown</label>
+    <textarea id="result" rows="24" readonly spellcheck="false"></textarea>
+  </section>
+
+  <!--
+    The tool's own sentences, kept out of the JavaScript so that a translator
+    can reach them. shared/js/phrases.js reads them back, and a key defined here
+    wins over the frame's one.
+  -->
+  <div id="phrases" hidden aria-hidden="true">
+    <span data-phrase="read.page">{name}: page {page} of {of}</span>
+    <span data-phrase="read.locked">this file has a password. Take it off first.</span>
+    <span data-phrase="read.old">this is an old .doc or .xls file, or one with a password. Open it in Word or Excel and save it as .docx or .xlsx, without a password.</span>
+    <span data-phrase="read.kind">this is not a PDF, a .docx or an .xlsx file.</span>
+    <span data-phrase="read.damaged">this file is damaged or not complete, and could not be read.</span>
+    <span data-phrase="read.nopages">there are no pages in this PDF.</span>
+    <span data-phrase="read.big">this file is too big to open in a browser tab.</span>
+
+    <span data-phrase="result.empty">The Markdown will appear here.</span>
+    <span data-phrase="result.count">Words: {words}. Characters: {characters}.</span>
+    <span data-phrase="copy.done">Copied</span>
+    <span data-phrase="copy.selected">Press Ctrl or &#8984; and C</span>
+
+    <span data-phrase="note.pdf.scan">There is no text in this PDF. It is probably a scan, which is a picture of a page, and this page cannot read pictures.</span>
+    <span data-phrase="note.pdf.empty">These pages have no text, and are probably scans or pictures: {pages}.</span>
+    <span data-phrase="note.pdf.unreadable">Some characters use a font that does not say which letters they are. They are missing.</span>
+    <span data-phrase="note.pdf.repeated">Repeated lines at the edge of the pages, such as page numbers, left out: {count}.</span>
+    <span data-phrase="note.word.pictures">Pictures left out: {count}. Where one had a description, the description is in the text.</span>
+    <span data-phrase="note.word.deleted">Tracked deletions left out: {count}.</span>
+    <span data-phrase="note.word.hidden">Pieces of hidden text left out, which Word does not show either: {count}.</span>
+    <span data-phrase="note.word.comments">Comments left out: {count}.</span>
+    <span data-phrase="note.word.equations">Equations written as plain characters, so check them: {count}.</span>
+    <span data-phrase="note.excel.sheets">Hidden sheets left out: {count}.</span>
+    <span data-phrase="note.excel.rows">Hidden rows left out: {count}.</span>
+    <span data-phrase="note.excel.merged">Merged cells, where only the first cell has the text: {count}.</span>
+    <span data-phrase="note.excel.cut">Rows left out at the end, because the workbook has more than 300,000 cells: {count}.</span>
+    <span data-phrase="note.long">Only the beginning is shown here. Copying and saving take all of it.</span>
+
+    <!-- The live network check's verdict, on the pledge's live row. -->
+    <span data-phrase="net.clean">your file has gone nowhere. {total} files loaded. {platform}</span>
+    <span data-phrase="net.dirty">something contacted {hosts}, which this tool never does. {platform}</span>
+    <span data-phrase="net.platform.one">The page's own ad and measurement scripts loaded from {hosts} host; it was not given a word of your file.</span>
+    <span data-phrase="net.platform.many">The page's own ad and measurement scripts loaded from {hosts} hosts; not one of them was given a word of your file.</span>
+  </div>
+</main>

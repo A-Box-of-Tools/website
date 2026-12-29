@@ -41,8 +41,8 @@ live_hint = """
 
 read_first = """
 ，一页纸在没有任何表格线可依的情况下是\
-      怎么分成几块的，看 <code>src/layout.js</code>；表格和它们的栏位是怎么找出来\
-      的，看 <code>src/tables.js</code>；一行一行是怎么排出来的，看 \
+      怎么分成几块的，看 <code>src/shared/pdf-layout.js</code>；表格和它们的栏位是怎么找出来\
+      的，看 <code>src/shared/pdf-tables.js</code>；一行一行是怎么排出来的，看 \
       <code>src/rows.js</code>；比较对账单余额的那段算术在 \
       <code>src/check.js</code>。这几个都够不着网络，它们底下负责读 PDF 的部分\
       也一样。"""

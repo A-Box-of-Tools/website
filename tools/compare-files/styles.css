@@ -1,0 +1,78 @@
+/* Rules only the comparison needs. The frame around it is
+   shared/css/tool-frame.css. */
+
+.slots { display: grid; gap: 1rem; }
+.slot { min-width: 0; }
+.slot .dropzone { display: block; }
+.file-name { margin: 0.5rem 0 0; font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+.file-name:empty, #compare-note:empty { display: none; }
+.swap-row { margin: 0.6rem 0 0; }
+
+/* -------------------------------------------------------------- the changes */
+
+.changes {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 26rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.changes:empty { display: none; }
+
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.change[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.change .where { color: var(--text-dim); }
+
+.change del, .change ins {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.change del::before { content: "\2212\00a0"; }
+.change ins::before { content: "+\00a0"; }
+.change del { color: var(--danger); }
+.change ins { color: var(--ok); }
+.change .near { color: var(--text-dim); }
+#tolerance-row { margin-top: 0.8rem; }
+#map-note { margin-bottom: 0.8rem; }
+
+/* --------------------------------------------------------------- the sheets */
+
+.views { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 0.8rem; padding: 0; border: 0; }
+.sheets.beside { display: grid; gap: 0.8rem; }
+.turn { display: flex; gap: 0.3rem; margin: 0 0 0.4rem; }
+.turn button { min-width: 2.4rem; }
+.sheets figure { min-width: 0; margin: 0; }
+.sheets figcaption { margin-bottom: 0.3rem; color: var(--text-dim); font-size: 0.8rem; overflow-wrap: anywhere; }
+.sheets canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+/* Under both, so that a clear part of a picture is seen to be clear. */
+.sheets canvas { background: repeating-conic-gradient(#d9dce1 0 25%, #ffffff 0 50%) 0 0 / 16px 16px; }
+.sheets.over { display: grid; }
+.sheets.over figure { grid-area: 1 / 1; }
+.sheets.over figcaption { display: none; }
+
+[hidden].turn, [hidden].views, [hidden].sheets { display: none; }
+
+@media (min-width: 40rem) {
+  .slots, .sheets.beside { grid-template-columns: 1fr 1fr; }
+}

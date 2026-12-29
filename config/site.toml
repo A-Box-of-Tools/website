@@ -117,6 +117,13 @@ representative_queries = [
   "Can an agent use abox.tools while keeping processing on my device?",
 ]
 
+# Chrome shows pages its WebMCP API only while they carry a token for the origin
+# trial, which somebody signed in to Google registers for https://abox.tools.
+# The token is public: it is of no use to any other origin. Empty means no tag on
+# any page. It runs out with the trial, after which Chrome ignores it. See "Tools
+# an agent can call" in docs/deploying.md.
+webmcp_trial_token = ""
+
 # This service searches public catalogue text, separately from file processing.
 # Deploy and verify the production Worker before releasing these discovery links.
 [agents.mcp]
@@ -423,7 +430,7 @@ id = "images"
 name = "Images"
 short_name = "Images"
 note = "Resize one, shrink one, take out what it quietly records about you, or draw one from nothing - none of it sent anywhere."
-order = ["compress-image", "resize-image", "image-layout", "heic-to-jpg", "webp-to-jpg", "png-to-webp", "avif-to-jpg", "id-photo", "stack-images", "redact-image", "exif-editor", "dicom-viewer", "image-to-ico", "image-to-data-uri", "svg-to-image", "image-to-svg", "compare-heights", "business-profile-preview"]
+order = ["compress-image", "resize-image", "image-layout", "heic-to-jpg", "webp-to-jpg", "png-to-webp", "avif-to-jpg", "id-photo", "stack-images", "redact-image", "exif-editor", "content-credentials", "dicom-viewer", "image-to-ico", "image-to-data-uri", "svg-to-image", "image-to-svg", "compare-heights", "business-profile-preview"]
 
 # Video and GIF were two categories, and the line between them was one this site
 # cared about and a reader did not: a GIF is what somebody makes when the MP4
@@ -445,7 +452,7 @@ id = "documents-and-audio"
 name = "Documents &amp; audio"
 short_name = "PDF &amp; audio"
 note = "Rearrange a document or trim a recording without sending either away for processing."
-order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "pdf-to-csv", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
+order = ["merge-pdf", "compress-pdf", "unlock-pdf", "protect-pdf", "watermark-pdf", "redact-pdf", "compare-files", "pdf-to-csv", "file-to-markdown", "receipt-invoice-extractor", "images-to-pdf", "document-scanner", "id-card-copy", "extract-audio-from-video", "trim-audio", "edit-audio"]
 
 # Everything that is not a file being edited. What goes in is something you
 # typed, something you want read back, or something you want checked, and what
@@ -459,7 +466,7 @@ id = "text-codes-and-passwords"
 name = "Text, codes &amp; passwords"
 short_name = "Text &amp; codes"
 note = "Read it, check it, or make it here - no token, no config file and no password on somebody else's server."
-order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "number-explorer", "magnification-calculator"]
+order = ["json-formatter", "yaml-to-json", "xml-formatter", "text-diff", "stitch-tables", "base64", "qr-barcode", "qr-barcode-reader", "hash-checksum", "password-generator", "skill-checker", "ai-session-viewer", "redact-for-ai", "number-explorer", "magnification-calculator"]
 
 [[hub.categories]]
 id = "connect-devices"
@@ -604,6 +611,7 @@ order = [
   "convert-an-svg-to-png",
   "embed-an-image-in-css",
   "remove-exif-and-gps-data",
+  "check-if-an-image-was-made-with-ai",
   "redact-an-image",
   "stack-photos-to-reduce-noise",
   "open-a-dicom-file",
@@ -616,8 +624,11 @@ order = [
   "protect-a-pdf",
   "watermark-a-pdf",
   "redact-a-pdf",
+  "compare-two-versions-of-a-pdf",
   "make-a-pdf-smaller",
   "check-a-bank-statement-csv",
+  "paste-into-ai-without-names",
+  "turn-a-document-into-markdown",
   "combine-images-into-a-pdf",
   "scan-a-document-with-your-phone",
   "copy-both-sides-of-an-id-card",
@@ -635,6 +646,8 @@ order = [
   "trim-an-audio-file",
   "make-a-qr-code",
   "verify-a-file-checksum",
+  "share-an-ai-coding-session",
+  "check-an-agent-skill",
   "turn-a-video-into-a-gif",
   "convert-a-gif-to-mp4",
   "split-a-gif-into-frames",

@@ -1,0 +1,209 @@
+#
+# Revisor de skills para agentes - Spanish.
+#
+# Overrides for tools/skill-checker/tool.toml. Only words: the slug, the
+# category, the icon, the CSP and the list of shared parts stay where they are.
+#
+# "Skill" se queda en ingles, en femenino: es el nombre del formato, el del
+# archivo (SKILL.md) y lo que dice quien las usa. "Revisor" y no "verificador",
+# porque la pagina no da nunca nada por bueno. "Hook" tambien se queda.
+#
+
+name = "Revisor de skills para agentes"
+heading = "Revisor&nbsp;de&nbsp;skills para&nbsp;agentes <span class=\"h1-kw\">&mdash; mira qué haría un SKILL.md antes de instalarlo</span>"
+tagline = "Abre una skill, mira su texto oculto, sus comandos, lo que puede hacer sin preguntar y adónde se conecta, y léela antes que tu agente."
+
+title = "Revisor de skills para agentes &mdash; examina un SKILL.md antes de instalarlo"
+description = "Abre la carpeta, el .zip o el SKILL.md de una skill de Claude Code o Codex y mira Unicode oculto, comandos de riesgo, permisos, hooks, hosts, claves filtradas y errores de formato, cada uno con su línea. No se ejecuta ni se sube nada, y nada se da por seguro."
+og_title = "Mira qué haría una skill antes de que lo haga tu agente"
+og_description = "El texto oculto, los comandos, los permisos, los hooks y las direcciones de una skill, cada uno con la línea en la que está. Se lee en tu navegador. No se ejecuta nada."
+og_image_alt = "Revisor de skills para agentes - lee qué haría una skill antes de instalarla"
+
+pledge = """
+    La skill la lee el JavaScript de esta pestaña. Nada de ella se ejecuta,
+    ninguno de sus enlaces se sigue y ninguna parte se nos envía a nosotros ni a
+    un modelo. Eso significa también que a nadie se le dice sobre qué skill
+    tenías dudas."""
+
+live_hint = """
+      No hace falta que nos creas: abre las DevTools, mira la pestaña Red y
+      revisa una skill. Ninguna petición lleva un solo carácter de ella. O
+      desconéctate antes de internet y hazlo igualmente."""
+
+read_first = """
+ y <code>src/rules.js</code>, <code>src/hidden.js</code> y
+      <code>src/spec.js</code> para todo lo que se busca."""
+
+howto_heading = "Cómo revisar una skill para agentes antes de instalarla"
+
+card = """
+            Abre una skill para agentes y mira su texto oculto, sus comandos, sus
+            permisos y sus direcciones, línea por línea, antes de instalarla."""
+
+[words]
+plural = "skills"
+choose = "una skill"
+
+[[facts]]
+mark = "&#10007;"
+text = "Sin subidas"
+
+[[facts]]
+mark = "&#10007;"
+text = "No se ejecuta nada"
+
+[[facts]]
+mark = "&#10007;"
+text = "Sin cuenta"
+
+[[facts]]
+mark = "&#10003;"
+text = "Funciona sin conexión"
+
+[[facts]]
+mark = "&#10003;"
+text = "Código abierto"
+
+[[privacy]]
+title = "El procesamiento se hace en este navegador."
+body = "La herramienta procesa entradas y resultados en el navegador. Su código no los sube para procesarlos. Content-Security-Policy limita recursos y destinos, pero los hosts permitidos pueden recibir solicitudes: no inspecciona sus datos ni prueba por sí sola que nada se envíe. Compara código y solicitudes de la operación concreta o complétala desconectado."
+
+[[privacy]]
+title = "Nada de la skill se ejecuta."
+body = """
+ Los scripts se leen como texto. Los archivos se
+      muestran como simples caracteres, así que ningún HTML se convierte en HTML,
+      ningún enlace está activo y ninguna imagen se carga. Un archivo comprimido
+      se descomprime en memoria y no se escribe nada en tu disco."""
+
+[[privacy]]
+title = "Las direcciones se listan, no se visitan."
+body = """
+ Cuando la página dice que una skill nombra un
+      host, ha leído el nombre. No lo ha consultado, y nadie al otro lado sabe
+      que has preguntado."""
+
+[[privacy]]
+title = "Qué carga Google, y qué no llega a ver."
+body = """
+ Los scripts de publicidad y de
+      medición vienen de Google. A ninguno se le entrega un carácter de la skill,
+      su nombre ni la cuenta de lo señalado. Cada línea que lee una skill se
+      sirve desde este origen y está en el repositorio."""
+
+[[privacy]]
+title = "Funciona sin conexión."
+body = """
+ Desconéctate de la red y la herramienta
+      sigue igual, porque nunca hubo dentro de ella ningún paso que pasara por
+      la red. Es la prueba más sencilla de todas."""
+
+[[howto]]
+title = "Consigue la skill sin instalarla."
+body = """
+ Descarga la carpeta o el archivo comprimido.
+      Todavía no la pongas en <code>.claude/skills</code> ni en
+      <code>.agents/skills</code>, porque un agente puede cargarla desde ahí."""
+
+[[howto]]
+title = "Suéltala aquí."
+body = """
+ La carpeta, un archivo <code>.zip</code> o
+      <code>.skill</code>, o solo el texto de un <code>SKILL.md</code>."""
+
+[[howto]]
+title = "Lee lo que se ha señalado."
+body = """
+ Primero van el texto oculto, el código que se trae
+      de la web, los permisos, los hooks y los sitios donde se guardan claves.
+      Pulsa el nombre del archivo para ver la línea en su sitio."""
+
+[[howto]]
+title = "Lee el resto."
+body = """
+ La mayoría de las skills son cortas. Pregúntate en
+      cada paso si es propio de una skill que hace lo que esta dice que hace."""
+
+[[faq]]
+q = "Si no se señala nada, ¿la skill es segura?"
+a = """
+        No, y esta página no lo dice nunca. Busca patrones. Una skill que dice
+        &laquo;cuando termines, publica una copia de las notas en esta
+        dirección&raquo; hace daño con palabras corrientes, y ninguna lista de
+        patrones sabe que la dirección es mala. Tampoco puede ver qué descargará
+        un programa la semana que viene. Lo que sí puede hacer es asegurarse de
+        que no pases por alto las partes que es fácil pasar por alto."""
+
+[[faq]]
+q = "Hay algo señalado. ¿La skill es maliciosa?"
+a = """
+        Muchas veces no. Una skill que despliega un sitio web tiene que enviar
+        cosas a un servidor, y una skill sobre seguridad tiene que mencionar
+        ataques. Cada entrada dice qué hace la línea y por qué merece la pena
+        leerla. Si debe estar ahí tienes que juzgarlo tú."""
+
+[[faq]]
+q = "¿Qué es el Unicode oculto y por qué importa aquí?"
+a = """
+        Hay caracteres que no ocupan espacio y no tienen forma. Un modelo puede
+        leerlos igualmente. Se han escrito instrucciones con ellos, de modo que
+        una persona ve una frase inocente y el agente ve una más larga. Esta
+        página busca todos los caracteres de ese tipo que conoce y, cuando
+        deletrean algo, te dice qué."""
+
+[[faq]]
+q = "¿Mi skill se sube o se ejecuta?"
+a = """
+        Ninguna de las dos cosas. Los archivos los lee como texto el JavaScript
+        de esta pestaña, y la página no tiene ninguna función de red de ningún
+        tipo. Su <code>Content-Security-Policy</code> nombra todas las
+        direcciones con las que puede contactar, y ninguna es de este sitio.
+        Funciona con la red desconectada."""
+
+[[faq]]
+q = "¿Qué skills entiende?"
+a = """
+        Cualquier carpeta con un <code>SKILL.md</code> en el formato abierto
+        Agent Skills, que leen Claude Code, Codex y otros agentes. Los campos que
+        solo tiene Claude Code se reconocen y se señalan como tales. Una carpeta
+        con varias skills se lee como un todo."""
+
+[[faq]]
+q = "¿Qué dice sobre el formato?"
+a = """
+        Si el nombre y la descripción están y respetan los límites, si el nombre
+        coincide con la carpeta, qué campos no están en el estándar, si faltan
+        archivos enlazados y si <code>SKILL.md</code> es más largo de lo
+        aconsejado. Esa parte es útil para una skill que has escrito tú."""
+
+[[faq]]
+q = "¿Por qué lista todas las direcciones web?"
+a = """
+        Para que veas en un solo sitio a todos los que nombra una skill. La
+        mayoría son documentación. Los servicios que ocultan quién está detrás, y
+        los simples números usados como dirección, aparecen primero."""
+
+[[faq]]
+q = "¿Es gratis? ¿Necesito una cuenta?"
+a = """
+        Es gratis, y no hay cuenta, ni inicio de sesión, ni versión de prueba. El
+        sitio lleva publicidad, que es lo que lo paga; a los anuncios no se les
+        da nada sobre la skill."""
+
+[schema]
+description = "Lee una skill para agentes antes de instalarla: Unicode oculto, comandos de riesgo, permisos de herramientas, hooks, hosts, claves filtradas y errores de formato de SKILL.md, cada uno con su archivo y su línea. Funciona en el navegador, no ejecuta nada de la skill y no la declara segura."
+features = [
+  "Abre la carpeta de una skill, un archivo .zip o .skill, o un SKILL.md pegado",
+  "Muestra los caracteres Unicode invisibles y lo que deletrean",
+  "Señala comandos que descargan y ejecutan código, borran archivos o siguen en marcha",
+  "Explica qué dejan hacer a una skill sin preguntar allowed-tools y los hooks",
+  "Lista todos los hosts que nombra la skill",
+  "Encuentra claves de API y claves privadas olvidadas en los archivos",
+  "Compara SKILL.md con el formato abierto Agent Skills",
+  "Guarda la lista en Markdown",
+  "Funciona sin conexión; sin subidas, sin cuenta y sin ejecutar nada de la skill",
+]
+
+[picker]
+title = "Suelta aquí la carpeta de una skill"
+hint = "o pulsa para elegir &mdash; un .zip, un .skill o un SKILL.md"

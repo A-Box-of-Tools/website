@@ -1,5 +1,6 @@
 /** UI wiring and application state. */
 
+import { offer as offerToAgents } from './agent.js';
 import { phrase } from './shared/phrases.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
@@ -492,6 +493,8 @@ window.addEventListener('error', (event) => {
 window.addEventListener('unhandledrejection', (event) => {
   showError(phrase('error.broke', { detail: event.reason?.message ?? event.reason }));
 });
+
+offerToAgents();
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();

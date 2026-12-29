@@ -1,0 +1,250 @@
+#
+# Content Credentials Checker
+#
+# Everything on the generated page that is particular to this tool. The frame
+# around it comes from templates/tool.html, and the parts that are true of the
+# whole site from config/site.toml.
+#
+# People arrive asking whether a picture was made with AI. This reads what the
+# file says about that and checks the signature under it. It never guesses from
+# the pixels, and the page says so beside every answer.
+#
+
+slug = "content-credentials"
+name = "Content Credentials Checker"
+# The trailing span is the phrase people search for. The product name stays the
+# loud half; see .brand h1 .h1-kw in shared/css/tool-frame.css.
+heading = "Content&nbsp;Credentials <span class=\"h1-kw\">&mdash; see if a picture says it was made with AI</span>"
+tagline = "Read the signed record some pictures carry: who signed it, whether AI was used, and whether anything was changed since. Your picture stays on your device."
+icon = "&#128270;"    # the mark beside the page heading
+favicon = "&#128270;"        # the tab icon, drawn into an inline SVG
+# The drawn mark the pages wear, by its name in shared/icons - Lucide, vendored.
+glyph = "scan-search"
+category = "images"
+# Which group on the roadmap this tool joins, by the id in config/planned.toml.
+roadmap_group = "images"
+
+css_parts = ["form", "notes"]
+js_parts = ["file-picker", "message-box", "download"]
+lastmod = "2026-12-28"
+
+# --- what search engines and chat apps are told ------------------------------
+
+title = "Content Credentials (C2PA) Checker &mdash; Was It Made with AI?"
+description = "Check a picture's Content Credentials in your browser: who signed it, whether the record says AI made it, and whether it was changed since. Checks the signature against the C2PA trust list. No upload."
+og_title = "See if a picture says it was made with AI"
+og_description = "Reads and checks the C2PA record inside a picture, on your own device. It tells you what the file says, and never guesses."
+og_image_alt = "Content Credentials Checker - what a picture says about where it came from"
+
+# The subtitle on the share card that og-image.ps1 draws into og.png.
+og_card = "Who signed a picture, whether AI was used, and what changed since."
+
+# Appended to the Content-Security-Policy comment in the generated page.
+csp_note = """
+  script-src carries 'wasm-unsafe-eval' because checking a signature is done by
+  the C2PA project's own library, which is WebAssembly. That keyword permits
+  starting a WebAssembly module and nothing else: not eval, not inline script,
+  not a network connection. The library is able to go online, to fetch a record
+  or ask about a certificate. That is switched off, and connect-src above would
+  refuse it."""
+
+# --- the pledge block --------------------------------------------------------
+
+pledge = """
+    The picture is read and its signature is checked in this tab, by the C2PA
+    project's own library. The list of approved signers is part of the page, so
+    nobody is asked about your picture. The library is about 4.5 MB and is only
+    loaded when a picture has credentials to check."""
+
+live_hint = """
+      Don't take our word for it: open DevTools, watch the Network tab, and
+      check a picture. If it has credentials you will see this page load its own
+      checker. No request carries your picture. Once that has happened, you can
+      unplug from the internet and check more."""
+
+# --- the "how this is verified" panel ----------------------------------------
+
+read_first = """
+, <code>src/verify.js</code> for how the library
+      is loaded and what it may do, and <code>src/story.js</code> for how its
+      report becomes the answer you read."""
+
+# --- the written half of the page --------------------------------------------
+
+howto_heading = "How to check a picture's Content Credentials"
+
+# --- the card on the hub page ------------------------------------------------
+
+card = """
+            See who signed a picture, whether its record says AI was used, and
+            whether it was changed since."""
+
+# The nouns this tool uses for the things it works on.
+[words]
+plural = "pictures"
+choose = "a picture"
+analytics_extra = """, and nothing
+  about what a picture's record says"""
+
+# Starts the library. See csp_note.
+[csp]
+"script-src" = ["'wasm-unsafe-eval'"]
+
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+
+[[facts]]
+mark = "&#10007;"
+text = "No guessing"
+
+[[facts]]
+mark = "&#10007;"
+text = "No account"
+
+[[facts]]
+mark = "&#10003;"
+text = "Checks the signature"
+
+[[facts]]
+mark = "&#10003;"
+text = "Open source"
+
+[[privacy]]
+title = "Processing happens in this browser."
+body = "This tool processes input and results inside your browser. Its processing code does not upload them for processing. Content-Security-Policy restricts permitted resources and connection destinations, but allowed hosts can still receive requests: the policy does not inspect payloads and alone cannot prove that nothing is sent. Compare the source with the requests for the operation you use, or complete that local operation while disconnected."
+
+[[privacy]]
+title = "Nobody is told which picture you checked."
+body = """
+ Some records are kept online, and a
+      certificate can be looked up with the company that issued it. Either would
+      tell somebody that you have this picture. This page does neither, and says
+      so when that leaves something unchecked."""
+
+[[privacy]]
+title = "What Google loads, and what it is not given."
+body = """
+ The ad and
+      measurement scripts come from Google. None of them is handed your picture,
+      its name or what its record says. Every line that reads one is served from
+      this origin and listed in the repository."""
+
+[[privacy]]
+title = "It works offline, after the first check."
+body = """
+ The checker is loaded the first time a
+      picture has credentials, and your browser then keeps it. From then on you
+      can disconnect and check more pictures. After an update of this page it is
+      loaded once again."""
+
+[[howto]]
+title = "Get the original file."
+body = """
+ Ask for the file itself, or download it from
+      where it was first published. A screenshot never has credentials."""
+
+[[howto]]
+title = "Drop it on the page."
+body = """
+ JPEG, PNG, WebP, AVIF, HEIC, TIFF or GIF."""
+
+[[howto]]
+title = "Read the answer, then who signed it."
+body = """
+ A record is worth as much as its signer.
+      The page says whether the signer is on the C2PA trust list."""
+
+[[howto]]
+title = "Follow the history."
+body = """
+ Each program that signed the picture is listed
+      with what it says it did, the oldest first."""
+
+# Each answer renders twice: as the <details> block at the foot of the page, and
+# as FAQPage structured data in the head.
+
+[[faq]]
+q = "Can this tell me whether a picture was made with AI?"
+a = """
+        Only if the file says so. Some AI generators sign their pictures and
+        write in the record that AI made them, and this page reads that. If the
+        file says nothing, this page does not know, and tells you so. It does
+        not look at the picture and guess."""
+
+[[faq]]
+q = "What are Content Credentials?"
+a = """
+        A signed record inside a file, made to an open standard called C2PA. It
+        says which program made the picture, what was done to it and who signed
+        it. If the picture is changed afterwards, the signature no longer fits,
+        and that can be seen."""
+
+[[faq]]
+q = "Why does my AI picture show no credentials?"
+a = """
+        Many generators do not add any. Those that do lose them easily: a
+        screenshot has none, and many websites and chat apps make a new, smaller
+        file and leave them out. Try the file as you first downloaded it."""
+
+[[faq]]
+q = "What does it mean that the signer is not on the list?"
+a = """
+        The picture has not changed since it was signed, but nobody has vouched
+        for the signer. Anybody can make a certificate that says any name. It
+        can also be a real company whose older pictures were signed before this
+        list existed."""
+
+[[faq]]
+q = "Can Content Credentials be faked?"
+a = """
+        The record cannot be changed without breaking the signature. But it can
+        be removed, and a signer can write something untrue. Somebody can also
+        photograph a screen with a camera that signs its pictures. A valid
+        record tells you who says something. Whether you believe them is up to
+        you."""
+
+[[faq]]
+q = "Does it find invisible watermarks such as SynthID?"
+a = """
+        No. Those are hidden in the picture itself, and only the company that
+        made them can look for them. This page reads the record that is stored
+        beside the picture."""
+
+[[faq]]
+q = "Does it find other signs of AI?"
+a = """
+        Two, when there are no credentials: a standard note that says AI was
+        used, and the settings that Stable Diffusion programs save in a PNG.
+        Neither is signed, so the page says &ldquo;probably&rdquo;."""
+
+[[faq]]
+q = "Is my picture uploaded?"
+a = """
+        No. It is read and checked in this tab. The page loads its own checker
+        and trust list, and sends nothing. That is also why it does not ask
+        whether a certificate was withdrawn since."""
+
+[schema]
+category = "MultimediaApplication"
+description = "Read and check C2PA Content Credentials in JPEG, PNG, WebP, AVIF, HEIC, TIFF and GIF files in the browser: signer, trust list, AI use, history and changes since signing. No upload."
+features = [
+  "Reads C2PA Content Credentials in JPEG, PNG, WebP, AVIF, HEIC, TIFF and GIF",
+  "Checks the signature and whether the picture was changed since",
+  "Checks the signer against the C2PA trust list",
+  "Says whether the record states that AI was used",
+  "Lists every program that signed the picture, and what it did",
+  "Finds unsigned notes about AI, and calls them unsigned",
+  "Never guesses from the picture",
+  "Saves the full record as JSON",
+  "No upload and no account",
+]
+
+# The drop zone. Rendered by templates/partials/file-picker.html, which
+# body.html includes, and driven by src/shared/file-picker.js.
+[picker]
+accept = ".jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.tif,.tiff,.gif,image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/tiff,image/gif"
+multiple = false
+title = "Drop a picture here"
+hint = "or click to browse &mdash; JPEG, PNG, WebP, AVIF, HEIC, TIFF, GIF"
+example = true
