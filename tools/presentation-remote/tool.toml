@@ -9,7 +9,7 @@
 slug = "presentation-remote"
 name = "Presentation Remote"
 heading = "Presentation Remote <span class=\"h1-kw\">&mdash; turn your slides from your phone</span>"
-tagline = "Open your slides on the computer and hold the remote in your hand: next and back, the slide that comes next, your notes, a timer and a pointer. Also runs a teleprompter."
+tagline = "Open your PDF slides on the computer and hold the remote in your hand: next and back, the slide that comes next, your notes, a timer and a pointer. Also runs a teleprompter."
 icon = "&#128253;"
 favicon = "&#128253;"
 glyph = "presentation"
