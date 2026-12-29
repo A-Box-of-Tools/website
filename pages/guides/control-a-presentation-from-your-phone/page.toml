@@ -1,0 +1,17 @@
+# Most of what goes wrong in a talk goes wrong before it, so half of this is
+# what to do the day before.
+slug = "guides/control-a-presentation-from-your-phone"
+kind = "guide"
+nav = "Controlling a presentation from a phone"
+group = "doing-the-job"
+tool = "presentation-remote"
+title = "How to Control a Presentation From Your Phone, With Notes and a Timer"
+description = "Turn your slides from your phone and keep your notes, the next slide and the time in your hand. How to set it up, and what to check before you stand up."
+heading = "How to control a presentation from your phone"
+lede = "A clicker turns the page. A phone can also show you what is on the next one, what you meant to say about this one, and how long you have left. It takes a PDF of your slides and about two minutes."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "The next slide, your notes and the time, in your hand"
+og_description = "Use a phone as a presentation remote with notes and a timer, and know what to check before you stand up."
+og_image_alt = "abox.tools - controlling a presentation from a phone"

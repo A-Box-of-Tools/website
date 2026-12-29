@@ -1,0 +1,17 @@
+# People arrive hoping this works with a streaming service, and leave quickly
+# if the page is not plain about it, so that comes early.
+slug = "guides/play-music-on-several-phones-at-once"
+kind = "guide"
+nav = "Playing music on several phones at once"
+group = "doing-the-job"
+tool = "synced-playback"
+title = "How to Play the Same Music on Several Phones at the Same Time"
+description = "Turn a few phones, tablets and laptops into one sound around the room. Play a song or video you have on all of them in step, and fix the lag of Bluetooth speakers."
+heading = "How to play the same music on several phones at the same time"
+lede = "Phones are quiet, but four of them around a room are not. The trick is getting them to agree on the moment, which counting to three never manages."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "Four phones, one song, in step"
+og_description = "Play the same song on every phone in the room, and deal with the one that is on a Bluetooth speaker."
+og_image_alt = "abox.tools - playing music on several phones at once"

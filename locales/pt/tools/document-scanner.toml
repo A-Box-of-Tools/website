@@ -36,7 +36,7 @@ live_hint = """
 read_first = """
 , <code>src/shared/document-detect.js</code> para como os cantos
       são encontrados sem modelo algum, <code>src/shared/document-warp.js</code> para o
-      endireitamento, e <code>src/clean.js</code> para como a luz irregular é
+      endireitamento, e <code>src/shared/scan-clean.js</code> para como a luz irregular é
       dividida para fora."""
 
 howto_heading = "Como digitalizar um documento com a câmera do celular"
@@ -89,7 +89,7 @@ body = """
       nome desta ferramenta, e um título se você digitar um. Não há data de
       criação, não há autor, não há número de série e não há nada derivado do seu
       relógio, dos seus nomes de arquivo ou do seu computador &mdash; veja
-      <code>src/document.js</code>."""
+      <code>src/shared/scan-document.js</code>."""
 
 [[privacy]]
 title = "Aqui nada busca nada."

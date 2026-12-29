@@ -198,6 +198,7 @@
   <span data-phrase="transport.stopped">{{ ui.tool.transport_stopped }}</span>
   <span data-phrase="transport.failed">{{ ui.tool.transport_failed }}</span>
 {% endif %}
+{% if tool.room %}{% include "partials/paired-room-phrases.html" %}{% endif %}
   <span data-phrase="card.waiting">{{ ui.tool.card_waiting }}</span>
   <span data-phrase="offline.ready">{% if tool.requires_pairing %}{{ ui.tool.pairing_cached }}{% else %}{{ ui.tool.offline_ready }}{% endif %}</span>
   <span data-phrase="offline.none">{{ ui.tool.offline_none }}</span>

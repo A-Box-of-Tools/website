@@ -1,0 +1,113 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="scan-card" class="work-card" aria-labelledby="scan-heading" hidden>
+    <h2 id="scan-heading">Scan</h2>
+    <div id="viewfinder" class="viewfinder">
+      <video id="scan-video" muted playsinline aria-label="Camera view"></video>
+      <span class="viewfinder-guide" aria-hidden="true"></span>
+    </div>
+    <div id="camera-error" class="camera-error" hidden>
+      <p id="camera-error-text" role="alert"></p>
+      <button type="button" id="camera-retry" class="ghost">Try the camera again</button>
+    </div>
+    <p id="scan-last" class="scan-last"></p>
+    <p id="scan-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="run-row">
+      <button type="button" id="scan-pause" class="ghost">Pause scanning</button>
+      <label class="check" id="torch-row" hidden><input type="checkbox" id="torch" data-no-remember> Light</label>
+      <label class="check"><input type="checkbox" id="scan-sound" checked> Beep on each scan</label>
+    </div>
+    <div class="field" id="camera-pick-row" hidden>
+      <label for="camera-pick">Camera</label>
+      <select id="camera-pick" data-no-remember></select>
+    </div>
+    <form id="phone-code" class="add-code">
+      <div class="field">
+        <label for="phone-typed">Type a code that will not scan</label>
+        <input type="text" id="phone-typed" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" data-no-remember>
+      </div>
+      <button type="submit" class="ghost">Send</button>
+    </form>
+  </section>
+
+  <section id="list-card" class="work-card" aria-labelledby="list-heading">
+    <h2 id="list-heading">Scanned codes</h2>
+    <div class="settings">
+      <div class="field">
+        <label for="repeats">When a code is scanned again</label>
+        <select id="repeats">
+          <option value="count">Add one to its count</option>
+          <option value="row">Add another row</option>
+          <option value="ignore">Ignore it</option>
+        </select>
+      </div>
+      <form id="add-code" class="add-code">
+        <div class="field">
+          <label for="typed-code">Add a code by hand</label>
+          <input type="text" id="typed-code" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" data-no-remember>
+        </div>
+        <button type="submit" class="ghost">Add</button>
+      </form>
+    </div>
+    <div class="list-options">
+      <label class="check"><input type="checkbox" id="auto-copy"> Copy each code as it arrives</label>
+      <label class="check"><input type="checkbox" id="list-sound"> Beep on this device too</label>
+      <label class="check"><input type="checkbox" id="excel-text" checked> Keep long numbers whole in Excel</label>
+    </div>
+    <p id="list-status" class="room-status" role="status" aria-live="polite"></p>
+    <p id="list-empty" class="empty-note">Codes appear here as the phone reads them. Nothing is saved until you choose Save as CSV, so save before closing this page.</p>
+    <div id="list-table" class="table-scroll" hidden>
+      <table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Count</th><th scope="col">Type</th><th scope="col">Time</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+        <tbody id="list-rows"></tbody>
+      </table>
+    </div>
+    <div class="run-row">
+      <button type="button" id="save-csv" class="primary big" disabled>Save as CSV</button>
+      <button type="button" id="copy-list" class="ghost" disabled>Copy all codes</button>
+      <button type="button" id="clear-list" class="ghost danger" disabled>Clear the list</button>
+      <span id="list-total" class="list-total"></span>
+    </div>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="format.typed">Typed</span>
+    <span data-phrase="format.qr">QR code</span>
+    <span data-phrase="list.count-of">Count for {code}</span>
+    <span data-phrase="list.remove">Remove</span>
+    <span data-phrase="list.remove-code">Remove {code}</span>
+    <span data-phrase="list.total">Rows: {rows}. Items: {items}.</span>
+    <span data-phrase="list.new">Added {code}</span>
+    <span data-phrase="list.counted">Counted {code} again</span>
+    <span data-phrase="list.ignored">{code} is already in the list</span>
+    <span data-phrase="list.full">The list is full at 20,000 rows. Save it as CSV and clear it to go on.</span>
+    <span data-phrase="list.copied">Copied every code, one on each line.</span>
+    <span data-phrase="list.copy-blocked">The browser did not allow copying. Keep this page in front, or save the list instead.</span>
+    <span data-phrase="list.cleared">List cleared.</span>
+    <span data-phrase="csv.code">Code</span>
+    <span data-phrase="csv.count">Count</span>
+    <span data-phrase="csv.format">Type</span>
+    <span data-phrase="csv.time">Time</span>
+    <span data-phrase="csv.device">Device</span>
+    <span data-phrase="scan.ready">Point the camera at a barcode or QR code.</span>
+    <span data-phrase="scan.sending">Read. Sending to the computer&hellip;</span>
+    <span data-phrase="scan.waiting">Read. {n} waiting to be sent when the connection returns.</span>
+    <span data-phrase="scan.sent">On the computer. Sent so far: {n}.</span>
+    <span data-phrase="scan.counted">On the computer. That code has now been counted {count} times.</span>
+    <span data-phrase="scan.ignored">Already in the list on the computer.</span>
+    <span data-phrase="scan.full">The list on the computer is full.</span>
+    <span data-phrase="scan.lost">Connection lost. Codes you scan wait here until it returns.</span>
+    <span data-phrase="scan.pause">Pause scanning</span>
+    <span data-phrase="scan.resume">Go on scanning</span>
+    <span data-phrase="scan.paused">Paused.</span>
+    <span data-phrase="camera.insecure">The camera needs a secure page. Open this one over https.</span>
+    <span data-phrase="camera.unsupported">This browser gives web pages no camera. You can still type codes below.</span>
+    <span data-phrase="camera.denied">The camera is blocked for this page. Allow it in the browser&rsquo;s site settings, then try again.</span>
+    <span data-phrase="camera.none">No camera was found. You can still type codes below.</span>
+    <span data-phrase="camera.busy">The camera stopped, or another app is using it. Close that app and try again.</span>
+    <span data-phrase="camera.failed">The camera did not start. Try again, or type codes below.</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the encrypted code list are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

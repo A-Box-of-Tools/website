@@ -1,0 +1,19 @@
+.grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.tile { background: var(--surface-2); border: 2px solid var(--border); border-radius: var(--radius); margin: 0; min-width: 0; overflow: hidden; position: relative; }
+.tile video { aspect-ratio: 4 / 3; background: #000; display: block; object-fit: contain; width: 100%; }
+.tile.alerting { border-color: var(--warn); box-shadow: 0 0 0 4px var(--warn); }
+.tile.lost { border-color: var(--danger); }
+.tile.lost video { opacity: .25; }
+.tile-state { background: var(--danger); color: #fff; font-weight: 700; left: 0; margin: 0; padding: .4rem .8rem; position: absolute; top: 0; }
+.tile-state:empty { display: none; }
+.tile-bar { align-items: center; display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem; }
+.tile-bar strong { flex: 1; min-width: 5rem; overflow-wrap: anywhere; }
+.tile-bar meter { width: 4rem; }
+.tile:fullscreen { display: flex; flex-direction: column; }
+.tile:fullscreen video { aspect-ratio: auto; flex: 1; min-height: 0; }
+#monitor .settings { margin-top: 1rem; }
+.events { font-size: .92rem; font-variant-numeric: tabular-nums; list-style: none; margin: 0; max-height: 14rem; overflow-y: auto; padding: 0; }
+.events li { border-top: 1px solid var(--border); padding: .35rem 0; }
+.self-view { background: #000; border-radius: var(--radius); display: block; margin: 0 auto; max-height: 55vh; max-width: 100%; }
+.dark { background: #000; border: 0; border-radius: 0; color: #3a3a3a; cursor: pointer; font-size: 1rem; inset: 0; position: fixed; width: 100%; z-index: 1000; }
+.dark[hidden] { display: none; }

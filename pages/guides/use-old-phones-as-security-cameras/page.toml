@@ -1,0 +1,17 @@
+# This guide has to be as clear about what the setup must not be trusted with
+# as about how to build it.
+slug = "guides/use-old-phones-as-security-cameras"
+kind = "guide"
+nav = "Using old phones as cameras"
+group = "doing-the-job"
+tool = "camera-monitor"
+title = "How to Use Old Phones as Cameras and Watch Them on One Screen"
+description = "Turn spare phones into cameras for a pet, a sleeping baby or a 3D printer, watch them together and get an alert when something moves. No cloud, no recording."
+heading = "How to use old phones as cameras and watch them on one screen"
+lede = "A phone from the drawer still has a camera, a microphone and Wi-Fi. Two or three of them make a way to keep an eye on a dog, a nap or a long print from the next room, without buying cameras that send your home to somebody else."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "The phones in your drawer are cameras"
+og_description = "Watch several old phones on one screen, with alerts for movement and sound, over your own Wi-Fi."
+og_image_alt = "abox.tools - using old phones as cameras"

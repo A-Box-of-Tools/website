@@ -1,0 +1,215 @@
+# The document scanner in this box already straightens a photograph of a
+# page. It leaves the result on the device that took it, and the device with
+# the good camera is hardly ever the one the PDF is wanted on. This tool is
+# the walk between the two.
+#
+# The phone does the work on the photograph, because the phone has the
+# pixels and only the finished page has to cross. The computer collects the
+# pages, puts them in order and writes the PDF.
+slug = "scan-to-computer"
+name = "Scan to Computer"
+heading = "Scan to Computer <span class=\"h1-kw\">&mdash; photograph pages with a phone, get a PDF on the computer</span>"
+tagline = "Photograph pages with your phone. Each one is cropped, straightened and sent straight to your computer, where you put them in order and save one PDF. No cloud, no app."
+icon = "&#128196;"
+favicon = "&#128196;"
+glyph = "monitor-smartphone"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room", "corner-handles"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "document-detect", "document-geometry", "document-warp", "corner-handles", "pdf-page-writer", "errors", "scan-clean", "scan-encode", "scan-document", "zip", "crc32", "download"]
+lastmod = "2026-12-29"
+
+title = "Scan Documents From Phone to Computer &mdash; Straight to PDF, No App"
+description = "Use your phone as a scanner for your computer. Pages are cropped and straightened on the phone, sent directly over Wi-Fi and saved as one PDF. No app, no cloud, no account."
+og_title = "Scan with the phone, save on the computer"
+og_description = "Photograph pages with your phone and get one clean PDF on your computer. Sent directly over your Wi-Fi, with no cloud in between."
+og_image_alt = "Scan to Computer - photograph pages with a phone, get a PDF on the computer"
+og_card = "Photograph it here. The PDF is already there."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate scan-to-computer room namespace. It carries WebRTC
+  descriptions and candidates, never a photo, a page or a file name.
+  Opt-in discovery uses a separate socket and lists only the random
+  invitation code. Only host candidates are accepted, with no STUN, TURN
+  or relay. WebRTC traffic is outside CSP's connect-src vocabulary."""
+pledge = """
+    The phone finds the page in your photo, straightens it and cleans it
+    up on the phone itself. Only the finished page is sent, straight to
+    your computer over an encrypted connection. The original photo never
+    leaves the phone. Connecting the two uses an internet introduction
+    service that sees setup metadata, never a page. Pages stay in the
+    page on your computer until you save them or close it."""
+pledge_line = "Pages go <strong>straight from your phone to your computer</strong>, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "Pages are photographed, cropped and straightened on a phone and sent directly to an approved computer over encrypted WebRTC, then saved as PDF or images. Internet introductions carry setup metadata, never pages."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. Finished pages travel over encrypted WebRTC directly
+      between the devices. The Network panel and CSP alone do not
+      inspect that peer traffic. The site frame has its usual
+      third-party resources."""
+read_first = """
+, <code>src/page.js</code> for what happens to a photo on the phone,
+      <code>src/desk.js</code> for the PDF and the images, and
+      <code>src/shared/peer-room.js</code> for the approval that comes
+      before anything else. The introduction service is published beside
+      the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to scan from your phone to your computer"
+card = "Photograph pages with your phone and collect them on your computer as one clean PDF, sent directly over your own Wi-Fi."
+
+[room]
+host_heading = "Collect pages on this device"
+host_lede = "Do this on the computer that should make the PDF."
+host_start = "Start and show a QR code"
+guest_heading = "Scan with this device"
+guest_lede = "Point the phone&rsquo;s camera app at the QR code on the computer, or enter its code here."
+guest_start = "Join as the scanner"
+code_example = "page-k7m2q4xw3n5pabcd"
+note_example = "For example, my phone"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "pages"
+choose = "a photo of a page"
+analytics_extra = ", and the tool does not pass photos, pages or file names to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10003;"
+text = "Original photos stay on the phone"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. Up to three phones can be connected at a
+      time. You can turn approval off before starting, and then anyone
+      who has the link or code joins at once. The joining browser keeps
+      a random approval receipt so it can come back to the same session
+      after a dropped connection. Stopping, or disconnecting that
+      device, revokes it."""
+[[privacy]]
+title = "The phone does the work, and sends only the finished page."
+body = """
+      A photo you take or choose is opened, measured, straightened and
+      cleaned on the phone. What is sent is the finished page as a JPEG,
+      or a PNG when it is black and white. The original photo, its
+      location and its other hidden details are not sent. A page you
+      leave out is not sent either."""
+[[privacy]]
+title = "Pages stay in the computer's page until you save them."
+body = """
+      The computer holds the pages in memory. Saving makes a PDF, or one
+      image per page, on that computer. Closing or reloading the page
+      discards everything that was not saved."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      Finished pages travel over encrypted WebRTC connections made
+      directly between the browsers. Only host connection addresses are
+      accepted, no public STUN server is configured, and there is no
+      relay, so nothing passes through a server on the way. The devices
+      need a network on which they can reach each other: the same Wi-Fi,
+      Ethernet or phone hotspot. Guest-network isolation, firewalls, VPN
+      routes and browser local-network permissions can prevent a
+      connection. Host addresses can include public interfaces or follow
+      a VPN route, so this does not prove that traffic stays inside a
+      building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a photo, a page or a file name. No room content is written to
+      storage. Cloudflare, which runs the service, keeps connection logs
+      for seven days containing request metadata such as the code,
+      address and time. Internet access is needed to connect, and not
+      after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      photos, pages or file names to them, but scripts running in the
+      page can read its address and same-page state, including a link
+      code. Treat the expected device's request and your approval as the
+      admission step."""
+
+[[howto]]
+title = "Start on the computer."
+body = " Open this page on the computer that should have the PDF and choose Start. It shows a QR code."
+[[howto]]
+title = "Join from the phone."
+body = " Point the phone's camera app at the QR code, open the link and press Join. Approve the phone on the computer."
+[[howto]]
+title = "Photograph each page."
+body = " Lay the page flat on a darker surface, with all four corners in the picture. Check the corners, drag any that are off, and choose Send this page. For a long stack, turn on Send at once and just keep photographing."
+[[howto]]
+title = "Put the pages in order."
+body = " The pages appear on the computer as they arrive. Move, turn or remove any of them."
+[[howto]]
+title = "Save."
+body = " Choose Save as one PDF, or Save as images for separate files."
+
+[[faq]]
+q = "Is the PDF searchable?"
+a = "No. Each page is a picture of the page, as it would be from a plain office scanner. There is no text recognition here, so you cannot select or search the words."
+[[faq]]
+q = "How sharp are the pages?"
+a = "Each page is up to 2,400 pixels on its long side, which is about 200 dots per inch on A4 or Letter paper. That is enough to read and print. A steady phone and even light matter more than anything the software can do."
+[[faq]]
+q = "What if the corners are not found?"
+a = "Drag the four corners onto the page yourself; pressing anywhere on the photo moves the nearest one. Corners are hardest to find when the page is on a surface of nearly its own colour, so try a darker table."
+[[faq]]
+q = "Can I send photos I have already taken?"
+a = "Yes. Choose photos opens the phone's gallery, and you can pick several. Each is shown for a check before it is sent, unless Send at once is on and all four corners were found."
+[[faq]]
+q = "What happens if the connection drops?"
+a = "Finished pages wait on the phone and are sent when it reconnects, which it tries by itself. Pages already on the computer stay there."
+[[faq]]
+q = "How is this different from the Document Scanner here?"
+a = "The Document Scanner does everything on one device and has more settings. This one splits the job: the phone photographs, and the computer keeps the pages and makes the PDF."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a photo, a page or a file name, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "BusinessApplication"
+description = "Photograph documents with a phone and send cropped, straightened pages directly to a computer to save as one PDF."
+features = ["Finds and straightens the page in a photo on the phone", "Sends each page directly to the computer over encrypted WebRTC", "Reorder, rotate and remove pages before saving", "Save one PDF or separate images", "Colour, grey or black and white pages", "Pages wait and are sent again after a dropped connection"]

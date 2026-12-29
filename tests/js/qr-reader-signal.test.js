@@ -11,7 +11,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sightings } from '../../tools/qr-barcode-reader/src/sightings.js';
+import { sightings } from '../../shared/js/code-sightings.js';
 
 /** The camera looks at a frame this often, in milliseconds. */
 const FRAME = 120;

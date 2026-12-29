@@ -23,16 +23,16 @@ So this folder is two thirds computer vision and one third specification.
 
 | File | What it does |
 |---|---|
-| `binarize.js` | pixels → black and white. A threshold per eight-pixel block, smoothed; plus Otsu for the whole picture, and a blur for a grainy one |
-| `detect.js` | black and white → a square of modules. Finds the finder patterns, works out the size, finds the alignment pattern, builds the perspective transform, samples the grid |
-| `qr-decode.js` | modules → a string. Format information, mask, zigzag, de-interleaving, then the little language of modes and counts |
-| `reed-solomon.js` | repairs the codewords that were misread. Syndromes, Berlekamp-Massey, Chien, Forney |
+| `code-binarize.js` | pixels → black and white. A threshold per eight-pixel block, smoothed; plus Otsu for the whole picture, and a blur for a grainy one |
+| `code-detect.js` | black and white → a square of modules. Finds the finder patterns, works out the size, finds the alignment pattern, builds the perspective transform, samples the grid |
+| `code-qr-decode.js` | modules → a string. Format information, mask, zigzag, de-interleaving, then the little language of modes and counts |
+| `code-reed-solomon.js` | repairs the codewords that were misread. Syndromes, Berlekamp-Massey, Chien, Forney |
 | `shared/qr-tables.js` | the tables and formulas from ISO/IEC 18004, shared with the writer |
-| `linear.js` | the striped barcodes, which need none of the above |
-| `payload.js` | what the string *is*: a link, a network, a contact card — and what is worth warning about |
-| `scan.js` | the order all of that is tried in |
-| `camera.js` | the live camera, and every way it can refuse |
-| `sightings.js` | which of the camera's reads are worth announcing: a code held in view is read eight times a second |
+| `code-linear.js` | the striped barcodes, which need none of the above |
+| `code-payload.js` | what the string *is*: a link, a network, a contact card — and what is worth warning about |
+| `code-scan.js` | the order all of that is tried in |
+| `code-camera.js` | the live camera, and every way it can refuse |
+| `code-sightings.js` | which of the camera's reads are worth announcing: a code held in view is read eight times a second |
 | `shared/chime.js` | the two notes and the buzz a read makes, shared with Remote Camera's alerts |
 | `main.js` | the page |
 
@@ -47,7 +47,7 @@ parcel card. What makes it work is that by the time you know where the code
 went, you are already there.
 
 So nothing here is opened. The decoded string is printed in full, the host it
-would actually reach is pulled out onto its own line, and `payload.js` names
+would actually reach is pulled out onto its own line, and `code-payload.js` names
 the three tricks that make one address look like another — a username before an
 `@`, a host written in an alphabet whose letters are shaped like Latin ones,
 and a redirect. Opening it is a separate button, pressed after reading it.
@@ -186,7 +186,7 @@ silent, Safari gives a page no way to vibrate, and the visitor can untick
 visits: `qr-barcode-reader-signal` in `localStorage`, written only when the
 answer is `off`.
 
-**One announcement per sighting**, decided in `sightings.js`. A read is
+**One announcement per sighting**, decided in `code-sightings.js`. A read is
 announced when the code is new to this camera session; when it has been out of
 sight for two seconds; or when it has been out of sight for 0.8 seconds and the
 camera announced a *different* code in between. The last is somebody going back
@@ -206,7 +206,7 @@ above it, so on a phone the card opened below the bottom of the screen.
 
 ## No English in the modules
 
-`payload.js` returns keys — `field.host`, `warn.shortener` — and never
+`code-payload.js` returns keys — `field.host`, `warn.shortener` — and never
 sentences. The words are in `body.html`, inside `#phrases`, because a tool's
 `src/*.js` is one file serving every address this page has, and a sentence
 written in JavaScript would be English on all of them but one. `main.js` looks each key
@@ -239,7 +239,7 @@ rather than checked in as binary fixtures, the same way `tests/js/helpers.js`
 builds its images.
 
 `tests/js/qr-reader-signal.test.js` holds the module that decides which
-camera reads are announced: `sightings.js`, with a number for a clock. The
+camera reads are announced: `code-sightings.js`, with a number for a clock. The
 sound is the shared part `shared/js/chime.js`, tested in
 `tests/js/chime.test.js` with an object for an audio context.
 

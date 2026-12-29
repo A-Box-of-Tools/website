@@ -12,7 +12,7 @@
 # and repairing the damage are three problems the generator does not have.
 #
 # It is also the first tool here that asks the browser for anything: the
-# camera. What that does and does not mean is written out in src/camera.js and
+# camera. What that does and does not mean is written out in src/shared/code-camera.js and
 # said again in the pledge below, because "this page uses your camera" is the
 # one sentence on this site that sounds like the opposite of the promise.
 #
@@ -44,7 +44,7 @@ css_parts = ["form", "checks", "notes"]
 # real thing people have, and reading them one at a time is the annoying way.
 # `chime` is the two notes a camera read makes; Remote Camera's alerts use the
 # same part with notes of their own.
-js_parts = ["file-picker", "qr-tables", "gf256", "qr-encode", "qr", "image-input", "chime"]
+js_parts = ["file-picker", "qr-tables", "gf256", "qr-encode", "qr", "image-input", "chime", "code-binarize", "code-detect", "code-linear", "code-qr-decode", "code-reed-solomon", "code-payload", "code-scan", "code-sightings", "code-camera"]
 
 # --- what search engines and chat apps are told ------------------------------
 
@@ -89,13 +89,13 @@ live_hint = """
 # --- the "how this is verified" panel ----------------------------------------
 
 read_first = """
-, <code>src/binarize.js</code>
-      and <code>src/detect.js</code> for finding a symbol in a photograph
+, <code>src/shared/code-binarize.js</code>
+      and <code>src/shared/code-detect.js</code> for finding a symbol in a photograph
       &mdash; the threshold, the finder patterns and the perspective transform
-      &mdash; <code>src/qr-decode.js</code> for reading it back,
-      <code>src/reed-solomon.js</code> for repairing what was misread,
-      <code>src/linear.js</code> for the striped ones, and
-      <code>src/camera.js</code>, which is every line in this page that touches
+      &mdash; <code>src/shared/code-qr-decode.js</code> for reading it back,
+      <code>src/shared/code-reed-solomon.js</code> for repairing what was misread,
+      <code>src/shared/code-linear.js</code> for the striped ones, and
+      <code>src/shared/code-camera.js</code>, which is every line in this page that touches
       a camera."""
 
 # --- the written half of the page --------------------------------------------

@@ -39,12 +39,12 @@ live_hint = """
       mesmo."""
 
 read_first = """
-, <code>src/binarize.js</code>
-      e <code>src/detect.js</code> para achar um símbolo dentro de uma fotografia
+, <code>src/shared/code-binarize.js</code>
+      e <code>src/shared/code-detect.js</code> para achar um símbolo dentro de uma fotografia
       &mdash; o limiar, os padrões de localização e a correção de perspectiva
-      &mdash;, <code>src/qr-decode.js</code> para ler de volta,
-      <code>src/reed-solomon.js</code> para reparar o que foi lido errado,
-      <code>src/linear.js</code> para os de barra e <code>src/camera.js</code>,
+      &mdash;, <code>src/shared/code-qr-decode.js</code> para ler de volta,
+      <code>src/shared/code-reed-solomon.js</code> para reparar o que foi lido errado,
+      <code>src/shared/code-linear.js</code> para os de barra e <code>src/shared/code-camera.js</code>,
       que é cada linha desta página que encosta numa câmera."""
 
 howto_heading = "Como ler um QR Code sem enviar a imagem"

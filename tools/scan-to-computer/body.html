@@ -1,0 +1,100 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="phone" class="work-card" aria-labelledby="phone-heading" hidden>
+    <h2 id="phone-heading">Photograph a page</h2>
+    <div id="take">
+      <div class="take-row">
+        <input type="file" id="take-photo" class="visually-hidden" accept="image/*" capture="environment">
+        <label for="take-photo" class="as-button primary big">Take a photo</label>
+        <input type="file" id="choose-photos" class="visually-hidden" accept="image/*" multiple>
+        <label for="choose-photos" class="as-button ghost">Choose photos</label>
+      </div>
+    </div>
+    <div id="editor" hidden>
+      <div class="stage-wrap"><div id="stage" class="stage"><canvas id="photo" aria-label="The photo, with a handle on each corner of the page"></canvas></div></div>
+      <div class="run-row">
+        <button type="button" id="send-page" class="primary big">Send this page</button>
+        <button type="button" id="turn-page" class="ghost">Turn the page</button>
+        <button type="button" id="skip-page" class="ghost danger">Leave it out</button>
+      </div>
+    </div>
+    <p id="phone-status" class="room-status" role="status" aria-live="polite"></p>
+    <p id="waiting" class="field-note"></p>
+    <fieldset class="options">
+      <legend>How the page should look</legend>
+      <div class="mode-row">
+        <label class="check"><input type="radio" name="mode" value="colour" checked> Colour</label>
+        <label class="check"><input type="radio" name="mode" value="grey"> Grey</label>
+        <label class="check"><input type="radio" name="mode" value="mono"> Black and white</label>
+        <label class="check"><input type="radio" name="mode" value="photo"> Leave the photo as it is</label>
+      </div>
+    </fieldset>
+    <p><label class="check"><input type="checkbox" id="straight-away"> Send at once when all four corners are found</label></p>
+  </section>
+
+  <section id="desk" class="work-card" aria-labelledby="desk-heading">
+    <h2 id="desk-heading">Pages on this device</h2>
+    <p id="pages-empty" class="empty-note">Pages appear here as the phone sends them. They stay in this page until you save them.</p>
+    <ol id="pages" class="pages"></ol>
+    <p id="desk-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="run-row">
+      <button type="button" id="save-pdf" class="primary big" disabled>Save as one PDF</button>
+      <button type="button" id="save-images" class="ghost" disabled>Save as images</button>
+      <button type="button" id="clear-pages" class="ghost danger" disabled>Remove all</button>
+      <span id="page-count"></span>
+    </div>
+    <div class="field page-size">
+      <label for="page-size">PDF page size</label>
+      <select id="page-size">
+        <option value="fit">The same shape as each page</option>
+        <option value="a4">A4</option>
+        <option value="letter">US Letter</option>
+        <option value="legal">US Legal</option>
+        <option value="a5">A5</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="page.alt">Page {n}</span>
+    <span data-phrase="page.earlier">Move page {n} earlier</span>
+    <span data-phrase="page.later">Move page {n} later</span>
+    <span data-phrase="page.turn">Turn page {n}</span>
+    <span data-phrase="page.remove">Remove page {n}</span>
+    <span data-phrase="page.count">Pages: {n}</span>
+    <span data-phrase="desk.arrived">Page {n} has arrived.</span>
+    <span data-phrase="desk.receiving">Receiving a page&hellip; {percent}%</span>
+    <span data-phrase="desk.unreadable">A picture arrived that this browser could not open.</span>
+    <span data-phrase="desk.broken">A page stopped arriving. The phone sends it again when it reconnects.</span>
+    <span data-phrase="desk.full">200 pages is as many as this page holds. Save them and remove them to go on.</span>
+    <span data-phrase="desk.saving">Preparing the file&hellip;</span>
+    <span data-phrase="desk.saved">Saved.</span>
+    <span data-phrase="desk.failed">The file could not be made. Try fewer pages.</span>
+    <span data-phrase="desk.cleared">All pages removed.</span>
+    <span data-phrase="phone.ready">Lay the page on a darker surface and keep all four corners in the picture.</span>
+    <span data-phrase="phone.looking">Looking for the page&hellip;</span>
+    <span data-phrase="phone.found">Corners found. Drag any that are off, then send.</span>
+    <span data-phrase="phone.not-found">The corners could not be found. Drag them onto the page, or send the whole photo.</span>
+    <span data-phrase="phone.unreadable">{name} could not be opened as a picture.</span>
+    <span data-phrase="phone.preparing">Straightening the page&hellip;</span>
+    <span data-phrase="phone.sending">Sending&hellip; {percent}%</span>
+    <span data-phrase="phone.sent">On the computer. Pages sent: {n}.</span>
+    <span data-phrase="phone.refused">The computer has no room for another page.</span>
+    <span data-phrase="phone.failed">That page could not be prepared. Take the photo again.</span>
+    <span data-phrase="phone.skipped">Left out.</span>
+    <span data-phrase="phone.more">Photos still to check: {n}</span>
+    <span data-phrase="phone.held">Pages waiting for the connection: {n}</span>
+    <span data-phrase="phone.lost">Connection lost. Finished pages wait here until it returns.</span>
+    <span data-phrase="phone.turned-0">The page will be sent the way up it was photographed.</span>
+    <span data-phrase="phone.turned-1">The page will be turned a quarter to the right.</span>
+    <span data-phrase="phone.turned-2">The page will be turned upside down.</span>
+    <span data-phrase="phone.turned-3">The page will be turned a quarter to the left.</span>
+    <span data-phrase="corner.tl">Top left corner</span>
+    <span data-phrase="corner.tr">Top right corner</span>
+    <span data-phrase="corner.br">Bottom right corner</span>
+    <span data-phrase="corner.bl">Bottom left corner</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the encrypted pages are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

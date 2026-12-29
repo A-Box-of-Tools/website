@@ -1,0 +1,17 @@
+# The projector is the case that makes this worth using, so the guide assumes
+# one and mentions the others.
+slug = "guides/share-a-whiteboard-between-devices"
+kind = "guide"
+nav = "Sharing a whiteboard between devices"
+group = "doing-the-job"
+tool = "shared-whiteboard"
+title = "How to Share One Whiteboard Between Several Devices"
+description = "Draw on a phone or tablet and show it on the big screen as you draw. How to run a shared whiteboard over Wi-Fi, mark up a picture together, and keep the result."
+heading = "How to share one whiteboard between several devices"
+lede = "There is a big screen that nobody can draw on, and a pocketful of small ones that everybody can. Put the board on the big one and hand out the drawing."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "Draw on the phone, show it on the wall"
+og_description = "One whiteboard on every screen in the room, over your own Wi-Fi."
+og_image_alt = "abox.tools - sharing a whiteboard between devices"

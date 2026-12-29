@@ -1,9 +1,9 @@
 /** UI wiring and application state. */
 
-import * as camera from './camera.js';
-import { scan } from './scan.js';
+import * as camera from './shared/code-camera.js';
+import { scan } from './shared/code-scan.js';
 import { createChime } from './shared/chime.js';
-import { sightings } from './sightings.js';
+import { sightings } from './shared/code-sightings.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { phrase } from './shared/phrases.js';
 import { acceptsImageFile } from './shared/image-input.js';

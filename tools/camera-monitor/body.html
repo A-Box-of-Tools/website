@@ -1,0 +1,83 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="camera-options" class="work-card" aria-labelledby="options-heading">
+    <h2 id="options-heading">If this device is a camera</h2>
+    <label class="check"><input type="checkbox" id="send-sound" checked> Send sound as well as the picture</label>
+  </section>
+
+  <section id="monitor" class="work-card" aria-labelledby="monitor-heading" hidden>
+    <h2 id="monitor-heading">Cameras</h2>
+    <p id="grid-empty" class="empty-note">Each phone that joins as a camera appears here. Up to six at once.</p>
+    <div id="grid" class="grid"></div>
+    <p id="monitor-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="settings">
+      <div class="field"><label for="motion-level">Alert on movement</label>
+        <select id="motion-level"><option value="off">Off</option><option value="low">Large movements only</option><option value="normal" selected>Normal</option><option value="high">Small movements too</option></select></div>
+      <div class="field"><label for="sound-level">Alert on sound</label>
+        <select id="sound-level"><option value="off">Off</option><option value="low">Loud sounds only</option><option value="normal" selected>Normal</option><option value="high">Quiet sounds too</option></select></div>
+    </div>
+    <p><label class="check"><input type="checkbox" id="alert-sound" checked> Play a sound with each alert</label></p>
+    <p class="path-note">This is a convenience, not a safety device. It stops when either page closes, a phone runs out of battery or the Wi-Fi drops. Do not rely on it alone to watch over a child, a patient or anything that could come to harm.</p>
+    <div id="events-panel" hidden>
+      <h3>What happened</h3>
+      <ol id="events" class="events"></ol>
+    </div>
+  </section>
+
+  <section id="camera" class="work-card" aria-labelledby="camera-heading" hidden>
+    <h2 id="camera-heading">This device is a camera</h2>
+    <video id="self-view" class="self-view" muted playsinline autoplay aria-label="What this camera sees"></video>
+    <p id="camera-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="run-row">
+      <button type="button" id="flip" class="ghost">Other camera</button>
+      <button type="button" id="dim" class="ghost">Darken the screen</button>
+    </div>
+    <p class="path-note">Keep this page open and in front, and plug the phone in. A phone that locks itself stops its camera.</p>
+  </section>
+  <button type="button" id="dark" class="dark" hidden>The camera is still on. Tap to bring the page back.</button>
+
+  <template id="tile-template">
+    <article class="tile">
+      <video data-part="video" muted playsinline autoplay aria-label="Live picture"></video>
+      <p class="tile-state" data-part="state"></p>
+      <div class="tile-bar">
+        <strong data-part="name"></strong>
+        <meter data-part="meter" min="0" max="1" value="0" aria-label="Sound level" hidden></meter>
+        <button type="button" class="ghost" data-part="listen" aria-pressed="false" hidden>Listen</button>
+        <button type="button" class="ghost" data-part="large">Enlarge</button>
+        <button type="button" class="ghost danger" data-part="remove" hidden>Remove</button>
+      </div>
+    </article>
+  </template>
+
+  <div id="phrases" hidden>
+    <span data-phrase="tile.unnamed">Camera</span>
+    <span data-phrase="tile.video">Live picture from {name}</span>
+    <span data-phrase="tile.listen">Listen</span>
+    <span data-phrase="tile.mute">Mute</span>
+    <span data-phrase="tile.listen-name">Listen to {name}</span>
+    <span data-phrase="tile.large-name">Enlarge {name}</span>
+    <span data-phrase="tile.remove-name">Remove {name}</span>
+    <span data-phrase="tile.lost">No picture since {time}</span>
+    <span data-phrase="monitor.waiting">Waiting for the first camera.</span>
+    <span data-phrase="monitor.joined">{name} is live.</span>
+    <span data-phrase="alert.motion">Movement: {name}</span>
+    <span data-phrase="alert.sound">Sound: {name}</span>
+    <span data-phrase="alert.lost">Connection lost: {name}</span>
+    <span data-phrase="alert.back">Back again: {name}</span>
+    <span data-phrase="alert.stopped">The camera stopped: {name}</span>
+    <span data-phrase="camera.joining">Joining&hellip;</span>
+    <span data-phrase="camera.live">Live. The other device sees this picture. No sound is sent.</span>
+    <span data-phrase="camera.live-sound">Live. The other device sees this picture and can hear this room.</span>
+    <span data-phrase="camera.lost">Connection to the monitor lost.</span>
+    <span data-phrase="camera.insecure">The camera needs a secure page. Open this one over https.</span>
+    <span data-phrase="camera.unsupported">This browser gives web pages no camera.</span>
+    <span data-phrase="camera.denied">The camera or microphone is blocked for this page. Allow it in the browser&rsquo;s site settings, then try again.</span>
+    <span data-phrase="camera.none">No camera was found on this device.</span>
+    <span data-phrase="camera.busy">The camera stopped, or another app is using it. Disconnect and join again.</span>
+    <span data-phrase="camera.failed">The camera did not start. Try again.</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the live pictures and sound are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

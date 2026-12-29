@@ -1,0 +1,217 @@
+# The person who sets up the group photo should be in it, and should be able
+# to see it first. One device is propped up as the camera and the other is
+# the screen in your hand.
+#
+# What comes back is a photograph taken by the camera, not a picture of the
+# video call. Live video is squeezed to keep up; the photo is taken at the
+# camera's own size and sent as a file.
+slug = "remote-shutter"
+name = "Remote Shutter"
+heading = "Remote Shutter <span class=\"h1-kw\">&mdash; see and take the photo from another device</span>"
+tagline = "Prop one phone up as the camera and hold another. See what it sees, press the button, and get the full-size photo on both. For group photos, tripods and awkward angles."
+icon = "&#128247;"
+favicon = "&#128247;"
+glyph = "aperture"
+category = "connect-devices"
+roadmap_group = "beyond"
+css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "code-camera", "download"]
+lastmod = "2026-12-29"
+
+title = "Remote Camera Shutter &mdash; Take a Photo From Another Phone"
+description = "Use one phone as the camera and another as its viewfinder and shutter button. Timer, zoom and full-size photos on both devices. No app, no account, nothing uploaded."
+og_title = "Be in the photo, and see it first"
+og_description = "One phone is the camera, the other is the viewfinder and the button. Full-size photos on both, with no app."
+og_image_alt = "Remote Shutter - see and take the photo from another device"
+og_card = "One phone sees. The other one clicks."
+csp_note = """
+  Local builds and HTTPS abox-preview.pages.dev previews use the
+  separate rendezvous-dev.abox.tools service; other page addresses use
+  production. Pairing opens a WebSocket to rendezvous.abox.tools in the
+  separate remote-shutter room namespace. It carries WebRTC descriptions
+  and candidates, never a picture from the camera. Opt-in discovery uses
+  a separate socket and lists only the random invitation code. Only host
+  candidates are accepted, with no STUN, TURN or relay. WebRTC traffic
+  is outside CSP's connect-src vocabulary."""
+pledge = """
+    The live view and the photos go straight from the camera device to
+    the one in your hand, over an encrypted connection. Nothing passes
+    through a server. Connecting the two uses an internet introduction
+    service that sees setup metadata, never a picture. Photos are held
+    in the two open pages until you save them, and are gone when the
+    pages close."""
+pledge_line = "Pictures go <strong>directly between your two devices</strong>, encrypted. Nothing is uploaded; an introduction service connects the browsers."
+md_note = "A live view, shutter control and full-size photos between two approved devices over encrypted WebRTC. Internet introductions carry setup metadata, never pictures."
+live_hint = """
+      DevTools shows a rendezvous WebSocket for introduction messages,
+      which the joining device closes once it is approved. Opting into a
+      listing or choosing Find connections opens a separate discovery
+      WebSocket. The live view, camera controls and photos travel over
+      encrypted WebRTC directly between the devices. The Network panel
+      and CSP alone do not inspect that peer traffic. The site frame has
+      its usual third-party resources."""
+read_first = """
+, <code>src/lens.js</code> for how the photo is taken,
+      <code>src/main.js</code> for what the remote may ask the camera to
+      do, and <code>src/shared/peer-room.js</code> for the approval that
+      comes before anything else. The introduction service is published
+      beside the tool under <code>workers/rendezvous/</code>"""
+howto_heading = "How to take a photo remotely with two phones"
+card = "Prop up one phone as the camera and use another as the viewfinder and shutter button. The full-size photo lands on both."
+
+[room]
+host_heading = "Use this device as the camera"
+host_lede = "Do this on the device with the better camera, then prop it up."
+host_start = "Open the camera and show a QR code"
+guest_heading = "Use this device as the remote"
+guest_lede = "Scan the QR code on the camera device, or enter its code here."
+guest_start = "Join as the remote"
+code_example = "snap-k7m2q4xw3n5pabcd"
+note_example = "For example, Sam&rsquo;s phone"
+
+[csp]
+"connect-src" = ["wss://rendezvous.abox.tools", "wss://rendezvous-dev.abox.tools"]
+
+[words]
+plural = "photos"
+choose = "a photo"
+analytics_extra = ", and the tool does not pass camera pictures or photos to those scripts"
+
+[[facts]]
+mark = "&#10003;"
+text = "Approval on by default"
+[[facts]]
+mark = "&#10003;"
+text = "Encrypted, device to device"
+[[facts]]
+mark = "&#10007;"
+text = "No upload"
+[[facts]]
+mark = "&#10007;"
+text = "No relay"
+[[facts]]
+mark = "&#10007;"
+text = "No sound recorded"
+
+[[privacy]]
+title = "You decide which device joins."
+body = """
+      The first connection from a joining device carries only its
+      request and an optional note. Nothing else crosses until the
+      device that started has approved it. A note is self-chosen text,
+      not verified identity. One device can be connected at a time. You
+      can turn approval off before starting, and then anyone who has the
+      link or code joins at once. The joining browser keeps a random
+      approval receipt so it can come back to the same session after a
+      dropped connection. Stopping, or disconnecting that device,
+      revokes it."""
+[[privacy]]
+title = "The other device sees the camera while it is connected."
+body = """
+      The camera opens when you choose Open the camera, after your
+      browser has asked you. Once you approve the remote it receives
+      live video, without sound, and can take photos, switch cameras,
+      zoom and turn the light on. The camera device shows what it is
+      sending the whole time. Stop on that device closes the camera at
+      once."""
+[[privacy]]
+title = "Photos stay in the two pages until you save them."
+body = """
+      Each photo is taken on the camera device and sent to the remote as
+      a file. Both pages keep the last 30 in memory. Photos can contain
+      what the camera's browser writes into them, such as the time and
+      the phone model. Closing a page discards the photos not saved
+      there."""
+[[privacy]]
+title = "Everything crosses directly between the devices, encrypted."
+body = """
+      The live view, camera controls and photos travel over encrypted
+      WebRTC connections made directly between the browsers. Only host
+      connection addresses are accepted, no public STUN server is
+      configured, and there is no relay, so nothing passes through a
+      server on the way. The devices need a network on which they can
+      reach each other: the same Wi-Fi, Ethernet or phone hotspot.
+      Guest-network isolation, firewalls, VPN routes and browser
+      local-network permissions can prevent a connection. Host addresses
+      can include public interfaces or follow a VPN route, so this does
+      not prove that traffic stays inside a building."""
+[[privacy]]
+title = "Pairing exposes setup metadata to the introduction service."
+body = """
+      Starting or joining opens a WebSocket to
+      <code>rendezvous.abox.tools</code>. The service sees the random
+      code, IP addresses, connection times, WebRTC descriptions and ICE
+      candidates; these setup messages are not hidden from it. It never
+      sees a picture from the camera. No room content is written to
+      storage. Cloudflare, which runs the service, keeps connection logs
+      for seven days containing request metadata such as the code,
+      address and time. Internet access is needed to connect, and not
+      after that."""
+[[privacy]]
+title = "Being listed nearby is optional."
+body = """
+      Show in Available connections is off by default. Turned on before
+      starting, it publishes only the random invitation code until you
+      stop. The service groups this tool's pages by public IPv4 address
+      or IPv6 /64 subnet and website origin, so shared carrier gateways
+      or VPNs can include strangers and different routes can hide nearby
+      devices. A private group instead uses the same random group code
+      on each device; the service receives that code to authenticate the
+      directory, and this tool neither saves it nor puts it in
+      invitation links."""
+[[privacy]]
+title = "Invitations are visible to page scripts."
+body = """
+      A session uses a fresh random link, and having it permits a
+      request to join. This page has the site's usual Google advertising
+      and measurement scripts. The tool does not deliberately pass
+      camera pictures or photos to them, but scripts running in the page
+      can read its address and same-page state, including a link code.
+      Treat the expected device's request and your approval as the
+      admission step."""
+
+[[howto]]
+title = "Set up the camera."
+body = " On the phone with the better camera, choose Open the camera and allow it. Put the phone on a tripod or lean it on something steady."
+[[howto]]
+title = "Join from the device in your hand."
+body = " Scan the QR code on the camera phone and press Join. Approve the request on the camera phone."
+[[howto]]
+title = "Frame the picture."
+body = " The live view shows what the camera sees. Switch cameras, zoom or turn on the light from the remote, where the camera allows it."
+[[howto]]
+title = "Take the photo."
+body = " Press Take the photo, or choose a timer first so you can put the remote away. The camera phone counts down on its screen with a beep."
+[[howto]]
+title = "Save it."
+body = " The photo appears on both devices. Choose Save, or turn on Save every photo on the remote."
+
+[[faq]]
+q = "Is the photo full quality?"
+a = "It is as good as the camera's browser allows. Chrome and other Chromium browsers on Android take a real still photo at the camera's own size. Safari on iPhone gives web pages only video, so there the photo is a full-size video frame, up to 4K. The page says which one you got. The phone's own camera app, with its night mode and other processing, can still do better."
+[[faq]]
+q = "Can I use a computer as the remote?"
+a = "Yes. Any device with a current browser can be the remote, and a laptop makes a good large viewfinder. A computer with a webcam can also be the camera."
+[[faq]]
+q = "Can I use a Bluetooth shutter button?"
+a = "Often. When the remote's page is in front, the Space and Enter keys take a photo, and many Bluetooth buttons and presenters send one of those. Buttons that send only a volume key usually do not reach a web page."
+[[faq]]
+q = "Can it record video?"
+a = "No, only photos. To record, use the camera app on that phone."
+[[faq]]
+q = "Can the remote switch the camera on by itself?"
+a = "No. The camera has to be opened on the camera device, and the browser asks for permission there. The remote can only control a camera that is already open, for as long as that page is open."
+[[faq]]
+q = "How far away can I stand?"
+a = "As far as both devices have good Wi-Fi. Outdoors, turn on one phone's hotspot and connect the other to it, which works for perhaps 10 to 30 metres."
+[[faq]]
+q = "Do the devices need to be on the same network?"
+a = "Yes. They connect directly, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. They also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
+[[faq]]
+q = "What does the connection service learn?"
+a = "It sees the invitation code, IP addresses, connection times and the technical messages that introduce the browsers. Cloudflare keeps request metadata for seven days. It never sees a picture from the camera, which only cross the encrypted connection between the devices."
+
+[schema]
+category = "MultimediaApplication"
+description = "Use one phone as a camera and another device as its live viewfinder and remote shutter, with full-size photos sent directly to both."
+features = ["Live viewfinder on another phone, tablet or computer", "Full-size photo on both devices", "3, 5 and 10 second timer with a countdown", "Switch cameras, zoom and light from the remote where supported", "No sound is captured", "Direct encrypted connection with approval"]

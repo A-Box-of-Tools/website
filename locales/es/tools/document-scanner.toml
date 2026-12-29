@@ -36,7 +36,7 @@ live_hint = """
 read_first = """
 , <code>src/shared/document-detect.js</code> para cómo se
       encuentran las esquinas sin ningún modelo, <code>src/shared/document-warp.js</code> para el
-      enderezado y <code>src/clean.js</code> para cómo se divide la luz
+      enderezado y <code>src/shared/scan-clean.js</code> para cómo se divide la luz
       desigual."""
 
 howto_heading = "Cómo escanear un documento con la cámara del teléfono"
@@ -88,7 +88,7 @@ body = """
       único que se escribe en el PDF además de las propias páginas es el nombre
       de esta herramienta, y un título si escribes uno. No hay fecha de creación,
       ni autor, ni número de serie, ni nada sacado de tu reloj, de tus nombres de
-      archivo o de tu equipo. Mira <code>src/document.js</code>."""
+      archivo o de tu equipo. Mira <code>src/shared/scan-document.js</code>."""
 
 [[privacy]]
 title = "Aquí nada pide nada."

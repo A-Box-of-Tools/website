@@ -1,0 +1,11 @@
+.frame { background: #000; border-radius: var(--radius); display: flex; justify-content: center; min-height: 12rem; overflow: hidden; position: relative; }
+.frame video { display: block; max-height: 65vh; max-width: 100%; }
+.frame video.mirror { transform: scaleX(-1); }
+.frame.flash::after { background: #fff; content: ""; inset: 0; position: absolute; }
+.count { align-items: center; color: #fff; display: flex; font-size: 7rem; font-weight: 800; inset: 0; justify-content: center; pointer-events: none; position: absolute; text-shadow: 0 0 18px #000; }
+.shoot { font-size: 1.1rem; min-height: 3.4rem; min-width: 11rem; }
+.delay-field { align-items: center; display: flex; gap: .5rem; }
+.zoom { margin-top: 1rem; }
+.zoom input { width: 100%; }
+.photos { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+.photos img { aspect-ratio: 1; background: #000; border-radius: 6px; display: block; margin-bottom: .4rem; object-fit: contain; width: 100%; }

@@ -30,10 +30,10 @@ const say = (key) => key;
 import { remainder } from '../../shared/js/gf256.js';
 import { LEVELS, sizeOf } from '../../shared/js/qr-tables.js';
 
-import { correct } from '../../tools/qr-barcode-reader/src/reed-solomon.js';
-import { decodeMatrix, UnreadableError } from '../../tools/qr-barcode-reader/src/qr-decode.js';
-import { orient, rankTriples } from '../../tools/qr-barcode-reader/src/detect.js';
-import { scan } from '../../tools/qr-barcode-reader/src/scan.js';
+import { correct } from '../../shared/js/code-reed-solomon.js';
+import { decodeMatrix, UnreadableError } from '../../shared/js/code-qr-decode.js';
+import { orient, rankTriples } from '../../shared/js/code-detect.js';
+import { scan } from '../../shared/js/code-scan.js';
 
 import {
   inverted, noisy, placed, renderQr, rotate, shaded, warp,

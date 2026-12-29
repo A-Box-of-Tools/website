@@ -1,0 +1,13 @@
+.file-name { font-weight: 700; margin: 1rem 0 .6rem; overflow-wrap: anywhere; }
+.file-name:empty { display: none; }
+.player { background: #000; border-radius: var(--radius); display: block; max-height: 60vh; width: 100%; }
+/* Kept in the page rather than hidden: some browsers stop a player nobody can see. */
+.player.audio-only { height: 1px; opacity: 0; }
+#allow { margin-top: 1rem; }
+.seek-row { align-items: center; display: flex; gap: .8rem; margin-top: .8rem; }
+.seek-row input { flex: 1; min-width: 0; }
+.time { font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.devices { color: var(--text-dim); font-size: .92rem; margin: .5rem 0 1rem; padding-inline-start: 1.2rem; }
+.devices:empty { display: none; }
+#playing .settings { margin-top: 1rem; }
+#playing .settings input { width: 100%; }

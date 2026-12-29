@@ -1,0 +1,108 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="remote-card" class="work-card" aria-labelledby="remote-heading" hidden>
+    <h2 id="remote-heading">Remote</h2>
+    <div class="timer-row">
+      <strong id="timer" class="timer" role="timer">0:00</strong>
+      <span id="timer-left" class="timer-left"></span>
+      <button type="button" id="timer-run" class="ghost">Start the timer</button>
+      <button type="button" id="timer-reset" class="ghost">Reset</button>
+    </div>
+    <div id="remote-slides">
+      <p id="remote-number" class="remote-number"></p>
+      <div class="thumbs">
+        <figure><img id="now-picture" class="now-picture" alt="The slide on screen. Drag on it to point." draggable="false" hidden></figure>
+        <figure><figcaption id="next-label" hidden>Next</figcaption><img id="next-picture" alt="The next slide" hidden></figure>
+      </div>
+      <div class="turn">
+        <button type="button" id="remote-previous" class="ghost">Back</button>
+        <button type="button" id="remote-next" class="primary">Next</button>
+      </div>
+      <button type="button" id="remote-black" class="ghost" aria-pressed="false">Black screen</button>
+      <h3>Notes for this slide</h3>
+      <p id="remote-notes" class="remote-notes"></p>
+    </div>
+    <div id="remote-prompt" hidden>
+      <progress id="remote-part" max="1" value="0" aria-label="How far through the script"></progress>
+      <div class="turn">
+        <button type="button" id="remote-back" class="ghost">Back a little</button>
+        <button type="button" id="remote-roll" class="primary">Start</button>
+        <button type="button" id="remote-forward" class="ghost">On a little</button>
+      </div>
+      <div class="field"><label for="remote-speed">Speed</label><input type="range" id="remote-speed" min="1" max="20" value="5" data-no-remember></div>
+    </div>
+    <p id="remote-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="settings">
+      <div class="field"><label for="minutes">Time you have, in minutes</label><input type="number" id="minutes" min="0" max="600" inputmode="numeric" placeholder="20"></div>
+      <p><label class="check"><input type="checkbox" id="auto-timer" checked> Start the timer with the first Next</label></p>
+    </div>
+  </section>
+
+  <section id="stage-card" class="work-card" aria-labelledby="stage-heading">
+    <h2 id="stage-heading">Screen</h2>
+    <fieldset class="options">
+      <legend>What to show</legend>
+      <div class="mode-row">
+        <label class="check"><input type="radio" name="mode" value="slides" checked data-no-remember> Slides</label>
+        <label class="check"><input type="radio" name="mode" value="prompt" data-no-remember> Teleprompter</label>
+      </div>
+    </fieldset>
+    <div id="slides-setup" class="setup-row">
+      <input type="file" id="deck-file" class="visually-hidden" accept="application/pdf,.pdf,image/*" multiple>
+      <label for="deck-file" class="as-button primary">Open slides (PDF or pictures)</label>
+    </div>
+    <div id="prompt-setup" hidden>
+      <div class="field"><label for="script">Script</label><textarea id="script" rows="6" maxlength="200000" data-no-remember placeholder="Paste what you want to read"></textarea></div>
+      <div class="setup-row">
+        <button type="button" id="roll" class="primary">Start</button>
+        <button type="button" id="to-top" class="ghost">Back to the top</button>
+        <label class="range">Speed <input type="range" id="speed" min="1" max="20" value="5"></label>
+        <label class="range">Text size <input type="range" id="text-size" min="2" max="12" step="0.5" value="6"></label>
+        <label class="check"><input type="checkbox" id="mirror" data-no-remember> Mirror for prompter glass</label>
+      </div>
+    </div>
+    <div id="screen" class="screen" tabindex="0" role="region" aria-label="What the audience sees">
+      <div id="slide" class="slide"></div>
+      <span id="dot" class="dot" hidden></span>
+      <div class="prompt"><div id="prompt-text" class="prompt-text"></div></div>
+    </div>
+    <p id="screen-status" class="room-status" role="status" aria-live="polite"></p>
+    <div id="slide-tools" hidden>
+      <div class="setup-row">
+        <button type="button" id="previous" class="ghost">Back</button>
+        <button type="button" id="next" class="ghost">Next</button>
+        <button type="button" id="blackout" class="ghost" aria-pressed="false">Black screen</button>
+        <span id="slide-number"></span>
+      </div>
+      <div class="field"><label for="notes">Notes for this slide, shown only on the remote</label><textarea id="notes" rows="3" maxlength="8000" data-no-remember></textarea></div>
+      <input type="file" id="notes-file" class="visually-hidden" accept=".txt,.md,text/plain" aria-describedby="notes-help">
+      <label for="notes-file" class="as-button ghost">Load notes from a text file</label>
+      <p id="notes-help" class="field-note">Put the notes in slide order, with a line of three dashes between one slide and the next.</p>
+    </div>
+    <button type="button" id="full" class="ghost full">Full screen</button>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="slide.number">Slide {n} of {total}</span>
+    <span data-phrase="deck.opening">Opening&hellip;</span>
+    <span data-phrase="deck.ready">Slides: {n}. Choose Full screen, then use the phone or the arrow keys.</span>
+    <span data-phrase="deck.kind">Choose a PDF, or pictures of your slides. PowerPoint and Keynote can both export a PDF.</span>
+    <span data-phrase="deck.locked">That PDF needs a password. Unlock it first, then open it here.</span>
+    <span data-phrase="deck.unreadable">That file could not be opened as slides.</span>
+    <span data-phrase="deck.page-failed">This slide could not be drawn.</span>
+    <span data-phrase="notes.loaded">Notes loaded for this many slides: {n}</span>
+    <span data-phrase="prompt.start">Start</span>
+    <span data-phrase="prompt.pause">Pause</span>
+    <span data-phrase="remote.no-deck">Open the slides on the other device.</span>
+    <span data-phrase="remote.black">Black screen</span>
+    <span data-phrase="remote.show">Show the slide again</span>
+    <span data-phrase="remote.lost">Connection lost. The slides stay where they are.</span>
+    <span data-phrase="timer.start">Start the timer</span>
+    <span data-phrase="timer.pause">Pause the timer</span>
+    <span data-phrase="timer.left">{time} left</span>
+    <span data-phrase="timer.over">{time} over</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup, the slide pictures and the notes are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

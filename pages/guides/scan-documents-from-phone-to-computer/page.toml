@@ -1,0 +1,17 @@
+# The scanning itself has a guide already. This one is about a stack of pages
+# and two devices, so it spends its time on rhythm and order.
+slug = "guides/scan-documents-from-phone-to-computer"
+kind = "guide"
+nav = "Scanning from a phone to a computer"
+group = "doing-the-job"
+tool = "scan-to-computer"
+title = "How to Scan Documents From Your Phone to Your Computer as a PDF"
+description = "Photograph a stack of pages with your phone and get one PDF on your computer. Cropped on the phone and sent over your own Wi-Fi, with no email and no cloud."
+heading = "How to scan documents from your phone to your computer"
+lede = "The phone has the good camera and the computer is where the PDF is needed. The usual way between them is emailing yourself twelve photos. This way the pages arrive cropped, straight and in order while you are still turning them."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "Phone in hand, PDF on the computer"
+og_description = "Photograph pages with the phone and save one PDF on the computer, with no email and no cloud in between."
+og_image_alt = "abox.tools - scanning from a phone to a computer"

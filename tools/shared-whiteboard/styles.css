@@ -1,0 +1,23 @@
+.board-frame { background: var(--surface); }
+.palette { align-items: center; border: 0; display: flex; flex-wrap: wrap; gap: .6rem .9rem; margin: 0 0 .8rem; padding: 0; }
+.palette:disabled { opacity: .45; }
+.pick { border: 1px solid var(--border); border-radius: 7px; display: flex; overflow: hidden; }
+.pick label { cursor: pointer; position: relative; }
+.pick input, .swatch input { cursor: pointer; height: 100%; inset: 0; margin: 0; opacity: 0; position: absolute; width: 100%; }
+.pick span { align-items: center; display: flex; font-size: .9rem; justify-content: center; min-height: 2.4rem; min-width: 2.4rem; padding: 0 .55rem; }
+.pick input:checked + span { background: var(--accent); color: var(--accent-text); }
+.pick input:focus-visible + span { box-shadow: inset 0 0 0 3px var(--text); }
+.pick i { background: currentColor; border-radius: 50%; height: 4px; width: 4px; }
+.widths label:nth-child(2) i { height: 8px; width: 8px; }
+.widths label:nth-child(3) i { height: 14px; width: 14px; }
+.widths label:nth-child(4) i { height: 22px; width: 22px; }
+.swatches { display: flex; flex-wrap: wrap; gap: .3rem; }
+.swatch { background: var(--ink); border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--border); height: 1.9rem; position: relative; width: 1.9rem; }
+.swatch:has(:checked) { box-shadow: 0 0 0 3px var(--accent); }
+.swatch:has(:focus-visible) { box-shadow: 0 0 0 4px var(--text); }
+.board { aspect-ratio: 1600 / 1000; background: #fff; border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; cursor: crosshair; display: block; touch-action: none; width: 100%; }
+.board.still { cursor: default; touch-action: auto; }
+.board-frame:fullscreen { align-items: center; display: flex; flex-direction: column; justify-content: center; padding: .6rem; }
+.board-frame:fullscreen .board { max-width: calc((100vh - 5rem) * 1.6); }
+.host-only[hidden] { display: none; }
+.host-only input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 3px; }

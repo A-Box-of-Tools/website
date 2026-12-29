@@ -473,7 +473,7 @@ id = "connect-devices"
 name = "Connect devices"
 short_name = "Connect devices"
 note = "Share text and files, keep a folder in step, talk live, or watch a camera or browser tab on another device. Each tool explains what it sends and how the browsers connect."
-order = ["share-text", "folder-sync", "walkie-talkie", "voice-oncall", "remote-camera", "share-tab"]
+order = ["share-text", "folder-sync", "scan-to-computer", "barcode-to-computer", "wifi-chat", "walkie-talkie", "voice-oncall", "remote-camera", "remote-shutter", "camera-monitor", "share-tab", "presentation-remote", "shared-whiteboard", "synced-playback", "device-speed-test"]
 
 # Addresses that moved. Each key is a slug a tool used to answer at, each
 # value the slug of the tool that answers now; build.py writes a stub at the
@@ -658,6 +658,15 @@ order = [
   "stitch-two-tables",
   "share-text-between-devices",
   "sync-a-folder-between-two-computers",
+  "test-wifi-speed-between-two-devices",
+  "use-your-phone-as-a-barcode-scanner",
+  "scan-documents-from-phone-to-computer",
+  "control-a-presentation-from-your-phone",
+  "take-a-group-photo-with-two-phones",
+  "use-old-phones-as-security-cameras",
+  "play-music-on-several-phones-at-once",
+  "start-a-chat-room-on-your-wifi",
+  "share-a-whiteboard-between-devices",
   "watch-camera-from-another-device",
   "share-a-browser-tab",
   "broadcast-voice-on-a-local-network",
@@ -889,7 +898,7 @@ group_scope = "Discovering in:"
 group_network = "Local network"
 group_private = "Private group"
 group_heading = "Use a private group"
-group_help = "Create a group code and share it with your other devices, or enter a code you received. The same code works across all six Connect Devices tools; each page lists its own kind of connection."
+group_help = "Create a group code and share it with your other devices, or enter a code you received. The same code works across all the Connect Devices tools; each page lists its own kind of connection."
 group_code = "Private group code"
 group_join = "Join group"
 group_create = "Create group"
@@ -919,6 +928,67 @@ pairing_hotspot_limits = "The network must allow devices to reach each other. So
 pairing_version_help = "About the tool version"
 pairing_version_hint = "Compare this value on both devices. If it differs, reload both pages before starting a new share."
 pairing_version = "Version:"
+# The pairing half of the tools built on shared/js/peer-room-ui.js. The words
+# that differ between them - who starts, who joins, on what - are each tool's
+# own [room] table; these are the ones that do not.
+room_nearby = "Available connections"
+room_network = "Both devices need internet access to find each other, and a network they can reach each other on: the same Wi-Fi, Ethernet or phone hotspot. There is no relay, so two devices on different networks cannot connect with this tool."
+room_find = "Find connections"
+room_find_help = "Looks for sessions other devices chose to list on this network or in your private group. Only an invitation code is listed. Check it with the other device before you join."
+room_refresh = "Refresh connections"
+room_close = "Stop looking"
+room_list = "Show in Available connections"
+room_approval_help = "Turn this off only if everyone who has the link may join."
+room_stop = "Stop"
+room_leave = "Disconnect"
+room_scan = "Scan this code with the other device’s camera, or open the link there. Keep this page open."
+room_qr = "QR code of the invitation link"
+room_link = "Invitation link"
+room_copy = "Copy link"
+room_members = "Connected devices"
+room_code = "Invitation link or code"
+room_note = "A name the other device will recognise (optional)"
+room_show_host = "Start your own session instead"
+room_unnamed = "A device without a name"
+room_copied = "Copied."
+room_copy_manual = "Select and copy the link above."
+room_join = "Join"
+room_join_code = "Join {code}"
+room_member_disconnect = "Disconnect"
+room_member_disconnect_name = "Disconnect {name}"
+room_member_connecting = "connecting"
+room_host_idle = "Ready to start."
+room_host_waiting = "Waiting for a device to join."
+room_host_linked = "Connected."
+room_host_stopped = "Stopped. Every connection is closed."
+room_host_reconnecting = "Connected devices stay connected. The introduction service is out of reach, so new devices cannot join yet. Trying again…"
+room_guest_idle = "Scan the QR code on the other device, or enter its link or code."
+room_guest_ready = "Invitation ready. Choose the button above to connect."
+room_guest_waiting = "Your request reached the other device. Waiting for its approval."
+room_guest_linked = "Connected."
+room_guest_denied = "The other device turned away your request."
+room_guest_reconnecting = "Connection lost. Reconnecting…"
+room_code_invalid = "Enter a complete invitation link or code from this tool."
+room_discovery_idle = "Choose Find connections to look for other devices."
+room_discovery_connecting = "Looking for other devices…"
+room_discovery_found = "Check the invitation code with the other device, then join it."
+room_discovery_empty = "Nothing is listed here. Ask the other device to turn on Show in Available connections before it starts, or use its link."
+room_discovery_unavailable = "Looking for connections is unavailable. The link and QR code still work."
+room_discovery_publishing = "Listing this session in Available connections…"
+room_discovery_published = "This session is listed in the selected network or private group."
+room_discovery_not_published = "This session is not listed. The link and QR code still work."
+room_starting = "Opening the introduction connection…"
+room_connecting = "Connecting to the other device…"
+room_server_failed = "The introduction service could not connect. Check your internet connection and try again."
+room_not_found = "This session is no longer open. Ask for a new link."
+room_taken = "That invitation code is already in use. Start again for a new one."
+room_busy = "The other device has no place left, or too many requests are waiting."
+room_ended = "The other device ended this session."
+room_invalid = "The other device sent something this page does not understand. Reload both pages and start again."
+room_direct_failed = "The two devices could not reach each other directly. Put both on the same Wi-Fi, Ethernet or hotspot, and check for guest-network isolation, firewalls and VPNs."
+room_lost = "The connection to the other device was lost. Join again when both devices are back on the network."
+room_stopped = "Disconnected."
+room_unsupported = "This page needs trusted HTTPS and a browser with WebRTC support."
 view_source = "View source"
 how_verified = "How this is verified"
 live_check = "Live check:"

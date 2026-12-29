@@ -165,6 +165,14 @@
     <p>
       <a href="../text-teilen/">Text und Dateien teilen</a> öffnet eine Suchverbindung auf der Startseite und eine weitere beim Teilen. Namen werden nach öffentlicher IPv4-Adresse oder IPv6-Subnetz und Seitenursprung gruppiert; das ist eine Suchhilfe, kein Beweis für dasselbe physische Netz. Die Vermittlungsstelle sieht Namen, IPs, Zeiten und Verhandlungsmeldungen, nie geteilten Text oder Dateien. Veröffentlichte Namen leben nur auf offenen Verbindungen ohne dauerhaften Speicher. Normales Direct nutzt öffentliche STUN-Server von Google und Cloudflare, die die Anfrageadresse sehen. Lokales Netzwerk beschränkt Direct auf Hostadressen ohne STUN oder TURN. Cloud relay ist eine eigene Wahl des Hosts vor dem Start, die der Leser vor dem Verbinden bestätigt. Alle Varianten brauchen die öffentliche Vermittlung für den Verbindungsaufbau. Cloudflare speichert sieben Tage Verbindungsmetadaten für die Vermittlung von Teilen, Kamera und Sprache; diese Besucherprotokolle können wir lesen. Empfänger behalten bereits kopierte oder heruntergeladene Inhalte auch nach Schließen des Quell-Tabs.
     </p>
+
+    <h3>Zehn Werkzeuge, die sich nur direkt verbinden</h3>
+    <p>
+      Folder Sync, Scan to Computer, Barcode to Computer, Wi-Fi Chat Room, Remote Shutter, Camera Monitor, Presentation Remote, Shared Whiteboard, Synced Playback und Device Speed Test sind von den fünf oben genannten Werkzeugen getrennt. Sie verbinden Browser direkt über ein Netzwerk, das beide Geräte erreichen, und haben kein Relay. Wenn Sie eine Sitzung starten, ihr beitreten oder danach suchen, wird eine Verbindung zu unserem Rendezvous-Dienst geöffnet; dafür ist Internetzugang nötig. Der Dienst sieht Einladungscodes, IP-Adressen, Zeitpunkte und WebRTC-Einrichtungsnachrichten. Er erhält weder die Dateien, Scans, Codes, Nachrichten, Fotos, Videos und Töne noch die Folien oder Zeichnungen, die die Geräte austauschen. Cloudflare bewahrt Protokolle mit Verbindungsmetadaten sieben Tage lang auf.
+    </p>
+    <p>
+      Der Host genehmigt standardmäßig jedes beitretende Gerät. Außer bei Folder Sync kann der Host die Genehmigung vor dem Start ausschalten; dann kann jeder mit dem Link beitreten. Eine Sitzung wird nur dann für andere Geräte gelistet, wenn der Host dies wählt, und gelistet wird nur der zufällige Einladungscode. Zugriff auf Kamera oder Mikrofon wird nur auf einem Gerät angefragt, dessen Nutzer als Kamera oder Scanner startet oder beitritt. Ein genehmigter Browser speichert einen zufälligen Genehmigungsbeleg im lokalen Speicher, damit er zur selben Sitzung zurückkehren kann. Was ein Gerät empfängt, bleibt in der geöffneten Seite, bis es gespeichert oder die Seite geschlossen wird; Folder Sync schreibt dagegen in den von Ihnen gewählten Ordner. Die Personen, mit denen Sie sich verbinden, können Empfangenes behalten oder aufzeichnen.
+    </p>
   </section>
 
   <section>

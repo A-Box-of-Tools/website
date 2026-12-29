@@ -34,7 +34,7 @@ live_hint = """
 read_first = """
 、四隅がどうやってモデルなしで見つかるのかは\
       <code>src/shared/document-detect.js</code>、まっすぐにする処理は<code>src/shared/document-warp.js</code>、\
-      むらのある明るさを割って取り除く処理は<code>src/clean.js</code>です。"""
+      むらのある明るさを割って取り除く処理は<code>src/shared/scan-clean.js</code>です。"""
 
 howto_heading = "スマホのカメラで書類をスキャンする方法"
 
@@ -80,7 +80,7 @@ body = """\
  スキャンは人が他人に送るもので、\
       たいていは役所に求められて送ります。PDFにページ以外で書かれるのはこの道具の\
       名前だけで、題名を入力すればそれが加わります。作成日も、作成者も、製造番号も\
-      なく、時計やファイル名や端末から導いたものもありません。<code>src/document.js</code>\
+      なく、時計やファイル名や端末から導いたものもありません。<code>src/shared/scan-document.js</code>\
       を見てください。"""
 
 [[privacy]]

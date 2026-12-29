@@ -45,7 +45,7 @@ the [ID card copier](../id-card-copy/) takes the two sides of a card out of
 their photos the same way. The build copies each part into a tool's
 `src/shared/` folder to keep every tool complete offline.
 
-Every one of those but `encode.js` is a pure function on a pixel array or on
+Every one of those but `scan-encode.js` is a pure function on a pixel array or on
 numbers, which is why most of this tool is tested without a browser:
 [`tests/js/document-scanner-geometry.test.js`](../../tests/js/document-scanner-geometry.test.js),
 [`document-scanner-detect.test.js`](../../tests/js/document-scanner-detect.test.js)
@@ -152,7 +152,7 @@ Raising the contrast of a photographed page makes the bright part white, the
 dark part black, and the writing in the dark part unreadable. The problem is not
 contrast; it is that the light is uneven.
 
-So `clean.js` estimates the paper and divides by it. Paper is the bright
+So `scan-clean.js` estimates the paper and divides by it. Paper is the bright
 majority of any small patch of a page, so a grid of tiles and a high percentile
 in each tile gives the paper's own brightness across the page, and text is too
 dark and too sparse to move the estimate. Dividing by it leaves the ink, evenly
@@ -246,7 +246,7 @@ tools carried byte-for-byte copies until the JavaScript tests could follow a
 `./shared/` import (`tests/js/resolve-shared.mjs`); a fix to it lands in both
 now.
 
-`document.js` is *not* a copy. Images to PDF has to place a picture of any shape
+`scan-document.js` is *not* a copy. Images to PDF has to place a picture of any shape
 on a page of any other shape, with fit modes, rotation and a page colour; here
 every page is already a rectangle of the right shape, so the layout is twenty
 lines and there is nothing to choose.

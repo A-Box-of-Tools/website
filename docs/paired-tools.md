@@ -5,6 +5,10 @@ Camera use the same pairing primitives. They live under `shared/js/`, have no de
 and are copied into each tool by `js_parts`, so every built tool remains a
 complete folder with versioned imports and its own service-worker cache.
 
+Those six each carry a session of their own. Nine later tools share one, the
+[room layer](#the-room-layer), and a new Direct-only tool should start there.
+Where the sections below say "all six", they mean the first six.
+
 ## A common starting point
 
 Each tool names the `paired-tools` CSS part and starts with an Available connections
@@ -301,6 +305,52 @@ all approval anchors. If all sockets disappear, the ephemeral Worker state is
 gone and a newly created room requires approval again. A caller microphone is
 acquired only after authoritative admission. End/Leave stays final for automatic
 recovery; remembering an identity does not reconnect by itself.
+
+## The room layer
+
+`peer-room.js` is one host and the devices that join it: the introduction, an
+encrypted control channel, a request, the host's approval, reconnection and the
+way back in for a device already approved. `peer-room-ui.js` is the page's half
+and `partials/paired-room.html` its markup. Scan to Computer, Barcode to
+Computer, Wi-Fi Chat Room, Remote Shutter, Camera Monitor, Presentation Remote,
+Shared Whiteboard, Synced Playback and Device Speed Test are built on it.
+
+A tool declares a `[room]` table in its `tool.toml`, which holds the words that
+are its own: what starting and joining are called here. Everything else on the
+panel is `room_*` in `[ui.tool]`, so it is translated once for all of them. The
+build refuses a table with a key missing.
+
+What the layer decides, so that a tool cannot get it wrong:
+
+- Direct is the only route. Only host candidates are offered or accepted, and a
+  failure never widens into a relay.
+- The request is the only message that crosses before approval. Any other type
+  from a device that has not been admitted ends its connection.
+- An admitted device no longer needs the introduction. Media is negotiated over
+  the encrypted control channel, so losing the internet costs new devices the
+  way in and leaves connected ones alone.
+- Approval is on unless the host turns it off for a session. Listing in
+  Available connections is off unless the host turns it on.
+
+What stays with the tool is what an admitted device may ask for. Each keeps that
+in one function that names every message it answers, such as `obey()` in the
+Remote Shutter, and ignores the rest. A guest is somebody else's browser: check
+the shape and the size of what it sends, and never act on its word about who
+sent something.
+
+`peer-files.js` sends files over lanes of their own beside the control channel,
+with a size limit, back-pressure and a question first where a tool wants one.
+
+To add a tool: put its slug in `TOOLS` in `workers/rendezvous/discovery.js` and
+deploy that Worker before the page is published, name it in the footer list in
+`og-image.ps1` and in `test_saved_pairing_pages_do_not_promise_pairing_without_internet`,
+and add it to the Privacy page's section on the direct-only tools in every language.
+
+Three traps. A section whose class contains `card` has its notes folded behind an
+information mark, so a warning that must stay in view uses `path-note` or
+`empty-note`. Phones refuse sound and full screen until somebody touches the page,
+so the control that joins should also be the one that unlocks them. And a page a
+phone has put in the background stops: say so, rather than work round it.
 
 ## What each adapter retains
 

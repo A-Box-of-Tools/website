@@ -1,0 +1,59 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="board-card" class="work-card" aria-labelledby="board-heading" hidden>
+    <h2 id="board-heading">Whiteboard</h2>
+    <div id="board-frame" class="board-frame">
+      <fieldset id="palette" class="palette">
+        <legend class="visually-hidden">Drawing tools</legend>
+        <div class="pick" role="radiogroup" aria-label="Tool">
+          <label><input type="radio" name="tool" value="pen" checked><span>Pen</span></label>
+          <label><input type="radio" name="tool" value="marker"><span>Marker</span></label>
+          <label><input type="radio" name="tool" value="line"><span>Line</span></label>
+          <label><input type="radio" name="tool" value="box"><span>Box</span></label>
+          <label><input type="radio" name="tool" value="oval"><span>Oval</span></label>
+          <label><input type="radio" name="tool" value="eraser"><span>Eraser</span></label>
+        </div>
+        <div id="colours" class="swatches" role="radiogroup" aria-label="Colour"></div>
+        <div class="pick widths" role="radiogroup" aria-label="Thickness">
+          <label><input type="radio" name="width" data-step="0" aria-label="Fine"><span><i></i></span></label>
+          <label><input type="radio" name="width" data-step="1" aria-label="Medium" checked><span><i></i></span></label>
+          <label><input type="radio" name="width" data-step="2" aria-label="Thick"><span><i></i></span></label>
+          <label><input type="radio" name="width" data-step="3" aria-label="Very thick"><span><i></i></span></label>
+        </div>
+        <button type="button" id="undo" class="ghost">Undo mine</button>
+        <button type="button" id="full" class="ghost">Full screen</button>
+      </fieldset>
+      <canvas id="board" class="board" role="img" aria-label="Shared drawing. Draw with a mouse, a finger or a pen."></canvas>
+    </div>
+    <p id="board-status" class="room-status" role="status" aria-live="polite"></p>
+    <div class="run-row">
+      <button type="button" id="save" class="primary">Save as PNG</button>
+      <span class="host-only"><input type="file" id="picture" class="visually-hidden" accept="image/*"><label for="picture" class="as-button ghost">Put a picture underneath</label></span>
+      <button type="button" id="picture-remove" class="ghost" hidden>Remove the picture</button>
+      <button type="button" id="clear" class="ghost danger host-only">Clear the board</button>
+      <label class="check host-only"><input type="checkbox" id="lock" data-no-remember> Only this device can draw</label>
+    </div>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="colour.0">Black</span>
+    <span data-phrase="colour.1">Grey</span>
+    <span data-phrase="colour.2">Red</span>
+    <span data-phrase="colour.3">Orange</span>
+    <span data-phrase="colour.4">Yellow</span>
+    <span data-phrase="colour.5">Green</span>
+    <span data-phrase="colour.6">Blue</span>
+    <span data-phrase="colour.7">Purple</span>
+    <span data-phrase="colour.8">Pink</span>
+    <span data-phrase="board.host">Draw here. Devices that join see the board as it is and can draw on it too.</span>
+    <span data-phrase="board.ready">Everyone connected sees what you draw as you draw it.</span>
+    <span data-phrase="board.locked">You are watching. Only the device that started the board can draw at the moment.</span>
+    <span data-phrase="board.lost">Connection lost. The board comes back when the connection does.</span>
+    <span data-phrase="board.closed">The board is closed. You can still save it.</span>
+    <span data-phrase="board.full">The board is full. Save it and clear it to go on.</span>
+    <span data-phrase="board.picture-failed">That file could not be opened as a picture.</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the encrypted drawing are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

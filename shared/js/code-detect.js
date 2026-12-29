@@ -27,8 +27,8 @@
  * this is a fresh implementation of it, written to be read.
  */
 
-import { decodeMatrix, UnreadableError } from './qr-decode.js';
-import { sizeOf } from './shared/qr-tables.js';
+import { decodeMatrix, UnreadableError } from './code-qr-decode.js';
+import { sizeOf } from './qr-tables.js';
 
 /** The largest symbol there is, which bounds how coarsely a row scan may step. */
 const MAX_MODULES = 177;

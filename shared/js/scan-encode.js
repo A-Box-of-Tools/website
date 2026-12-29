@@ -22,7 +22,7 @@
  * work on bytes that are already in memory.
  */
 
-import { throwIfAborted } from './shared/errors.js';
+import { throwIfAborted } from './errors.js';
 
 /**
  * Pack a black and white page eight pixels to the byte.

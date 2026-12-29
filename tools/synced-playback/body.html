@@ -1,0 +1,54 @@
+<main id="main" class="paired-page">
+  {% include "partials/paired-room.html" %}
+
+  <section id="playing" class="work-card" aria-labelledby="playing-heading" hidden>
+    <h2 id="playing-heading">Playing together</h2>
+    <div id="host-controls" class="run-row">
+      <input type="file" id="file" class="visually-hidden" accept="audio/*,video/*">
+      <label for="file" class="as-button primary">Choose a song or video</label>
+      <button type="button" id="toggle" class="ghost" disabled>Play everywhere</button>
+      <label class="check"><input type="checkbox" id="loop"> Repeat</label>
+    </div>
+    <p id="file-name" class="file-name"></p>
+    <video id="player" class="player audio-only" playsinline preload="auto" aria-label="The file being played"></video>
+    <button type="button" id="allow" class="primary big" hidden>Let this device play</button>
+    <div class="seek-row">
+      <label for="seek" class="visually-hidden">Position</label>
+      <input type="range" id="seek" min="0" max="0" step="0.1" value="0" data-no-remember>
+      <span id="time" class="time"></span>
+    </div>
+    <p id="play-status" class="room-status" role="status" aria-live="polite"></p>
+    <ul id="devices" class="devices"></ul>
+    <div class="settings">
+      <div class="field"><label for="volume">Volume on this device</label><input type="range" id="volume" min="0" max="1" step="0.02" value="1" data-no-remember></div>
+      <div class="field"><label for="trim">Move this device earlier or later <output id="trim-value"></output></label><input type="range" id="trim" min="-500" max="500" step="5" value="0" aria-describedby="trim-help">
+        <p id="trim-help" class="field-note">A Bluetooth speaker plays late, often by 100 to 300 ms. Move this device to the right until it matches the others.</p></div>
+    </div>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="button.play">Play everywhere</span>
+    <span data-phrase="button.pause">Pause everywhere</span>
+    <span data-phrase="trim.value">{n} ms</span>
+    <span data-phrase="play.choose">Choose a file. It is copied to each device that joins, then played from there.</span>
+    <span data-phrase="play.ready">Ready on this device. Join from others, or press play.</span>
+    <span data-phrase="play.sending">Copying the file to the other devices&hellip;</span>
+    <span data-phrase="play.all-ready">Every device has the file. Press play.</span>
+    <span data-phrase="play.receiving">Receiving the file&hellip; {percent}%</span>
+    <span data-phrase="play.waiting">Waiting for the other device to press play.</span>
+    <span data-phrase="play.together">Playing in step.</span>
+    <span data-phrase="play.paused">Paused.</span>
+    <span data-phrase="play.blocked">This browser wants a tap before it plays sound.</span>
+    <span data-phrase="play.cannot">This browser cannot play that file. MP3, M4A and MP4 (H.264) play almost everywhere.</span>
+    <span data-phrase="play.large">That file is over 2 GB, more than a page can copy to other devices.</span>
+    <span data-phrase="play.broken">The file stopped arriving. Disconnect and join again.</span>
+    <span data-phrase="play.lost">Connection lost.</span>
+    <span data-phrase="device.unnamed">A device without a name</span>
+    <span data-phrase="device.ready">{name}: ready</span>
+    <span data-phrase="device.receiving">{name}: receiving, {percent}%</span>
+    <span data-phrase="device.cannot">{name}: cannot play this kind of file</span>
+    <span data-phrase="device.large">{name}: did not accept the file</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the file being played are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

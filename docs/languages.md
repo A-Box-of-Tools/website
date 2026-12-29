@@ -327,7 +327,7 @@ somebody meant. Keep a `ja` or `zh` phrase on one line. Korean wraps freely; it
 has spaces to wrap at.
 
 A module too deep to reach the page returns a **key** rather than a sentence,
-and whoever has the DOM resolves it — `qr-barcode-reader/src/camera.js` is the
+and whoever has the DOM resolves it — `shared/js/code-camera.js` is the
 worked example. That also keeps the module unit-testable: a key is a value to
 assert on, and a translated sentence is not.
 

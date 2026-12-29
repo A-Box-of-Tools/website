@@ -1,0 +1,18 @@
+# The useful thing this guide can do is stop somebody blaming the wrong half
+# of the connection, so it is built round the comparison with an internet
+# test.
+slug = "guides/test-wifi-speed-between-two-devices"
+kind = "guide"
+nav = "Testing Wi-Fi speed between two devices"
+group = "doing-the-job"
+tool = "device-speed-test"
+title = "How to Test the Wi-Fi Speed Between Two Devices at Home"
+description = "Find out whether slow means the Wi-Fi or the internet. Measure speed, delay and packet loss between two devices at home, room by room, in the browser."
+heading = "How to test the Wi-Fi speed between two devices at home"
+lede = "An internet speed test mixes two things together: your Wi-Fi and the line that comes into the house. Measuring between two of your own devices takes the line out of it, and tells you which of the two to fix."
+updated = "29 December 2026"
+published = "2026-12-29"
+lastmod = "2026-12-29"
+og_title = "Is it the Wi-Fi or the internet?"
+og_description = "Measure your own Wi-Fi between two devices, room by room, and find out which half of the connection is slow."
+og_image_alt = "abox.tools - testing Wi-Fi speed between two devices"

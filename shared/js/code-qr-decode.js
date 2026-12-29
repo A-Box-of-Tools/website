@@ -27,10 +27,10 @@
  * here as it does on a phone.
  */
 
-import { correct } from './reed-solomon.js';
+import { correct } from './code-reed-solomon.js';
 import {
   alignmentPositions, blockLayout, countBits, remainderBits, sizeOf, totalCodewords,
-} from './shared/qr-tables.js';
+} from './qr-tables.js';
 
 /** The 45 characters alphanumeric mode can hold, in the specification's order. */
 const ALPHANUMERIC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';

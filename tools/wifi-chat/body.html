@@ -1,0 +1,71 @@
+<main id="main" class="paired-page">
+  <section id="kind" class="work-card" aria-labelledby="kind-heading">
+    <h2 id="kind-heading">If you start the room</h2>
+    <div class="settings">
+      <fieldset class="options kind-options">
+        <legend>What the room is for</legend>
+        <label class="check"><input type="radio" name="kind" value="chat" checked><span><strong>Group chat</strong><span class="check-note">Everyone in the room sees every message and file.</span></span></label>
+        <label class="check"><input type="radio" name="kind" value="inbox"><span><strong>Inbox</strong><span class="check-note">Only this device sees what the others send. Good for collecting photos or homework.</span></span></label>
+      </fieldset>
+      <div class="field">
+        <label for="my-name">Your name in the room</label>
+        <input type="text" id="my-name" maxlength="40" autocomplete="off" placeholder="Host">
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/paired-room.html" %}
+
+  <section id="chat" class="work-card chat" aria-labelledby="chat-heading" hidden>
+    <h2 id="chat-heading">Room</h2>
+    <p id="people" class="people"></p>
+    <ol id="messages" class="messages" role="log" aria-labelledby="chat-heading" tabindex="0"></ol>
+    <p id="chat-empty" class="empty-note">Nothing has been said yet.</p>
+    <p id="chat-status" class="room-status" role="status" aria-live="polite"></p>
+    <form id="write" class="write">
+      <label for="message" class="visually-hidden">Message</label>
+      <textarea id="message" rows="2" maxlength="8000" placeholder="Write a message" data-no-remember></textarea>
+      <div class="write-actions">
+        <button type="submit" class="primary">Send</button>
+        <input type="file" id="attach" class="visually-hidden" multiple>
+        <label for="attach" class="as-button ghost">Send files</label>
+      </div>
+    </form>
+  </section>
+
+  <div id="phrases" hidden>
+    <span data-phrase="heading.chat">Room</span>
+    <span data-phrase="heading.inbox">Inbox</span>
+    <span data-phrase="name.host">Host</span>
+    <span data-phrase="name.me">You</span>
+    <span data-phrase="name.unknown">Somebody</span>
+    <span data-phrase="people.list">Here now: {names}</span>
+    <span data-phrase="entry.sending">waiting to be sent</span>
+    <span data-phrase="entry.copy">Copy</span>
+    <span data-phrase="entry.copied">Message copied.</span>
+    <span data-phrase="entry.copy-blocked">The browser did not allow copying. Select the text instead.</span>
+    <span data-phrase="file.save">Save file</span>
+    <span data-phrase="file.save-name">Save {name}</span>
+    <span data-phrase="file.part">{percent}%</span>
+    <span data-phrase="file.arriving">Receiving {name}: {percent}%</span>
+    <span data-phrase="file.arrived">{name} has arrived.</span>
+    <span data-phrase="file.sending">Sending {name}: {percent}%</span>
+    <span data-phrase="file.sent">{name} was sent.</span>
+    <span data-phrase="file.broken">{name} did not get across. Send it again.</span>
+    <span data-phrase="file.large">{name} is over 512 MB, the most this page can carry in one file.</span>
+    <span data-phrase="file.full">The starting device has no room left for files. It can hold 1 GB until the room is closed.</span>
+    <span data-phrase="file.away">Not connected at the moment. Try again when the connection is back.</span>
+    <span data-phrase="file.gone">That file is no longer held by the device that started the room.</span>
+    <span data-phrase="chat.ready">Messages and files go only to the devices in this room.</span>
+    <span data-phrase="chat.inbox-host">Only you see what the other devices send. What you write goes to all of them.</span>
+    <span data-phrase="chat.inbox-guest">Only the device that started this inbox sees what you send.</span>
+    <span data-phrase="chat.lost">Connection lost. Messages you write are sent when it returns.</span>
+    <span data-phrase="chat.closed">The room is closed. This list stays until you reload the page or open another room.</span>
+    <span data-phrase="size.bytes">{n} bytes</span>
+    <span data-phrase="size.kb">{n} KB</span>
+    <span data-phrase="size.mb">{n} MB</span>
+    <span data-phrase="size.gb">{n} GB</span>
+    <span data-phrase="net.clean">{total} page resources checked. {platform} Connection setup and the encrypted messages are disclosed above; this resource list does not inspect WebRTC traffic.</span>
+    <span data-phrase="net.dirty">Unexpected resource hosts: {hosts}. {platform} WebRTC traffic is separate from this resource check.</span>
+  </div>
+</main>

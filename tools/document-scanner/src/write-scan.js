@@ -5,8 +5,8 @@
  */
 import { throwIfAborted } from './shared/errors.js';
 import { makeZip } from './shared/zip.js';
-import { encodeImage, encodePage } from './encode.js';
-import { buildDocument } from './document.js';
+import { encodeImage, encodePage } from './shared/scan-encode.js';
+import { buildDocument } from './shared/scan-document.js';
 import { outName, pageName, stemOf } from './pages.js';
 
 const pause = () => new Promise(resolve => setTimeout(resolve, 0));
