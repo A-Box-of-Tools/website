@@ -558,6 +558,9 @@ def load_tool(path, site):
         raise ConfigError(f'{path}: supports_relay requires peer-transport in js_parts')
     tool['supports_relay'] = relay
     tool['info_tips'] = wants_info_tips(tool)
+    # Chrome shows WebMCP only to a page with the trial token, so the page that
+    # offers a tool is the page that carries it. See templates/tool.html.
+    tool['offers_agent_tool'] = 'agent-tools' in tool.get('js_parts', [])
 
     for key in ('plural', 'choose'):
         if key not in tool['words']:

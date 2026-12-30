@@ -33,7 +33,7 @@
 {% endif %}-->
 {{ csp }}
 
-{% include "partials/head-scripts.html" %}
+{% if tool.offers_agent_tool %}{% include "partials/webmcp-trial.html" %}{% endif %}{% include "partials/head-scripts.html" %}
 
 <title>{{ tool.title }}</title>
 <meta name="description" content="{{ tool.description }}">
