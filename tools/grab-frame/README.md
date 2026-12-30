@@ -93,6 +93,12 @@ mid-GOP can easily be one that is watched *after* the frame wanted. Matching on
 the timestamp is the only version of this that is right on a file with B-frames,
 and a file with B-frames is most of them.
 
+The frame number can also be typed, which goes to that frame directly. It counts
+from one, as the readout does, and a number past the end goes to the last frame.
+The field is only there on the exact path: the playback path has no numbers to
+type. The mute button is there on both, and affects nothing but what is heard
+while the clip plays.
+
 ### The one optimisation, and why it is measured in pixels
 
 Stepping forward a frame at a time is how people actually use this, and doing
@@ -195,7 +201,8 @@ hours only appear when there are any.
 - **The stills are held in the page** until they are downloaded, so a few
   hundred 4K PNGs is the practical ceiling — the video itself is not, since it
   is never read into memory whole.
-- **Unsupported incoming edit lists are refused.** See the incoming timeline
+- **Incoming edit lists are not read directly.** The page offers a clean copy
+  of most such files instead, and refuses the rest. See the incoming timeline
   policy below; hidden media must not become visible in another operation.
 - **Encrypted tracks are refused**, with that as the reason.
 - **AVI, WMV, FLV and most MKVs** are not readable here and not playable in most
@@ -272,6 +279,17 @@ samples again could show media the file hides. Save the visible edited clip as
 a new video with its edits applied before processing it here. This guard does
 not implement those edits, and does not silently send an unknown timeline
 through the playback fallback.
+
+A refused file is not a dead end. Where the list plays the media forwards, once
+and at its own speed, which covers cuts at either end, joined pieces and sound
+that starts late, the page offers one button in place of the error. It makes a
+new MP4 holding only what a player shows and loads that here. The picture is
+copied when the frames shown are one unbroken run from a keyframe, and encoded
+again when they are not, and the page says which before it is pressed. This tool
+makes no sound, so the copy has none either.
+`shared/js/visible-copy.js` is the work and `visible-copy-ui.js` the offer.
+Repeats, reordered pieces and changed speeds keep the plain refusal, as does a
+cut this browser has no encoder for.
 
 `UnsupportedTimeline` is distinct from an ordinary reader failure that can use
 the tool's existing fallback. Independent binary fixtures cover the movie and

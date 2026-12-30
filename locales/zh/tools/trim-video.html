@@ -36,7 +36,7 @@
     </h2>
 
     <p class="stage-hint">
-      放一遍，该开始的地方按 <kbd>I</kbd>，该结束的地方按 <kbd>O</kbd>，想标几次标几次。每一对就是下面的一行，成品视频就是这些行一段接一段。<kbd>U</kbd> 撤销刚才那一次，<kbd>Space</kbd> 播放和暂停，方向键跳五秒。
+      放一遍，该开始的地方按 <kbd>I</kbd>，该结束的地方按 <kbd>O</kbd>，想标几次标几次。每一对就是下面的一行，成品视频就是这些行一段接一段。<kbd>U</kbd> 撤销刚才那一次，<kbd>Space</kbd> 播放和暂停，方向键跳五秒，<kbd>M</kbd> 关闭或打开声音。
     </p>
 
     <div class="stage-wrap">
@@ -61,6 +61,7 @@
       <button type="button" id="play" class="primary" aria-label="播放">▶</button>
       <button type="button" id="back-5" class="ghost" title="后退五秒">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="前进五秒">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd> 标入点</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd> 标出点</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd> 撤销</button>

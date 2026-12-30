@@ -7,6 +7,7 @@ import { openInPlayer } from './shared/media.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { framesByDecoding, framesByPlaying } from './frames.js';
 import { encodeGif, ColorHistogram, MAX_COLORS } from './encode.js';
 import { RangeBar, formatTime, parseTime } from './range.js';
@@ -85,6 +86,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to its resting label and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput, audio: false });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const phraseKeys = new Set(['phrases', 'frame-phrases']
   .flatMap(id => [...($(id)?.querySelectorAll('[data-phrase]') ?? [])])
@@ -165,6 +167,7 @@ async function loadFile(picked) {
 
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   releaseFile();
 
   file = picked;
@@ -242,6 +245,7 @@ async function loadFile(picked) {
     // Only declared leaf keys are translated; native prose is a value in
     // a fixed template, so quotes in an exception cannot become a selector.
     showLoadError(error?.message ? phrase('open.notopened.detail', { why: knownReason(error.message) }) : phrase('open.notopened'));
+    visibleCopy.offer(picked, error);
     resetView();
   } finally {
     if (generation === loadGeneration) {

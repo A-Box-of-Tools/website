@@ -66,7 +66,7 @@ body = "Déposez un MP4, MOV, M4V ou WebM sur le sélecteur, ou allez le cherche
 
 [[howto]]
 title = "Trouvez le moment."
-body = "Lisez le clip et arrêtez-vous où vous voulez, ou faites glisser le curseur&nbsp;: sur un MP4, le curseur avance d'une image par cran, il n'y a donc pas d'arrondi entre ce que vous voyez et ce que vous enregistrez. Les flèches avancent d'une image, et <kbd>Maj</kbd> enfoncée de dix."
+body = "Lisez le clip et arrêtez-vous où vous voulez, ou faites glisser le curseur&nbsp;: sur un MP4, le curseur avance d'une image par cran, il n'y a donc pas d'arrondi entre ce que vous voyez et ce que vous enregistrez. Les flèches avancent d'une image, et <kbd>Maj</kbd> enfoncée de dix. Si vous connaissez déjà le numéro de l'image, saisissez-le pour y aller directement. Le son peut être coupé pendant que vous cherchez."
 
 [[howto]]
 title = "Choisissez un format."

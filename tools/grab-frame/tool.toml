@@ -27,13 +27,13 @@ roadmap_group = "video"
 
 # Optional stylesheets from shared/css, dropped in between the frame and this
 # tool's own rules. progress is the bar this tool draws while it works.
-css_parts = ["progress", "results", "form", "notes"]
+css_parts = ["progress", "results", "form", "notes", "visible-copy"]
 
 # Shared modules this tool asks for. The same arrangement as css_parts,
 # and for the same reason: a component more than one tool needs and no
 # tool should own. file-picker brings in the drop zone.
-js_parts = ["file-picker", "zip", "crc32", "mp4-reader", "message-box", "download", "media", "format", "webcodecs", "errors", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes"]
-lastmod = "2026-11-03"
+js_parts = ["file-picker", "zip", "crc32", "mp4-reader", "message-box", "download", "media", "mute-button", "format", "webcodecs", "errors", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes", "visible-copy", "visible-copy-ui", "picture-budget", "reencode-video", "mp4-writer", "aac", "frame-canvas"]
+lastmod = "2026-12-30"
 
 # --- what search engines and chat apps are told ------------------------------
 
@@ -182,7 +182,9 @@ body = """
  Play it and stop where you want, or drag
       the slider &mdash; on an MP4 the slider moves one frame per step, so there
       is no rounding between what you see and what you save. The arrow keys step
-      a frame at a time, and hold <kbd>Shift</kbd> for ten."""
+      a frame at a time, and hold <kbd>Shift</kbd> for ten. If you already know
+      the frame number, type it and go straight there. The sound can be muted
+      while you look."""
 
 [[howto]]
 title = "Pick a format."

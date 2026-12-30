@@ -127,7 +127,9 @@ body = """
  Dale al play y párate donde quieras, o
       arrastra el control. En un MP4 el control se mueve un fotograma por paso, así
       que no hay redondeo entre lo que ves y lo que guardas. Las flechas avanzan de
-      fotograma en fotograma, y con <kbd>Mayús</kbd> de diez en diez."""
+      fotograma en fotograma, y con <kbd>Mayús</kbd> de diez en diez. Si ya sabes el
+      número del fotograma, escríbelo y ve directo a él. Mientras buscas puedes
+      silenciar el sonido."""
 
 [[howto]]
 title = "Elige un formato."

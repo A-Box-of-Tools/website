@@ -815,10 +815,26 @@ would break that, and needs a question to the visitor first.
 Chrome only shows the API to a page with an origin trial token. Register
 `https://abox.tools` for WebMCP at
 [Chrome's origin trials](https://developer.chrome.com/origintrials/) and put the
-token in `webmcp_trial_token` in `config/site.toml`. Every page then carries it,
-the hub included. Without a token nothing is registered in an ordinary browser.
+token in `webmcp_trial_token` in `config/site.toml`. The pages that offer a tool
+then carry it, in every language: the front pages, for `find_browser_tools`, and
+every tool with `agent-tools` in its `js_parts`. No other page does. Without a
+token nothing is registered in an ordinary browser, and nothing else changes.
+A preview is another origin, so the token does nothing there.
 For a check on a local build, turn on the WebMCP testing flag in
 `chrome://flags`.
+
+**The token runs out on 25 May 2027.** Nothing fails on that day: Chrome stops
+showing the API and the pages go on working for people, so nobody will be told.
+Before then:
+
+1. Read [Chrome's WebMCP page](https://developer.chrome.com/docs/ai/webmcp). If
+   the feature has shipped, the token can go. If the trial was extended, renew
+   the token on the origin trials page and replace the value.
+2. Check that the API still has a name that `shared/js/agent-tools.js` and
+   `shared/hub-filter.js` know. It has changed before, and a page that asks for
+   an old name registers nothing and says nothing.
+3. After the release, open a tool page in a Chrome with no flags set and look for
+   its tool.
 
 The discovery files are ordinary static JSON and Markdown. Serve the JSON as
 `application/json` and the skill as `text/markdown` or `text/plain`, with GET

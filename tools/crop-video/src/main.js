@@ -4,9 +4,11 @@ import { phrase, fill } from './shared/phrases.js';
 import { decoderConfig, averageFps } from './shared/webcodecs.js';
 import { sizeText, durationText } from './shared/format.js';
 import { openInPlayer } from './shared/media.js';
+import { wireMuteButton } from './shared/mute-button.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { cropExact, grabFrame } from './transcode.js';
 import { cropByRecording } from './record.js';
 import { Cropper } from './shared/cropper.js';
@@ -45,6 +47,7 @@ const el = {
   transport: $('transport'),
   stepBack: $('step-back'),
   play: $('play'),
+  mute: $('mute'),
   stepOn: $('step-on'),
   scrub: $('scrub'),
   atTime: $('at-time'),
@@ -89,6 +92,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to its resting label and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -154,6 +158,7 @@ async function loadFile(picked) {
 
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   releaseFile();
   const mine = loadId;
   loading = true;
@@ -237,6 +242,7 @@ async function loadFile(picked) {
     // The leaf modules throw keys; browser failures can be their own sentence.
     showLoadError(error?.message
       ? phrase(error.message, fill(error.values)) : phrase('open.notopened'));
+    visibleCopy.offer(picked, error);
     resetView();
   } finally {
     if (mine === loadId) picker.done();
@@ -390,6 +396,7 @@ function setUpTransport() {
   el.scrub.step = String(Math.max(1, Math.round(1000 / (fps || 30))));
   el.scrub.value = '0';
   el.scrub.disabled = !duration;
+  el.mute.disabled = !playable;
   el.play.disabled = !playable;
   el.play.title = playable ? playTitle : phrase('play.cannot');
   el.atLength.textContent = duration ? `/ ${clockTime(duration)}` : '';
@@ -498,6 +505,7 @@ async function drawStill(seconds) {
 }
 
 el.play.addEventListener('click', () => (playing ? pause() : play()));
+wireMuteButton({ button: el.mute, video: el.preview });
 el.stepBack.addEventListener('click', () => step(-1));
 el.stepOn.addEventListener('click', () => step(1));
 

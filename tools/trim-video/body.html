@@ -37,7 +37,8 @@
       <kbd>O</kbd> where it should end. Do that as many times as you like &mdash;
       every pair becomes a row below, and the finished video is those rows, one
       after another. <kbd>U</kbd> undoes the last one, <kbd>Space</kbd> plays and
-      pauses, and the arrow keys jump five seconds.
+      pauses, the arrow keys jump five seconds, and
+      <kbd>M</kbd> turns the sound off and on.
     </p>
 
     <div class="stage-wrap">
@@ -62,6 +63,7 @@
       <button type="button" id="play" class="primary" aria-label="Play">▶</button>
       <button type="button" id="back-5" class="ghost" title="Back five seconds">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="Forward five seconds">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd> Mark in</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd> Mark out</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd> Undo</button>
