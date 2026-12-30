@@ -27,13 +27,13 @@ roadmap_group = "video"
 
 # Optional stylesheets from shared/css, dropped in between the frame and this
 # tool's own rules. progress is the bar this tool draws while it works.
-css_parts = ["progress", "results", "form", "notes"]
+css_parts = ["progress", "results", "form", "notes", "visible-copy"]
 
 # Shared modules this tool asks for. The same arrangement as css_parts,
 # and for the same reason: a component more than one tool needs and no
 # tool should own. file-picker brings in the drop zone.
-js_parts = ["file-picker", "zip", "crc32", "mp4-reader", "message-box", "download", "media", "format", "webcodecs", "errors", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes"]
-lastmod = "2026-11-03"
+js_parts = ["file-picker", "zip", "crc32", "mp4-reader", "message-box", "download", "media", "format", "webcodecs", "errors", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes", "visible-copy", "visible-copy-ui", "picture-budget", "reencode-video", "mp4-writer", "aac", "frame-canvas"]
+lastmod = "2026-12-30"
 
 # --- what search engines and chat apps are told ------------------------------
 

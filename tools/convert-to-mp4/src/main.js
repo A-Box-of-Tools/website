@@ -15,6 +15,7 @@ import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { sizeText, durationText } from './shared/format.js';
 import { demux, UnsupportedFile } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { demuxMatroska, isMatroska } from './shared/mkv-reader.js';
 import { hasWebCodecs, hasEncoder, canDecode } from './shared/video-support.js';
 import { averageFps, decoderConfig } from './shared/webcodecs.js';
@@ -60,6 +61,7 @@ const el = {
 };
 
 const { show: showLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput });
 const { show: note } = messageBox(el.loadNote);
 
 /**
@@ -160,6 +162,7 @@ async function load(file) {
   } catch (error) {
     if (generation !== loadGeneration) return;
     showLoadError(messageFor(error));
+    visibleCopy.offer(file, error);
     picker.waiting();
   } finally {
     if (generation === loadGeneration) picker.done();
@@ -505,6 +508,7 @@ function reset() {
   el.result.hidden = true;
   el.progress.hidden = true;
   el.loadError.hidden = true;
+  visibleCopy.clear();
   el.loadNote.hidden = true;
   el.runError.hidden = true;
   el.dropAudio.disabled = false;

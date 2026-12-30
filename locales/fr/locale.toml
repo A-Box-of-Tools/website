@@ -472,6 +472,13 @@ net_dirty = "quelque chose a contacté {hosts}, ce que cet outil ne fait jamais.
 net_platform_one = "Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôte&nbsp;; aucun d'eux n'a reçu un fichier ou un octet d'un fichier."
 net_platform_many = "Les scripts de publicité et de mesure propres à la page ont été chargés depuis {hosts} hôtes&nbsp;; aucun d'eux n'a reçu un fichier ou un octet d'un fichier."
 error_broke = "Quelque chose a échoué&nbsp;: {detail}. Rechargez la page pour repartir de zéro."
+visible_make = "Créer une copie propre et continuer"
+visible_cancel = "Annuler"
+visible_offer_copy = "{name} contient des instructions de lecture, laissées le plus souvent par une coupe sans réencodage. Les lecteurs les suivent, mais cet outil ne peut pas utiliser le fichier tel quel. Il peut créer une copie propre avec uniquement ce qui se voit à la lecture, puis continuer avec elle. Rien n’est réencodé et rien ne quitte votre appareil."
+visible_offer_encode = "{name} contient des instructions de lecture, laissées le plus souvent par une coupe sans réencodage. Les lecteurs les suivent, mais cet outil ne peut pas utiliser le fichier tel quel. Il peut créer une copie propre avec uniquement ce qui se voit à la lecture, puis continuer avec elle. L’image est réencodée une fois, sur votre propre appareil."
+visible_working = "Création de la copie&nbsp;: {percent}&nbsp;%"
+visible_done = "Le travail se fait sur une copie propre qui ne contient que la partie visible. Votre fichier d’origine est inchangé."
+visible_failed = "La copie propre n’a pas pu être créée dans ce navigateur. Exportez de nouveau la vidéo depuis un logiciel de montage, puis choisissez ici le nouveau fichier."
 reading_one = "Lecture de {count} fichier&hellip;"
 reading_many = "Lecture de {count} fichiers&hellip;"
 # Two words on purpose, and neither is this site's choice: in the prompt this

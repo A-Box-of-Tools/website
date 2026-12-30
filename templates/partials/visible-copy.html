@@ -1,0 +1,15 @@
+<!--
+  What a tool shows instead of refusing a video with an edit list: one sentence
+  and one button. shared/js/visible-copy-ui.js moves it under the tool's own
+  error line, where the refusal would have been, and it stays hidden until a
+  file needs it. Rendered for any tool that asks for that module.
+-->
+<div id="visible-copy" class="visible-copy" hidden>
+  <p id="visible-copy-text" role="status"></p>
+  <button type="button" id="visible-copy-make" class="primary">{{ ui.tool.visible_make }}</button>
+  <div id="visible-copy-progress" class="progress" hidden>
+    <div class="progress-track"><div id="visible-copy-bar" class="progress-bar is-smooth"></div></div>
+    <p id="visible-copy-label" class="progress-label"></p>
+  </div>
+  <button type="button" id="visible-copy-cancel" class="ghost" hidden>{{ ui.tool.visible_cancel }}</button>
+</div>

@@ -1112,6 +1112,18 @@ net_platform_many = "The page's own ad and measurement scripts loaded from {host
 # speaks: it comes from the engine, and no translation here can reach it.
 error_broke = "Something broke: {detail}. Reload the page to start over."
 
+# What the video tools say in place of refusing a file cut without re-encoding.
+# See shared/js/visible-copy-ui.js. The two offers differ only in their last
+# sentence, because a visitor is owed the truth about whether the picture is
+# encoded again.
+visible_make = "Make a clean copy and continue"
+visible_cancel = "Cancel"
+visible_offer_copy = "{name} carries playback instructions, usually left by a cut made without re-encoding, that players follow and this tool cannot use as they are. It can make a clean copy with only what you see when it plays, then carry on with that. Nothing is re-encoded, and nothing leaves your device."
+visible_offer_encode = "{name} carries playback instructions, usually left by a cut made without re-encoding, that players follow and this tool cannot use as they are. It can make a clean copy with only what you see when it plays, then carry on with that. The picture is re-encoded once, on your own device."
+visible_working = "Making the copy: {percent}%"
+visible_done = "Working from a clean copy that holds only the visible part. Your original file is unchanged."
+visible_failed = "The clean copy could not be made in this browser. Export the video again from a video editor, then choose the new file here."
+
 # The drop zone while it reads. Two keys rather than one with an `s` appended,
 # for the same reason `guide_one` and `guide_many` are two keys.
 reading_one = "Reading {count} file&hellip;"

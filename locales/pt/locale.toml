@@ -640,6 +640,13 @@ net_platform_one = "Os scripts do próprio site para publicidade e medição vie
 net_platform_many = "Os scripts do próprio site para publicidade e medição vieram de {hosts} hosts; nenhum deles recebeu um arquivo ou um byte de um."
 
 error_broke = "Algo deu errado: {detail}. Recarregue a página para começar de novo."
+visible_make = "Criar uma cópia limpa e continuar"
+visible_cancel = "Cancelar"
+visible_offer_copy = "{name} traz instruções de reprodução, geralmente deixadas por um corte feito sem recodificação. Os players as seguem, mas esta ferramenta não consegue usar o arquivo como está. Ela pode criar uma cópia limpa só com o que aparece na reprodução e continuar com essa cópia. Nada é recodificado e nada sai do seu dispositivo."
+visible_offer_encode = "{name} traz instruções de reprodução, geralmente deixadas por um corte feito sem recodificação. Os players as seguem, mas esta ferramenta não consegue usar o arquivo como está. Ela pode criar uma cópia limpa só com o que aparece na reprodução e continuar com essa cópia. A imagem é recodificada uma vez, no seu próprio dispositivo."
+visible_working = "Criando a cópia: {percent}%"
+visible_done = "Usando uma cópia limpa que contém apenas a parte visível. Seu arquivo original não foi alterado."
+visible_failed = "Não foi possível criar a cópia limpa neste navegador. Exporte o vídeo novamente em um editor de vídeo e escolha aqui o novo arquivo."
 
 reading_one = "Lendo {count} arquivo&hellip;"
 reading_many = "Lendo {count} arquivos&hellip;"
