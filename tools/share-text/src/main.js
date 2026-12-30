@@ -164,6 +164,7 @@ const requestSignal = createRequestSignal({ panel: document.querySelector('[data
 const approvalPrompt = createApprovalPrompt({
   dialog: $('pairing-request-dialog'),
   signal: requestSignal,
+  popup: () => admission.popup(),
   isActive: () => sharing && isPrivate,
   onApprove: id => decideRequest(id, true),
   onDeny: id => decideRequest(id, false),

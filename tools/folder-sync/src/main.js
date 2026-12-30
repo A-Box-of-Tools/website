@@ -188,6 +188,7 @@ const requestSignal = createRequestSignal({
 const approvalPrompt = createApprovalPrompt({
   dialog: $('pairing-request-dialog'),
   signal: requestSignal,
+  popup: () => admission.popup(),
   isActive: () => role === 'host' && !pageSuspended,
   canApprove: () => session.partnerCount === 0,
   onApprove: (id) => session.approve(id),

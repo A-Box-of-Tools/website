@@ -68,7 +68,7 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
   const signal = createRequestSignal({ panel: $('room-requests'), sound: { chime: createChime(KNOCK), toggle: $('pairing-request-sound') } });
   const approvals = createApprovalList({
     list: $('room-request-list'), section: $('room-requests'), template: $('pairing-request-row'), dialog: $('pairing-request-dialog'),
-    signal, isActive: () => role === 'host' && !suspended,
+    signal, popup: () => admission.popup(), isActive: () => role === 'host' && !suspended,
     onApprove: (id) => session.approve(id), onDeny: (id) => session.deny(id), focusFallback: () => $('room-host-stop'),
   });
   const group = createDiscoveryGroupControl({ onChange() { closeDiscovery(); browsing = true; watch(); render(); } });

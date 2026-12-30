@@ -244,7 +244,8 @@ and files are not lost; peer-join.js carries a one-use, short-lived consent reco
 bound to that exact invitation and route. Ordinary links never gain this consent.
 
 peer-approval-ui.js supplies a shared request popup and optional pending list.
-Review later and Escape dismiss the popup without deciding. Callbacks recheck
+Review later and Escape dismiss the popup without deciding. A host who chose the
+passphrase gets no popup at all: requests without it wait in the list. Callbacks recheck
 current requests and active host state; Stop, departure and suspension invalidate
 stale decisions. Camera retains its existing equivalent approval controller.
 The inline list uses `data-pairing-requests` and the shared
