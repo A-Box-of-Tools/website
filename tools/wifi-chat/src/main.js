@@ -52,6 +52,7 @@ function bubble(entry) {
     copy.type = 'button';
     copy.className = 'ghost bubble-act';
     copy.textContent = phrase('entry.copy');
+    copy.dataset.icon = 'copy';
     copy.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(entry.text); say('entry.copied'); } catch { say('entry.copy-blocked'); }
     });
@@ -78,6 +79,7 @@ function bubble(entry) {
     act.textContent = phrase('file.part', { percent: Math.floor(part * 100) });
   } else {
     act.textContent = phrase('file.save');
+    act.dataset.icon = 'download';
     act.setAttribute('aria-label', phrase('file.save-name', { name: entry.file.name }));
     act.addEventListener('click', () => {
       if (blobs.has(entry.id)) { saveBlob(blobs.get(entry.id), entry.file.name); return; }

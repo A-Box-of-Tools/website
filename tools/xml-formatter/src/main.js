@@ -299,6 +299,7 @@ el.copy.addEventListener('click', async () => {
     globalThis.aboxToolComplete?.();
     if (result !== copied) return;
     el.copy.textContent = phrase('copy.copied');
+    el.copy.dataset.icon = 'check';
   } catch {
     if (result !== copied) return;
     // Clipboard access can be refused outright, and there is nothing to fix.
@@ -309,13 +310,19 @@ el.copy.addEventListener('click', async () => {
     selection.removeAllRanges();
     selection.addRange(range);
     el.copy.textContent = phrase('copy.selected');
+    delete el.copy.dataset.icon;
   }
-  setTimeout(() => { if (result === copied) el.copy.textContent = phrase('copy.copy'); }, 2500);
+  setTimeout(() => { if (result === copied) restoreCopy(); }, 2500);
 });
+
+function restoreCopy() {
+  el.copy.textContent = phrase('copy.copy');
+  el.copy.dataset.icon = 'copy';
+}
 
 function clearResult() {
   feedback.clear();
-  el.copy.textContent = phrase('copy.copy');
+  restoreCopy();
   el.output.textContent = '';
   el.copy.disabled = true;
   download.clear();

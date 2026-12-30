@@ -62,11 +62,11 @@
     <div class="transport" id="transport" hidden>
       <div class="transport-buttons" role="group" aria-label="Move through the clip">
         <button type="button" id="step-back" class="ghost" title="Previous frame"
-          aria-label="Previous frame">&#9664;|</button>
+          aria-label="Previous frame" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Play or pause"
-          aria-label="Play">&#9654;</button>
+          aria-label="Play" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Next frame"
-          aria-label="Next frame">|&#9654;</button>
+          aria-label="Next frame" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -93,7 +93,7 @@
         <button type="button" class="chip" data-aspect="16:9">16:9</button>
         <button type="button" class="chip" data-aspect="4:3">4:3</button>
         <button type="button" class="chip" data-aspect="3:2">3:2</button>
-        <button type="button" id="swap-aspect" class="chip" title="Turn the locked shape on its side">
+        <button type="button" id="swap-aspect" class="chip" title="Turn the locked shape on its side" data-icon="arrow-left-right">
           Swap
         </button>
       </div>

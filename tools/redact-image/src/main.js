@@ -509,6 +509,7 @@ function renderList() {
     remove.type = 'button';
     remove.className = 'ghost danger region-remove';
     remove.textContent = phrase('region.remove');
+    remove.dataset.icon = 'trash';
     remove.addEventListener('click', () => {
       snapshot();
       removeRegion(region.id);

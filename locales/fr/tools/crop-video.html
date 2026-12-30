@@ -59,11 +59,11 @@
     <div class="transport" id="transport" hidden>
       <div class="transport-buttons" role="group" aria-label="Parcourir le clip">
         <button type="button" id="step-back" class="ghost" title="Image précédente"
-          aria-label="Image précédente">&#9664;|</button>
+          aria-label="Image précédente" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Lire ou mettre en pause"
-          aria-label="Lire">&#9654;</button>
+          aria-label="Lire" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Image suivante"
-          aria-label="Image suivante">|&#9654;</button>
+          aria-label="Image suivante" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -90,7 +90,7 @@
         <button type="button" class="chip" data-aspect="16:9">16:9</button>
         <button type="button" class="chip" data-aspect="4:3">4:3</button>
         <button type="button" class="chip" data-aspect="3:2">3:2</button>
-        <button type="button" id="swap-aspect" class="chip" title="Basculer la forme verrouillée sur le côté">
+        <button type="button" id="swap-aspect" class="chip" title="Basculer la forme verrouillée sur le côté" data-icon="arrow-left-right">
           Basculer
         </button>
       </div>

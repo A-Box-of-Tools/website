@@ -610,21 +610,21 @@ class SharedParts(unittest.TestCase):
     def test_a_tool_without_urls_wants_nothing_of_its_own(self):
         tool = {'picker': {}}
         self.assertFalse(sitelib.wants_urls(tool))
-        self.assertEqual(sitelib.js_parts(tool), ['phrases', 'trust'])
+        self.assertEqual(sitelib.js_parts(tool), ['phrases', 'trust', 'icon-button'])
         self.assertEqual(sitelib.css_parts(tool), [])
         self.assertEqual(sitelib.picker_csp(tool), {})
 
     def test_the_frame_modules_are_never_left_out(self):
         for tool in ({}, {'js_parts': []}, {'js_parts': ['file-picker']},
                      {'picker': {'urls': True}}):
-            for part in ('phrases', 'trust'):
+            for part in ('phrases', 'trust', 'icon-button'):
                 self.assertIn(part, sitelib.js_parts(tool), (tool, part))
 
     def test_a_tool_that_asks_for_a_frame_module_does_not_get_two(self):
         # The frame's own come first whatever the tool wrote; only the order of
         # the tool's own choices is its to decide.
-        tool = {'js_parts': ['file-picker', 'phrases', 'trust']}
-        self.assertEqual(sitelib.js_parts(tool), ['phrases', 'trust', 'file-picker'])
+        tool = {'js_parts': ['file-picker', 'phrases', 'trust', 'icon-button']}
+        self.assertEqual(sitelib.js_parts(tool), ['phrases', 'trust', 'icon-button', 'file-picker'])
 
     def test_urls_pull_in_the_module_and_the_sheet(self):
         tool = {'picker': {'urls': True}}
@@ -640,7 +640,7 @@ class SharedParts(unittest.TestCase):
     def test_the_part_is_not_added_twice(self):
         tool = {'picker': {'urls': True}, 'js_parts': ['url-import', 'file-picker']}
         self.assertEqual(sitelib.js_parts(tool),
-                         ['phrases', 'trust', 'url-import', 'file-picker'])
+                         ['phrases', 'trust', 'icon-button', 'url-import', 'file-picker'])
 
     def test_a_paired_tool_is_given_the_information_mark(self):
         # The frame draws one beside its version, so it is not the tool's choice,
@@ -648,13 +648,13 @@ class SharedParts(unittest.TestCase):
         tool = {'requires_pairing': True, 'js_parts': ['peer-pairing']}
         self.assertTrue(sitelib.wants_info_tips(tool))
         self.assertEqual(sitelib.js_parts(tool),
-                         ['phrases', 'trust', 'peer-pairing', 'info-tip'])
+                         ['phrases', 'trust', 'icon-button', 'peer-pairing', 'info-tip'])
 
     def test_any_other_tool_asks_for_the_mark_and_gets_it_once(self):
         tool = {'js_parts': ['info-tip', 'file-picker']}
         self.assertTrue(sitelib.wants_info_tips(tool))
         self.assertEqual(sitelib.js_parts(tool),
-                         ['phrases', 'trust', 'info-tip', 'file-picker'])
+                         ['phrases', 'trust', 'icon-button', 'info-tip', 'file-picker'])
 
     def test_a_tool_that_does_neither_does_not_ship_the_mark(self):
         tool = {'js_parts': ['file-picker']}
@@ -680,7 +680,7 @@ class SharedParts(unittest.TestCase):
     def test_explicit_parts_are_kept_in_order(self):
         tool = {'picker': {'urls': True}, 'js_parts': ['file-picker']}
         self.assertEqual(sitelib.js_parts(tool),
-                         ['phrases', 'trust', 'file-picker', 'url-import'])
+                         ['phrases', 'trust', 'icon-button', 'file-picker', 'url-import'])
 
     def test_the_returned_list_is_a_copy(self):
         parts = ['file-picker']

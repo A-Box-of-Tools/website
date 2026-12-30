@@ -48,11 +48,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="動画の中を移動する">
         <button type="button" id="step-back" class="ghost" title="前のコマ（左矢印）"
-          aria-label="前のコマ">&#9664;|</button>
+          aria-label="前のコマ" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="再生・一時停止（スペース）"
-          aria-label="再生">&#9654;</button>
+          aria-label="再生" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="次のコマ（右矢印）"
-          aria-label="次のコマ">|&#9654;</button>
+          aria-label="次のコマ" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -132,7 +132,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">まとめてZIPでダウンロード</button>
-        <button type="button" id="clear" class="ghost danger">消去</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">消去</button>
       </div>
     </div>
 

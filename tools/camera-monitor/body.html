@@ -30,7 +30,7 @@
     <video id="self-view" class="self-view" muted playsinline autoplay aria-label="What this camera sees"></video>
     <p id="camera-status" class="room-status" role="status" aria-live="polite"></p>
     <div class="run-row">
-      <button type="button" id="flip" class="ghost">Other camera</button>
+      <button type="button" id="flip" class="ghost" data-icon="switch-camera">Other camera</button>
       <button type="button" id="dim" class="ghost">Darken the screen</button>
     </div>
     <p class="path-note">Keep this page open and in front, and plug the phone in. A phone that locks itself stops its camera.</p>
@@ -44,9 +44,9 @@
       <div class="tile-bar">
         <strong data-part="name"></strong>
         <meter data-part="meter" min="0" max="1" value="0" aria-label="Sound level" hidden></meter>
-        <button type="button" class="ghost" data-part="listen" aria-pressed="false" hidden>Listen</button>
-        <button type="button" class="ghost" data-part="large">Enlarge</button>
-        <button type="button" class="ghost danger" data-part="remove" hidden>Remove</button>
+        <button type="button" class="ghost" data-part="listen" aria-pressed="false" hidden data-icon="volume-x">Listen</button>
+        <button type="button" class="ghost" data-part="large" data-icon="maximize">Enlarge</button>
+        <button type="button" class="ghost danger" data-part="remove" hidden data-icon="trash">Remove</button>
       </div>
     </article>
   </template>

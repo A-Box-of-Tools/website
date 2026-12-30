@@ -33,3 +33,6 @@
 #remote-part, #remote-speed { width: 100%; }
 #remote-card .settings { margin-top: 1rem; }
 #slide-tools .field { margin-bottom: .8rem; }
+
+/* Pressed without looking, so the drawing is as large as the button allows. */
+.turn button[data-icon]::before { width: 2rem; height: 2rem; }

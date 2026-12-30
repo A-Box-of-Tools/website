@@ -6,8 +6,8 @@
     <div class="timer-row">
       <strong id="timer" class="timer" role="timer">0:00</strong>
       <span id="timer-left" class="timer-left"></span>
-      <button type="button" id="timer-run" class="ghost">Start the timer</button>
-      <button type="button" id="timer-reset" class="ghost">Reset</button>
+      <button type="button" id="timer-run" class="ghost" data-icon="play">Start the timer</button>
+      <button type="button" id="timer-reset" class="ghost" data-icon="rotate-ccw">Reset</button>
     </div>
     <div id="remote-slides">
       <p id="remote-number" class="remote-number"></p>
@@ -16,8 +16,8 @@
         <figure><figcaption id="next-label" hidden>Next</figcaption><img id="next-picture" alt="The next slide" hidden></figure>
       </div>
       <div class="turn">
-        <button type="button" id="remote-previous" class="ghost">Back</button>
-        <button type="button" id="remote-next" class="primary">Next</button>
+        <button type="button" id="remote-previous" class="ghost" data-icon="chevron-left">Back</button>
+        <button type="button" id="remote-next" class="primary" data-icon="chevron-right">Next</button>
       </div>
       <button type="button" id="remote-black" class="ghost" aria-pressed="false">Black screen</button>
       <h3>Notes for this slide</h3>
@@ -26,9 +26,9 @@
     <div id="remote-prompt" hidden>
       <progress id="remote-part" max="1" value="0" aria-label="How far through the script"></progress>
       <div class="turn">
-        <button type="button" id="remote-back" class="ghost">Back a little</button>
-        <button type="button" id="remote-roll" class="primary">Start</button>
-        <button type="button" id="remote-forward" class="ghost">On a little</button>
+        <button type="button" id="remote-back" class="ghost" data-icon="rewind">Back a little</button>
+        <button type="button" id="remote-roll" class="primary" data-icon="play">Start</button>
+        <button type="button" id="remote-forward" class="ghost" data-icon="fast-forward">On a little</button>
       </div>
       <div class="field"><label for="remote-speed">Speed</label><input type="range" id="remote-speed" min="1" max="20" value="5" data-no-remember></div>
     </div>
@@ -55,8 +55,8 @@
     <div id="prompt-setup" hidden>
       <div class="field"><label for="script">Script</label><textarea id="script" rows="6" maxlength="200000" data-no-remember placeholder="Paste what you want to read"></textarea></div>
       <div class="setup-row">
-        <button type="button" id="roll" class="primary">Start</button>
-        <button type="button" id="to-top" class="ghost">Back to the top</button>
+        <button type="button" id="roll" class="primary" data-icon="play">Start</button>
+        <button type="button" id="to-top" class="ghost" data-icon="arrow-up-to-line">Back to the top</button>
         <label class="range">Speed <input type="range" id="speed" min="1" max="20" value="5"></label>
         <label class="range">Text size <input type="range" id="text-size" min="2" max="12" step="0.5" value="6"></label>
         <label class="check"><input type="checkbox" id="mirror" data-no-remember> Mirror for prompter glass</label>
@@ -70,8 +70,8 @@
     <p id="screen-status" class="room-status" role="status" aria-live="polite"></p>
     <div id="slide-tools" hidden>
       <div class="setup-row">
-        <button type="button" id="previous" class="ghost">Back</button>
-        <button type="button" id="next" class="ghost">Next</button>
+        <button type="button" id="previous" class="ghost" data-icon="chevron-left">Back</button>
+        <button type="button" id="next" class="ghost" data-icon="chevron-right">Next</button>
         <button type="button" id="blackout" class="ghost" aria-pressed="false">Black screen</button>
         <span id="slide-number"></span>
       </div>
@@ -80,7 +80,7 @@
       <label for="notes-file" class="as-button ghost">Load notes from a text file</label>
       <p id="notes-help" class="field-note">Put the notes in slide order, with a line of three dashes between one slide and the next.</p>
     </div>
-    <button type="button" id="full" class="ghost full">Full screen</button>
+    <button type="button" id="full" class="ghost full" data-icon="maximize">Full screen</button>
   </section>
 
   <div id="phrases" hidden>

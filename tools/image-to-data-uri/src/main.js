@@ -383,6 +383,7 @@ function resultRow(shape, row) {
   download.type = 'button';
   download.className = 'ghost';
   download.textContent = phrase('result.download');
+  download.dataset.icon = 'download';
   download.addEventListener('click', () => saveText(code, fileName(shape, row)));
   actions.appendChild(download);
 
@@ -425,14 +426,17 @@ function copyButton(text, className) {
   button.type = 'button';
   button.className = className;
   button.textContent = phrase('copy.copy');
+  button.dataset.icon = 'copy';
 
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
       globalThis.aboxToolComplete?.();
       flash(button, phrase('copy.copied'));
+      button.dataset.icon = 'check';
     } catch {
       flash(button, phrase('copy.refused'));
+      delete button.dataset.icon;
     }
   });
 
@@ -441,10 +445,12 @@ function copyButton(text, className) {
 
 function flash(button, message) {
   const was = button.textContent;
+  const { icon } = button.dataset;
   button.textContent = message;
   button.disabled = true;
   setTimeout(() => {
     button.textContent = was;
+    if (icon) button.dataset.icon = icon;
     button.disabled = false;
   }, 1600);
 }

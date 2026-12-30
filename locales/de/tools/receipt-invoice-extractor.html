@@ -14,7 +14,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span> Jedes Dokument prüfen</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>Alle entfernen</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">Alle entfernen</button>
     </div>
     <p class="card-lede">Prüfen Sie den Ausschnitt und die Lesbarkeit des Anhangs. Die Texterkennung kann Ziffern verwechseln oder den falschen Gesamtbetrag auswählen. Vergleichen Sie jeden Vorschlag mit dem Bild, korrigieren Sie die Felder, wählen Sie die gemeinsame Währung für die E-Mail und prüfen Sie den Wechselkurs. Bestätigen Sie anschließend die Prüfung. Jedes Bild zählt als ein Dokument; ein doppelt hinzugefügtes Bild zählt doppelt.</p>
     <p class="field-summary">Texterkennung, Zuschneiden und manuelle Umrechnung bleiben auf diesem Gerät. Die optionale Abfrage historischer Kurse beginnt erst mit „Historischen Kurs abrufen“. Dabei werden die beiden Währungscodes und das Belegdatum an <a href="https://frankfurter.dev/">Frankfurter</a> gesendet. Der Dienst sieht auch Ihre IP-Adresse. Bilder, Händler, Beträge und Belegnummern bleiben auf diesem Gerät.</p>
@@ -67,7 +67,7 @@
       <button type="button" id="email-report" class="primary" disabled>E-Mail mit Bildern</button>
       <button type="button" id="download-email" class="ghost" disabled>E-Mail-Datei herunterladen (.eml)</button>
       <button type="button" id="download-images" class="ghost" disabled>Bilder + CSV herunterladen (.zip)</button>
-      <button type="button" id="copy-report" class="ghost" disabled>Bericht kopieren</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">Bericht kopieren</button>
       <button type="button" id="download-csv" class="ghost" disabled>CSV herunterladen</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -77,14 +77,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">Entfernen</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">Entfernen</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="Vorschau des zugeschnittenen und komprimierten Anhangs" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">Original ansehen</a><button type="button" class="download-picture ghost" disabled>JPEG speichern</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">Um 90° drehen</button><button type="button" class="reread-document ghost">Erneut erkennen</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">Um 90° drehen</button><button type="button" class="reread-document ghost">Erneut erkennen</button></div>
           <details class="crop-editor"><summary>Ausschnitt anpassen</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">

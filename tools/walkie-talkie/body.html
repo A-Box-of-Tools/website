@@ -4,7 +4,7 @@
   <section id="wt-nearby" class="paired-nearby" data-pairing-nearby aria-labelledby="wt-nearby-title">
     <div class="paired-nearby-head">
       <h2 id="wt-nearby-title">Available connections</h2>
-      <div class="paired-actions"><button type="button" class="wt-secondary" id="wt-refresh">Refresh</button></div>
+      <div class="paired-actions"><button type="button" class="wt-secondary" id="wt-refresh" data-icon="refresh-cw">Refresh</button></div>
     </div>
     {% include "partials/paired-discovery-group.html" %}
     {% include "partials/paired-network.html" %}
@@ -60,7 +60,7 @@
         </div>
       </div>
       <div class="wt-host-actions">
-        <button type="button" id="wt-microphone" aria-pressed="false">Mute microphone</button>
+        <button type="button" id="wt-microphone" aria-pressed="false" data-icon="mic">Mute microphone</button>
         <button type="button" class="wt-secondary" id="wt-end">End broadcast</button>
       </div>
       <p class="wt-note" id="wt-microphone-note" hidden>The microphone is muted. Unmute it before talking.</p>
@@ -74,7 +74,7 @@
         <label for="wt-link">Listener link</label>
         <div class="wt-link-row">
           <input id="wt-link" type="text" readonly spellcheck="false" autocomplete="off">
-          <button type="button" id="wt-copy">Copy link</button>
+          <button type="button" id="wt-copy" data-icon="copy">Copy link</button>
         </div>
         <p class="wt-note wt-invite-feedback" id="wt-invite-feedback" aria-live="polite"></p>
       </div>
@@ -97,7 +97,7 @@
     </div>
     <p class="wt-note" id="wt-playback-note" hidden>Your browser paused audio. Choose Unmute to hear the host.</p>
     <div class="wt-listener-actions">
-      <button type="button" id="wt-mute" aria-pressed="false">Mute</button>
+      <button type="button" id="wt-mute" aria-pressed="false" data-icon="volume-2">Mute</button>
       <button type="button" class="wt-secondary" id="wt-leave">Leave</button>
     </div>
     <p class="wt-note" id="wt-listener-help">Direct invitations connect automatically. For Cloud relay, review the route and choose Join. Your microphone is never requested. Keep this page open to hear the host.</p>

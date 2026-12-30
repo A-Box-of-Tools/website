@@ -39,8 +39,8 @@
       <p class="count"></p>
       <div class="toolbar-actions">
         <button type="button" id="sample" class="ghost">试个例子</button>
-        <button type="button" id="swap" class="ghost">左右对调</button>
-        <button type="button" id="clear" class="ghost danger">清空</button>
+        <button type="button" id="swap" class="ghost" data-icon="arrow-left-right">左右对调</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">清空</button>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
     <div class="toolbar">
       <p class="count" id="result-note">还没有结果。</p>
       <div class="toolbar-actions">
-        <button type="button" id="copy" class="ghost" disabled>复制</button>
+        <button type="button" id="copy" class="ghost" disabled data-icon="copy">复制</button>
         <a id="download" class="primary as-button" hidden download>下载</a>
       </div>
     </div>
@@ -99,8 +99,8 @@
       <div class="toolbar">
         <p id="change-position" class="count" role="status" aria-live="polite"></p>
         <div class="toolbar-actions">
-          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled>上一处修改</button>
-          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled>下一处修改</button>
+          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-up">上一处修改</button>
+          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-down">下一处修改</button>
         </div>
       </div>
       <p id="change-limit" class="count"></p>

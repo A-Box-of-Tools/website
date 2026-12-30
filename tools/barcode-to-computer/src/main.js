@@ -41,6 +41,7 @@ function rowFor(row) {
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'ghost';
+  remove.dataset.icon = 'trash';
   remove.textContent = phrase('list.remove');
   remove.setAttribute('aria-label', phrase('list.remove-code', { code: row.text }));
   remove.addEventListener('click', () => { list.remove(row.key); line.remove(); totals(); });

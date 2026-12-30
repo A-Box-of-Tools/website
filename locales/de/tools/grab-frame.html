@@ -52,11 +52,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="Durch den Clip bewegen">
         <button type="button" id="step-back" class="ghost" title="Vorheriges Einzelbild (Pfeil links)"
-          aria-label="Vorheriges Einzelbild">&#9664;|</button>
+          aria-label="Vorheriges Einzelbild" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Abspielen oder pausieren (Leertaste)"
-          aria-label="Abspielen">&#9654;</button>
+          aria-label="Abspielen" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Nächstes Einzelbild (Pfeil rechts)"
-          aria-label="Nächstes Einzelbild">|&#9654;</button>
+          aria-label="Nächstes Einzelbild" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -138,7 +138,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">Alle als ZIP herunterladen</button>
-        <button type="button" id="clear" class="ghost danger">Leeren</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Leeren</button>
       </div>
     </div>
 

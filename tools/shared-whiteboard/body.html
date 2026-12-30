@@ -21,8 +21,8 @@
           <label><input type="radio" name="width" data-step="2" aria-label="Thick"><span><i></i></span></label>
           <label><input type="radio" name="width" data-step="3" aria-label="Very thick"><span><i></i></span></label>
         </div>
-        <button type="button" id="undo" class="ghost">Undo mine</button>
-        <button type="button" id="full" class="ghost">Full screen</button>
+        <button type="button" id="undo" class="ghost" data-icon="undo-2">Undo mine</button>
+        <button type="button" id="full" class="ghost" data-icon="maximize">Full screen</button>
       </fieldset>
       <canvas id="board" class="board" role="img" aria-label="Shared drawing. Draw with a mouse, a finger or a pen."></canvas>
     </div>
@@ -31,7 +31,7 @@
       <button type="button" id="save" class="primary">Save as PNG</button>
       <span class="host-only"><input type="file" id="picture" class="visually-hidden" accept="image/*"><label for="picture" class="as-button ghost">Put a picture underneath</label></span>
       <button type="button" id="picture-remove" class="ghost" hidden>Remove the picture</button>
-      <button type="button" id="clear" class="ghost danger host-only">Clear the board</button>
+      <button type="button" id="clear" class="ghost danger host-only" data-icon="trash">Clear the board</button>
       <label class="check host-only"><input type="checkbox" id="lock" data-no-remember> Only this device can draw</label>
     </div>
   </section>

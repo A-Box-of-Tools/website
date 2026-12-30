@@ -301,6 +301,7 @@ function activateChannel() {
     ui.toggle.textContent = phrase(handsFree ? 'toggle-stop' : 'toggle-start');
     ui.microphone.setAttribute('aria-pressed', String(microphoneMuted));
     ui.microphone.textContent = phrase(microphoneMuted ? 'microphone-unmute' : 'microphone-mute');
+    ui.microphone.dataset.icon = microphoneMuted ? 'mic-off' : 'mic';
     ui['microphone-note'].hidden = !microphoneMuted;
     ui['resume-microphone'].hidden = !hostActive || captureState === 'ready';
     ui['resume-microphone'].disabled = microphoneResuming;
@@ -321,6 +322,7 @@ function activateChannel() {
     const silent = listenerMuted || playbackBlocked;
     ui.audio.muted = listenerMuted;
     ui.mute.textContent = phrase(silent ? 'listener-unmute' : 'listener-mute');
+    ui.mute.dataset.icon = silent ? 'volume-x' : 'volume-2';
     ui.mute.setAttribute('aria-pressed', String(silent));
     ui.mute.disabled = listenerLeft || listenerEnded;
     ui.leave.disabled = listenerLeft;

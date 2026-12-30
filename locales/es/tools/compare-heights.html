@@ -48,7 +48,7 @@
         <button type="button" id="add-person" class="primary">Añadir una persona</button>
         <button type="button" id="add-object" class="ghost">Añadir un objeto</button>
         <button type="button" id="add-svg" class="ghost">Tu propia imagen</button>
-        <button type="button" id="clear" class="ghost danger">Vaciar el gráfico</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Vaciar el gráfico</button>
         <!-- Lo dispara el botón de arriba en vez de mostrarse: la etiqueta está aquí
              porque un control al que un visitante puede llegar necesita un nombre,
              sea o no lo que ha pulsado. -->
@@ -144,7 +144,7 @@
     <div class="run-row">
       <button type="button" id="download-svg" class="primary">Descargar el SVG</button>
       <button type="button" id="download-png" class="primary">Descargar el PNG</button>
-      <button type="button" id="copy-png" class="ghost">Copiar la imagen</button>
+      <button type="button" id="copy-png" class="ghost" data-icon="copy">Copiar la imagen</button>
     </div>
 
     <p class="field-summary" id="download-note" role="status"></p>
