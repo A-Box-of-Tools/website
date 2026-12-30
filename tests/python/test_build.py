@@ -643,6 +643,27 @@ class BuildTheSite(unittest.TestCase):
             with self.subTest(tool=slug):
                 self.assertIn(f'{slug}/index.html', self.written)
 
+    def test_only_a_page_that_offers_a_tool_carries_the_trial_token(self):
+        """Chrome shows WebMCP to a page with the token, and to no other. A page
+        that offers a tool without it offers nothing, and nobody is told."""
+        token = self.site['agents']['webmcp_trial_token']
+        self.assertTrue(token)
+        tag = f'<meta http-equiv="origin-trial" content="{token}">'
+        offering = {path.parent.name for path in ROOT.glob('tools/*/tool.toml')
+                    if 'agent-tools' in buildmod.sitelib.load_toml(path).get('js_parts', [])}
+        self.assertTrue(offering)
+        expected = len(self.locales) * (len(offering) + 1)
+        pages = {'index.html': '/hub-filter.js',
+                 **{f'{slug}/index.html': 'src/main.js' for slug in offering}}
+        for name, script in pages.items():
+            with self.subTest(page=name):
+                page = (self.out / name).read_text(encoding='utf-8')
+                self.assertIn(tag, page)
+                self.assertLess(page.index(tag), page.index(f'src="{script}'))
+        self.assertEqual(expected, sum(
+            'http-equiv="origin-trial"' in path.read_text(encoding='utf-8')
+            for path in self.out.rglob('*.html')))
+
     def test_a_tool_page_is_complete(self):
         slug = sorted(p.parent.name for p in ROOT.glob('tools/*/tool.toml'))[0]
         for name in ('index.html', 'styles.css', 'analytics.js', 'sw.js',

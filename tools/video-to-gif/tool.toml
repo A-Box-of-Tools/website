@@ -27,18 +27,18 @@ roadmap_group = "gif"
 
 # Optional stylesheets from shared/css, dropped in between the frame and this
 # tool's own rules. progress is the bar this tool draws while it works.
-css_parts = ["progress", "results", "form", "notes", "checks"]
+css_parts = ["progress", "results", "form", "notes", "checks", "visible-copy"]
 
 # Shared modules this tool asks for. The same arrangement as css_parts,
 # and for the same reason: a component more than one tool needs and no
 # tool should own. file-picker brings in the drop zone.
-js_parts = ["file-picker", "mp4-reader", "message-box", "media", "format", "webcodecs", "errors", "frame-canvas", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes"]
+js_parts = ["file-picker", "mp4-reader", "message-box", "media", "format", "webcodecs", "errors", "frame-canvas", "example-photo", "example-video", "video-support", "mp4-muxer", "codec-support", "codec-support-worker", "mp4-boxes", "visible-copy", "visible-copy-ui", "picture-budget", "reencode-video", "mp4-writer", "aac"]
 # Where a finished result can be carried without being saved first: the row of
 # links shared/handoff.js shows beside the download once there is one. Slugs of
 # tools whose picker takes what this page produces; checked against the tools
 # that exist by the build.
 handoff = ["gif-analyzer", "split-gif"]
-lastmod = "2026-12-15"
+lastmod = "2026-12-30"
 
 # --- what search engines and chat apps are told ------------------------------
 

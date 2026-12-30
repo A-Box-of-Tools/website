@@ -48,6 +48,9 @@
  *     at the start of a sound track, which is how an encoder keeps its
  *     priming from being played, and those packets are left out of what this
  *     returns rather than handed over. See requireIdentity and skipPriming.
+ *     Everything else is refused here and offered a way on by
+ *     visible-copy.js, which asks for the 'edited' reading: the raw samples
+ *     with the ranges a player shows beside them. See readShown.
  *     Explicit media inspection is reserved for generated-output checks, and
  *     does not interpret the movie timeline.
  *
@@ -862,6 +865,60 @@ function movieTimescale(view, moov) {
 }
 
 /**
+ * The ranges of a track a player shows, for the one caller that applies them.
+ *
+ * Each entry of an edit list plays a stretch of the media, or nothing for a
+ * while. What comes back is the stretches: `from` and `to` on the track's own
+ * clock, `at` in seconds on the movie's, and `tick`, one tick of the movie
+ * clock in the track's units, which is how far a length may have been rounded.
+ *
+ * Only lists that play the media forwards, once and at its own speed. One that
+ * goes back over something, or changes the speed, is refused as it always was.
+ */
+function readShown(view, trak, timescale, movieScale, fragmented) {
+  const containers = timelineBoxes(view, trak.body, trak.end, 'edts');
+  if (!containers.length) return [{ from: 0, to: Infinity, at: 0, tick: 0 }];
+  if (containers.length !== 1) throw new UnsupportedTimeline('read.editinvalid');
+  const lists = timelineBoxes(view, containers[0].body, containers[0].end, 'elst');
+  if (lists.length !== 1 || lists[0].body + 8 > lists[0].end || !timescale) {
+    throw new UnsupportedTimeline('read.editinvalid');
+  }
+  const { at: head, version, flags } = fullBox(view, lists[0]);
+  if ((version !== 0 && version !== 1) || flags) throw new UnsupportedTimeline();
+  const count = view.getUint32(head);
+  const width = version === 1 ? 20 : 12;
+  if (!count || count !== (lists[0].end - head - 4) / width) {
+    throw new UnsupportedTimeline('read.editinvalid');
+  }
+
+  const tick = timescale / movieScale;
+  const shown = [];
+  let clock = 0;
+  let reached = 0;
+  for (let entry = head + 4; entry < lists[0].end; entry += width) {
+    const duration = version === 1 ? Number(view.getBigUint64(entry)) : view.getUint32(entry);
+    const from = version === 1 ? Number(view.getBigInt64(entry + 8)) : view.getInt32(entry + 4);
+    if (!Number.isSafeInteger(duration) || !Number.isSafeInteger(from) || from < -1) {
+      throw new UnsupportedTimeline('read.editinvalid');
+    }
+    if (from >= 0) {
+      if (view.getInt32(entry + (version === 1 ? 16 : 8)) !== 0x00010000 || from < reached) {
+        throw new UnsupportedTimeline();
+      }
+      // A file written before its length was known says zero and means "to the
+      // end". Anywhere else a length of zero plays nothing.
+      const open = duration === 0 && fragmented && entry + width === lists[0].end;
+      const to = open ? Infinity : from + duration * tick;
+      // A length rounded up may run a tick into the next stretch.
+      reached = Math.max(0, to - tick);
+      if (to > from) shown.push({ from, to, at: clock / movieScale, tick });
+    }
+    clock += duration;
+  }
+  return shown;
+}
+
+/**
  * Declaring a full-span edit is not enough if the sample tables extend beyond
  * that span. Keep decode dependencies and presentation bounds intact rather
  * than accepting hidden frames because mdhd repeated the edit's short length.
@@ -1049,10 +1106,12 @@ function requireIdentity(track, editDuration, editStart, movieScale, fragmented,
 
 /**
  * @param {File} file
- * @param {{timeline?: 'incoming'|'media', audio?: boolean}} [options]  Incoming
+ * @param {{timeline?: 'incoming'|'media'|'edited', audio?: boolean}} [options]  Incoming
  *   reads require an unmodified timeline. 'media' is explicit raw-sample
  *   inspection for trusted generated-output checks, and makes no claim about an
- *   edited movie timeline. `audio: false` is for a caller that makes pictures
+ *   edited movie timeline. 'edited' returns the raw samples too, with `shown`
+ *   on each track saying which of them a player shows: a caller that asks for
+ *   it has to honour that, and visible-copy.js is the only one. `audio: false` is for a caller that makes pictures
  *   and never opens the sound: the sound track is not read, `audio` comes back
  *   null, and how that track is edited is no reason to refuse the file. A
  *   sound track can be edited in ways this still refuses - one that starts
@@ -1066,7 +1125,7 @@ function requireIdentity(track, editDuration, editStart, movieScale, fragmented,
  *   its ordinary playback fallback and say why it did.
  */
 export async function demux(file, { timeline = 'incoming', audio: wantAudio = true } = {}) {
-  if (timeline !== 'incoming' && timeline !== 'media') throw new TypeError('read.timeline');
+  if (!['incoming', 'media', 'edited'].includes(timeline)) throw new TypeError('read.timeline');
   const top = await topLevel(file);
   if (!top.some((box) => box.type === 'ftyp' || box.type === 'moov')) {
     throw new UnsupportedFile('read.notmp4');
@@ -1140,6 +1199,9 @@ export async function demux(file, { timeline = 'incoming', audio: wantAudio = tr
       }
     } catch (error) {
       readFailure ??= error;
+    }
+    if (timeline === 'edited' && selected) {
+      selected.shown = readShown(view, trak, timescale, Number(movieTimescale(view, moov)), fragmented);
     }
     if (editDuration !== null) {
       // A failed codec/table read cannot prove that an edit is an identity.

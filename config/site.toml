@@ -119,10 +119,14 @@ representative_queries = [
 
 # Chrome shows pages its WebMCP API only while they carry a token for the origin
 # trial, which somebody signed in to Google registers for https://abox.tools.
-# The token is public: it is of no use to any other origin. Empty means no tag on
-# any page. It runs out with the trial, after which Chrome ignores it. See "Tools
-# an agent can call" in docs/deploying.md.
-webmcp_trial_token = ""
+# The token is public: it is of no use to any other origin. Only the pages that
+# offer a tool carry it, which are the front pages and the tools with
+# "agent-tools" in their js_parts. Empty means no tag on any page.
+#
+# THIS ONE EXPIRES ON 2027-05-25. Chrome ignores it from then on, and the pages
+# carry on as they do in a browser that has no WebMCP. See "The token runs out"
+# in docs/deploying.md for what to check when renewing it.
+webmcp_trial_token = "Arw6aoQZKxFvwAeWNOxwPfwfONOhWtIsoSYJ2IHUw4Jf8y1mMXHYygDwYJWZDZXjN1N0ggLUSVxIrCAc+7R/jwUAAABdeyJvcmlnaW4iOiJodHRwczovL2Fib3gudG9vbHM6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgxMTIwMzIwMCwiaXNTdWJkb21haW4iOnRydWV9"
 
 # This service searches public catalogue text, separately from file processing.
 # Deploy and verify the production Worker before releasing these discovery links.
@@ -1118,6 +1122,18 @@ net_platform_many = "The page's own ad and measurement scripts loaded from {host
 # is the browser's own message, which stays in whatever language the browser
 # speaks: it comes from the engine, and no translation here can reach it.
 error_broke = "Something broke: {detail}. Reload the page to start over."
+
+# What the video tools say in place of refusing a file cut without re-encoding.
+# See shared/js/visible-copy-ui.js. The two offers differ only in their last
+# sentence, because a visitor is owed the truth about whether the picture is
+# encoded again.
+visible_make = "Make a clean copy and continue"
+visible_cancel = "Cancel"
+visible_offer_copy = "{name} carries playback instructions, usually left by a cut made without re-encoding, that players follow and this tool cannot use as they are. It can make a clean copy with only what you see when it plays, then carry on with that. Nothing is re-encoded, and nothing leaves your device."
+visible_offer_encode = "{name} carries playback instructions, usually left by a cut made without re-encoding, that players follow and this tool cannot use as they are. It can make a clean copy with only what you see when it plays, then carry on with that. The picture is re-encoded once, on your own device."
+visible_working = "Making the copy: {percent}%"
+visible_done = "Working from a clean copy that holds only the visible part. Your original file is unchanged."
+visible_failed = "The clean copy could not be made in this browser. Export the video again from a video editor, then choose the new file here."
 
 # The drop zone while it reads. Two keys rather than one with an `s` appended,
 # for the same reason `guide_one` and `guide_many` are two keys.

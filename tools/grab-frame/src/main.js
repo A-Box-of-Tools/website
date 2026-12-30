@@ -7,6 +7,7 @@ import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { FrameReader, decodeSeries, frameNear } from './frames.js';
 import { drawUpright, frameCanvas } from './draw.js';
 import { FORMATS, clockTime, encodeStill, stillName } from './still.js';
@@ -83,6 +84,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to "Drop a video here" and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput, audio: false });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -160,6 +162,7 @@ async function loadFile(picked) {
   cancelJob();
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   resetView();
   loading = true;
   file = picked;
@@ -229,6 +232,7 @@ async function loadFile(picked) {
   } catch (error) {
     if (current()) {
       showLoadError(errorText(error, 'open.notopened'));
+      visibleCopy.offer(picked, error);
       resetView();
     }
   } finally {
