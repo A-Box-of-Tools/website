@@ -44,3 +44,19 @@ export function seriesPlan({ order, duration = 0, every }) {
 export function coveringInterval(end) {
   return Math.max(0.1, Math.ceil(end / (SERIES_LIMIT - 1) * 1000) / 1000);
 }
+
+/**
+ * The place in the list of the frame somebody typed the number of, or null for
+ * something that is not a number. People count frames from one and the list
+ * from zero. A number past either end goes to that end, because "the last one"
+ * is what a number too big for the clip is most often after.
+ *
+ * @param {string} typed
+ * @param {number} count
+ * @returns {number|null}
+ */
+export function frameFromNumber(typed, count) {
+  const number = Number(typed);
+  if (!String(typed).trim() || !Number.isFinite(number) || count < 1) return null;
+  return Math.max(0, Math.min(Math.trunc(number), count) - 1);
+}

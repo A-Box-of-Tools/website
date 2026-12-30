@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seriesPlan, coveringInterval } from '../../tools/grab-frame/src/plan.js';
+import { seriesPlan, coveringInterval, frameFromNumber } from '../../tools/grab-frame/src/plan.js';
 
 const order = (times) => times.map((time) => ({ time }));
 
@@ -53,4 +53,17 @@ test('exact reader and series refuse duplicate times before allocating a decoder
   const video = { timescale: 100, samples: [{ pts: 0 }, { pts: 0 }] };
   assert.throws(() => new FrameReader({}, video), /read\.duplicatetime/);
   await assert.rejects(decodeSeries({ file: {}, video, indexes: [0, 1], onFrame() { throw new Error('must not publish'); } }), /read\.duplicatetime/);
+});
+
+test('a typed frame number counts from one and stops at the ends of the clip', () => {
+  assert.equal(frameFromNumber('1', 150), 0);
+  assert.equal(frameFromNumber('150', 150), 149);
+  assert.equal(frameFromNumber('9999', 150), 149);
+  assert.equal(frameFromNumber('0', 150), 0);
+  assert.equal(frameFromNumber('-4', 150), 0);
+  assert.equal(frameFromNumber('12.9', 150), 11);
+});
+
+test('an empty or unreadable frame number names no frame', () => {
+  for (const typed of ['', ' ', 'abc']) assert.equal(frameFromNumber(typed, 150), null);
 });

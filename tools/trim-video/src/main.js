@@ -3,6 +3,7 @@
 import { phrase, ltr } from './shared/phrases.js';
 import { sizeText, durationText } from './shared/format.js';
 import { openInPlayer } from './shared/media.js';
+import { wireMuteButton } from './shared/mute-button.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { textImport } from './shared/text-import.js';
@@ -50,6 +51,7 @@ const el = {
   tlNow: $('tl-now'),
   tlTotal: $('tl-total'),
   play: $('play'),
+  mute: $('mute'),
   back5: $('back-5'),
   forward5: $('forward-5'),
   markIn: $('mark-in'),
@@ -587,7 +589,7 @@ function frameTimesOf(video) {
 }
 
 function setTransportEnabled(enabled) {
-  for (const control of [el.play, el.back5, el.forward5]) control.disabled = !enabled;
+  for (const control of [el.play, el.mute, el.back5, el.forward5]) control.disabled = !enabled;
   for (const control of el.speedRow.querySelectorAll('.speed')) control.disabled = !enabled;
 }
 
@@ -689,6 +691,7 @@ function togglePlay() {
 }
 
 el.play.addEventListener('click', togglePlay);
+const sound = wireMuteButton({ button: el.mute, video: el.preview });
 el.back5.addEventListener('click', () => seekTo(currentTime() - 5));
 el.forward5.addEventListener('click', () => seekTo(currentTime() + 5));
 
@@ -1119,6 +1122,9 @@ window.addEventListener('keydown', (event) => {
   } else if (key === 'u') {
     event.preventDefault();
     undoSegment();
+  } else if (key === 'm') {
+    event.preventDefault();
+    if (!event.repeat) sound.toggle();
   } else if (event.key === ' ' && !(event.target instanceof HTMLButtonElement)) {
     event.preventDefault();
     togglePlay();

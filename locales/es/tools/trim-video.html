@@ -33,8 +33,8 @@
       <kbd>O</kbd> donde tiene que terminar, tantas veces como quieras. Cada
       pareja se convierte en una fila de abajo, y el vídeo terminado son esas
       filas, una detrás de otra. Con <kbd>U</kbd> deshaces la última, con
-      <kbd>Espacio</kbd> reproduces y pausas, y las flechas saltan cinco
-      segundos.
+      <kbd>Espacio</kbd> reproduces y pausas, las flechas saltan cinco
+      segundos y <kbd>M</kbd> quita y devuelve el sonido.
     </p>
 
     <div class="stage-wrap">
@@ -59,6 +59,7 @@
       <button type="button" id="play" class="primary" aria-label="Reproducir">▶</button>
       <button type="button" id="back-5" class="ghost" title="Cinco segundos atrás">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="Cinco segundos adelante">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd> Marcar inicio</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd> Marcar final</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd> Deshacer</button>

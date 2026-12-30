@@ -32,8 +32,8 @@
       Toque o vídeo inteiro e aperte <kbd>I</kbd> onde um trecho deve começar e
       <kbd>O</kbd> onde ele deve terminar. Faça isso quantas vezes quiser: cada
       par vira uma linha abaixo, e o vídeo pronto são essas linhas, uma depois da
-      outra. O <kbd>U</kbd> desfaz a última, o <kbd>Espaço</kbd> toca e pausa, e
-      as setas pulam cinco segundos.
+      outra. O <kbd>U</kbd> desfaz a última, o <kbd>Espaço</kbd> toca e pausa,
+      as setas pulam cinco segundos, e o <kbd>M</kbd> desliga e liga o som.
     </p>
 
     <div class="stage-wrap">
@@ -58,6 +58,7 @@
       <button type="button" id="play" class="primary" aria-label="Reproduzir">▶</button>
       <button type="button" id="back-5" class="ghost" title="Voltar cinco segundos">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="Avançar cinco segundos">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd> Marcar início</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd> Marcar fim</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd> Desfazer</button>

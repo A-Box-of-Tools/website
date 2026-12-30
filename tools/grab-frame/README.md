@@ -93,6 +93,12 @@ mid-GOP can easily be one that is watched *after* the frame wanted. Matching on
 the timestamp is the only version of this that is right on a file with B-frames,
 and a file with B-frames is most of them.
 
+The frame number can also be typed, which goes to that frame directly. It counts
+from one, as the readout does, and a number past the end goes to the last frame.
+The field is only there on the exact path: the playback path has no numbers to
+type. The mute button is there on both, and affects nothing but what is heard
+while the clip plays.
+
 ### The one optimisation, and why it is measured in pixels
 
 Stepping forward a frame at a time is how people actually use this, and doing

@@ -32,8 +32,9 @@
     <p class="stage-hint">
       Ziehen Sie den Regler durch den Clip, oder spielen Sie ab und halten Sie
       an, wo Sie wollen. <kbd>&larr;</kbd> und <kbd>&rarr;</kbd> gehen ein
-      Einzelbild weiter, mit <kbd>Umschalttaste</kbd> zehn, und
-      <kbd>Leertaste</kbd> spielt ab und pausiert.
+      Einzelbild weiter, mit <kbd>Umschalttaste</kbd> zehn,
+      <kbd>Leertaste</kbd> spielt ab und pausiert, und <kbd>M</kbd> schaltet den
+      Ton aus und wieder ein.
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -57,6 +58,7 @@
         <button type="button" id="step-on" class="ghost" title="Nächstes Einzelbild (Pfeil rechts)"
           aria-label="Nächstes Einzelbild">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="Position im Clip">
@@ -65,6 +67,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">Zu Bild Nr.</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">Springen</button>
+      </div>
     </div>
   </section>
 

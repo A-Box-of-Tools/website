@@ -125,7 +125,8 @@ body = """
  Toque o vídeo e pare onde quiser, ou arraste o
       controle. Num MP4 o controle anda um quadro por passo, então não existe
       arredondamento entre o que você vê e o que você salva. As setas andam um quadro
-      por vez, e com <kbd>Shift</kbd> andam dez."""
+      por vez, e com <kbd>Shift</kbd> andam dez. Se você já sabe o número do quadro,
+      digite e vá direto até ele. Dá para silenciar o som enquanto procura."""
 
 [[howto]]
 title = "Escolha um formato."

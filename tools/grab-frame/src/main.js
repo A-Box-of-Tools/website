@@ -3,6 +3,7 @@
 import { phrase, fill } from './shared/phrases.js';
 import { sizeText, durationText } from './shared/format.js';
 import { openInPlayer } from './shared/media.js';
+import { wireMuteButton } from './shared/mute-button.js';
 import { saveBlob } from './shared/download.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
@@ -14,7 +15,7 @@ import { FORMATS, clockTime, encodeStill, stillName } from './still.js';
 import { makeZip } from './shared/zip.js';
 import { hasWebCodecs, canDecode, encodableTypes } from './support.js';
 import { makeExample } from './example.js';
-import { seriesPlan, coveringInterval, distinctFrameTimes } from './plan.js';
+import { seriesPlan, coveringInterval, distinctFrameTimes, frameFromNumber } from './plan.js';
 import { throwIfAborted } from './shared/errors.js';
 
 /**
@@ -48,9 +49,13 @@ const el = {
   stepBack: $('step-back'),
   play: $('play'),
   stepOn: $('step-on'),
+  mute: $('mute'),
   scrub: $('scrub'),
   atTime: $('at-time'),
   atFrame: $('at-frame'),
+  jump: $('jump'),
+  jumpFrame: $('jump-frame'),
+  jumpGo: $('jump-go'),
   grabCard: $('grab-card'),
   format: $('format'),
   formatNote: $('format-note'),
@@ -108,6 +113,8 @@ let position = 0;
 /** Where we are, as a frame. Only meaningful on the exact path. */
 let frameIndex = 0;
 let playing = false;
+/** A frame number typed but not yet gone to, which the readout must not replace. */
+let frameTyped = false;
 let working = false;
 let activeJob = null;
 let sourceVersion = 0;
@@ -303,6 +310,7 @@ function releaseFile() {
   media = null;
   file = null;
   playing = false;
+  frameTyped = false;
   wantedFrame = -1;
   shownFrame = -1;
   drawing = null;
@@ -327,6 +335,8 @@ function resetView() {
   el.atTime.textContent = clockTime(0);
   el.atFrame.textContent = '';
   el.scrub.value = '0';
+  el.jump.hidden = true;
+  el.jumpFrame.value = '1';
   el.findCard.inert = true;
   el.settings.inert = true;
   el.seriesPlan.hidden = true;
@@ -352,6 +362,11 @@ function setUpTransport() {
     el.scrub.max = String(Math.max(1, Math.round(duration * 1000)));
     el.scrub.step = '1';
   }
+  // Only the exact path knows its frames by number. The other says in the
+  // readout that it does not, and a field there would promise otherwise.
+  el.jump.hidden = !exact;
+  if (exact) el.jumpFrame.max = String(reader.count);
+  el.mute.disabled = !playable;
   el.play.disabled = !playable;
   el.play.title = phrase(playable ? 'play.title' : 'play.cannot');
 }
@@ -375,6 +390,7 @@ async function goToFrame(index) {
   const version = sourceVersion;
   frameIndex = Math.max(0, Math.min(index, reader.count - 1));
   position = reader.timeOf(frameIndex);
+  frameTyped = false;
   el.scrub.value = String(frameIndex);
   updateReadout();
   await showFrame(frameIndex);
@@ -403,6 +419,11 @@ function updateReadout() {
       total: reader.count.toLocaleString(),
     })
     : phrase('at.notread');
+  // The field follows the clip, so the number in it is a place to count from,
+  // except under somebody who is in the middle of typing another one.
+  if (exact && !frameTyped && !(playing && document.activeElement === el.jumpFrame)) {
+    el.jumpFrame.value = String(frameIndex + 1);
+  }
 }
 
 /**
@@ -544,6 +565,25 @@ el.preview.addEventListener('ended', () => pause());
 el.stepBack.addEventListener('click', () => step(-1));
 el.stepOn.addEventListener('click', () => step(1));
 
+/** Go to the frame whose number, counted from one as the readout counts, was typed. */
+function jumpToTyped() {
+  if (!ready() || working || !exact) return;
+  // Read before pausing, because pausing puts its own frame in the field.
+  const index = frameFromNumber(el.jumpFrame.value, reader.count);
+  if (playing) pause();
+  goToFrame(index ?? frameIndex);
+}
+
+el.jumpFrame.addEventListener('input', () => { frameTyped = true; });
+el.jumpFrame.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  jumpToTyped();
+});
+el.jumpGo.addEventListener('click', jumpToTyped);
+
+const sound = wireMuteButton({ button: el.mute, video: el.preview });
+
 el.scrub.addEventListener('input', () => {
   if (!ready() || working) { el.scrub.value = String(exact ? frameIndex : Math.round(position * 1000)); return; }
   if (playing) pause();
@@ -563,6 +603,9 @@ document.addEventListener('keydown', (event) => {
     if (!playable) return;
     if (playing) pause();
     else play();
+  } else if (event.key.toLowerCase() === 'm') {
+    if (event.repeat) return;
+    sound.toggle();
   } else return;
 
   event.preventDefault();

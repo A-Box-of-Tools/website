@@ -31,7 +31,8 @@
 
     <p class="stage-hint">
       拖动滑块在片子里移动，或者播放然后在想要的地方停下。<kbd>&larr;</kbd> 和
-      <kbd>&rarr;</kbd> 一次挪一帧，配合 <kbd>Shift</kbd> 一次挪十帧，<kbd>空格</kbd>播放和暂停。
+      <kbd>&rarr;</kbd> 一次挪一帧，配合 <kbd>Shift</kbd> 一次挪十帧，<kbd>空格</kbd>播放和暂停，
+      <kbd>M</kbd> 关闭或打开声音。
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -55,6 +56,7 @@
         <button type="button" id="step-on" class="ghost" title="下一帧（右方向键）"
           aria-label="下一帧">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="在片子里的位置">
@@ -63,6 +65,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">跳到第几帧</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">跳转</button>
+      </div>
     </div>
   </section>
 

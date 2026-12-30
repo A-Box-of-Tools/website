@@ -131,7 +131,9 @@ body = """
       wollen, oder ziehen Sie den Regler. Bei einem MP4 rückt der Regler je Schritt
       um genau ein Einzelbild vor, zwischen dem, was Sie sehen, und dem, was Sie
       speichern, wird also nichts gerundet. Die Pfeiltasten gehen ein Einzelbild
-      weiter, mit gehaltener <kbd>Umschalttaste</kbd> zehn."""
+      weiter, mit gehaltener <kbd>Umschalttaste</kbd> zehn. Wenn Sie die
+      Bildnummer schon kennen, geben Sie sie ein und springen direkt dorthin. Der
+      Ton lässt sich beim Suchen stummschalten."""
 
 [[howto]]
 title = "Wählen Sie ein Format."
