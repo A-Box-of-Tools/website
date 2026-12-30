@@ -1,0 +1,26 @@
+{
+  "id": "/redact-for-ai/",
+  "name": "Redact Text for AI",
+  "short_name": "Redact Text for AI",
+  "description": "Swap names, phones, emails and account numbers for labels before you paste, then turn the labels back into the real words in the reply.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

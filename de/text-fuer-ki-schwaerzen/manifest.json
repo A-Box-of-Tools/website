@@ -1,0 +1,26 @@
+{
+  "id": "/de/text-fuer-ki-schwaerzen/",
+  "name": "Text f\u00fcr KI schw\u00e4rzen",
+  "short_name": "Text f\u00fcr KI schw\u00e4rzen",
+  "description": "Tauschen Sie Namen, Telefonnummern, E-Mail-Adressen und Kontonummern vor dem Einf\u00fcgen gegen Platzhalter, und machen Sie daraus in der Antwort wieder die echten W\u00f6rter.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "/ja/redact-for-ai/",
+  "name": "AI\u7528\u30c6\u30ad\u30b9\u30c8\u30de\u30b9\u30ad\u30f3\u30b0",
+  "short_name": "AI\u7528\u30c6\u30ad\u30b9\u30c8\u30de\u30b9\u30ad\u30f3\u30b0",
+  "description": "\u8cbc\u308a\u4ed8\u3051\u308b\u524d\u306b\u3001\u540d\u524d\u30fb\u96fb\u8a71\u756a\u53f7\u30fb\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u30fb\u53e3\u5ea7\u756a\u53f7\u3092\u30e9\u30d9\u30eb\u306b\u7f6e\u304d\u63db\u3048\u3001\u8fd4\u3063\u3066\u304d\u305f\u56de\u7b54\u306e\u4e2d\u3067\u30e9\u30d9\u30eb\u3092\u5143\u306e\u8a00\u8449\u306b\u623b\u3057\u307e\u3059\u3002",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

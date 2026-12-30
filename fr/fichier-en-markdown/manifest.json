@@ -1,0 +1,26 @@
+{
+  "id": "/fr/fichier-en-markdown/",
+  "name": "Fichier en Markdown",
+  "short_name": "Fichier en Markdown",
+  "description": "Transformez un PDF, un document Word ou une feuille de calcul en Markdown propre pour vos notes ou pour une IA. Titres, listes et tableaux compris.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

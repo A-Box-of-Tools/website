@@ -1,0 +1,26 @@
+{
+  "id": "/zh/content-credentials/",
+  "name": "\u5185\u5bb9\u51ed\u636e\u68c0\u67e5",
+  "short_name": "\u5185\u5bb9\u51ed\u636e\u68c0\u67e5",
+  "description": "\u6709\u4e9b\u56fe\u7247\u5e26\u7740\u4e00\u4efd\u7b7e\u8fc7\u540d\u7684\u8bb0\u5f55\u3002\u8bfb\u4e00\u8bfb\u5b83\uff1a\u8c01\u7b7e\u7684\u540d\uff0c\u7528\u6ca1\u7528 AI\uff0c\u4e4b\u540e\u6709\u6ca1\u6709\u6539\u52a8\u8fc7\u3002\u56fe\u7247\u7559\u5728\u4f60\u7684\u8bbe\u5907\u4e0a\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

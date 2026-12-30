@@ -1,0 +1,26 @@
+{
+  "id": "/file-to-markdown/",
+  "name": "File to Markdown",
+  "short_name": "File to Markdown",
+  "description": "Turn a PDF, a Word document or a spreadsheet into clean Markdown for your notes or for an AI. Headings, lists and tables included.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

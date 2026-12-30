@@ -1,0 +1,26 @@
+{
+  "id": "/pt/comparar-pdf-e-imagens/",
+  "name": "Comparador de PDFs e imagens",
+  "short_name": "Comparador de PDFs e imagens",
+  "description": "D\u00ea a vers\u00e3o que voc\u00ea mandou e a vers\u00e3o que recebeu de volta. A ferramenta lista cada palavra alterada num PDF, ou marca cada parte alterada de uma imagem.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

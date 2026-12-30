@@ -1,0 +1,26 @@
+{
+  "id": "/zh/magnification-calculator/",
+  "name": "\u653e\u5927\u500d\u7387\u8ba1\u7b97\u5668",
+  "short_name": "\u653e\u5927\u500d\u7387\u8ba1\u7b97\u5668",
+  "description": "\u8f93\u5165\u5929\u6587\u671b\u8fdc\u955c\u3001\u53cc\u7b52\u671b\u8fdc\u955c\u3001\u663e\u5fae\u955c\u6216\u653e\u5927\u955c\u4e0a\u5370\u7684\u6570\u5b57\uff0c\u6309\u6bd4\u4f8b\u770b\u770b\u5b83\u4eec\u7ed9\u51fa\u7684\u89c6\u91ce\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

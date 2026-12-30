@@ -1,0 +1,26 @@
+{
+  "id": "/ja/skill-checker/",
+  "name": "\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u30b9\u30ad\u30eb\u30c1\u30a7\u30c3\u30ab\u30fc",
+  "short_name": "\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u30b9\u30ad\u30eb\u30c1\u30a7\u30c3\u30ab\u30fc",
+  "description": "\u30b9\u30ad\u30eb\u3092\u958b\u304d\u3001\u96a0\u308c\u305f\u30c6\u30ad\u30b9\u30c8\u3001\u30b3\u30de\u30f3\u30c9\u3001\u78ba\u8a8d\u306a\u3057\u306b\u3067\u304d\u308b\u3053\u3068\u3001\u63a5\u7d9a\u5148\u3092\u898b\u3066\u3001\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u3088\u308a\u5148\u306b\u8aad\u307f\u307e\u3059\u3002",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

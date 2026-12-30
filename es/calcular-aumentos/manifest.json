@@ -1,0 +1,26 @@
+{
+  "id": "/es/calcular-aumentos/",
+  "name": "Calculadora de aumentos",
+  "short_name": "Calculadora de aumentos",
+  "description": "Escribe los n\u00fameros impresos en un telescopio, unos prism\u00e1ticos, un microscopio o una lupa y mira la vista que dan, a escala.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

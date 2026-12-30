@@ -1,0 +1,26 @@
+{
+  "id": "/zh/file-to-markdown/",
+  "name": "\u6587\u4ef6\u8f6c Markdown",
+  "short_name": "\u6587\u4ef6\u8f6c Markdown",
+  "description": "\u628a PDF\u3001Word \u6587\u6863\u6216\u7535\u5b50\u8868\u683c\u8f6c\u6210\u5e72\u51c0\u7684 Markdown\uff0c\u62ff\u53bb\u8bb0\u7b14\u8bb0\u6216\u8005\u4ea4\u7ed9 AI\u3002\u6807\u9898\u3001\u5217\u8868\u548c\u8868\u683c\u90fd\u5728\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

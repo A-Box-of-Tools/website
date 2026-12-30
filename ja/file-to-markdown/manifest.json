@@ -1,0 +1,26 @@
+{
+  "id": "/ja/file-to-markdown/",
+  "name": "\u30d5\u30a1\u30a4\u30eb\u3092Markdown\u306b",
+  "short_name": "\u30d5\u30a1\u30a4\u30eb\u3092Markdown\u306b",
+  "description": "PDF\u3001Word\u6587\u66f8\u3001\u8868\u8a08\u7b97\u30d5\u30a1\u30a4\u30eb\u3092\u3001\u30e1\u30e2\u3084AI\u306b\u4f7f\u3048\u308b\u304d\u308c\u3044\u306aMarkdown\u306b\u3057\u307e\u3059\u3002\u898b\u51fa\u3057\u3082\u3001\u30ea\u30b9\u30c8\u3082\u3001\u8868\u3082\u6b8b\u308a\u307e\u3059\u3002",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

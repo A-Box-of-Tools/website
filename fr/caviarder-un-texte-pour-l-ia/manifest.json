@@ -1,0 +1,26 @@
+{
+  "id": "/fr/caviarder-un-texte-pour-l-ia/",
+  "name": "Caviarder un texte pour l'IA",
+  "short_name": "Caviarder un texte pour l'IA",
+  "description": "Remplacez noms, t\u00e9l\u00e9phones, adresses e-mail et num\u00e9ros de compte par des \u00e9tiquettes avant de coller, puis retransformez les \u00e9tiquettes en vrais mots dans la r\u00e9ponse.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

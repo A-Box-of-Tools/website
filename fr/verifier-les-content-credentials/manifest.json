@@ -1,0 +1,26 @@
+{
+  "id": "/fr/verifier-les-content-credentials/",
+  "name": "V\u00e9rificateur de Content Credentials",
+  "short_name": "V\u00e9rificateur de Content Credentials",
+  "description": "Lisez la fiche sign\u00e9e que portent certaines images : qui l'a sign\u00e9e, si une IA a servi, et si quelque chose a chang\u00e9 depuis. Votre image reste sur votre appareil.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

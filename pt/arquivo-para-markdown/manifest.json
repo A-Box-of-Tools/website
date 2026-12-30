@@ -1,0 +1,26 @@
+{
+  "id": "/pt/arquivo-para-markdown/",
+  "name": "Arquivo para Markdown",
+  "short_name": "Arquivo para Markdown",
+  "description": "Transforme um PDF, um documento do Word ou uma planilha em Markdown limpo para as suas notas ou para uma IA. Com t\u00edtulos, listas e tabelas.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

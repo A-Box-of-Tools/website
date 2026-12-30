@@ -1,0 +1,26 @@
+{
+  "id": "/es/comparar-pdf-e-imagenes/",
+  "name": "Comparador de PDF e im\u00e1genes",
+  "short_name": "Comparador de PDF e im\u00e1genes",
+  "description": "Dale la versi\u00f3n que enviaste y la que te han devuelto. Hace una lista de cada palabra cambiada en un PDF, o marca cada parte cambiada de una imagen.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

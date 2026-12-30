@@ -1,0 +1,26 @@
+{
+  "id": "/es/censurar-texto-para-ia/",
+  "name": "Censor de texto para IA",
+  "short_name": "Censor de texto para IA",
+  "description": "Cambia nombres, tel\u00e9fonos, correos y n\u00fameros de cuenta por etiquetas antes de pegar, y vuelve a convertir las etiquetas en las palabras reales en la respuesta.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

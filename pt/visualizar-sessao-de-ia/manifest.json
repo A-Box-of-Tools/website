@@ -1,0 +1,26 @@
+{
+  "id": "/pt/visualizar-sessao-de-ia/",
+  "name": "Visualizador e tarjador de sess\u00f5es de IA",
+  "short_name": "Visualizador e tarjador de sess\u00f5es de IA",
+  "description": "Abra um arquivo de sess\u00e3o, leia-o como uma conversa e salve uma c\u00f3pia sem as chaves, as senhas e os nomes que est\u00e3o nele.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

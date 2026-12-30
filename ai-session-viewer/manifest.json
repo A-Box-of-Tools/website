@@ -1,0 +1,26 @@
+{
+  "id": "/ai-session-viewer/",
+  "name": "AI Session Viewer & Redactor",
+  "short_name": "AI Session Viewer & Redactor",
+  "description": "Open a session file, read it as a conversation, and save a copy without the keys, passwords and names in it.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

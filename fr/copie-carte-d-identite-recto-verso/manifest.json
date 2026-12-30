@@ -1,0 +1,26 @@
+{
+  "id": "/fr/copie-carte-d-identite-recto-verso/",
+  "name": "Copie de carte d'identit\u00e9",
+  "short_name": "Copie de carte d'identit\u00e9",
+  "description": "Les deux faces de la carte, sur une seule feuille, \u00e0 sa taille r\u00e9elle.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

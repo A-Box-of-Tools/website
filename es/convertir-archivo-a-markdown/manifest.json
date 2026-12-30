@@ -1,0 +1,26 @@
+{
+  "id": "/es/convertir-archivo-a-markdown/",
+  "name": "Archivo a Markdown",
+  "short_name": "Archivo a Markdown",
+  "description": "Convierte un PDF, un documento de Word o una hoja de c\u00e1lculo en Markdown limpio para tus notas o para una IA. Con t\u00edtulos, listas y tablas.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

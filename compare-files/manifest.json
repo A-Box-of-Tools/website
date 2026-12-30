@@ -1,0 +1,26 @@
+{
+  "id": "/compare-files/",
+  "name": "Compare PDFs and Images",
+  "short_name": "Compare PDFs and Images",
+  "description": "Give it the version you sent and the version you got back. It lists every changed word in a PDF, or marks every changed part of a picture.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

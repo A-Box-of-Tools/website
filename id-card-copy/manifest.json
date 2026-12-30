@@ -1,0 +1,26 @@
+{
+  "id": "/id-card-copy/",
+  "name": "ID Card Copy",
+  "short_name": "ID Card Copy",
+  "description": "Both sides of the card, on one sheet, at its real size.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

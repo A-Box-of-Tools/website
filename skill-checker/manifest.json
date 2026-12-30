@@ -1,0 +1,26 @@
+{
+  "id": "/skill-checker/",
+  "name": "Agent Skill Checker",
+  "short_name": "Agent Skill Checker",
+  "description": "Open a skill, see its hidden text, its commands, what it may do without asking and where it connects, and read it before your agent does.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

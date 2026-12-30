@@ -1,0 +1,26 @@
+{
+  "id": "/magnification-calculator/",
+  "name": "Magnification Calculator",
+  "short_name": "Magnification Calculator",
+  "description": "Type the numbers printed on a telescope, binoculars, a microscope or a magnifying glass, and see the view they give, to scale.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

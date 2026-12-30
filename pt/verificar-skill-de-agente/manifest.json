@@ -1,0 +1,26 @@
+{
+  "id": "/pt/verificar-skill-de-agente/",
+  "name": "Verificador de skills de agente",
+  "short_name": "Verificador de skills de agente",
+  "description": "Abra uma skill, veja o texto escondido, os comandos, o que ela pode fazer sem perguntar e aonde se conecta, e leia-a antes que o seu agente leia.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

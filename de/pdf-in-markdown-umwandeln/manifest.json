@@ -1,0 +1,26 @@
+{
+  "id": "/de/pdf-in-markdown-umwandeln/",
+  "name": "Datei zu Markdown",
+  "short_name": "Datei zu Markdown",
+  "description": "Machen Sie aus einem PDF, einem Word-Dokument oder einer Tabelle sauberes Markdown, f\u00fcr Ihre Notizen oder f\u00fcr eine KI. Mit \u00dcberschriften, Listen und Tabellen.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">abox.tools（A Box of Tools）提供免费的图片压缩、PDF、视频、音频和文本工具，在浏览器里就地处理文件，无须上传处理。</subtitle>
+  <id>https://abox.tools/zh/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/zh/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/zh/"/>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/zh/</uri>
+  </author>
+  <entry>
+    <title type="html">MP4 转换</title>
+    <id>https://abox.tools/zh/convert-to-mp4/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/convert-to-mp4/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">在浏览器里把 WebM、MKV、MOV 或任何 MP4 变成装着 H.264 和 AAC 的 MP4，也就是每一部手机、每一个浏览器和上传表单都收的那种文件。已经是 H.264、AAC 的轨道原样复制；其余的在你的机器上重新编码。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">延时视频</title>
+    <id>https://abox.tools/zh/timelapse-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/timelapse-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">把长视频做成延时摄影，10 倍、60 倍，或者你自己填的倍数。在浏览器里跑，不上传，没有水印，断网也能用。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频倒放</title>
+    <id>https://abox.tools/zh/reverse-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/reverse-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">把 MP4、MOV 或 WebM 反过来放，声音也一并倒过来。全在浏览器里跑：什么都不上传，没有水印，断网照样能用。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频剪切</title>
+    <id>https://abox.tools/zh/trim-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/trim-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">标记要保留的片段，在浏览器中保存为一个视频。复制模式保留已编码的帧；精确剪切和录制会重新编码。无需上传，可离线使用。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频压缩</title>
+    <id>https://abox.tools/zh/compress-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/compress-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">在浏览器里把视频压到 8、16、25 或任意兆字节以下。说出大小，工具选画面尺寸和码率，编码，再量结果。什么都不上传，声音原样复制过去。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频截帧</title>
+    <id>https://abox.tools/zh/grab-frame/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/grab-frame/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">把 MP4、MOV 或 WebM 的任意一帧存成原尺寸 PNG 或 JPEG。可以一帧一帧地挪，也可以每隔几秒截一张。全在浏览器里跑，什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频旋转</title>
+    <id>https://abox.tools/zh/rotate-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/rotate-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">在浏览器里旋转视频。使用文件头旋转时，每一帧画面原样复制；为老播放器把旋转烧进画面时，画面会重新编码。AAC 声音原样复制，其他能解码的声音重新编码为 AAC，也可以去掉声音。MP4、MOV、WebM、MKV 进，MP4 出。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频裁剪</title>
+    <id>https://abox.tools/zh/crop-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/crop-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">把 MP4、MOV 或 WebM 裁成任意形状，方图、9:16 竖屏，或者精确到像素的一个框。在浏览器里跑，不上传，声音留着，断网也能用。</summary>
+  </entry>
+  <entry>
+    <title type="html">视频转 GIF</title>
+    <id>https://abox.tools/zh/video-to-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/video-to-gif/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">把 MP4、MOV 或 WebM 里的一段做成 GIF 动图。段落、宽度和帧率你来定，读帧和写 GIF 都在你的浏览器里完成。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">AI 会话查看与脱敏</title>
+    <id>https://abox.tools/zh/ai-session-viewer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/ai-session-viewer/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">打开 Claude Code 或 Codex 的会话 JSONL 文件，像对话一样阅读。找出 API 密钥、密码、邮箱和姓名，由你逐条核对，再存成脱敏的 JSONL、Markdown 或 HTML 副本。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">AI 文本脱敏</title>
+    <id>https://abox.tools/zh/redact-for-ai/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/redact-for-ai/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">把文本粘贴到 ChatGPT、Claude 或 DeepSeek 之前，先把姓名、电话、邮箱、地址和账号换成 [NAME_1] 这样的标签，再把回答贴回来，还原真正的词。全程在浏览器里进行，不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">PDF 与图片比对</title>
+    <id>https://abox.tools/zh/compare-files/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/compare-files/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">在浏览器里比对 PDF 或图片的两个版本。PDF 会列出改动、新增、删除和移动的词，并注明页码；图片会把每一处不同框出来并编号。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">内容凭据检查</title>
+    <id>https://abox.tools/zh/content-credentials/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/content-credentials/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">在浏览器里检查图片的内容凭据（Content Credentials）：谁签的名，记录里是否写着由 AI 生成，签名之后有没有改动过，并用 C2PA 信任列表核对签名。不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">安装智能体技能之前，怎么检查</title>
+    <id>https://abox.tools/zh/guides/check-an-agent-skill/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/check-an-agent-skill/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">一份 SKILL.md 能让 Claude Code 或 Codex 做什么，文字怎么瞒过你却瞒不过模型，该留意哪些权限，以及为什么扫描什么都没找到，也不代表技能安全。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么分享 AI 编程会话，又不把机密分享出去</title>
+    <id>https://abox.tools/zh/guides/share-an-ai-coding-session/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/share-an-ai-coding-session/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Claude Code 和 Codex 把会话文件放在哪里，除了对话里面还有什么，分享之前怎么去掉密钥、密码和姓名，以及里面要是有真的密钥该怎么办。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么判断一张图片是不是 AI 生成的</title>
+    <id>https://abox.tools/zh/guides/check-if-an-image-was-made-with-ai/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/check-if-an-image-was-made-with-ai/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">该试什么，按什么顺序，每个答案又值多少：内容凭据、文件里留下的备注、找到最早的那一份，以及为什么 AI 检测器给出的百分比不算证据。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么把文本贴给 AI，又不把姓名交出去</title>
+    <id>https://abox.tools/zh/guides/paste-into-ai-without-names/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/paste-into-ai-without-names/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">问 ChatGPT、Claude 或 DeepSeek 之前，怎么把姓名、电话和账号换成标签，怎么在回答里换回真正的词，以及哪些东西工具没法替你拿掉。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么把文档转成 Markdown</title>
+    <id>https://abox.tools/zh/guides/turn-a-document-into-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/turn-a-document-into-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">从 PDF、.docx 或 .xlsx 里得到干净的 Markdown，用于笔记、维基或 AI 提示词。该从哪个文件开始，会丢掉什么，表格和标题怎么核对，扫描件怎么办。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么比对一份 PDF 的两个版本</title>
+    <id>https://abox.tools/zh/guides/compare-two-versions-of-a-pdf/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/compare-two-versions-of-a-pdf/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">合同、报价或报告发回来了，找出每一个改动的词。按词比对会漏掉什么，扫描件和签名怎么办，以及怎么把页面的样子也比对一遍。</summary>
+  </entry>
+  <entry>
+    <title type="html">文件转 Markdown</title>
+    <id>https://abox.tools/zh/file-to-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/file-to-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">在浏览器里把 PDF、.docx 或 .xlsx 转成 Markdown。保留标题、列表、表格、链接和脚注，并告诉你哪些内容没有带上。适合笔记、维基和 AI 提示词。扫描页里没有文字可转。什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">智能体技能检查</title>
+    <id>https://abox.tools/zh/skill-checker/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/skill-checker/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">打开 Claude Code 或 Codex 的技能文件夹、.zip 或 SKILL.md，查看隐藏的 Unicode、危险命令、工具权限、钩子、主机、泄露的密钥和格式错误，每一条都注明所在行。不运行，不上传，也不会说哪个技能安全。</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF 分析</title>
+    <id>https://abox.tools/zh/gif-analyzer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/gif-analyzer/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">在浏览器里检查 GIF 的帧、延时、调色板和逐字节的体积明细。查看又大又慢的动图，不用上传，也不改动文件。</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF 制作</title>
+    <id>https://abox.tools/zh/gif-maker/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/gif-maker/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">把 JPG、PNG、WebP 或 AVIF 图片做成 GIF 动图，免费，全程在浏览器里完成。顺序、快慢和尺寸都由你定。什么都不上传，断网也能用。</summary>
+  </entry>
+  <entry>
+    <title type="html">一个 GIF 里到底装着什么</title>
+    <id>https://abox.tools/zh/guides/whats-inside-a-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/whats-inside-a-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">检查 GIF 的帧、时间、处置方式和调色板，找出动画过大或过慢的原因。读懂容量分布，再选择提取帧、编辑或转成 MP4。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么用图片做一个动图 GIF</title>
+    <id>https://abox.tools/zh/guides/make-a-gif-from-images/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/make-a-gif-from-images/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">把一组图片变成一个动图 GIF：GIF 到底能放多快、调色板那个选项改的是什么，以及真正能让文件变小的三件事。</summary>
+  </entry>
+  <entry>
+    <title type="html">怎么把身份证正反面复印到一页上</title>
+    <id>https://abox.tools/zh/guides/copy-both-sides-of-an-id-card/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/copy-both-sides-of-an-id-card/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">有人要你的身份证复印件，正反面在一页上。两面怎么拍，怎么按原大放到 A4 或 Letter 纸上，怎么打印才不会缩小，以及怎么写明复印件的用途。</summary>
+  </entry>
+  <entry>
+    <title type="html">身份证复印件</title>
+    <id>https://abox.tools/zh/id-card-copy/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/id-card-copy/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">把身份证或驾驶证的正反两面按原大放到一张 A4 或 Letter 纸上，或者合成一张图片。证件在你的浏览器里找出、摆正、裁好，什么都不上传。</summary>
+  </entry>
+  <entry>
+    <title type="html">如何不经云端在两台电脑之间同步文件夹</title>
+    <id>https://abox.tools/zh/guides/sync-a-folder-between-two-computers/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/sync-a-folder-between-two-computers/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">在浏览器里比较两台电脑上的文件夹，通过你的网络直接复制文件，让两边保持一致。不上传，不用账号，也不删除任何文件。</summary>
+  </entry>
+  <entry>
+    <title type="html">文件夹同步</title>
+    <id>https://abox.tools/zh/folder-sync/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/folder-sync/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">让两台电脑上的文件夹保持一致。比较两个文件夹，逐一检查每处改动，再在同一网络的浏览器之间直接复制文件。不上传，不用账号，不删除任何文件。</summary>
+  </entry>
+  <entry>
+    <title type="html">放大倍率告诉你什么，又漏掉了什么</title>
+    <id>https://abox.tools/zh/guides/understand-magnification/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/zh/guides/understand-magnification/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">8×42、40×/0.65 和 675× 到底在说什么：东西看起来多大，视野里装得下多少，以及为什么决定细节的是镜片的宽度。还能按你自己的仪器算出极限。</summary>
+  </entry>
+</feed>

@@ -1,0 +1,26 @@
+{
+  "id": "/fr/verificateur-de-skills/",
+  "name": "V\u00e9rificateur de skills d'agent",
+  "short_name": "V\u00e9rificateur de skills d'agent",
+  "description": "Ouvrez un skill, voyez son texte cach\u00e9, ses commandes, ce qu'il peut faire sans demander et o\u00f9 il se connecte, et lisez-le avant votre agent.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "/de/ki-sitzung-anzeigen/",
+  "name": "KI-Sitzungs-Betrachter & -Schw\u00e4rzer",
+  "short_name": "KI-Sitzungs-Betrachter & -Schw\u00e4rzer",
+  "description": "\u00d6ffnen Sie eine Sitzungsdatei, lesen Sie sie als Gespr\u00e4ch, und speichern Sie eine Kopie ohne die Schl\u00fcssel, Passw\u00f6rter und Namen darin.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

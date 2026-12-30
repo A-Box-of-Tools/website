@@ -1,0 +1,26 @@
+{
+  "id": "/zh/redact-for-ai/",
+  "name": "AI \u6587\u672c\u8131\u654f",
+  "short_name": "AI \u6587\u672c\u8131\u654f",
+  "description": "\u7c98\u8d34\u4e4b\u524d\uff0c\u628a\u59d3\u540d\u3001\u7535\u8bdd\u3001\u90ae\u7bb1\u548c\u8d26\u53f7\u6362\u6210\u6807\u7b7e\uff1b\u62ff\u5230\u56de\u7b54\uff0c\u518d\u628a\u6807\u7b7e\u53d8\u56de\u771f\u6b63\u7684\u8bcd\u3002",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

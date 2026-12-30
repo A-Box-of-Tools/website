@@ -1,0 +1,1993 @@
+{
+  "format": 1,
+  "scopes": {
+    "/": {
+      "version": "1f3c6ee185",
+      "worker_sha256": "9d5d94b0ba5c72773c10bf2dfa24be82f7962f615f17bd6c7387c60fe1322547"
+    },
+    "/ai-session-viewer/": {
+      "version": "d2b9101dd8",
+      "worker_sha256": "170949fe8f54b61b46dde8af95abda2ef01c44a88de0afdc9f6922d0e7f02786"
+    },
+    "/avif-to-jpg/": {
+      "version": "e75aafa760",
+      "worker_sha256": "bbeb9004a5d6e11de630062ed330837df5f165f323cb17a8eea465b1e1524e69"
+    },
+    "/base64/": {
+      "version": "d686a174ef",
+      "worker_sha256": "2cfbff3d26a005642a4c069de2ab5f96c048e79034bb6efe07c6d747c140a203"
+    },
+    "/business-profile-preview/": {
+      "version": "282b3f5ffe",
+      "worker_sha256": "0d5bee1637d5a2a57c934315f9d3e11646ea72177a97f13b5c724cdbb5908f1f"
+    },
+    "/compare-files/": {
+      "version": "bc7d793728",
+      "worker_sha256": "57fa93c21fdfee55fe0938809e9b09a6cee36a4b3507a3baec21d718924d20d8"
+    },
+    "/compare-heights/": {
+      "version": "dcd3ff16c3",
+      "worker_sha256": "3e91dd57b4c11e06abe9ad3e00ff58f472b915c326910e3a72621e6b4d8e8bcd"
+    },
+    "/compress-image/": {
+      "version": "56d31a70e4",
+      "worker_sha256": "b16cacc09cc1bf9776d79c5a98ada4eb7488b8c3e326f75f258d1dae9863451c"
+    },
+    "/compress-pdf/": {
+      "version": "3820cf6822",
+      "worker_sha256": "e16c40edfa6109728d2d92dabeb5df1d1ed37d4148290355f90e2642154185ff"
+    },
+    "/compress-video/": {
+      "version": "e4d5273793",
+      "worker_sha256": "769b2102bf313921c2415f7806b84f2eb655f7a2c20a7bf79a4483225ec3c386"
+    },
+    "/content-credentials/": {
+      "version": "3969bb1793",
+      "worker_sha256": "9a8b1764c77f01cb97ccfb2779b68831e7cefa605d3e0113fc1daf0441057a2b"
+    },
+    "/convert-to-mp4/": {
+      "version": "86128004bd",
+      "worker_sha256": "2c98c2c1a661711f83d5f48ae72e63db3a4faa014224d5c2da1e967ca96d8227"
+    },
+    "/crop-video/": {
+      "version": "7b8d3e4eaa",
+      "worker_sha256": "d65681137f30e68cecf872d0da5b49091a6d46526e7b5e1cad588f282dc3ba16"
+    },
+    "/de/": {
+      "version": "69e99d1f5f",
+      "worker_sha256": "0a56e6e04f1b641633549b578c59669a67293b14c2cb2b48e1c17021c6fb1aa7"
+    },
+    "/de/agent-skill-pruefen/": {
+      "version": "3acfb9737d",
+      "worker_sha256": "9e9de55dec11c6bba886d18f2151434dc9597712c8ed48a36171318f16eb7877"
+    },
+    "/de/audio-bearbeiten/": {
+      "version": "0373137178",
+      "worker_sha256": "fea4e6ccf925900eb50254416f6988a19623bd53b3f7a8e54a3616332b10166b"
+    },
+    "/de/audio-schneiden/": {
+      "version": "aa0f249a37",
+      "worker_sha256": "91c2a0072054864f1ec64156cad14c418d8eeb3c9df9e307387e1576d5fe14c4"
+    },
+    "/de/ausweis-kopieren/": {
+      "version": "3550f48a9d",
+      "worker_sha256": "27b2018a231b001c50af2e53994d2ee27897152e74017c1de870b7935669904a"
+    },
+    "/de/avif-in-jpg-umwandeln/": {
+      "version": "b05898cdc5",
+      "worker_sha256": "7842c7e260f52ec6a37f76ef1927797a0da044a545b3274dc8ca2a8ba83e23c1"
+    },
+    "/de/base64-kodieren/": {
+      "version": "864a382402",
+      "worker_sha256": "a0b3853c93e407f1a4d0daddeee7054598c262f0bae38183238de8a1e25a2b7a"
+    },
+    "/de/belege-rechnungen-auslesen/": {
+      "version": "1e2feb3a5b",
+      "worker_sha256": "0328d87573264fdd9dd3a2c7bf14a62b508852a399f2f16c39e41d199048ee66"
+    },
+    "/de/bild-als-base64/": {
+      "version": "ac122e4735",
+      "worker_sha256": "1fbe3bb529237317943b50a51017d30881a85ad5a9e1b86127b40e0fea800373"
+    },
+    "/de/bild-in-svg-umwandeln/": {
+      "version": "36c790ff62",
+      "worker_sha256": "bf51e26241f83b63a546bbc78276449b90f3d9a84b2f994528f775aeb566908e"
+    },
+    "/de/bild-komprimieren/": {
+      "version": "86971fafa7",
+      "worker_sha256": "695771902d283aca9f162f151eba30ee21e43f3a70e56a7b6d02d2da064e949c"
+    },
+    "/de/bild-schwaerzen/": {
+      "version": "7d30e509ce",
+      "worker_sha256": "0a587b918d7e09b1fc934bfcfdda54f482004cb49cf99fef546085b83fb73437"
+    },
+    "/de/bilder-in-pdf-umwandeln/": {
+      "version": "edf57ef74c",
+      "worker_sha256": "febbaa49bdf3265decbabd875a5c6dd9ee0c1875b2bba3c3e7117fc4bcaeb06a"
+    },
+    "/de/bilder-in-video-umwandeln/": {
+      "version": "b2e101f3fe",
+      "worker_sha256": "e2e4418b507f0c7a749c2d1fb7b51ac1d0ffa88a083912b878b9cc96bab32f8c"
+    },
+    "/de/bilder-stacken/": {
+      "version": "27d34e7b2e",
+      "worker_sha256": "06573deaf7cefd99998ca17dd797beed0752de360937ebf12d537e14405ef504"
+    },
+    "/de/bildgroesse-aendern/": {
+      "version": "57d46a66ac",
+      "worker_sha256": "60ed1cd795d9b34004067b8ebb829cbce618cc12cf4c184cb5a6f5835eb55486"
+    },
+    "/de/biometrisches-passbild/": {
+      "version": "150ecd3f92",
+      "worker_sha256": "6d9a9ee02d42007d44bfc7115762ec80d082b861fc88b19f74a3148a33fda980"
+    },
+    "/de/content-credentials-pruefen/": {
+      "version": "8e335bcdc7",
+      "worker_sha256": "b38161ca07aa730a9b14d9662eade73ba2e778a32576afa091b5ef6ca59e4830"
+    },
+    "/de/dicom-viewer/": {
+      "version": "5bf24a6686",
+      "worker_sha256": "57ffb5e08a306ce93a78cda207f63c12e67d199092f187309ba34df9320285ec"
+    },
+    "/de/dokumente-scannen/": {
+      "version": "6adea85287",
+      "worker_sha256": "c5667c6b5372aa43a69021131bbb41d6a427d111fe4bc69a805cf28a5dddb0a6"
+    },
+    "/de/exif-daten-entfernen/": {
+      "version": "5cd4d5859e",
+      "worker_sha256": "2b9cfe2c0ba977e3586777c1fc1a2ee15f648d6b374d1902b6d6783488de14c8"
+    },
+    "/de/favicon-erstellen/": {
+      "version": "a7f98e90a4",
+      "worker_sha256": "bba270244b070ef119c93929ddd40aac2d034fad6f5d2bfdcd1b24c4e5af433e"
+    },
+    "/de/gif-analysieren/": {
+      "version": "c41635e00b",
+      "worker_sha256": "a0475a8c4eeecf6e5244a2a2c39835b8f2f2841ee181accafda8f0715ee07a9e"
+    },
+    "/de/gif-erstellen/": {
+      "version": "7959073127",
+      "worker_sha256": "3b80d8ae41ac35e81f508f19dcb7b005d3f8104302f2efd076d8e7690c51bfd1"
+    },
+    "/de/gif-in-einzelbilder-zerlegen/": {
+      "version": "3eb83a993c",
+      "worker_sha256": "7650a6602f3114cf1d0772d0618d0712c1d4a15b1301d9629d67afb335863b0b"
+    },
+    "/de/gif-in-mp4-umwandeln/": {
+      "version": "cf94bfec6f",
+      "worker_sha256": "db2ced800981444dc043d00c92894b22eca245aef16cf7b55722ea1a4c1ae023"
+    },
+    "/de/google-unternehmensprofil-vorschau/": {
+      "version": "faf8ec0a8b",
+      "worker_sha256": "068329ca94100ddf5462e200828e799d8507f377ea86db1816e665d4be0a5da0"
+    },
+    "/de/groessenvergleich-erstellen/": {
+      "version": "2ec5bc37dd",
+      "worker_sha256": "48e9867190c5e5030ff3f68451d6116ea25a6358af964f3cbbfd0a0b01fef9e7"
+    },
+    "/de/heic-in-jpg-umwandeln/": {
+      "version": "05e6b9cb54",
+      "worker_sha256": "832a9a7e575b5f914d01d87be951dde619e27ddc0a34b71480e12b330d75fc6d"
+    },
+    "/de/image-layout/": {
+      "version": "25c87ef38f",
+      "worker_sha256": "6f141d5626c16722a30754de15f9922de25f289b85ac8d27d67b295a8115e829"
+    },
+    "/de/in-mp4-umwandeln/": {
+      "version": "b4966bc49e",
+      "worker_sha256": "5325b3753ed1e949c44b1172a563640b4b36e952e0c76fe42330ec7860f07066"
+    },
+    "/de/json-formatieren/": {
+      "version": "8c90e10370",
+      "worker_sha256": "609fc7c99618d0d794932c90ae1bb4aefd14b717905be84ff5539f300d75164e"
+    },
+    "/de/ki-sitzung-anzeigen/": {
+      "version": "ddc84d1494",
+      "worker_sha256": "7a9521463b665dac369d9bc1b03a19ab5655ebee0ec0fb9bfb4ff205f74cefb7"
+    },
+    "/de/ordner-synchronisieren/": {
+      "version": "faa49b9680",
+      "worker_sha256": "cb22f85e49343b5e56ffed107f383bf1c8c5cdb9800da2b1e09a06405cb8385f"
+    },
+    "/de/passwort-generator/": {
+      "version": "9c38652b69",
+      "worker_sha256": "b40fb0238c9fbd095140e6f15a9cddd1f25cc58b0acc81a8dde91b1d8ec72c58"
+    },
+    "/de/pdf-entsperren/": {
+      "version": "082d145de4",
+      "worker_sha256": "489aa2d76a0212ae8fe7925a3d4afb41397419c0c5de0035e86781543b9a5749"
+    },
+    "/de/pdf-in-csv-umwandeln/": {
+      "version": "92221b7d5c",
+      "worker_sha256": "5be09ac2e694623148d192a3d1275ab1504946c0a7185ef16a10b8cc6b2cfb25"
+    },
+    "/de/pdf-in-markdown-umwandeln/": {
+      "version": "b9014d089f",
+      "worker_sha256": "99d263c219dcd9c2ed15141c0e9dc52ff402b7e69d29d6222130fed930dfab1c"
+    },
+    "/de/pdf-schuetzen/": {
+      "version": "9ac5d8e746",
+      "worker_sha256": "89d1758a99f288e19df0391b689af9e40bdb9f536d7736df93ffadccef48e551"
+    },
+    "/de/pdf-schwaerzen/": {
+      "version": "f66824b2c0",
+      "worker_sha256": "85a9346aa6296886fe74f3eca5eb4e5a7dede629bf260bc58361e6e7279b0f9b"
+    },
+    "/de/pdf-vergleichen/": {
+      "version": "219beb6280",
+      "worker_sha256": "62f42c03e2809526ea4467ac6a4aff704dc01853addfb66090e2c2f9219f8384"
+    },
+    "/de/pdf-verkleinern/": {
+      "version": "9e87a610f7",
+      "worker_sha256": "45568c8409a725ab5e7fcbbb769b8595f0a68375e5cf61442fbad9a376abad91"
+    },
+    "/de/pdf-wasserzeichen/": {
+      "version": "88c4b8e6be",
+      "worker_sha256": "b691d21371c5fa472c56bbf8f7cddb31699cbe9b9e0611fe948ae99914137d78"
+    },
+    "/de/pdf-zusammenfuegen/": {
+      "version": "7731568942",
+      "worker_sha256": "ab4db5895779fca9afea0a791112cbe159de75e0be3087c9cc43c969981bb715"
+    },
+    "/de/png-in-webp-umwandeln/": {
+      "version": "772ea1aae7",
+      "worker_sha256": "cbcaa8cd63520a7b05323bd2b2863f2b15436f08b80ab21754701632e4b8d516"
+    },
+    "/de/pruefsumme-berechnen/": {
+      "version": "357fb1a0cf",
+      "worker_sha256": "7722adfb1c5cd3de8a1c84dc8d15c3f786eb95d44f86a25eec5fab644838c60c"
+    },
+    "/de/qr-code-erstellen/": {
+      "version": "9e700a6631",
+      "worker_sha256": "8a1302e67c08d5d9ae1a68d06efa7a5ee44f9a0256127a0f2ca124162bf4916b"
+    },
+    "/de/qr-code-scannen/": {
+      "version": "2d0c540fa3",
+      "worker_sha256": "d80f7457855bad8276288265790f5071f57fe5eeb859df59f0fa2cf5cd4360d0"
+    },
+    "/de/remote-camera/": {
+      "version": "1aeb165ead",
+      "worker_sha256": "fbaff3a7945069023892d4b13b1b2cc3951376dc47503697f7186abfe7b4f835"
+    },
+    "/de/share-tab/": {
+      "version": "2defc468b2",
+      "worker_sha256": "39cece5dc6600274d600afa82ca5bc988c73f938e6bfa55f863b57361c06b1eb"
+    },
+    "/de/standbild-aus-video/": {
+      "version": "55d8e14bd3",
+      "worker_sha256": "7c1aabd179710bdd502e3621e1b2076ea7ac51124601da60bc395ddede7ff820"
+    },
+    "/de/stitch-tables/": {
+      "version": "da8560b5e5",
+      "worker_sha256": "6b488054c2d79196ab50579b3428d4f88046ebfb6a774122ad7946d038612c3f"
+    },
+    "/de/svg-in-png-umwandeln/": {
+      "version": "4112442996",
+      "worker_sha256": "d60dc7e7ee18a15cfc2dc9f73b10eb55edfaf1e1c36312a5ed64f0a3c99dafa3"
+    },
+    "/de/text-fuer-ki-schwaerzen/": {
+      "version": "7597f569f9",
+      "worker_sha256": "85cb634d223cd5af1d9251bfa2468bf919104ac7a6d8d019f6c3da5261972bba"
+    },
+    "/de/text-teilen/": {
+      "version": "5e3aaf281d",
+      "worker_sha256": "990db8cc63a67a19adf759c32ad16add486f78d541b80737e2d0210331899228"
+    },
+    "/de/text-vergleichen/": {
+      "version": "663ea72c93",
+      "worker_sha256": "607319195023737e2ddc1188b58d834f05bc72d2f1e8b3b80514ce8d9f8d811f"
+    },
+    "/de/ton-aus-video-extrahieren/": {
+      "version": "b0819af46b",
+      "worker_sha256": "d01cb8fe8d029caec45b7680d789590c34fb6712ab49ec4df37c01f0473521d4"
+    },
+    "/de/vergroesserung-berechnen/": {
+      "version": "d58e5825a8",
+      "worker_sha256": "3753b8140c727abae7c2b083080ba70a0f7aa512a8506246be945311279bab7f"
+    },
+    "/de/video-drehen/": {
+      "version": "87ae132bf5",
+      "worker_sha256": "9d2875ca457c1abe7337f15781b3f91b54b915abdc766a7e56261cc069923a71"
+    },
+    "/de/video-in-gif-umwandeln/": {
+      "version": "f396923bdf",
+      "worker_sha256": "d509608037e808c1858f768144ec6c383d77a1582867f2966577b5e4f0b92aa1"
+    },
+    "/de/video-komprimieren/": {
+      "version": "ac777662a2",
+      "worker_sha256": "351015a00d1328402d2869b9fae20b1490eed76c03b7e4450f79877a9a988a63"
+    },
+    "/de/video-rueckwaerts-abspielen/": {
+      "version": "13f67f5ecb",
+      "worker_sha256": "03dd8701e6908fb66084ccf41dfe3e22cd31a16444e01e89559ad194fb2bf6f8"
+    },
+    "/de/video-schneiden/": {
+      "version": "fd3b3b708b",
+      "worker_sha256": "6cfe95258e84ae1c856892680902a50b9fa7606e5caff87d5545e1013c351b41"
+    },
+    "/de/video-zuschneiden/": {
+      "version": "91ce86590b",
+      "worker_sha256": "6af0ee759c9095f5d22bc8d18110607c759e7da9ecdde03c4d846ed65d6119d0"
+    },
+    "/de/voice-oncall/": {
+      "version": "096f4b9bb0",
+      "worker_sha256": "91c2a269b9fb36e11d2ae42f97c0e172ebd3540833e130795f2402a359d3b187"
+    },
+    "/de/walkie-talkie/": {
+      "version": "d6c7c61a04",
+      "worker_sha256": "38bf5d8f53fe990b77b2d8888d5548fa1a6818ce9ed77a7f1eeaacdf0b0ac5b6"
+    },
+    "/de/webp-in-jpg-umwandeln/": {
+      "version": "4bca947516",
+      "worker_sha256": "4b40e21faeb095ec47c0ab7ac28101b011700ab8a6737f0ea30eeaae7e9a8c9d"
+    },
+    "/de/xml-formatieren/": {
+      "version": "98cc36541a",
+      "worker_sha256": "7751d77f20b44cd54c56fe5b7680b2d1dc17a9b9f5c696759017f1d661cdbcd8"
+    },
+    "/de/yaml-in-json-umwandeln/": {
+      "version": "72d75c6ce3",
+      "worker_sha256": "34f90b2090406361b96857420814f1e3d6bf033d96e408144a67f064cf01382c"
+    },
+    "/de/zahlen-veranschaulichen/": {
+      "version": "49ab232f0e",
+      "worker_sha256": "706018d2e9312f581bcecc28a249ade427259de43be538ffe5c712d31995b60e"
+    },
+    "/de/zeitraffer-erstellen/": {
+      "version": "616d20c655",
+      "worker_sha256": "69493e5f2f6114e07e9be057281b6002c4c19e0b1147d6a13ca686f73bf91305"
+    },
+    "/dicom-viewer/": {
+      "version": "101902b6be",
+      "worker_sha256": "21ab57d210dd085e8c7cd21f33afe2345873db335045f4a606f4cc227b3c69f9"
+    },
+    "/document-scanner/": {
+      "version": "fc5a4fe9b4",
+      "worker_sha256": "4610602e7f027c6692640e3f703d1f0aabff29d62153e542227d6e5574e642ac"
+    },
+    "/edit-audio/": {
+      "version": "aacd79b56c",
+      "worker_sha256": "b07f23db79c031326c3a08869a2c0390c3ef5045f141ae906e7cde5f28bb429f"
+    },
+    "/es/": {
+      "version": "501546d71a",
+      "worker_sha256": "75d38e031cd43deb4b39142793e84293a9e970c37224c66c66ed61311fc4db36"
+    },
+    "/es/analizar-gif/": {
+      "version": "b4a4ccc787",
+      "worker_sha256": "1a7004c321c78d8dc7d69b4bf9d21dc0ef0638ab6d7d370d0ca513da0af2138b"
+    },
+    "/es/apilar-imagenes/": {
+      "version": "066076c232",
+      "worker_sha256": "5061a175fcd7210fbd5382f0d9df45e4cee66f41fbc48d768f3074f1b0b295d1"
+    },
+    "/es/calcular-aumentos/": {
+      "version": "1c3e6ee28c",
+      "worker_sha256": "ce89fe15c920ff4a32f72f07f6b977baddd1558700988d4781634a27575c7c9c"
+    },
+    "/es/calcular-checksum/": {
+      "version": "3f9b51efaa",
+      "worker_sha256": "d75aaf9ca3083106627ef8f41baff4a499af754b65391d50c39330b8067b0ab0"
+    },
+    "/es/capturar-fotograma-de-video/": {
+      "version": "ad26f35111",
+      "worker_sha256": "e3d7e999cfe8d4dd20bf2893fc3cb29c20c050d39f9f05a47e2cdf7ab228a2ed"
+    },
+    "/es/censurar-imagen/": {
+      "version": "5ac21d6804",
+      "worker_sha256": "0ae7bcbf0666e310885e5532ab260021d9849d23fa093e41455858ea3a2e207e"
+    },
+    "/es/censurar-pdf/": {
+      "version": "328d133949",
+      "worker_sha256": "58f3c60eb5c6be89ade37280a79e383dd4fe023d1d37ef6c02e58bed86a3f954"
+    },
+    "/es/censurar-texto-para-ia/": {
+      "version": "1d2d7ce122",
+      "worker_sha256": "46f323d269471e0193a4aeab229e888ce5a35b5444d5633d440820ba79318ae3"
+    },
+    "/es/codificar-base64/": {
+      "version": "6c6c508b1e",
+      "worker_sha256": "c4a7c7af693c6cde632d768efd87371aef437e15771dfafc53dbae8deb5ed1a8"
+    },
+    "/es/comparar-alturas/": {
+      "version": "5640da068a",
+      "worker_sha256": "bab43d0a7de043360aa941e6d5fa3aad8a1b3ec39874c9d810db22495645e272"
+    },
+    "/es/comparar-pdf-e-imagenes/": {
+      "version": "704dc1822f",
+      "worker_sha256": "46d1752e20cbd8c38092f37201bb64783f322a282580936473835a8976aaac8b"
+    },
+    "/es/comparar-textos/": {
+      "version": "2106863bf3",
+      "worker_sha256": "60a4836fc601494dc83cf61b167e49900ddd838c5b91e10f787e39973379a8ef"
+    },
+    "/es/compartir-texto/": {
+      "version": "5675620df2",
+      "worker_sha256": "edc08eb4af45803eda6f694a0874dbdd8aa2d7033da1171132d3b4cb80bee4ca"
+    },
+    "/es/comprimir-imagen/": {
+      "version": "a99add6740",
+      "worker_sha256": "480e2b6e9a675368206c0074a8abd4c8898abfa546aeaf49ab844cd3a11673b3"
+    },
+    "/es/comprimir-pdf/": {
+      "version": "922dc40f7d",
+      "worker_sha256": "cb98bff9b022fc23aa9b3f7b802466780563235a270b6aa88b42bee733e461a4"
+    },
+    "/es/comprimir-video/": {
+      "version": "33ca5ad072",
+      "worker_sha256": "25ddc20aa3e9bff44855a7ce8208ff8778c66c7411a5e77c784eeca48ac33f8c"
+    },
+    "/es/comprobar-credenciales-de-contenido/": {
+      "version": "834d6a0fc5",
+      "worker_sha256": "042bb60ab5caee58cedac5c38a84a543e6cf0897a081cc054b8035c4c85b7753"
+    },
+    "/es/convertir-a-mp4/": {
+      "version": "dfaf8e07fd",
+      "worker_sha256": "f10b3587a0034d4f82133f1e7d1943a5f7f1ef465991911148968d037afeaade"
+    },
+    "/es/convertir-archivo-a-markdown/": {
+      "version": "9b337e6023",
+      "worker_sha256": "4f147a755460933ca165ac07dfd8961acb1c7645e8ec60f5da7c33b3919c4880"
+    },
+    "/es/convertir-avif-a-jpg/": {
+      "version": "e022035c86",
+      "worker_sha256": "4444731f8f1954e2b90dd7d6149db81d03a219e2dbb8253dc9dcc993cff2e785"
+    },
+    "/es/convertir-gif-a-mp4/": {
+      "version": "182f7d9928",
+      "worker_sha256": "54b5f984a223790838f156abff797c4f939320700e5e0a13d0644112043d620e"
+    },
+    "/es/convertir-heic-a-jpg/": {
+      "version": "e851cd3d91",
+      "worker_sha256": "71ad2029e57f72009f9233be461495d1cb5d67d4c9bcb80b7b488dc5741cc621"
+    },
+    "/es/convertir-imagen-a-svg/": {
+      "version": "64cb4b1b1b",
+      "worker_sha256": "e2a377930452110ce1721741c25f944d55e49f33c90110cb3c615506e79bad3d"
+    },
+    "/es/convertir-pdf-a-csv/": {
+      "version": "39ecc42daa",
+      "worker_sha256": "1f27264027041232649b3c3a8eb061b42ec188849771f4b0569cef6833b96129"
+    },
+    "/es/convertir-png-a-webp/": {
+      "version": "7e2b305757",
+      "worker_sha256": "b74ac060cc998160e6d80daad82ac7a497f7c537e25f24e12edef784bbc8fb25"
+    },
+    "/es/convertir-svg-a-png/": {
+      "version": "4822ff6915",
+      "worker_sha256": "203ea54ffce4599a8770a39971bfd51b26b2052a3498c39628b090971d49a677"
+    },
+    "/es/convertir-video-a-gif/": {
+      "version": "54bbdc1d83",
+      "worker_sha256": "b340b9b6af446fd47d95d1bf1af95ded91c354a5ae16447d3b8e1284b81b6ded"
+    },
+    "/es/convertir-webp-a-jpg/": {
+      "version": "2ce06915c0",
+      "worker_sha256": "9e092a2c7268daf4f69701d0e759a6d829b906d416cad9109e9482124124dde8"
+    },
+    "/es/convertir-yaml-a-json/": {
+      "version": "422863c9cd",
+      "worker_sha256": "57b2792840ba8d58595476386f8276e4e4745df94906c71b4105dad8cc4f03f0"
+    },
+    "/es/copiar-documento-de-identidad/": {
+      "version": "a389e02823",
+      "worker_sha256": "3185c39ff6651b0f196fb92f7c85ff34772975b49a293c0345a6a62394119a45"
+    },
+    "/es/cortar-audio/": {
+      "version": "c548b3492c",
+      "worker_sha256": "2e2ebf93723d150fac16cc23b1af7d12432fa54775b27f5ed042f7761099fd81"
+    },
+    "/es/cortar-video/": {
+      "version": "9963b52993",
+      "worker_sha256": "34882c5bba35d364cbdbb7083384e5de7e18412a814cb73735eba7f18f4754d3"
+    },
+    "/es/crear-favicon/": {
+      "version": "3ee57637c6",
+      "worker_sha256": "84d7fabe29581ef4dfcc859ea17dc77970992bb809b574b03d90fd19834677b3"
+    },
+    "/es/crear-gif/": {
+      "version": "68e9c13c37",
+      "worker_sha256": "72573b9e78563a2de6a334fafcdb3a302be689fc11a65ae2c37f8535759885aa"
+    },
+    "/es/crear-timelapse/": {
+      "version": "e5eb0f4cb5",
+      "worker_sha256": "e3c107fcd3f4bcb6f188453caf969868d6d9885b356b9f69f9c71076162e325c"
+    },
+    "/es/desbloquear-pdf/": {
+      "version": "f090a6c255",
+      "worker_sha256": "98a4ddd3cc40f1eb37b4fa1dabb904fa80c947227ff07bb840af6f20667ec677"
+    },
+    "/es/editar-audio/": {
+      "version": "ed353cc8f6",
+      "worker_sha256": "220d933f724889e986f4718870f80c74cc2ffaf9802d30f7f654a1ee7942781c"
+    },
+    "/es/eliminar-datos-exif/": {
+      "version": "a15d207752",
+      "worker_sha256": "98ce0b8683a1c24c34e7026c705238787ac83a28d9e0c4fb81535922e6ef55ff"
+    },
+    "/es/escanear-codigo-qr/": {
+      "version": "cd6240edee",
+      "worker_sha256": "750547ed692542bedaca205e79109cf2b8c01e1de2117e73baccccef82c42612"
+    },
+    "/es/escanear-documentos/": {
+      "version": "fc0be92ef1",
+      "worker_sha256": "18d3deb37950a8be95751794d2b11867fea674c6aa1bdef030459d82bec8cce4"
+    },
+    "/es/extraer-audio-de-video/": {
+      "version": "007b512f4f",
+      "worker_sha256": "5340eefd3ca6f02e5697379eba7751c1bd92fa6c93dea373216efe3b069d019d"
+    },
+    "/es/extraer-recibos-facturas/": {
+      "version": "30a60e6238",
+      "worker_sha256": "39b4b8f96dca7acfb82edb7ac263b8a1338ce88c9da5876e8d4a2607efdc25b4"
+    },
+    "/es/formatear-json/": {
+      "version": "5a6fd5f848",
+      "worker_sha256": "504cf5656ad3f136590b446fa7bf33385b3369192c38df7c634b1d9d8d7de275"
+    },
+    "/es/formatear-xml/": {
+      "version": "2f61c68b72",
+      "worker_sha256": "06fdf668df1165af60bfc08910b3be3e8fd90accd8969415c8a847b8d33326f0"
+    },
+    "/es/foto-carnet/": {
+      "version": "bbbc01585b",
+      "worker_sha256": "ad05decf2cc2e45781aae3df883e78a33fc1f1c0b197f953d48c818dcbfe9a35"
+    },
+    "/es/generador-de-contrasenas/": {
+      "version": "b5def5b222",
+      "worker_sha256": "0d3b09c7532cbe66495cea5c8fdd8280dbf5f11a4854a95aede6a40dd3a93d12"
+    },
+    "/es/generar-codigo-qr/": {
+      "version": "d8573024d0",
+      "worker_sha256": "e61bd7ca6f08c8378e57407d0a487c78e2533094909ea272803a7e70228cb528"
+    },
+    "/es/girar-video/": {
+      "version": "9da61e7223",
+      "worker_sha256": "cc2fbdd37cbc6b9230fe26c544fc709fde33dbb075ea707f7442580c21e3732e"
+    },
+    "/es/image-layout/": {
+      "version": "cde9ef0e82",
+      "worker_sha256": "8d3b25b42ee7988dce5c30a27aae1000fb48b4d40378c14c6fa59f3029a258ba"
+    },
+    "/es/imagen-a-base64/": {
+      "version": "2355cab394",
+      "worker_sha256": "0d5626b71048babf2ea7040477955b10d297e754a9c3c21e9354292b1f0e93fb"
+    },
+    "/es/imagenes-a-pdf/": {
+      "version": "9f34124e25",
+      "worker_sha256": "8247a409860fec1eeaa690425ec323d76d2b8d3bc6f4c69d5e5180cd3eb2b994"
+    },
+    "/es/imagenes-a-video/": {
+      "version": "5f9f780228",
+      "worker_sha256": "7098ae7d03b94516f3e496c200614d069005af2583fdd322ec6f929f6435b57f"
+    },
+    "/es/invertir-video/": {
+      "version": "6ca8d3900b",
+      "worker_sha256": "be8a1f5184bd9f3c926d7e4b4566a3909c0cda5a4e48bc862ed1f568380381e4"
+    },
+    "/es/marca-de-agua-en-pdf/": {
+      "version": "b101569bcc",
+      "worker_sha256": "934828f72e3be249fcb9aa7d70722240bc05198ec4677ae7d49d9282744fda7b"
+    },
+    "/es/proteger-pdf/": {
+      "version": "d4f84b8238",
+      "worker_sha256": "d1dd2bfc0dc2d0aa5d90eab2cdfad51bf28a2321601ae9c6c4f4da4bd3c86edc"
+    },
+    "/es/recortar-video/": {
+      "version": "8b079a4dcc",
+      "worker_sha256": "0cde2cc68e8d51d3d410476717e4a7645f606f7a394d757768fb2fe19c2cc18e"
+    },
+    "/es/redimensionar-imagen/": {
+      "version": "9e33673cdd",
+      "worker_sha256": "519e3e62dbeeac417becae280e952ca8d9fdce5f13a796f797765f8ffd0cfa67"
+    },
+    "/es/remote-camera/": {
+      "version": "f668bddac0",
+      "worker_sha256": "ab270d0f502aadbdf1da3042d2530d251ba4263dbd769828f600c0d331f15ce5"
+    },
+    "/es/revisar-skill-de-agente/": {
+      "version": "1b06056e33",
+      "worker_sha256": "19427b5c871dcc7f1e4b9032fc112e41457c26d6d814d6d4d79c22a586fe327a"
+    },
+    "/es/separar-gif-en-fotogramas/": {
+      "version": "3c1b059f23",
+      "worker_sha256": "655b6a68000e23c9d0823c1908ff1b48f66c0c1fbefdac81b859b1b960673fec"
+    },
+    "/es/share-tab/": {
+      "version": "190c6b8ae2",
+      "worker_sha256": "9b4124b309ae3f0f5adabd15aa6aa6d388db43bcc7b26240c4eb7edfe9f2625a"
+    },
+    "/es/sincronizar-carpetas/": {
+      "version": "0e75a03d17",
+      "worker_sha256": "98defe3896f7be9cf6179795842e41bee2e462334dfa352a5034d9a477e10bc5"
+    },
+    "/es/stitch-tables/": {
+      "version": "4022105954",
+      "worker_sha256": "97701c45e3d933caec27f7078e209fa5390ec05ecbbe4adc1a0646f19d0b8e3f"
+    },
+    "/es/unir-pdf/": {
+      "version": "d81627ec78",
+      "worker_sha256": "f14f4fb690680f6003b5cf6a8303b2bd85859993cb0d5f722326afc84739d877"
+    },
+    "/es/visor-de-sesiones-de-ia/": {
+      "version": "131d0e8c47",
+      "worker_sha256": "34b05a0b212b349b233dd8e6d36657fda743cdaabb589fc10083c84072ba752a"
+    },
+    "/es/visor-dicom/": {
+      "version": "6208a1c9fd",
+      "worker_sha256": "a6cbeea907983389eaf840e924a4f0038ea6d7a2f7e5f255f954ed1ba3e23ce9"
+    },
+    "/es/vista-previa-del-perfil-de-empresa/": {
+      "version": "228136be5a",
+      "worker_sha256": "ef1943dc4c58361d4d40e072fdf8586fb8ff1997545fdd23ea6d1f41a1583927"
+    },
+    "/es/visualizar-numeros/": {
+      "version": "afcbc6393a",
+      "worker_sha256": "d78626644f939abc0f89e99a3774840c2e0302e8d650d66aecc877f014d76b49"
+    },
+    "/es/voice-oncall/": {
+      "version": "9dd5df60ef",
+      "worker_sha256": "0e90a4af1291f08d81eb2278295dd79f7d459d8e1c16cc69119792b71a50c1c4"
+    },
+    "/es/walkie-talkie/": {
+      "version": "12f7a71475",
+      "worker_sha256": "5755e9a14c44160e92528b7f01c0a020cbf5cb3237d621d3847c1634699a8623"
+    },
+    "/exif-editor/": {
+      "version": "e9a431b740",
+      "worker_sha256": "1c0814d058f30b73f5f6e4b0b769d55094a84628493563623d3cdc85b37b7361"
+    },
+    "/extract-audio-from-video/": {
+      "version": "e56e8f41fa",
+      "worker_sha256": "8efcdb722926704acbba2d05878fa01c5858174f8fde77a13d4807443c2774dd"
+    },
+    "/file-to-markdown/": {
+      "version": "95423ae8be",
+      "worker_sha256": "9d52edfe8f4302f9cd201d3cf7a07a233afbbd1fb69ac019c46541a89c7ebe7d"
+    },
+    "/folder-sync/": {
+      "version": "ae01216512",
+      "worker_sha256": "965a131184858360b23c809d5c8ae5a0ae7a1af049c1674b11aa652cf1c38c3e"
+    },
+    "/fr/": {
+      "version": "60fb3fb2c4",
+      "worker_sha256": "370f1a120bda1c48a0f2a09c352c84499001dfd14c9efd66e3953d566d95d5fd"
+    },
+    "/fr/analyser-un-gif/": {
+      "version": "3476228cd0",
+      "worker_sha256": "a0de3160d476c8b3fa198853bc670878e03d15888fd3b3859014b96bb74ae6ff"
+    },
+    "/fr/apercu-fiche-etablissement/": {
+      "version": "677f7b2439",
+      "worker_sha256": "65547ff8edd866d84f0a5a38add617964a83735a22034039ebf9c622e85e1fa7"
+    },
+    "/fr/calculer-le-grossissement/": {
+      "version": "7cf6135458",
+      "worker_sha256": "7517bfb37d3ec7c25f04e9641ded0701c09cd0d91481cef04b216eedde09bc54"
+    },
+    "/fr/caviarder-un-pdf/": {
+      "version": "4378db44f3",
+      "worker_sha256": "827cac0db727b89df99f41f0fdad65a4c02478b52ba764e883ae4f4c3902a390"
+    },
+    "/fr/caviarder-un-texte-pour-l-ia/": {
+      "version": "5074da06cb",
+      "worker_sha256": "079ebbabada6ffe26e3cb379f2eac0915054af541d382b77ea4ca1db2c457bbc"
+    },
+    "/fr/caviarder-une-image/": {
+      "version": "a297c363b5",
+      "worker_sha256": "ca4aae28b023445ec43361363ae287ae5a982a13d365098249cb4e917a5a91b2"
+    },
+    "/fr/comparer-des-pdf-et-des-images/": {
+      "version": "1e0c9d2f47",
+      "worker_sha256": "44daa6cd8d511108031be08285a3570c194c0e3af4b6733c5db8854eb2ef319b"
+    },
+    "/fr/comparer-des-tailles/": {
+      "version": "b655059732",
+      "worker_sha256": "9c2508239dc2e6b8405940cca357a720fdc74d9d5286432be8b2abbb4acc7776"
+    },
+    "/fr/comparer-des-textes/": {
+      "version": "7490372ec2",
+      "worker_sha256": "de479b0797e33204fda101a850d6b0025148a79ecddfafdb3061b15ddabdbf03"
+    },
+    "/fr/compresser-un-pdf/": {
+      "version": "637918b710",
+      "worker_sha256": "5b185c714caff0c863a61b5a0fddd42bab65cd4bbb2c27b3189bfd21b3046e98"
+    },
+    "/fr/compresser-une-image/": {
+      "version": "a3213f9c19",
+      "worker_sha256": "5836da637fdeee57a1d50b349b27fbc91c93e7ba9fa8f71d71ec98a661ba9ba5"
+    },
+    "/fr/compresser-une-video/": {
+      "version": "498b6254a7",
+      "worker_sha256": "717c543edf754c53f2e3eb29c525eb3b714c1b4edfe0ccf7ab32aa613064e44d"
+    },
+    "/fr/convertir-avif-en-jpg/": {
+      "version": "9665efea87",
+      "worker_sha256": "031e968955a29ed87e5180ff37f8a8b6e691b3719594e1a11fb5656dc12accba"
+    },
+    "/fr/convertir-du-yaml-en-json/": {
+      "version": "6e52323eb6",
+      "worker_sha256": "d8cabe2b6e61d3fa09d782454e7a6321f2f27d7a66e38f14ff72477b452c4592"
+    },
+    "/fr/convertir-en-mp4/": {
+      "version": "5fe61a0a8c",
+      "worker_sha256": "177e1a0e9791f660671c19a6d89ca64c731bc409379811ee138749f1cc47deba"
+    },
+    "/fr/convertir-heic-en-jpg/": {
+      "version": "b9b9ef08b7",
+      "worker_sha256": "8112fb9df6decdd555790aa8635687dd40413dc521f5028d08a0eea0e54d54ed"
+    },
+    "/fr/convertir-image-en-svg/": {
+      "version": "bada213289",
+      "worker_sha256": "76fb2f3b2a7c030126f0347e3067d359c56187d6f5461d56b672db91b7ad8b84"
+    },
+    "/fr/convertir-png-en-webp/": {
+      "version": "5efbadb471",
+      "worker_sha256": "6ff69c64e83de4e81d3e98b811457c422e6c26e8fc6e453597e76d768d7f011a"
+    },
+    "/fr/convertir-svg-en-png/": {
+      "version": "ba4c7c862d",
+      "worker_sha256": "4638aa7484d9545590c171dd5d17b39e6d599ed815523b61d7ad9a3c3c3c680d"
+    },
+    "/fr/convertir-webp-en-jpg/": {
+      "version": "a6bb2432b0",
+      "worker_sha256": "cf55a88911d661a02325e9db5e45b873fa633862bea0fd488f782fcef71ed01a"
+    },
+    "/fr/copie-carte-d-identite-recto-verso/": {
+      "version": "885a7d60fd",
+      "worker_sha256": "00f39591addfc31c2676f796cd8dcb9c3126033780ffeef2276981d753670854"
+    },
+    "/fr/couper-un-audio/": {
+      "version": "84cbaef348",
+      "worker_sha256": "8d63c52002dca156256edcddf6a17ae6083399ec7f867c9e3d4c61ffa20003a5"
+    },
+    "/fr/couper-une-video/": {
+      "version": "8360ee1779",
+      "worker_sha256": "a842a50720f89a9bc85062cd71a1abdbe7e629bc1c9858597cb111e4207504a7"
+    },
+    "/fr/creer-un-favicon/": {
+      "version": "febb321eff",
+      "worker_sha256": "8c5573fbd85d30baae48ca560bf45edb96d0785c34fdc6079f874f8c29674cb6"
+    },
+    "/fr/creer-un-gif/": {
+      "version": "2486693efc",
+      "worker_sha256": "61592ddf31dc52103dae86a9f0f7e5dfc311811d7491f72748a72f366f412752"
+    },
+    "/fr/decouper-un-gif-en-images/": {
+      "version": "e562ddb591",
+      "worker_sha256": "d83307c1b2845bc8f384c3eb3c42b7581f7da6e25a557432a3c468fba694fa2c"
+    },
+    "/fr/deverrouiller-un-pdf/": {
+      "version": "c1dbd7842c",
+      "worker_sha256": "dd61170ab76cb1f6e28a98ff7e682bb5680639af8eead377424ae4f6c9c67394"
+    },
+    "/fr/empiler-des-images/": {
+      "version": "650d6fc394",
+      "worker_sha256": "f1d0aa4a1917e0dc1f63e0e8ad77ea06cf1de54f6db5d545d9a44c87d76fc734"
+    },
+    "/fr/encoder-base64/": {
+      "version": "4e2f555200",
+      "worker_sha256": "de27032b0554e4d3b7369973d7bea0f7b7d21311f063c2578720d1fb3b46a7c9"
+    },
+    "/fr/extraire-l-audio-d-une-video/": {
+      "version": "4122f885eb",
+      "worker_sha256": "a6770689b3918225fe0d98a42ba6b7849946d6a7337766319d1750899c4ed870"
+    },
+    "/fr/extraire-recus-factures/": {
+      "version": "ac49652d20",
+      "worker_sha256": "528245ace765ff5e3e200861ee0a398278b51240463808920fddcafe3d98b0ef"
+    },
+    "/fr/extraire-une-image-d-une-video/": {
+      "version": "040451730c",
+      "worker_sha256": "3cdc7be42bdce8daaedf2195069cb0aef480ba7f4ce4ac21de58e26bcb0c1a62"
+    },
+    "/fr/faire-pivoter-une-video/": {
+      "version": "aa43d5c975",
+      "worker_sha256": "feeeed3a29340e3224fab8d873523b1292653a946382594574bcd156dffcb7a7"
+    },
+    "/fr/faire-un-timelapse/": {
+      "version": "a8fb9e91b0",
+      "worker_sha256": "b503a4f5dfbee47364fd37ddf9c39edbcc1169253a30cfc74612cc41f2673e91"
+    },
+    "/fr/fichier-en-markdown/": {
+      "version": "bc164a470f",
+      "worker_sha256": "be4753eb772a6185cf210b26a550a10a10cf20a01a14f75d5e70fb8f334fc1ff"
+    },
+    "/fr/filigrane-pdf/": {
+      "version": "62eab06399",
+      "worker_sha256": "d4099637f4f263df85d558e242cb336aa94b891e52d22fde561183690e4b26a0"
+    },
+    "/fr/formater-du-json/": {
+      "version": "69be276b0b",
+      "worker_sha256": "4d8b5b208e88767bce06cd047e5a17ef58b5704ab078ff520ce85f925c389fee"
+    },
+    "/fr/formater-du-xml/": {
+      "version": "71c1c22856",
+      "worker_sha256": "3b43e1d8a2241dfabe8aa7d0853bd93b1e6890065e60bffe9ca38e6b216fbfbd"
+    },
+    "/fr/fusionner-des-pdf/": {
+      "version": "5519924dfa",
+      "worker_sha256": "30f8e3d2cf7b7202812015fb983286d1e581e975b13a1c9d7b0e50bdcfd2d34e"
+    },
+    "/fr/generateur-de-mot-de-passe/": {
+      "version": "c2464c89e2",
+      "worker_sha256": "ff1f10f23a42f4ea3d0dcbfcddd75694f435d1286d4b19c0ed1e7e312a907045"
+    },
+    "/fr/generateur-de-qr-code/": {
+      "version": "dca578b595",
+      "worker_sha256": "e49257fdae2b8733eec2f370afd06899e46243a57417f08d74ab02bc725384be"
+    },
+    "/fr/gif-en-mp4/": {
+      "version": "091be1ac76",
+      "worker_sha256": "edb55868df2db6715c69ff0d310a214f994668c1585a2eab2a1a91b16a2e2522"
+    },
+    "/fr/image-en-base64/": {
+      "version": "e881d24f5e",
+      "worker_sha256": "ba5675bbf8930e2d761bcff6d1b81231dc384fd1624be072d5852fdc34ae3a6c"
+    },
+    "/fr/image-layout/": {
+      "version": "b8111cf009",
+      "worker_sha256": "b9c6d322e48ccdc17aa7cb1a00e3b3bb9ba4d67feba5009ada4bd7146d6e10f4"
+    },
+    "/fr/images-en-pdf/": {
+      "version": "a80456d969",
+      "worker_sha256": "e601fc77799cbf6deb586608f86ad8364a79031c44653696ac016a57fee2541f"
+    },
+    "/fr/images-en-video/": {
+      "version": "e1ecd9a0f0",
+      "worker_sha256": "688e1cb5e937d7e5174614cfb1a23c658ce9460f3814a88cb76ebb416278edd6"
+    },
+    "/fr/inverser-une-video/": {
+      "version": "3308587d3a",
+      "worker_sha256": "9a5624524d63925188e0d5601f277d66dccc5282f3109f880687169a946c7cb6"
+    },
+    "/fr/lecteur-de-qr-code/": {
+      "version": "f89dd7004b",
+      "worker_sha256": "b099a1c986c0c9067c44365763c15c0397f609feb8e12dcf8ed6ea13c4bc6f8b"
+    },
+    "/fr/lecteur-de-sessions-ia/": {
+      "version": "c49964024b",
+      "worker_sha256": "1431e7b3e9d2c6f4b97242cee3274cbd1341ea1514aba1185319efa3ea65e587"
+    },
+    "/fr/modifier-un-audio/": {
+      "version": "6e6bf9c9d6",
+      "worker_sha256": "309a8dc54f803d3eeedace74cbea88f66a5f275c9aa3ef4c57de1e944cc0d074"
+    },
+    "/fr/partager-du-texte/": {
+      "version": "24d7507fbc",
+      "worker_sha256": "3f5d42cec421a26e60fe62c58aa24ca475f342ba3a8e0455bc36f884d14bf41e"
+    },
+    "/fr/pdf-en-csv/": {
+      "version": "03d56ffb66",
+      "worker_sha256": "1386ef929f61f8650c2314040b7f6cfb4936c2c9ea2d7ba8e8d190818130d578"
+    },
+    "/fr/photo-d-identite/": {
+      "version": "5ea72d7a74",
+      "worker_sha256": "3e1156fd5fe0e56b3410b5084566f4a328d493182332943dae742fbe8a1f8261"
+    },
+    "/fr/proteger-un-pdf/": {
+      "version": "584deaa875",
+      "worker_sha256": "9717321a8fe746212969bc9cfff6c093e19266e49fd7e343697e937093f651ad"
+    },
+    "/fr/recadrer-une-video/": {
+      "version": "770d788fdf",
+      "worker_sha256": "e283d8725c8a08827722032d1d0971e02550338b0e97e51b5b2ed37e69676baf"
+    },
+    "/fr/redimensionner-une-image/": {
+      "version": "d428a9ed0c",
+      "worker_sha256": "31a55dde8600ab125a5eeb4441b349bfd83763e9cd1dea02a6ea241f131d1ff2"
+    },
+    "/fr/remote-camera/": {
+      "version": "62f757cdce",
+      "worker_sha256": "2aed79ad1eb61998fba40d559626cb4b75436a9687a63da093c796f08684d40d"
+    },
+    "/fr/scanner-un-document/": {
+      "version": "54628bf1e4",
+      "worker_sha256": "47c2aa76d65dffecda62f36ebbf134d6d2733bf63e67cd9a5c6f156bd6266167"
+    },
+    "/fr/share-tab/": {
+      "version": "8f4fa3a78c",
+      "worker_sha256": "f5f07b19a27a1c23af25ba17adb87b1f674a9713a032e8f10766676251c14edd"
+    },
+    "/fr/stitch-tables/": {
+      "version": "8f37723cf2",
+      "worker_sha256": "ba37e4dcfdde78e50593bea6aee9a34e2d8d836efce9c5e615b7e592a2959c8b"
+    },
+    "/fr/supprimer-les-donnees-exif/": {
+      "version": "45f8f527ea",
+      "worker_sha256": "4835f6af509d4689ad745f61299df990141c66359c80ef816b237359ae726b32"
+    },
+    "/fr/synchroniser-un-dossier/": {
+      "version": "7fc30f8b40",
+      "worker_sha256": "f8253aec8d0f4c0c7fd15f68b4701d0ba065e3e35ad670f9345361c00f16e1cb"
+    },
+    "/fr/verificateur-de-skills/": {
+      "version": "e4683ea560",
+      "worker_sha256": "9e0a1e42ccd8f06c4caee44ea4fc0b03b706f526eb0d9449949ae5e2eab6f3be"
+    },
+    "/fr/verifier-les-content-credentials/": {
+      "version": "81c4e4c0d2",
+      "worker_sha256": "22f36cc8603fe0175c775112da7a839b887b59be8019ab72a2054d9141be1327"
+    },
+    "/fr/verifier-une-somme-de-controle/": {
+      "version": "efc7e2d50c",
+      "worker_sha256": "f2c7141e2d3b0a5626df8deb8a223a586ac5b86d38b118cdb71bbc15aea6cc71"
+    },
+    "/fr/video-en-gif/": {
+      "version": "5bfd06b170",
+      "worker_sha256": "fcba568717472150f9417e8f1e2d06925deca1996ea44eff3b7ba7455d63914b"
+    },
+    "/fr/visionneuse-dicom/": {
+      "version": "7daf49f414",
+      "worker_sha256": "bad4fd8deda8dee8934d6afdc22f15a4a5f9318545b3b1e468f983256e334208"
+    },
+    "/fr/visualiser-des-nombres/": {
+      "version": "8a2d5263dc",
+      "worker_sha256": "a7ea66df2c49716ac0c61814b652f1575f27a5a9662f5c15d2d441072c684937"
+    },
+    "/fr/voice-oncall/": {
+      "version": "34de6bda47",
+      "worker_sha256": "53664c28c78c003e915b610d6e7c0cac29a3e85018d809f8570fba99c9dec08f"
+    },
+    "/fr/walkie-talkie/": {
+      "version": "3120d05985",
+      "worker_sha256": "2768ced8c6761aafecd23d18968e66a782b5cb1a22c03245cfc3d980140f1a6f"
+    },
+    "/gif-analyzer/": {
+      "version": "fe7399aff6",
+      "worker_sha256": "a5bd1db57d9ce00d142da495c682713da27287483426c33b12368072f916136e"
+    },
+    "/gif-maker/": {
+      "version": "c5faa5c4dc",
+      "worker_sha256": "b446f1ca7bbf2916f3987a9b8d383359d6e8fce9f2e36063b2f0a0c8f57fec85"
+    },
+    "/gif-to-mp4/": {
+      "version": "6a05c65684",
+      "worker_sha256": "00b0775f53cf2113014718777b22897fb8b7e38a476a15f14e335a95edbc6301"
+    },
+    "/grab-frame/": {
+      "version": "af038e7c53",
+      "worker_sha256": "9321bccac19e95a60f40e912c41a45dac77d3b88cd5b8bac252cd101fcf84aa2"
+    },
+    "/hash-checksum/": {
+      "version": "195bfa0634",
+      "worker_sha256": "b512b02e7ca211ea7437974f3d7e997d1cd3a9a58ef06841330d967dc9c7bc98"
+    },
+    "/heic-to-jpg/": {
+      "version": "3bbb664894",
+      "worker_sha256": "f890dc7bd2d6a1b37249fdd8c7b4d249547b8f26c5706bb9af7bb342df652a36"
+    },
+    "/id-card-copy/": {
+      "version": "a597ff1815",
+      "worker_sha256": "108d8951b6113a2b271c688e5a6c7e40a415a9b8172a7b3974014e6e84c76f5b"
+    },
+    "/id-photo/": {
+      "version": "de6f4a3af1",
+      "worker_sha256": "39a3ed33f866f199e76bf17f2176d4244bb81fb62ccf94b68a8fa05c2f408bcc"
+    },
+    "/image-layout/": {
+      "version": "6498fd9207",
+      "worker_sha256": "3a2c06ed9b2a8da432e44438df75b51a85fe4c8db60f935b3e09b550678a519c"
+    },
+    "/image-to-data-uri/": {
+      "version": "11ecc0320c",
+      "worker_sha256": "2a51eca4fa68d64db6ea9e8a5f8c9168ba38091761ebe298a0e77eccd1fad943"
+    },
+    "/image-to-ico/": {
+      "version": "590a74b78b",
+      "worker_sha256": "643982e3411aa074b39eedf364ca7bf09a5dc2701d819b1fab1b8266c7285fc6"
+    },
+    "/image-to-svg/": {
+      "version": "b30220bada",
+      "worker_sha256": "ce5b490ad143afeb153fcb049909021e33a32f9443680892670e1a2e5d2a4f67"
+    },
+    "/images-to-pdf/": {
+      "version": "0aaf2475e0",
+      "worker_sha256": "2adb517a70894b7e1af9e4bb9bf0170eb6ac23899c35e99866d2c80ea7002292"
+    },
+    "/images-to-video/": {
+      "version": "ab63bd0012",
+      "worker_sha256": "c7f4dc108cefd16ded82380b4219b7f8c89712224c4f3df566bc8517bbafc262"
+    },
+    "/ja/": {
+      "version": "2fd73d529e",
+      "worker_sha256": "4c5ca42cbf9cffac4897b8db3592d0790ae8ce77a01e89f4f3b52d915022e315"
+    },
+    "/ja/ai-session-viewer/": {
+      "version": "97c3291d23",
+      "worker_sha256": "41ddd6fb3c6abe8ea3f293cd9a589056c6861166bcf8e69471fdb21bf477469d"
+    },
+    "/ja/avif-to-jpg/": {
+      "version": "3fc76c1ae5",
+      "worker_sha256": "c036adc22a587dfba51d340e0d2c8d2a6db666b0b2beea4587463257da1f3eca"
+    },
+    "/ja/base64/": {
+      "version": "27568f9079",
+      "worker_sha256": "7fcdf09ac39c01f8cd86736666988acbdfe98af66d355371fd38f3bf978b835d"
+    },
+    "/ja/business-profile-preview/": {
+      "version": "e5762209cf",
+      "worker_sha256": "9851cbdf29fcf96e7a611e4d83c98d34a733db32ebd135b37a2318217c0936a1"
+    },
+    "/ja/compare-files/": {
+      "version": "3ee79a27db",
+      "worker_sha256": "1ac30696896e11cbda06fb9cb67592c2e86f002dfd4d6f8ffecb6ecfaaaabcde"
+    },
+    "/ja/compare-heights/": {
+      "version": "53ac717dbf",
+      "worker_sha256": "0066a0cd0ea2230c4952684b06b61f08861a475f4d4732eba8fe146639532ae7"
+    },
+    "/ja/compress-image/": {
+      "version": "d731002d4b",
+      "worker_sha256": "6a1ed9ee6cbcad929c36e522d1b4f845b9627b9fcc94223da2fcad7bd112740c"
+    },
+    "/ja/compress-pdf/": {
+      "version": "786978d351",
+      "worker_sha256": "e01bce599f89791e9a2c669c97c3b062d13d0b14b43736302f5cc8f9c0e1a86b"
+    },
+    "/ja/compress-video/": {
+      "version": "5649678972",
+      "worker_sha256": "542212c53a9343e9ce1f54c607a0ba78c5dcd4ff244cdb5d1e4c1622222ef5ac"
+    },
+    "/ja/content-credentials/": {
+      "version": "43d63864aa",
+      "worker_sha256": "f1b10ab2b7e2aad22583359a1f4abb5ff7045c5463dba6ddf7df9e2b2db648e0"
+    },
+    "/ja/convert-to-mp4/": {
+      "version": "3fcd41811c",
+      "worker_sha256": "f63d0f6f0cdcb756189884b153c2e91f87857fdb9f37568953afc4f94956c858"
+    },
+    "/ja/crop-video/": {
+      "version": "a8e744d917",
+      "worker_sha256": "91ed4938baf498c19e7311ea97db9a2af09c2f03f49f7141ec622c5b9393bd4b"
+    },
+    "/ja/dicom-viewer/": {
+      "version": "6d1feb0c38",
+      "worker_sha256": "0b1fa11a7aa8d1ab1f9eb02c36abd61dfa169d214112f5aee14dbaa190c515a9"
+    },
+    "/ja/document-scanner/": {
+      "version": "f30d842876",
+      "worker_sha256": "495342af83f9d3b1c88da917c55d9a0bb3f302927946c59c3a19b5a00b4f3bdd"
+    },
+    "/ja/edit-audio/": {
+      "version": "f3dd7a58db",
+      "worker_sha256": "b77d138887b8ab692173cb4a0f504db8e1b312b97d25d297b53a8ad58227ef31"
+    },
+    "/ja/exif-editor/": {
+      "version": "9f6cbaa9d0",
+      "worker_sha256": "98de5d8b3c8ca11c9b247172692bf36671cb9405801461f5f25a10db57492df4"
+    },
+    "/ja/extract-audio-from-video/": {
+      "version": "9b5f646b02",
+      "worker_sha256": "4613b1d16797e8fd9f4d6e2e4942786af68dae5632e1269bf4e72c4b51b70908"
+    },
+    "/ja/file-to-markdown/": {
+      "version": "b30d2dc056",
+      "worker_sha256": "3f1888086d5756cfe75df649fe9ebb779985374618bf376dd86c691bedb6bd35"
+    },
+    "/ja/folder-sync/": {
+      "version": "d30d059342",
+      "worker_sha256": "f328072580a0531d4b1b860106b874c127b10b734e11c02d784378b551199187"
+    },
+    "/ja/gif-analyzer/": {
+      "version": "b8db977ee4",
+      "worker_sha256": "642fd5e68c725a1f10d6f9a2b82bc0fc1273dc96fed1379a9f32755cf8cd377f"
+    },
+    "/ja/gif-maker/": {
+      "version": "bbfd04e3f6",
+      "worker_sha256": "fdc858cc326ccce409b4f56a83db79e57268028f43c73ee6ce137cef134d7c39"
+    },
+    "/ja/gif-to-mp4/": {
+      "version": "fe67f84e4b",
+      "worker_sha256": "6f0ff7c6024b920a01d581eef5306f3f5640ef235b5bfa079ab44bd82e4ec255"
+    },
+    "/ja/grab-frame/": {
+      "version": "d5cb2c7ab0",
+      "worker_sha256": "6c5550ae8777a483888e14510135db03b1ff628b152978245b167e6bd7c3038c"
+    },
+    "/ja/hash-checksum/": {
+      "version": "8fb8983658",
+      "worker_sha256": "ff6128fc5d0c1a964e8661ffb72f350f5f464505f00b0de65e20f6f32fc2f5e1"
+    },
+    "/ja/heic-to-jpg/": {
+      "version": "fe3a3f6adb",
+      "worker_sha256": "ce31a68e91c2715c9064f4badda39441fa61c930c0409c29799b94406621b5b9"
+    },
+    "/ja/id-card-copy/": {
+      "version": "1872e2999d",
+      "worker_sha256": "e32669d998bec3008b3743a1dd7c12b6962773d4acb4e831044b22dabac41595"
+    },
+    "/ja/id-photo/": {
+      "version": "a7d8c71ca1",
+      "worker_sha256": "14df313be06cdac315e8270c03ee5d423f168ed7b3368c7058076da027bec5f1"
+    },
+    "/ja/image-layout/": {
+      "version": "5579886bd2",
+      "worker_sha256": "d8398d89bcc59180d1fefe0153c17d5b949358f8b284a84962576158268d027b"
+    },
+    "/ja/image-to-data-uri/": {
+      "version": "8661ce7a07",
+      "worker_sha256": "e869fb2a6be41f5a7bf13b96ea1458c0d630ea3c50464f3b5f7bc4fba4feb33a"
+    },
+    "/ja/image-to-ico/": {
+      "version": "6a66159073",
+      "worker_sha256": "77f39fffb5b4dbe7d8b0297dbc73c80df0b3931d206e2cdefffc3dd155987887"
+    },
+    "/ja/image-to-svg/": {
+      "version": "7015794abc",
+      "worker_sha256": "d92bc9cfe1d341c6da5d03486f69678f8ddcd5d6b8f1750024f1e9f07124e916"
+    },
+    "/ja/images-to-pdf/": {
+      "version": "c7ed263e26",
+      "worker_sha256": "8b9e0cf35d87e62a0e535d846f066bdd9199ef11db1ced6f3949137b67a71345"
+    },
+    "/ja/images-to-video/": {
+      "version": "419e04d42d",
+      "worker_sha256": "41d862a2947495052ebc0ac3100d86ee780d8215fec209d63eb11abc31196864"
+    },
+    "/ja/json-formatter/": {
+      "version": "614d4a9af8",
+      "worker_sha256": "c520a9b5de7b0c876ed5b6bfe0f00a4464c9608d04c8cc424096129bf3a5e2c7"
+    },
+    "/ja/magnification-calculator/": {
+      "version": "d29a321af7",
+      "worker_sha256": "8fb539c8cbe2f573599ec5cd6bb1d6f52b35062ee0cb3b069b92c11346969f3f"
+    },
+    "/ja/merge-pdf/": {
+      "version": "047455421f",
+      "worker_sha256": "d51e261711c31f7757d48405d23b323f953738aa6a305c23eaaedebb60a41e44"
+    },
+    "/ja/number-explorer/": {
+      "version": "8b6f8c76ea",
+      "worker_sha256": "fe3ca3524898fd4cefb702ed7413d25e21f6884966fc73eb662435bc6f9b72f0"
+    },
+    "/ja/password-generator/": {
+      "version": "162355b9db",
+      "worker_sha256": "8d79a6d32a1719b5b681b6f612bf724879cfd152c6e6b583b4d301a4439d43eb"
+    },
+    "/ja/pdf-to-csv/": {
+      "version": "fa3e8f2753",
+      "worker_sha256": "cf3a97b7627d47f9dad819017f95162a9e1f3d2615bae5b55d1ea84fffaa1a87"
+    },
+    "/ja/png-to-webp/": {
+      "version": "052f000c9e",
+      "worker_sha256": "6932faa533eac0fe03bd34602efe148552399795bf7ea95dbc59f284f8707a5c"
+    },
+    "/ja/protect-pdf/": {
+      "version": "4da9bd3f57",
+      "worker_sha256": "548eac15c91b2f0d23c1cf621d7f0a0cf066bf61e4bd05067a4b54dbcf54fd8c"
+    },
+    "/ja/qr-barcode-reader/": {
+      "version": "941deaa134",
+      "worker_sha256": "e71bad722ad339c5d7b64d81b9daec51a4dc8a2521a1a700411a6eef029ab3c5"
+    },
+    "/ja/qr-barcode/": {
+      "version": "993f4b829d",
+      "worker_sha256": "3d47897b816dc60b186be2f684e1992c0a6d112a033e29c0366b8330de0d9d3b"
+    },
+    "/ja/receipt-invoice-extractor/": {
+      "version": "7c6882e9e6",
+      "worker_sha256": "c21271c6c04f79e1767923e9eb299dcb10db59ccd0ad64e9de8e206d32c38c0d"
+    },
+    "/ja/redact-for-ai/": {
+      "version": "5951d64bea",
+      "worker_sha256": "b361a2063130775e63390204e42686e1b4e1edf65452c74d999368907b160144"
+    },
+    "/ja/redact-image/": {
+      "version": "74b2215c35",
+      "worker_sha256": "e4668734b401bdb6b1656db65d93dca1e688f9a6398254e07d7a0fc5f39ba0fa"
+    },
+    "/ja/redact-pdf/": {
+      "version": "470ad4121d",
+      "worker_sha256": "4ce80a8f82c95bda1b07e29e037956834983f524eddb1f4fc87cb76e6c810d2e"
+    },
+    "/ja/remote-camera/": {
+      "version": "332b5e928a",
+      "worker_sha256": "8a6e9dd9619f105c6803474ef0a70ddf82b096cf2332451e0f66ca41f58f1455"
+    },
+    "/ja/resize-image/": {
+      "version": "08e9e0277f",
+      "worker_sha256": "e0bd1e8ce49f1284aa407d64b1dba23324eaea8af4dd605c3126e5dd0bd08ddc"
+    },
+    "/ja/reverse-video/": {
+      "version": "a45aab9e07",
+      "worker_sha256": "8b91e0afe659512f4f9f6fdb2137beda9ce82125cf2242cb908e4527184b83b0"
+    },
+    "/ja/rotate-video/": {
+      "version": "8958639742",
+      "worker_sha256": "3d9e69df7c9e2866211d1ad09f7f68b66a48cbd128fccaf7b8e23e37ef5dd9da"
+    },
+    "/ja/share-tab/": {
+      "version": "843fada441",
+      "worker_sha256": "affe21f2f35729ffc1392cd5d245060bd74cf6739d6c0381bcfb5378e6144172"
+    },
+    "/ja/share-text/": {
+      "version": "4702d20569",
+      "worker_sha256": "97021f1a81a23f4bb91759ac97aedb11af6146835a07d7d90f7965d47ce0e56d"
+    },
+    "/ja/skill-checker/": {
+      "version": "f72d45dd23",
+      "worker_sha256": "942647a5929678c458a5b5f78537e25a82f02680cb21bbd722b67d8d1a6543c8"
+    },
+    "/ja/split-gif/": {
+      "version": "01b43619b9",
+      "worker_sha256": "9048593a5ba030ab45e4c93c83abb1bd4ea776ec2898ca59057fbaac1e47110d"
+    },
+    "/ja/stack-images/": {
+      "version": "7b9553cde7",
+      "worker_sha256": "0856b7fbf6f28fb6b4550aad6e09347e03e996e9385760ae4fd43dadedf04624"
+    },
+    "/ja/stitch-tables/": {
+      "version": "015de78b27",
+      "worker_sha256": "da84dde97f8ba0306e68222338ff5bfd54024f4ff3ac3136acee583edb13ffe7"
+    },
+    "/ja/svg-to-image/": {
+      "version": "336efb9244",
+      "worker_sha256": "43b73d03ff8c58c0994de61e3a7161e05d4ffb632fba381d301cf4d42ffaf964"
+    },
+    "/ja/text-diff/": {
+      "version": "81da2a96a1",
+      "worker_sha256": "4a223098e9a86040953ae3c92955d204fdf968e5e912ca7a23e771558832f24c"
+    },
+    "/ja/timelapse-video/": {
+      "version": "86249e508b",
+      "worker_sha256": "c045b15f1c4f1fe7d9f940fe3bcf58eb6f385fe57e4cde1a0ed7b0854e813a7b"
+    },
+    "/ja/trim-audio/": {
+      "version": "73ebce4456",
+      "worker_sha256": "491ed2119b88108124d3e82df6fe73cf05effb3068a27bfc8de9d73cc1939e0e"
+    },
+    "/ja/trim-video/": {
+      "version": "2d25cb87f9",
+      "worker_sha256": "ddcdc90bc340e2a19c871287a42488440b2aab042d8fe200861f8950e211289c"
+    },
+    "/ja/unlock-pdf/": {
+      "version": "7b5f5ea913",
+      "worker_sha256": "1ac4df9b0549173f456a16d26483ebb1636185a20178f5caa835343e3871bdeb"
+    },
+    "/ja/video-to-gif/": {
+      "version": "1ad4139555",
+      "worker_sha256": "83eb604df02c1155510c38d34157bcd3bdda0b17604812d64ad2e4c124eb6de6"
+    },
+    "/ja/voice-oncall/": {
+      "version": "cea9a17331",
+      "worker_sha256": "49db9e65d06436b25f11de34965014433a7bb743fbd8a500708ede51ac274410"
+    },
+    "/ja/walkie-talkie/": {
+      "version": "fbcfd7c91b",
+      "worker_sha256": "f32f05ba05d746cbbb1fa43b53e10ec768997ba1d9bab8b2f4013aef2068fe36"
+    },
+    "/ja/watermark-pdf/": {
+      "version": "e845c23359",
+      "worker_sha256": "8b861e2be98b0940330eed99c3c963c82399f41387c14a266ef9c2f0fcd29679"
+    },
+    "/ja/webp-to-jpg/": {
+      "version": "726194f13b",
+      "worker_sha256": "90dee317f08fbeaa9108c80b8f47720ecfe96c5c04c1142f65e2978997931006"
+    },
+    "/ja/xml-formatter/": {
+      "version": "7c78254f81",
+      "worker_sha256": "cbb1360db6f061d66a2806dd9987ce31b17084bad79ab509f2cb77b5f6b316aa"
+    },
+    "/ja/yaml-to-json/": {
+      "version": "1a8588f3c5",
+      "worker_sha256": "d8e515e404da4dcf4fe59aac6eadfa60498b128c47c95921110d89afc4878ce7"
+    },
+    "/json-formatter/": {
+      "version": "bb0791e216",
+      "worker_sha256": "c8f713e2dfc0691e89e77ad5a401689d5df58d77704b33a024b5786b8592c482"
+    },
+    "/magnification-calculator/": {
+      "version": "2faee25328",
+      "worker_sha256": "8f00f43f794c19d2b16a018453ab0742a9d460e93dd00702e76ad72b307709db"
+    },
+    "/merge-pdf/": {
+      "version": "bef4e3d6d9",
+      "worker_sha256": "15d7be7760ddd26c2cce7c6229250c0a3a6c4a6d61cf82be7fba0f6aa9ed0077"
+    },
+    "/number-explorer/": {
+      "version": "d0a3b2fdf2",
+      "worker_sha256": "ea91627354c0f6d3dbcd4f919738cfc0280720dcc615b8f3b6aed5941aa0270c"
+    },
+    "/password-generator/": {
+      "version": "238da437ed",
+      "worker_sha256": "e93030e3b45a2d901f6deffb5d5acc3392779c7f0baa46016d83fd2e6315507e"
+    },
+    "/pdf-to-csv/": {
+      "version": "8341a15d63",
+      "worker_sha256": "6696d025e58191d5e83c73e3db8869c2a522ba4ce7ff6b731044c603fc555d5c"
+    },
+    "/png-to-webp/": {
+      "version": "8320afa5cd",
+      "worker_sha256": "520b3121204511d10de54cc709e6fcef95a94a3bb35f0f6445bf7775cf8bff5b"
+    },
+    "/protect-pdf/": {
+      "version": "ecf28d1bcd",
+      "worker_sha256": "164246913d84c9d7ececbaf0d24024f4001cec8913c7925846f6b576c6a9b0b2"
+    },
+    "/pt/": {
+      "version": "47d88cb7a9",
+      "worker_sha256": "f96ea6a982b8bb459b0b01e6021d38e28537f9e1aacb2e5065f578a2a5cdedbb"
+    },
+    "/pt/analisar-gif/": {
+      "version": "06cd70d742",
+      "worker_sha256": "be13b6b72218ee5521598685703db7543954bc2d4f11628b72aeb9af7ae044af"
+    },
+    "/pt/aparar-video/": {
+      "version": "1b5da1b293",
+      "worker_sha256": "ee3fbf547d48a41e5ad2eae8a7d58330454add87aba6f8e384b41071bf0beac1"
+    },
+    "/pt/arquivo-para-markdown/": {
+      "version": "a3557cccfe",
+      "worker_sha256": "048fbfd34531265841f29c8787a0b8f1ce34e66bff9b251caac42b204e48457a"
+    },
+    "/pt/avif-para-jpg/": {
+      "version": "87eb8a1582",
+      "worker_sha256": "13f738f4d70cf643c1bbff2cde8261c446aab39c16be0de4185d86009796a5bd"
+    },
+    "/pt/calcular-aumento/": {
+      "version": "4ea4037ce7",
+      "worker_sha256": "232f50665611d53cb81a24351131609095f97d927e08049f4018d89109d6d527"
+    },
+    "/pt/codificar-base64/": {
+      "version": "bb45deffa7",
+      "worker_sha256": "656af797ff097e77a1ec3b0416014fb55bbfb6c4f74d1bc4e43b0c41bc4f9898"
+    },
+    "/pt/comparar-alturas/": {
+      "version": "9b0c9b27e8",
+      "worker_sha256": "0ab7ba42e8bb87484932f10401e5d172cf7d028c58cfdd00473a744f71b644d8"
+    },
+    "/pt/comparar-pdf-e-imagens/": {
+      "version": "9ea8da1136",
+      "worker_sha256": "7fe594409de7ca0bb3e6bcfc3781d6b943668fc0238919d5e1490618b7b673e9"
+    },
+    "/pt/comparar-textos/": {
+      "version": "9019cc19ee",
+      "worker_sha256": "469f438e1562487831176ab07d77dad3781a2f9881a9343fb0c7798acb88a723"
+    },
+    "/pt/compartilhar-texto/": {
+      "version": "f56bd47e9e",
+      "worker_sha256": "0114573987d6aba7b7ad20d696fc193d8d886e895ee749285797e4b63aa5ce6f"
+    },
+    "/pt/comprimir-imagem/": {
+      "version": "6dfd3aacfb",
+      "worker_sha256": "2dceb87d493c5cbb1130f1182d1dae82012d82f0014bf89030c2eff1906704d5"
+    },
+    "/pt/comprimir-pdf/": {
+      "version": "363d1335ac",
+      "worker_sha256": "3a14e6ba026008f46f84dc511ad5259e2511e355781e5f51beca1c5f0ed19de4"
+    },
+    "/pt/comprimir-video/": {
+      "version": "d31e8dc00c",
+      "worker_sha256": "ab1462465aa79d0bc7392c61ea164ed35e71439047c5aab4ab10aff3cf5286d6"
+    },
+    "/pt/converter-para-mp4/": {
+      "version": "ea9fb341a8",
+      "worker_sha256": "a5609e742d7b1dbd0e7672cf1cd574dbd3ed948235745b00f8a7a07e7ae34ba1"
+    },
+    "/pt/converter-yaml-para-json/": {
+      "version": "a2caa99637",
+      "worker_sha256": "c7dd9c7c41306e87ff450fc4e98b627afef23db4d113be9b35f1d8b7dbd52541"
+    },
+    "/pt/copia-documento-frente-e-verso/": {
+      "version": "d664cb41bd",
+      "worker_sha256": "f925413fcfce63d28b31c1bdad78198f27f615e5eecd9473f2f637c93cf46ed5"
+    },
+    "/pt/cortar-audio/": {
+      "version": "689e1e4901",
+      "worker_sha256": "f20e9fbbb6feca9087b57eddf0129d31e9770bcd2e8c79f3265659ef1ad8a729"
+    },
+    "/pt/cortar-video/": {
+      "version": "84eb826dd5",
+      "worker_sha256": "60486cd59732128f6a7bb5ddc8f34590aa11574f07de0b80c77c42dd0cdd92eb"
+    },
+    "/pt/credenciais-de-conteudo/": {
+      "version": "055d354688",
+      "worker_sha256": "8a6488f6b13346bf788458a28c3118e65aa2e62f19059ecdfb2732517411dd5c"
+    },
+    "/pt/criar-favicon/": {
+      "version": "7b25667016",
+      "worker_sha256": "bf07909e5edb6339f8acb9b710279e0898e36bac580d5a5919de4d27a6329e0e"
+    },
+    "/pt/criar-gif/": {
+      "version": "2753736040",
+      "worker_sha256": "938de66e23cf5c113399794ea72bd5d609d130e5033b3f00562b9c5192d60629"
+    },
+    "/pt/desbloquear-pdf/": {
+      "version": "e6c9c90776",
+      "worker_sha256": "973eed4cb102b306d74a907dfdf682babe68435b7b046240d3474e9e5faab16c"
+    },
+    "/pt/digitalizar-documentos/": {
+      "version": "6b9d300e0f",
+      "worker_sha256": "cbe174f239792f303600e1640cbe9420d8cb2c5fad6206f20f1680897b69217a"
+    },
+    "/pt/editar-audio/": {
+      "version": "8210c79625",
+      "worker_sha256": "5e2a7e4610b603fde0428221d2537dfe9c438db086ac9abd8775d77ba72f9de3"
+    },
+    "/pt/empilhar-imagens/": {
+      "version": "c3d5f7f29e",
+      "worker_sha256": "e7c3fbe40c0be34797a9e3c1652791af63711ce00f6ee136a438e1706608824d"
+    },
+    "/pt/extrair-audio-de-video/": {
+      "version": "05b73ff174",
+      "worker_sha256": "4b99cbb06be53ba274c526cda37ad941c506ee780127d272b92ce0505949c8e5"
+    },
+    "/pt/extrair-quadro-de-video/": {
+      "version": "9f67b3571c",
+      "worker_sha256": "26f72325c8fa78b0f91e8eda5b4915759a5e3064664776c33aa7730ca14ad617"
+    },
+    "/pt/extrair-recibos-faturas/": {
+      "version": "388206c51d",
+      "worker_sha256": "5a5e83326938ec1b33636ec4a67766d884655a405c876e066a5b44c05b32fed3"
+    },
+    "/pt/fazer-timelapse/": {
+      "version": "3fa9c3f471",
+      "worker_sha256": "cbe4c53620667624dacd2a71bd3e7ba94855005efdfcc1830a207dcfcd1ac786"
+    },
+    "/pt/formatar-json/": {
+      "version": "09cc8d1d45",
+      "worker_sha256": "25e871f795f06eff823fb462eb04b37269f466c2d7ddb26fb5442d5528ef4a36"
+    },
+    "/pt/formatar-xml/": {
+      "version": "e14dcd5b10",
+      "worker_sha256": "8c63eb6fbdb5b38cccba897780537919ebed76070fc4a809e7fbdfc0d4252ebb"
+    },
+    "/pt/foto-3x4/": {
+      "version": "6029ff0d8b",
+      "worker_sha256": "d5641ad226b52788ba6d3ced6e275b298522bf12e9486183e54280a4ac02db35"
+    },
+    "/pt/gerador-de-senha/": {
+      "version": "9fc9f14150",
+      "worker_sha256": "40a6a80aaf024272cb6be7cef86cd7d2b3e2fe462f067ff176c2a12dae1d0e0b"
+    },
+    "/pt/gerar-qr-code/": {
+      "version": "d0a2196757",
+      "worker_sha256": "51c3c7551c0134ca4567d1fb41baa84703f5a6e3bf6067bd1844d73e48556040"
+    },
+    "/pt/gif-para-mp4/": {
+      "version": "cdfde1ea42",
+      "worker_sha256": "87dfea1ab57863376cb377b3e368dc76f909cca6fd2732e7d679ab1201e89ada"
+    },
+    "/pt/girar-video/": {
+      "version": "c267c99999",
+      "worker_sha256": "4447f1e5729dc79f1307f0220cbaf40e4c3b2506319ea9073b22bfbcf82b4dcb"
+    },
+    "/pt/heic-para-jpg/": {
+      "version": "a10e30f449",
+      "worker_sha256": "b840e48f50ec234d1ba590e4a90e73a5fad1b95e472e084d37c904cd2a6a9d9f"
+    },
+    "/pt/image-layout/": {
+      "version": "30499d96a5",
+      "worker_sha256": "1796084b47401238082689bea1c1da8db735fc9efca04f0bd79786f3f137e98e"
+    },
+    "/pt/imagem-para-base64/": {
+      "version": "5981ddcc8f",
+      "worker_sha256": "ae930f25c8d55a2079da265fbe7e5d8e266a3ab5d05db9b0ab515c537e36d21f"
+    },
+    "/pt/imagem-para-svg/": {
+      "version": "a298e5fa50",
+      "worker_sha256": "fde58c299c89b4d6b1ae31ef07315a264a4147aaf2732cce389205b93880e93e"
+    },
+    "/pt/imagens-para-pdf/": {
+      "version": "e204a462ec",
+      "worker_sha256": "22b9b3ebec2b7eeec17578865577ce011d92f891033c25ef3cae9b5bd0de3656"
+    },
+    "/pt/imagens-para-video/": {
+      "version": "45419b1492",
+      "worker_sha256": "5303637d3ef19cbacae713466466f2295258676fd52e4e8e04e2558ce5afa080"
+    },
+    "/pt/inverter-video/": {
+      "version": "8791af0999",
+      "worker_sha256": "f4a174ac33059aa6f8993bf5b369a13480e14793192583d7694685990d1156ee"
+    },
+    "/pt/juntar-pdf/": {
+      "version": "0a6e8ded0e",
+      "worker_sha256": "0aae772c595b06cf800a4511647e382673d178e7042a78702a9d818b1fa7551a"
+    },
+    "/pt/ler-qr-code/": {
+      "version": "c36c3444ae",
+      "worker_sha256": "b9a03ee8276e8b78a76e35d92bef7f05a635d88d9b53572afefb7da33bfce2fa"
+    },
+    "/pt/marca-dagua-pdf/": {
+      "version": "4cfbc143d3",
+      "worker_sha256": "a3c8a122add8cb105b87c80c8a18b2294c3c23e276e61764b1e81c1f1ce66fac"
+    },
+    "/pt/pdf-para-csv/": {
+      "version": "3d5f0c3269",
+      "worker_sha256": "78be36ab05f1b093261edaf8229e73f428e4970be1d3e2766cd274d69d62e800"
+    },
+    "/pt/png-para-webp/": {
+      "version": "c66f00560c",
+      "worker_sha256": "5cb08793fbba6597fdf10506fe5edeb897e457490437857104dfebbfb878c5b2"
+    },
+    "/pt/previa-perfil-empresa/": {
+      "version": "cbab4b1ede",
+      "worker_sha256": "b05b567e2ffb382c705fbc2150d43faa13add95ad09214bca08e01467f651dd0"
+    },
+    "/pt/proteger-pdf/": {
+      "version": "26fa61bdf2",
+      "worker_sha256": "4f6c837236cbb49be5907349af0a42630bc87b60883ce743af0156b83257fca4"
+    },
+    "/pt/redimensionar-imagem/": {
+      "version": "cd2fc70f40",
+      "worker_sha256": "d99fd463ed9b2e8c0a52933c60533bddf5e375b9739079cdeed52eada8f94e8f"
+    },
+    "/pt/remote-camera/": {
+      "version": "b81c2457c4",
+      "worker_sha256": "c7f05d9fa49ac44824d30e8ce14cba84113528808c4813b7208cf9be6f0d5b74"
+    },
+    "/pt/remover-dados-exif/": {
+      "version": "e8e60fe2a6",
+      "worker_sha256": "9e1051c8554a76af3996b43ff649265c4904f4d01dab7e0543401ea40e6e706c"
+    },
+    "/pt/separar-gif-em-quadros/": {
+      "version": "20555be991",
+      "worker_sha256": "d54d89e4bc0ce442f3914d647f50875d2d82676c1807eaeb9ca8157f05d9f1b6"
+    },
+    "/pt/share-tab/": {
+      "version": "334252697c",
+      "worker_sha256": "f57054a93f75f06f1788fafba566f262458a5b049c56aa7cbc0d8dd2193651de"
+    },
+    "/pt/sincronizar-pasta/": {
+      "version": "606d833608",
+      "worker_sha256": "2923e35265bf0b035a01a99347e702f607a3601aa81cb6dcdf847a3a43f0929f"
+    },
+    "/pt/stitch-tables/": {
+      "version": "db32ce38fe",
+      "worker_sha256": "45fe465b61c4e9adee29b02eee80bcc136ad3f02dcfe3470d6e7e64d750de920"
+    },
+    "/pt/svg-para-png/": {
+      "version": "67b96825c4",
+      "worker_sha256": "ef7be8d4645896b5140b7376eceaa71fe2fa95eab2c0865e529d079cefb278d1"
+    },
+    "/pt/tarjar-imagem/": {
+      "version": "9db4b1629d",
+      "worker_sha256": "00533bd574712cff9fe28b014521aec3acf08f1ca78c33331a38620b0a170de4"
+    },
+    "/pt/tarjar-pdf/": {
+      "version": "abf5c03d5f",
+      "worker_sha256": "344e852d5d43dfe702d74926b035621592a38c8f29c637001c2f8bbc18891ce0"
+    },
+    "/pt/tarjar-texto-para-ia/": {
+      "version": "dbf645e90a",
+      "worker_sha256": "e10b4f44919658d3f82c46c21a55f41200b0b3be234418677a8509c90a115c4d"
+    },
+    "/pt/verificar-checksum/": {
+      "version": "dcb1130c40",
+      "worker_sha256": "ae44ee95e130a588927cd8d8fe52190859a2a8aab16108f11b6860226e3a1115"
+    },
+    "/pt/verificar-skill-de-agente/": {
+      "version": "1b05ddc01d",
+      "worker_sha256": "e7e7e59b15e0a10349c461d486f61c22f2698a8018a50d38a0ee985cb4da2b76"
+    },
+    "/pt/video-para-gif/": {
+      "version": "ff4031b200",
+      "worker_sha256": "024784b187d481bd346e7b6b60bfa1546b7c2e44a3aecc6336b32beea419f1ae"
+    },
+    "/pt/visualizador-dicom/": {
+      "version": "d1bec575e7",
+      "worker_sha256": "8fd71e3d51655616274ca4c47e4076adeb6b7b64cde0a9401452f948ea2041f5"
+    },
+    "/pt/visualizar-numeros/": {
+      "version": "e7b873e8e9",
+      "worker_sha256": "cc95e0427ceec3cbdb92ea12d4b0fb487f01f33331844567016e933df3fcdc55"
+    },
+    "/pt/visualizar-sessao-de-ia/": {
+      "version": "176630a3e0",
+      "worker_sha256": "1d14c314f48156f2b1c161a08abaa5cd9d0472223786e941344aaa4308b48841"
+    },
+    "/pt/voice-oncall/": {
+      "version": "c4c1ecb3a8",
+      "worker_sha256": "9109b3917840460884d18a3cab1b99cf02bad55af8aca4f3a59c3ee1c823ac02"
+    },
+    "/pt/walkie-talkie/": {
+      "version": "317e913dae",
+      "worker_sha256": "cb9f43c465a62813bc245bef16f57a361f12185c18ed571adeb304cf7c5c3100"
+    },
+    "/pt/webp-para-jpg/": {
+      "version": "878d5c0534",
+      "worker_sha256": "52c5816502e1e0cad17139666498fe2c2687b41bfc3cca6140f1f1910bac2a30"
+    },
+    "/qr-barcode-reader/": {
+      "version": "1cc4fe6d05",
+      "worker_sha256": "da5b26004c236473ed67049cad3e1193cbebdef8978fa4ef2719429a3056135a"
+    },
+    "/qr-barcode/": {
+      "version": "b70f352d33",
+      "worker_sha256": "16261bead29230deb3c7f321c9b720da405cfa7e7419f9cc5e2743be31299573"
+    },
+    "/receipt-invoice-extractor/": {
+      "version": "8bfa66a084",
+      "worker_sha256": "b8cb2ca342878d7fc25e04f34b0c237dbac251c6f9f3f256b5644d289832938a"
+    },
+    "/redact-for-ai/": {
+      "version": "ad361337f4",
+      "worker_sha256": "a3d25c9ac2112f00306c94956a98291086f0f92666ac01b5bbb6c12385f93351"
+    },
+    "/redact-image/": {
+      "version": "0230a05d8a",
+      "worker_sha256": "07af83261a0c99cd2a474c65ee2a9d72df3b415cd2af361ba80f888d97c67858"
+    },
+    "/redact-pdf/": {
+      "version": "faf658761e",
+      "worker_sha256": "b4b7da03610997091dbb0a9cd2dfb1bff092f281844e7ccd6b7791f2edba71ee"
+    },
+    "/remote-camera/": {
+      "version": "8294cfa8ef",
+      "worker_sha256": "3a1532a179c6d73b4a6745bf0625c1872c276a2da47e9f583d7e2d066daacc2b"
+    },
+    "/resize-image/": {
+      "version": "e02f996d43",
+      "worker_sha256": "c79a8bab48c4ba037115eb1547a6320fae7ee86e0d235569b8799665f5efa74c"
+    },
+    "/reverse-video/": {
+      "version": "d82c46c6d4",
+      "worker_sha256": "cfca27a2aa9033afe626ed0444617de6c13db68353a80cce39e547fe4847d826"
+    },
+    "/rotate-video/": {
+      "version": "d52348a793",
+      "worker_sha256": "cb04a8f1dc1b2c9ef95e91093b60f76b851bde89e432b20438d60d5105c0002c"
+    },
+    "/share-tab/": {
+      "version": "22ef673116",
+      "worker_sha256": "376d53e1f4482a362b265fbb5af21d1d2a35b06f399baaf2efbd664340abf4d6"
+    },
+    "/share-text/": {
+      "version": "3804837696",
+      "worker_sha256": "2613c2aecdbb06e090ebdb38d50fa57af51ca4df0b1fe091cf6397b72aa7270d"
+    },
+    "/skill-checker/": {
+      "version": "598f2e6771",
+      "worker_sha256": "bc1e2bf0cadfd5731d07fcef25115a5661db9e6676f25e059881b0456cdcb070"
+    },
+    "/split-gif/": {
+      "version": "c3f68fcf91",
+      "worker_sha256": "b70629c91072e1b2d5bb057a20bbc2883bb0d858697487f0cd1eed169577c574"
+    },
+    "/stack-images/": {
+      "version": "ab58fb19ff",
+      "worker_sha256": "7421dd58afb28c69b339ffb0db1b3d5a595e0b0d8788b51ece6fbe6d959aa065"
+    },
+    "/stitch-tables/": {
+      "version": "06faf4453b",
+      "worker_sha256": "0bacb956c258d50ea8b3d3589ea2d3a6f2419240ec8afadde21bb5177bc6dfe1"
+    },
+    "/svg-to-image/": {
+      "version": "a31329089e",
+      "worker_sha256": "738fd3951a0749cedc7ebd2b9c0e2c7488727583335f90fb58efa73cb328a88a"
+    },
+    "/text-diff/": {
+      "version": "10b780bbc3",
+      "worker_sha256": "f01f87eac96644d4ff512c4a1e47f5083ae0c00bb1444ef429d9fd1d95b1a3e7"
+    },
+    "/timelapse-video/": {
+      "version": "73e74c227f",
+      "worker_sha256": "5ea3c129cb3a8d75b439840c2400ff9cec634c1b013fea20aa2727fa304e38c8"
+    },
+    "/trim-audio/": {
+      "version": "37b84d5131",
+      "worker_sha256": "ef0b81721ffd89c8ee873e8355b949ea407f77b7e42dfccefec1258c888629c2"
+    },
+    "/trim-video/": {
+      "version": "99a880c3f4",
+      "worker_sha256": "88a303689717a107610c66e68631c3f5c3155295aad92319308903a6ae4155d3"
+    },
+    "/unlock-pdf/": {
+      "version": "a5ba88123d",
+      "worker_sha256": "668b05c035956ec867944a155dd5cb82ead077b9a842486fe7de39023303142f"
+    },
+    "/video-to-gif/": {
+      "version": "f7ce32beed",
+      "worker_sha256": "4a1609fd89e63863ddfa3ac5b532d4954b18bba71216e8f12c4ca451326805af"
+    },
+    "/voice-oncall/": {
+      "version": "83b3062700",
+      "worker_sha256": "895c599904431526f6068e47e5604b2b524f7297169fc1dc997e76fade87beaa"
+    },
+    "/walkie-talkie/": {
+      "version": "d7c2d58907",
+      "worker_sha256": "4539f2903e9bda66d9b4215fdefb96cbf3b9b9c462a2da9753eade59e174a939"
+    },
+    "/watermark-pdf/": {
+      "version": "62df0b26d2",
+      "worker_sha256": "0e8bfa81a244bd4390d97da4cc820ab4ce4488acd587ecb519918c8288b43aca"
+    },
+    "/webp-to-jpg/": {
+      "version": "a68ecd3f57",
+      "worker_sha256": "771eac44759c1bb9c7154007ac816d874731d8fd1c51f94954aa87ca8b8a4b33"
+    },
+    "/xml-formatter/": {
+      "version": "9466ecad6a",
+      "worker_sha256": "b38d65fd37feeeceb0d2e959ead90f473014df25ad44fef75bb8abfe1d894779"
+    },
+    "/yaml-to-json/": {
+      "version": "a92e255395",
+      "worker_sha256": "842de1dd739e62963958040c24539749a5d98c9aa802e163f74b47e028dbe49b"
+    },
+    "/zh/": {
+      "version": "8c9f76cce6",
+      "worker_sha256": "43c12dd3ed94c10e7829e0adc714b03a18318f80a05f666e7858e73f3d6c76f8"
+    },
+    "/zh/ai-session-viewer/": {
+      "version": "82e3f4650f",
+      "worker_sha256": "ae257894899534e0d879be7c620ea52d0feb94805b1af2977d9fe0cf7eda85eb"
+    },
+    "/zh/avif-to-jpg/": {
+      "version": "cc9625145e",
+      "worker_sha256": "6b5779d71c36f04fcfc397ecc84ca3da80e9f1dc4dc2f4eeff37b1cb311a3141"
+    },
+    "/zh/base64/": {
+      "version": "a4d04fcea0",
+      "worker_sha256": "d36c245b40865f888cf1dee39cdf4783626d85cda1fad69902b192fa1692a01c"
+    },
+    "/zh/business-profile-preview/": {
+      "version": "e21d1b8be8",
+      "worker_sha256": "7288bbd02f7ddafadb79ceaad1efe1d00ffb9e0802eca72872aa3be86f7325f5"
+    },
+    "/zh/compare-files/": {
+      "version": "378daa5e4d",
+      "worker_sha256": "ae1b86f2886130fc450847d09cc558e34083ff043ad796c5c21d43ecbcaf0cf9"
+    },
+    "/zh/compare-heights/": {
+      "version": "7452914ff5",
+      "worker_sha256": "4057b8f2c3afd10093b1f2fbd0b8b2b14f45b09e9acf0b746a0ffc215b9f0b72"
+    },
+    "/zh/compress-image/": {
+      "version": "2c669b7c7a",
+      "worker_sha256": "c8c5c4fdc6ea5ec17cc41966aeabac5d30fbf08fcc47b13a6f4447fdeca95678"
+    },
+    "/zh/compress-pdf/": {
+      "version": "5eaab6ed70",
+      "worker_sha256": "23d6d5faccd9ef6e02ca7924173ce4e0c0e2977ae8b83513dabedf1fcbdd122e"
+    },
+    "/zh/compress-video/": {
+      "version": "4d23e821aa",
+      "worker_sha256": "f3875c88c46a86116c0f53b3bf6fef8ad68d12efd8d12907727c979d90035c44"
+    },
+    "/zh/content-credentials/": {
+      "version": "04512d971a",
+      "worker_sha256": "d003e11d66e51b25fa8aad3a1654fe1b7fbef5f0f66ae47bd4e8ab3f8cd98e79"
+    },
+    "/zh/convert-to-mp4/": {
+      "version": "8726f5327d",
+      "worker_sha256": "7a3434e3bb562184d71f10869adb88d3c873f835e96fd6cb684932ef8e0e3164"
+    },
+    "/zh/crop-video/": {
+      "version": "b6790c3489",
+      "worker_sha256": "d2a3f2c1804d9f214938193d5ca03f25bcfcb1adcab01eb0bcd27c661072b332"
+    },
+    "/zh/dicom-viewer/": {
+      "version": "a1e8f61b90",
+      "worker_sha256": "d870c610fb61640b3cd5c162ab4cd2456337a89c35d0a787caaff35d23c799dd"
+    },
+    "/zh/document-scanner/": {
+      "version": "bd9c3647a5",
+      "worker_sha256": "e834e24190c62832a2a2b33429a25c8e31d8578411f5bad5b4a07a6636e4819d"
+    },
+    "/zh/edit-audio/": {
+      "version": "43663b463f",
+      "worker_sha256": "876c71d329c31d0a7325fe293ba07d58b29d2d3ce08e733886c5633802038229"
+    },
+    "/zh/exif-editor/": {
+      "version": "41155c4ce6",
+      "worker_sha256": "d261bc6c5d55e8d307c3efbe4efc8f1349d259cb3ed2e603a9664afa982c2e69"
+    },
+    "/zh/extract-audio-from-video/": {
+      "version": "f628bbb40e",
+      "worker_sha256": "a4e788086c5075dbd32a43ccabbaab2fb512aa1185a0480633084c638f75177a"
+    },
+    "/zh/file-to-markdown/": {
+      "version": "5774cf1ae3",
+      "worker_sha256": "353fc119b9f64f4b2bbe5856bc8e847f978a6976cef8af9ea95dc30e747c8b87"
+    },
+    "/zh/folder-sync/": {
+      "version": "aaa6458c0e",
+      "worker_sha256": "3c0534dc969d63b43dbf1d7163fd85503d19e7444254ff4c71f5580eebdfb327"
+    },
+    "/zh/gif-analyzer/": {
+      "version": "8063254540",
+      "worker_sha256": "b7cf35637c26afbbd7fa7f4c31ed087971546a54dcb10d171e0b65c5c2a80167"
+    },
+    "/zh/gif-maker/": {
+      "version": "5ebf66d772",
+      "worker_sha256": "4d0ec95acb3e8ab0794f478da06114cbc8bbae9f3dc19a731c7bb5816fc6ddbf"
+    },
+    "/zh/gif-to-mp4/": {
+      "version": "2995c1442d",
+      "worker_sha256": "6ba87cf94003886ed7dd1e6c3c655f77b2ebb9b0833b2e02dcdda7ee4cf9c58f"
+    },
+    "/zh/grab-frame/": {
+      "version": "e6224d9a08",
+      "worker_sha256": "aabeaad971b6d9276f18d905278e794a926f8c178a84de071090f3f6904948fd"
+    },
+    "/zh/hash-checksum/": {
+      "version": "1fa4d95662",
+      "worker_sha256": "05b2024c01e2ed3833e458e75b1c3c8558c731f0a04a5a17272ce74fd2e134d8"
+    },
+    "/zh/heic-to-jpg/": {
+      "version": "bf6a60108b",
+      "worker_sha256": "3fe2c3ee7d7ed2c819332a3cbf7d518ff8dd19cbfbc183499af2943e47c839ec"
+    },
+    "/zh/id-card-copy/": {
+      "version": "496f034d5c",
+      "worker_sha256": "6191b475beb823647deade3c3b99b4b83c3c9e51b2a6ec63b1318501c626b1a6"
+    },
+    "/zh/id-photo/": {
+      "version": "b249e05134",
+      "worker_sha256": "d6444b0811c3901b9308d194999b2dc7e8187c8fa47d6d778f5cf657bfcd3059"
+    },
+    "/zh/image-layout/": {
+      "version": "41f01a6409",
+      "worker_sha256": "2009a769387f09ac003ea7bf07a9e41d9134774a26b3e8c99d58f011dc0e98ba"
+    },
+    "/zh/image-to-data-uri/": {
+      "version": "79812b13aa",
+      "worker_sha256": "556d99885be98209ff2c878ebbc10d302cd7c5814e2b9a9e20f85bf0504e21cc"
+    },
+    "/zh/image-to-ico/": {
+      "version": "f8f1833af4",
+      "worker_sha256": "fad1b39dbdd67815df72bd4fc171a09d00f57df42edb825f9849f63dcb6c4b56"
+    },
+    "/zh/image-to-svg/": {
+      "version": "d5d848fdb0",
+      "worker_sha256": "f9bacc4f1a95b3a3b924b56cca607e227b4ca48bd21a72f1c06501f07edf9ea8"
+    },
+    "/zh/images-to-pdf/": {
+      "version": "736b2b1f61",
+      "worker_sha256": "54d03eb5e962a51e35cfd6bba57b764ab8d09402943cc08e89a473e074b82b6c"
+    },
+    "/zh/images-to-video/": {
+      "version": "7796fd54b1",
+      "worker_sha256": "f7a5074200cda86bf9c30868328ab694fe25d8d93ea730b781c081b7232a5e7f"
+    },
+    "/zh/json-formatter/": {
+      "version": "327ba06bbd",
+      "worker_sha256": "3ba91da727ce83c5171e81a29f58d7857d99772aca1c8661e8fd6fec79f2d361"
+    },
+    "/zh/magnification-calculator/": {
+      "version": "d4ecd14a16",
+      "worker_sha256": "53d6f4555044003212bf52a6677829c1675b24cbb7f1613275826fa4ec0da78d"
+    },
+    "/zh/merge-pdf/": {
+      "version": "7412040045",
+      "worker_sha256": "a6b5787dfa4781d51257562edece03658c45e30e7731f0fc8f1bcae5aba6538e"
+    },
+    "/zh/number-explorer/": {
+      "version": "cf3a23c50f",
+      "worker_sha256": "a4611b607ad525a18db9ac16b617f4053d7291ac0d9638ff7bf07c4b14b47b13"
+    },
+    "/zh/password-generator/": {
+      "version": "1142210d1c",
+      "worker_sha256": "a5cec72ed45a73adec341045122128b96b18fd8fdbf62b8556b522a11aadf66d"
+    },
+    "/zh/pdf-to-csv/": {
+      "version": "1fda1212a0",
+      "worker_sha256": "117453c193f551a11ba98922946e30a07050db249f200049599dee8a1127039c"
+    },
+    "/zh/png-to-webp/": {
+      "version": "359bec1638",
+      "worker_sha256": "0879789c69d338ed8646be6f3bd1902dd082789176dc327fa6b6e76af1f923c1"
+    },
+    "/zh/protect-pdf/": {
+      "version": "1f110fd109",
+      "worker_sha256": "550ae4e641ef44be863b482fd2d41c13bb457078ccbe39089b7014c7e5b077a5"
+    },
+    "/zh/qr-barcode-reader/": {
+      "version": "305227cd6b",
+      "worker_sha256": "8ae2669a9d1a97d0201e8cee81b9d474890043ecd04a161c42346fea9a575a5e"
+    },
+    "/zh/qr-barcode/": {
+      "version": "95d44baf15",
+      "worker_sha256": "ca65e92f3b70f82446f1a0a8368dae81bd25ba2f312559ab4cd2ec672fd4aa27"
+    },
+    "/zh/receipt-invoice-extractor/": {
+      "version": "10414777ce",
+      "worker_sha256": "7de9836a0855d89f2c5af58d2bbcac89c2067ce9004ebd7e413dbf207e36761f"
+    },
+    "/zh/redact-for-ai/": {
+      "version": "0ead2497a5",
+      "worker_sha256": "59045c9cf1701cc85ecc17e6a0a7a8fb24a84425730104569e8b078613a60d48"
+    },
+    "/zh/redact-image/": {
+      "version": "ef7518dbfc",
+      "worker_sha256": "5d14364d41b9a66dcddf3edc032720221cba95474ad1c4f93cdddef4f5420156"
+    },
+    "/zh/redact-pdf/": {
+      "version": "d5fc10f9a2",
+      "worker_sha256": "6a050e9011934e3a55444612102541386dc7b67d26e3ae3befd0f3bf0669b09e"
+    },
+    "/zh/remote-camera/": {
+      "version": "4796d6f940",
+      "worker_sha256": "5b6f141795196b0e85aeb762f214c2956e64b3816e9a142567f767bf9728c271"
+    },
+    "/zh/resize-image/": {
+      "version": "a79bff219d",
+      "worker_sha256": "0364df17febd92a9de17531c6517ce4c8ce83c059e1612c13a8c82bd69ee4091"
+    },
+    "/zh/reverse-video/": {
+      "version": "7df572e7ab",
+      "worker_sha256": "e40143a5b68ecc8c7be9b94559a20a138fc8ec57457f827941b38c0e40616c9d"
+    },
+    "/zh/rotate-video/": {
+      "version": "ca119b4282",
+      "worker_sha256": "e7f759b2fedb38723456267292dc773dd35863b8c6940878792d635fd7224980"
+    },
+    "/zh/share-tab/": {
+      "version": "bc066ae638",
+      "worker_sha256": "b6d2ba017a7762cb527c31c241feff5590077380c1797649a8e0499ac8440c5d"
+    },
+    "/zh/share-text/": {
+      "version": "d1e0a1f87f",
+      "worker_sha256": "26caa6eea2362884ba5daa8e32a07701bb5b6f1f618df7a78e3388f222e07609"
+    },
+    "/zh/skill-checker/": {
+      "version": "3c7d8f311f",
+      "worker_sha256": "475e82647adbc917432ffd5cb66e1456bcab756495b7af4cdb5d97944437f30e"
+    },
+    "/zh/split-gif/": {
+      "version": "c570865c60",
+      "worker_sha256": "b9473b00d005923a82b81a79ff8b0f20eb1be9c2ed65d790597da54512357709"
+    },
+    "/zh/stack-images/": {
+      "version": "cadfe8dbc0",
+      "worker_sha256": "a1162c8193485277e5167a81e6ac8dc527c610524c3c5178ba14c378091ed191"
+    },
+    "/zh/stitch-tables/": {
+      "version": "44ddb6756c",
+      "worker_sha256": "735be069443fa5af453bf48a61c642d7cbcc0441244cc0dbfc3ac3d2ad7a1f8c"
+    },
+    "/zh/svg-to-image/": {
+      "version": "482ac40f6e",
+      "worker_sha256": "d471b37c103659c3ffbf2a1b67f23603d9824b04ab06f82c1c5281bf5ed5a4de"
+    },
+    "/zh/text-diff/": {
+      "version": "a15fa4e77e",
+      "worker_sha256": "2a7d85afe59786ea1e303f6e67ca6023e31249b8b01da023967fff904dd90d37"
+    },
+    "/zh/timelapse-video/": {
+      "version": "2072365d92",
+      "worker_sha256": "97013bad772ac3b54e8cc3cb37a24989fe26ea020cd769160b5b4fe5bd9b5aed"
+    },
+    "/zh/trim-audio/": {
+      "version": "4feacd5b03",
+      "worker_sha256": "e699de3da4c4496a0b93207864eb72ce79252b1056e761b93a4155767c6e7620"
+    },
+    "/zh/trim-video/": {
+      "version": "4a97c19245",
+      "worker_sha256": "7c2d6536b5794cce42d07201e53a184d8ded328ccba3280c586dbab168ab127e"
+    },
+    "/zh/unlock-pdf/": {
+      "version": "9cfb11b9ac",
+      "worker_sha256": "3bd7be3408d60d581978f1227271d4c54a5477a10dbbf1fb29017366b986050d"
+    },
+    "/zh/video-to-gif/": {
+      "version": "c12e567ace",
+      "worker_sha256": "34b1a095d5bbf922e5564523bb16d043b0eb8f348b2bdd5ce80d12299959d86f"
+    },
+    "/zh/voice-oncall/": {
+      "version": "0bc0060296",
+      "worker_sha256": "b5bbe29aa6f9c677a78e476d93a8fb32c86d06662bcab8c9c8c4656e997addb6"
+    },
+    "/zh/walkie-talkie/": {
+      "version": "897acabda2",
+      "worker_sha256": "17edf3f1723c013c14a6adb64c3b8834d9e76ee59c51933ef8b38f413a95f1f4"
+    },
+    "/zh/watermark-pdf/": {
+      "version": "b91f035259",
+      "worker_sha256": "8f9033d7326cbd3b03b243c1ecd57af6721293ab64ef3cd74b298694f9f74227"
+    },
+    "/zh/webp-to-jpg/": {
+      "version": "cc7f83b502",
+      "worker_sha256": "94c496ed75fb48c45b7382fee72b04938cfd99293b25e46e4e22d5d178c5455f"
+    },
+    "/zh/xml-formatter/": {
+      "version": "65541cd8c1",
+      "worker_sha256": "5a46291f9f2f53df08200ff0f9f11dcaa4eb0285993c6e67729e29e1b3088d6c"
+    },
+    "/zh/yaml-to-json/": {
+      "version": "e2207a0f04",
+      "worker_sha256": "52647873e70c381a229c85445897151dce00e8fb2e5aa094617555b6835a7b0a"
+    }
+  }
+}

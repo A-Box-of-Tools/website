@@ -1,0 +1,26 @@
+{
+  "id": "/fr/lecteur-de-sessions-ia/",
+  "name": "Lecteur et caviardeur de sessions IA",
+  "short_name": "Lecteur et caviardeur de sessions IA",
+  "description": "Ouvrez un fichier de session, lisez-le comme une conversation, et enregistrez une copie sans les cl\u00e9s, les mots de passe et les noms qu'il contient.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "/de/agent-skill-pruefen/",
+  "name": "Agent-Skill-Pr\u00fcfer",
+  "short_name": "Agent-Skill-Pr\u00fcfer",
+  "description": "\u00d6ffnen Sie einen Skill, sehen Sie seinen versteckten Text, seine Befehle, was er ohne R\u00fcckfrage darf und wohin er sich verbindet, und lesen Sie ihn, bevor Ihr Agent es tut.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

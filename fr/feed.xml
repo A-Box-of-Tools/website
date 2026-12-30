@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">Compression d’images et outils gratuits pour PDF, vidéo, audio et texte sur abox.tools (A Box of Tools). Traitement local sans envoi de fichiers.</subtitle>
+  <id>https://abox.tools/fr/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/fr/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/fr/"/>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/fr/</uri>
+  </author>
+  <entry>
+    <title type="html">Compression vidéo</title>
+    <id>https://abox.tools/fr/compresser-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/compresser-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Réduisez une vidéo sous 8, 16, 25 Mo ou le poids choisi dans votre navigateur. L’outil calcule dimensions et débit, encode puis mesure. Aucun envoi, son copié intact.</summary>
+  </entry>
+  <entry>
+    <title type="html">Conversion MP4</title>
+    <id>https://abox.tools/fr/convertir-en-mp4/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/convertir-en-mp4/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Transformez WebM, MKV, MOV ou MP4 en MP4 avec H.264 et AAC, accepté par téléphones, navigateurs et formulaires. H.264 et AAC restent intacts&amp;nbsp;; les autres pistes sont réencodées sur votre appareil. Aucun envoi.</summary>
+  </entry>
+  <entry>
+    <title type="html">Coupeur de vidéos</title>
+    <id>https://abox.tools/fr/couper-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/couper-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Marquez les passages à garder et enregistrez-les dans une vidéo dans votre navigateur. La copie conserve les images encodées ; les coupes exactes et l’enregistrement réencodent. Sans envoi, fonctionne hors ligne.</summary>
+  </entry>
+  <entry>
+    <title type="html">Créateur de timelapse</title>
+    <id>https://abox.tools/fr/faire-un-timelapse/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/faire-un-timelapse/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Transformez une longue vidéo en timelapse&amp;nbsp;: 10x, 60x ou la vitesse que vous tapez. Tout se passe dans votre navigateur, sans envoi, sans filigrane, et même hors ligne.</summary>
+  </entry>
+  <entry>
+    <title type="html">Extracteur d'image</title>
+    <id>https://abox.tools/fr/extraire-une-image-d-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/extraire-une-image-d-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Enregistrez n'importe quelle image d'un MP4, MOV ou WebM en PNG ou JPEG pleine taille. Avancez image par image, ou prenez-en une toutes les quelques secondes. Tout se passe dans le navigateur, rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Inverseur de vidéo</title>
+    <id>https://abox.tools/fr/inverser-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/inverser-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Lisez un MP4, MOV ou WebM à l'envers, avec le son inversé lui aussi. Tout se passe dans le navigateur&amp;nbsp;: rien n'est envoyé, il n'y a pas de filigrane, et cela marche hors ligne.</summary>
+  </entry>
+  <entry>
+    <title type="html">Recadreur de vidéos</title>
+    <id>https://abox.tools/fr/recadrer-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/recadrer-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Recadrez un MP4, un MOV ou un WebM dans la forme que vous voulez&amp;nbsp;: carré, 9:16, ou un cadre en pixels exact. Tout se passe dans votre navigateur, le son est gardé et rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Rotation vidéo</title>
+    <id>https://abox.tools/fr/faire-pivoter-une-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/faire-pivoter-une-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Faites pivoter une vidéo dans le navigateur. La rotation d’en-tête copie les images intactes ; l’inscrire dans les pixels réencode l’image pour les anciens lecteurs. Le son AAC est copié, les autres sons décodables sont réencodés en AAC et le son peut être retiré. MP4, MOV, WebM et MKV en entrée, MP4 en sortie. Aucun envoi.</summary>
+  </entry>
+  <entry>
+    <title type="html">Vidéo en GIF</title>
+    <id>https://abox.tools/fr/video-en-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/video-en-gif/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">Transformez un passage d'un MP4, d'un MOV ou d'un WebM en GIF animé. Choisissez le passage, la largeur et la cadence&amp;nbsp;; les images sont lues et le GIF est écrit dans votre navigateur. Rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Caviarder un texte pour l'IA</title>
+    <id>https://abox.tools/fr/caviarder-un-texte-pour-l-ia/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/caviarder-un-texte-pour-l-ia/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Remplacez noms, numéros de téléphone, e-mails, adresses et numéros de compte par des étiquettes comme [NAME_1] avant de coller un texte dans ChatGPT, Claude ou DeepSeek, puis collez la réponse pour rétablir les vrais mots. Dans votre navigateur, sans envoi.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment coller un texte dans une IA sans lui donner les noms</title>
+    <id>https://abox.tools/fr/guides/coller-un-texte-dans-une-ia-sans-les-noms/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/coller-un-texte-dans-une-ia-sans-les-noms/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Comment remplacer noms, numéros de téléphone et numéros de compte par des étiquettes avant d'interroger ChatGPT, Claude ou DeepSeek, comment retrouver les vrais mots dans la réponse, et ce qu'un outil ne peut pas retirer à votre place.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment comparer deux versions d'un PDF</title>
+    <id>https://abox.tools/fr/guides/comparer-deux-versions-d-un-pdf/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/comparer-deux-versions-d-un-pdf/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Trouvez chaque mot qui a changé dans un contrat, un devis ou un rapport qu'on vous a renvoyé. Ce qu'une comparaison de mots ne voit pas, que faire des scans et des signatures, et comment comparer aussi l'aspect d'une page.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment convertir un document en Markdown</title>
+    <id>https://abox.tools/fr/guides/convertir-un-document-en-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/convertir-un-document-en-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Obtenir un Markdown propre à partir d'un PDF, d'un .docx ou d'un .xlsx pour des notes, un wiki ou un prompt d'IA. De quel fichier partir, ce qui se perd, comment vérifier tableaux et titres, et que faire d'un scan.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment partager une session de codage IA sans partager vos secrets</title>
+    <id>https://abox.tools/fr/guides/partager-une-session-de-codage-ia/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/partager-une-session-de-codage-ia/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Où Claude Code et Codex gardent les fichiers de session, ce qu'ils contiennent en plus de la conversation, comment en retirer clés, mots de passe et noms avant de les partager, et que faire si une vraie clé s'y trouvait.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment savoir si une image a été faite avec une IA</title>
+    <id>https://abox.tools/fr/guides/savoir-si-une-image-est-faite-par-une-ia/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/savoir-si-une-image-est-faite-par-une-ia/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Quoi essayer, dans quel ordre, et ce que vaut chaque réponse&amp;nbsp;: les Content Credentials, les notes laissées dans le fichier, la recherche de la première copie, et pourquoi le pourcentage d'un détecteur d'IA n'est pas une preuve.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment vérifier un skill d'agent avant de l'installer</title>
+    <id>https://abox.tools/fr/guides/verifier-un-skill-d-agent/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/verifier-un-skill-d-agent/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Ce qu'un SKILL.md peut faire faire à Claude Code ou à Codex, comment du texte vous est caché sans l'être au modèle, quelles permissions chercher, et pourquoi une analyse qui ne trouve rien ne veut pas dire qu'un skill est sûr.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comparer des PDF et des images</title>
+    <id>https://abox.tools/fr/comparer-des-pdf-et-des-images/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/comparer-des-pdf-et-des-images/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Comparez deux versions d'un PDF ou d'une image dans votre navigateur. Voyez chaque mot modifié, ajouté, supprimé ou déplacé avec sa page, ou chaque partie d'une image qui diffère, encadrée et numérotée. Rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Fichier en Markdown</title>
+    <id>https://abox.tools/fr/fichier-en-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/fichier-en-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Convertissez un PDF, un .docx ou un .xlsx en Markdown dans votre navigateur. Garde titres, listes, tableaux, liens et notes de bas de page, et vous dit ce qui a été omis. Pour notes, wikis et prompts d'IA. Les pages numérisées n'ont pas de texte à convertir. Rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Lecteur et caviardeur de sessions IA</title>
+    <id>https://abox.tools/fr/lecteur-de-sessions-ia/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/lecteur-de-sessions-ia/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Ouvrez un fichier de session JSONL de Claude Code ou de Codex et lisez-le comme une conversation. Trouve clés d'API, mots de passe, e-mails et noms, vous laisse vérifier chacun, et enregistre une copie caviardée en JSONL, Markdown ou HTML. Rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Vérificateur de Content Credentials</title>
+    <id>https://abox.tools/fr/verifier-les-content-credentials/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/verifier-les-content-credentials/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Vérifiez les Content Credentials d'une image dans votre navigateur&amp;nbsp;: qui l'a signée, si la fiche dit qu'une IA l'a faite, et si elle a été modifiée depuis. La signature est comparée à la liste de confiance C2PA. Aucun envoi.</summary>
+  </entry>
+  <entry>
+    <title type="html">Vérificateur de skills d'agent</title>
+    <id>https://abox.tools/fr/verificateur-de-skills/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/verificateur-de-skills/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Ouvrez un dossier de skill Claude Code ou Codex, un .zip ou un SKILL.md et voyez Unicode caché, commandes risquées, permissions d'outils, hooks, hôtes, clés oubliées et erreurs de format, chacun avec sa ligne. Rien n'est exécuté ni envoyé, et rien n'est déclaré sûr.</summary>
+  </entry>
+  <entry>
+    <title type="html">Analyseur de GIF</title>
+    <id>https://abox.tools/fr/analyser-un-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/analyser-un-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Inspectez les images, délais, palettes et la répartition de la taille octet par octet d’un GIF dans le navigateur. Vérifiez les animations lourdes ou lentes sans envoyer ni modifier le fichier.</summary>
+  </entry>
+  <entry>
+    <title type="html">Ce qu'il y a vraiment dans un GIF</title>
+    <id>https://abox.tools/fr/guides/ce-qu-il-y-a-dans-un-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/ce-qu-il-y-a-dans-un-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Examinez les images, les temps, l’effacement et les palettes pour expliquer un GIF volumineux ou lent. Lisez la répartition de sa taille, puis choisissez l’extraction, la modification ou le MP4.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment créer un GIF animé à partir d'images</title>
+    <id>https://abox.tools/fr/guides/creer-un-gif-a-partir-d-images/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/creer-un-gif-a-partir-d-images/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Transformer une série d'images en un GIF animé&amp;nbsp;: à quelle vitesse un GIF peut réellement défiler, ce que change le réglage de la palette, et les trois choses qui allègent vraiment le fichier.</summary>
+  </entry>
+  <entry>
+    <title type="html">Créateur de GIF</title>
+    <id>https://abox.tools/fr/creer-un-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/creer-un-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">Transformez des images JPG, PNG, WebP ou AVIF en GIF animé, gratuitement et entièrement dans le navigateur. Vous fixez l'ordre, la vitesse et la taille. Rien n'est envoyé, et cela marche hors ligne.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment copier le recto et le verso d'une carte d'identité sur une page</title>
+    <id>https://abox.tools/fr/guides/copier-une-carte-d-identite-recto-verso/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/copier-une-carte-d-identite-recto-verso/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">On vous demande une copie de votre carte d'identité, recto et verso, sur une seule page. Comment photographier les deux faces, les mettre sur une feuille A4 ou Letter à la taille réelle de la carte, l'imprimer sans qu'elle rétrécisse, et indiquer à quoi sert la copie.</summary>
+  </entry>
+  <entry>
+    <title type="html">Copie de carte d'identité</title>
+    <id>https://abox.tools/fr/copie-carte-d-identite-recto-verso/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/copie-carte-d-identite-recto-verso/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">Mettez les deux faces d'une carte d'identité ou d'un permis de conduire sur une page A4 ou Letter à la taille réelle de la carte, ou dans une seule image. La carte est trouvée, redressée et recadrée dans votre navigateur&amp;nbsp;: rien n'est envoyé.</summary>
+  </entry>
+  <entry>
+    <title type="html">Comment synchroniser un dossier entre deux ordinateurs sans passer par le cloud</title>
+    <id>https://abox.tools/fr/guides/synchroniser-un-dossier-entre-deux-ordinateurs/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/guides/synchroniser-un-dossier-entre-deux-ordinateurs/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Gardez un dossier identique sur deux ordinateurs en les comparant dans le navigateur et en copiant les fichiers directement sur votre réseau. Sans envoi sur un serveur, sans compte et sans rien supprimer.</summary>
+  </entry>
+  <entry>
+    <title type="html">Synchroniser un dossier</title>
+    <id>https://abox.tools/fr/synchroniser-un-dossier/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/synchroniser-un-dossier/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">Gardez un dossier identique sur deux ordinateurs. Comparez les deux dossiers, examinez chaque changement et copiez les fichiers directement entre les navigateurs de votre réseau. Sans envoi sur un serveur, sans compte et sans rien supprimer.</summary>
+  </entry>
+  <entry>
+    <title type="html">Calculateur de grossissement</title>
+    <id>https://abox.tools/fr/calculer-le-grossissement/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/fr/calculer-le-grossissement/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">Voyez ce que montre vraiment un grossissement. Tapez les nombres inscrits sur un télescope, des jumelles, un microscope ou une loupe et obtenez la vue à l'échelle, le champ de vision, la pupille de sortie et le point où grossir davantage n'apporte plus rien. Gratuit et hors ligne.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENERATED FILE - do not edit; see templates/feed.xml.
+
+  Atom rather than RSS, for one reason that matters here: Atom requires
+  `updated` on the feed and on every entry, and this site already keeps an
+  honest per-page date in `lastmod`. RSS's `pubDate` is optional and its
+  `lastBuildDate` means "when the file was generated", which on a static site
+  that rebuilds on every deploy would say a page changed when nothing about it
+  did. The sitemap makes the same choice for the same reason.
+
+  `type="html"` on the titles and summaries is not decoration. The strings come
+  from tool.toml and page.toml, where punctuation is written as entities so the
+  files stay ASCII on disk - `&mdash;` and friends. Escaped into an Atom text
+  construct they would arrive at a reader as the literal characters
+  `&mdash;`; declared as HTML they are unescaped once by the XML parser and
+  once more as markup, which is what the author wrote.
+
+  The feed lists tools and guides, newest first, and stops at a fixed count. It
+  is a "what changed lately" stream and not a second sitemap: something that
+  wants the whole site has sitemap.xml next door, and llms.txt after that.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title type="html">abox.tools</title>
+  <subtitle type="html">abox.tools（A Box of Tools）の無料ツールで、画像圧縮やPDF、動画、音声、テキストの処理をブラウザー内で行えます。処理のためのアップロードは不要です。</subtitle>
+  <id>https://abox.tools/ja/</id>
+  <link rel="self" type="application/atom+xml" href="https://abox.tools/ja/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://abox.tools/ja/"/>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <author>
+    <name>abox.tools</name>
+    <uri>https://abox.tools/ja/</uri>
+  </author>
+  <entry>
+    <title type="html">MP4変換ツール</title>
+    <id>https://abox.tools/ja/convert-to-mp4/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/convert-to-mp4/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">WebM、MKV、MOV、MP4を、電話やブラウザやフォームで広く使えるH.264とAACのMP4にします。すでにH.264やAACならそのままコピーし、それ以外だけ端末で再エンコードします。アップロード不要です。</summary>
+  </entry>
+  <entry>
+    <title type="html">タイムラプス作成ツール</title>
+    <id>https://abox.tools/ja/timelapse-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/timelapse-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">長い動画をタイムラプスに変換します。10倍、60倍、入力した任意の倍率まで。処理はブラウザの中だけ。アップロードなし、透かしなし、オフラインでも動きます。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画→GIF変換ツール</title>
+    <id>https://abox.tools/ja/video-to-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/video-to-gif/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">MP4・MOV・WebMの一部をアニメーションGIFにします。範囲、幅、フレームレートを選べば、フレームの読み込みもGIFの書き出しもブラウザの中で終わります。アップロードはありません。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画のコマ切り出し</title>
+    <id>https://abox.tools/ja/grab-frame/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/grab-frame/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">MP4・MOV・WebMのどのコマでも、原寸のPNGまたはJPEGで保存できます。1コマずつ送ることも、数秒おきに1枚ずつ取り出すこともできます。処理はブラウザの中だけで、アップロードはありません。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画の逆再生</title>
+    <id>https://abox.tools/ja/reverse-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/reverse-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">MP4・MOV・WebMを逆再生にします。音も一緒に逆向きになります。処理はブラウザの中だけで、アップロードも透かしもなく、オフラインでも動きます。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画カットツール</title>
+    <id>https://abox.tools/ja/trim-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/trim-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">残したい部分をマークし、ブラウザで1本の動画に保存します。コピーモードは符号化済みフレームを保持し、正確なカットや録画では再エンコードします。アップロード不要、オフラインでも使えます。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画トリミングツール</title>
+    <id>https://abox.tools/ja/crop-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/crop-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">MP4・MOV・WebMを正方形、9:16、ピクセル指定など好きな形に切り抜きます。処理はブラウザの中だけ。アップロードなし、音声はそのまま、オフラインでも動きます。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画回転ツール</title>
+    <id>https://abox.tools/ja/rotate-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/rotate-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">ブラウザで動画を回転します。ヘッダーで回転する場合は映像の各フレームをそのままコピーし、古いプレーヤー向けに映像自体を回す場合は再エンコードします。AAC音声はコピーし、ほかのデコード可能な音声はAACに再エンコードします。音声を除くこともできます。MP4、MOV、WebM、MKVからMP4へ。アップロード不要。</summary>
+  </entry>
+  <entry>
+    <title type="html">動画圧縮ツール</title>
+    <id>https://abox.tools/ja/compress-video/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/compress-video/"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="html">ブラウザで動画を8、16、25MBなど好きな容量未満に縮めます。上限からフレームの大きさとビットレートを計算し、エンコードして実測します。アップロードせず、音声はそのままコピーします。</summary>
+  </entry>
+  <entry>
+    <title type="html">AIセッションビューアー・マスキング</title>
+    <id>https://abox.tools/ja/ai-session-viewer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/ai-session-viewer/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Claude CodeやCodexのセッションのJSONLファイルを開き、会話として読みます。APIキー、パスワード、メールアドレス、名前を見つけ、一つずつ確かめて、マスキングしたコピーをJSONL、Markdown、HTMLで保存します。何もアップロードしません。</summary>
+  </entry>
+  <entry>
+    <title type="html">AI用テキストマスキング</title>
+    <id>https://abox.tools/ja/redact-for-ai/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/redact-for-ai/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">ChatGPT、Claude、DeepSeekに貼り付ける前に、名前、電話番号、メールアドレス、住所、口座番号を[NAME_1]のようなラベルに置き換えます。回答を貼り戻せば元の言葉に戻ります。ブラウザの中で動き、アップロードはありません。</summary>
+  </entry>
+  <entry>
+    <title type="html">PDFと画像の比較</title>
+    <id>https://abox.tools/ja/compare-files/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/compare-files/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">PDFや画像の2つの版をブラウザで比較します。変更・追加・削除・移動された単語をページ番号付きで、画像なら違う部分をすべて番号付きの枠で示します。何もアップロードしません。</summary>
+  </entry>
+  <entry>
+    <title type="html">PDFの2つの版を比較する方法</title>
+    <id>https://abox.tools/ja/guides/compare-two-versions-of-a-pdf/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/compare-two-versions-of-a-pdf/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">戻ってきた契約書、見積書、報告書で変わった単語をすべて見つけます。単語の比較が見落とすもの、スキャンや署名があるときにすること、ページの見た目も比較する方法。</summary>
+  </entry>
+  <entry>
+    <title type="html">インストールする前にエージェントのスキルを調べる方法</title>
+    <id>https://abox.tools/ja/guides/check-an-agent-skill/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/check-an-agent-skill/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">SKILL.mdがClaude CodeやCodexに何をさせられるか、テキストがどうやってモデルからではなくあなたから隠されるか、どの権限を見るべきか、そして検査で何も見つからなくてもスキルが安全とは言えない理由。</summary>
+  </entry>
+  <entry>
+    <title type="html">エージェントスキルチェッカー</title>
+    <id>https://abox.tools/ja/skill-checker/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/skill-checker/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Claude CodeやCodexのスキルのフォルダ、.zip、SKILL.mdを開き、隠れたUnicode、危険なコマンド、ツールの権限、フック、ホスト、漏れた鍵、形式の誤りを行番号付きで示します。何も実行もアップロードもせず、何についても安全とは言いません。</summary>
+  </entry>
+  <entry>
+    <title type="html">コンテンツクレデンシャル確認ツール</title>
+    <id>https://abox.tools/ja/content-credentials/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/content-credentials/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">画像のコンテンツクレデンシャルをブラウザで確認します。誰が署名したか、AIが作ったと記録にあるか、その後に変えられたか。署名はC2PAトラストリストと照合します。アップロードはありません。</summary>
+  </entry>
+  <entry>
+    <title type="html">ファイルをMarkdownに</title>
+    <id>https://abox.tools/ja/file-to-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/file-to-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">PDF、.docx、.xlsxをブラウザでMarkdownに変換します。見出し、リスト、表、リンク、脚注を残し、省いたものも伝えます。メモ、Wiki、AIのプロンプトに。スキャンしたページには変換できるテキストがありません。何もアップロードしません。</summary>
+  </entry>
+  <entry>
+    <title type="html">名前を渡さずにAIにテキストを貼り付ける方法</title>
+    <id>https://abox.tools/ja/guides/paste-into-ai-without-names/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/paste-into-ai-without-names/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">ChatGPT、Claude、DeepSeekに聞く前に、名前、電話番号、口座番号をラベルに置き換える方法。回答に元の言葉を戻す方法と、道具には取り除けないものも書きます。</summary>
+  </entry>
+  <entry>
+    <title type="html">文書をMarkdownにする方法</title>
+    <id>https://abox.tools/ja/guides/turn-a-document-into-markdown/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/turn-a-document-into-markdown/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">メモ、Wiki、AIのプロンプトのために、PDF、.docx、.xlsxからきれいなMarkdownを取り出します。どのファイルから始めるか、何が失われるか、表と見出しの確かめ方、スキャンだった場合にすること。</summary>
+  </entry>
+  <entry>
+    <title type="html">画像がAIで作られたかどうかを調べる方法</title>
+    <id>https://abox.tools/ja/guides/check-if-an-image-was-made-with-ai/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/check-if-an-image-was-made-with-ai/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">何をどの順に試し、それぞれの答えにどれだけの値打ちがあるか。コンテンツクレデンシャル、ファイルに残った注記、最初のコピーの探し方、そしてAI検出ツールのパーセントが証明にならない理由。</summary>
+  </entry>
+  <entry>
+    <title type="html">秘密を渡さずにAIコーディングのセッションを共有する方法</title>
+    <id>https://abox.tools/ja/guides/share-an-ai-coding-session/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/share-an-ai-coding-session/"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="html">Claude CodeとCodexがセッションファイルを置く場所、会話のほかに何が入っているか、共有する前に鍵・パスワード・名前を取り除く方法、そして本物の鍵が入っていた場合にすること。</summary>
+  </entry>
+  <entry>
+    <title type="html">GIFの中には本当は何があるのか</title>
+    <id>https://abox.tools/ja/guides/whats-inside-a-gif/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/whats-inside-a-gif/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">GIFのコマ、待ち時間、消去方法、パレットを調べ、大きい、または遅いアニメーションの理由を確認します。容量の内訳を読み、コマの抽出、編集、MP4変換から選びます。</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF作成</title>
+    <id>https://abox.tools/ja/gif-maker/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/gif-maker/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">JPG・PNG・WebP・AVIFの画像からアニメーションGIFを作ります。無料で、処理はすべてブラウザの中。順番も速さも大きさも自分で決められます。アップロードは一切なく、オフラインでも動きます。</summary>
+  </entry>
+  <entry>
+    <title type="html">GIF解析</title>
+    <id>https://abox.tools/ja/gif-analyzer/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/gif-analyzer/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">GIFのコマ、遅延、パレット、バイト単位のサイズ内訳をブラウザーで調べます。大きいアニメーションや遅いアニメーションを、アップロードも変更もせずに確認できます。</summary>
+  </entry>
+  <entry>
+    <title type="html">画像からアニメーションGIFを作る方法</title>
+    <id>https://abox.tools/ja/guides/make-a-gif-from-images/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/make-a-gif-from-images/"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="html">何枚かの画像を1本のアニメーションGIFにします。GIFが実際どこまで速く動けるのか、パレットの設定は何を変えるのか、そしてファイルを本当に小さくする3つのこと。</summary>
+  </entry>
+  <entry>
+    <title type="html">身分証の表と裏を1枚にコピーする方法</title>
+    <id>https://abox.tools/ja/guides/copy-both-sides-of-an-id-card/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/copy-both-sides-of-an-id-card/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">身分証の表と裏のコピーを1枚で、と頼まれたら。2つの面の撮り方、A4やLetterにカードの実物大で載せる方法、縮まずに印刷する方法、そしてコピーの用途を書き込む方法。</summary>
+  </entry>
+  <entry>
+    <title type="html">身分証コピー</title>
+    <id>https://abox.tools/ja/id-card-copy/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/id-card-copy/"/>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary type="html">運転免許証やマイナンバーカードなど身分証の表と裏を、A4またはLetterの1枚に実物大で、または1枚の画像にまとめます。カードを見つけ、まっすぐにし、切り抜くのはブラウザの中で、何もアップロードしません。</summary>
+  </entry>
+  <entry>
+    <title type="html">クラウドを使わずに2台のパソコンでフォルダを同期する方法</title>
+    <id>https://abox.tools/ja/guides/sync-a-folder-between-two-computers/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/sync-a-folder-between-two-computers/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">ブラウザで2台のパソコンのフォルダを比較し、ネットワーク越しにファイルを直接コピーして、同じ内容に保ちます。アップロードもアカウントも不要で、何も削除しません。</summary>
+  </entry>
+  <entry>
+    <title type="html">フォルダ同期</title>
+    <id>https://abox.tools/ja/folder-sync/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/folder-sync/"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary type="html">2台のパソコンでフォルダを同じ内容に保ちます。両方のフォルダを比較し、すべての変更を確認してから、同じネットワーク上のブラウザ間でファイルを直接コピーします。アップロードもアカウントも不要で、何も削除しません。</summary>
+  </entry>
+  <entry>
+    <title type="html">倍率の数字が教えてくれること、教えてくれないこと</title>
+    <id>https://abox.tools/ja/guides/understand-magnification/</id>
+    <link rel="alternate" type="text/html" href="https://abox.tools/ja/guides/understand-magnification/"/>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary type="html">8×42、40×/0.65、675×が本当に伝えていることを解説します。ものがどれだけ大きく見えるか、視野にどれだけ収まるか、なぜレンズの幅が細部を決めるのかがわかり、自分の機器の限界も計算できます。</summary>
+  </entry>
+</feed>

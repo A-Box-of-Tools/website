@@ -1,0 +1,26 @@
+{
+  "id": "/pt/credenciais-de-conteudo/",
+  "name": "Verificador de Credenciais de Conte\u00fado",
+  "short_name": "Verificador de Credenciais de Conte\u00fado",
+  "description": "Leia o registro assinado que algumas imagens carregam: quem assinou, se foi usada IA e se algo mudou desde ent\u00e3o. A sua imagem fica no seu dispositivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
