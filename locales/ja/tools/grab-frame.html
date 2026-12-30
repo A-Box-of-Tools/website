@@ -30,7 +30,7 @@
     <h2><span class="step">2</span> コマを探す</h2>
 
     <p class="stage-hint">
-      スライダーを動かして動画をたどるか、再生して好きなところで止めてください。<kbd>&larr;</kbd>と<kbd>&rarr;</kbd>で1コマずつ、<kbd>Shift</kbd>を押しながらなら10コマずつ動き、<kbd>スペース</kbd>で再生と一時停止をします。
+      スライダーを動かして動画をたどるか、再生して好きなところで止めてください。<kbd>&larr;</kbd>と<kbd>&rarr;</kbd>で1コマずつ、<kbd>Shift</kbd>を押しながらなら10コマずつ動き、<kbd>スペース</kbd>で再生と一時停止、<kbd>M</kbd>で音のオンとオフを切り替えます。
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -54,6 +54,7 @@
         <button type="button" id="step-on" class="ghost" title="次のコマ（右矢印）"
           aria-label="次のコマ">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="動画内の位置">
@@ -62,6 +63,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">移動先のフレーム番号</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">移動</button>
+      </div>
     </div>
   </section>
 

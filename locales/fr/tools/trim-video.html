@@ -33,8 +33,8 @@
       commencer et sur <kbd>O</kbd> là où il doit finir. Faites-le autant de fois
       que vous voulez&nbsp;: chaque paire devient une ligne en dessous, et la
       vidéo finie, ce sont ces lignes, l'une après l'autre. <kbd>U</kbd> annule la
-      dernière, <kbd>Espace</kbd> lit et met en pause, et les flèches sautent de
-      cinq secondes.
+      dernière, <kbd>Espace</kbd> lit et met en pause, les flèches sautent de
+      cinq secondes, et <kbd>M</kbd> coupe et remet le son.
     </p>
 
     <div class="stage-wrap">
@@ -59,6 +59,7 @@
       <button type="button" id="play" class="primary" aria-label="Lire">▶</button>
       <button type="button" id="back-5" class="ghost" title="Reculer de cinq secondes">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="Avancer de cinq secondes">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd> Marquer le début</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd> Marquer la fin</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd> Annuler</button>

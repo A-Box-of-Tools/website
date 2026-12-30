@@ -647,6 +647,8 @@ visible_offer_encode = "{name} traz instruções de reprodução, geralmente dei
 visible_working = "Criando a cópia: {percent}%"
 visible_done = "Usando uma cópia limpa que contém apenas a parte visível. Seu arquivo original não foi alterado."
 visible_failed = "Não foi possível criar a cópia limpa neste navegador. Exporte o vídeo novamente em um editor de vídeo e escolha aqui o novo arquivo."
+sound_mute = "Silenciar"
+sound_unmute = "Ativar som"
 
 reading_one = "Lendo {count} arquivo&hellip;"
 reading_many = "Lendo {count} arquivos&hellip;"

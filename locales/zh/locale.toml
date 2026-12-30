@@ -462,6 +462,8 @@ visible_offer_encode = "{name} 带有一份播放指令（多半是无损剪切�
 visible_working = "正在生成副本：{percent}%"
 visible_done = "当前使用的是只含可见部分的干净副本，你的原文件没有改动。"
 visible_failed = "这个浏览器无法生成干净副本。请用视频剪辑软件重新导出一次，再在这里选择新文件。"
+sound_mute = "静音"
+sound_unmute = "取消静音"
 
 # 中文没有复数形式，两条是同一句。之所以留两个键，是因为别的
 # 语言里它们不一样，不是这里漏了什么。

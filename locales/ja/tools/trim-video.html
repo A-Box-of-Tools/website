@@ -29,7 +29,7 @@
     </h2>
 
     <p class="stage-hint">
-      通して再生しながら、残す部分の始まりで<kbd>I</kbd>、終わりで<kbd>O</kbd>を押してください。何度でも構いません。1組ごとに下の1行になり、できあがる動画はその行を順につないだものになります。<kbd>U</kbd>で直前のものを取り消し、<kbd>Space</kbd>で再生と一時停止、矢印キーで5秒飛べます。
+      通して再生しながら、残す部分の始まりで<kbd>I</kbd>、終わりで<kbd>O</kbd>を押してください。何度でも構いません。1組ごとに下の1行になり、できあがる動画はその行を順につないだものになります。<kbd>U</kbd>で直前のものを取り消し、<kbd>Space</kbd>で再生と一時停止、矢印キーで5秒移動、<kbd>M</kbd>で音のオンとオフを切り替えます。
     </p>
 
     <div class="stage-wrap">
@@ -54,6 +54,7 @@
       <button type="button" id="play" class="primary" aria-label="再生">▶</button>
       <button type="button" id="back-5" class="ghost" title="5秒戻る">&minus;5s</button>
       <button type="button" id="forward-5" class="ghost" title="5秒進む">+5s</button>
+      {% include "partials/mute-button.html" %}
       <button type="button" id="mark-in" class="ghost"><kbd>I</kbd>始点</button>
       <button type="button" id="mark-out" class="ghost"><kbd>O</kbd>終点</button>
       <button type="button" id="undo" class="ghost"><kbd>U</kbd>取り消し</button>

@@ -32,7 +32,8 @@
     <p class="stage-hint">
       Arraste o controle para percorrer o vídeo, ou toque e pare onde quiser.
       <kbd>&larr;</kbd> e <kbd>&rarr;</kbd> andam um quadro por vez, com
-      <kbd>Shift</kbd> andam dez, e <kbd>Espaço</kbd> toca e pausa.
+      <kbd>Shift</kbd> andam dez, <kbd>Espaço</kbd> toca e pausa, e
+      <kbd>M</kbd> desliga e liga o som.
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -56,6 +57,7 @@
         <button type="button" id="step-on" class="ghost" title="Próximo quadro (seta direita)"
           aria-label="Próximo quadro">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="Posição no vídeo">
@@ -64,6 +66,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">Ir para o quadro</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">Ir</button>
+      </div>
     </div>
   </section>
 

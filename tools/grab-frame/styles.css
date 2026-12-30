@@ -100,6 +100,22 @@
   margin-inline-start: 0.4rem;
 }
 
+/* The label, the field and its button wrap as one, so a narrow screen never
+   leaves the button on a line without the number it acts on. */
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.jump[hidden] { display: none; }
+
+.jump input {
+  width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------------------------------------------------------------- settings */
 
 .settings { margin-bottom: 1.2rem; }
@@ -121,7 +137,8 @@
    focus whose text is under 16px, and then leaves it zoomed. Sixteen only where
    there is a finger, so the desktop reading of these fields is unchanged. */
 @media (pointer: coarse) {
-  .inline-pair input { font-size: 16px; }
+  .inline-pair input,
+  .jump input { font-size: 16px; }
 }
 
 /* ------------------------------------------------------------ grabbing */

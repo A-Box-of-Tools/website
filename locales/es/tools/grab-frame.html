@@ -32,8 +32,8 @@
     <p class="stage-hint">
       Arrastra el control para moverte por el clip, o dale al play y párate
       donde quieras. <kbd>&larr;</kbd> y <kbd>&rarr;</kbd> avanzan de fotograma
-      en fotograma, con <kbd>Mayús</kbd> de diez en diez, y <kbd>Espacio</kbd>
-      reproduce y pausa.
+      en fotograma, con <kbd>Mayús</kbd> de diez en diez, <kbd>Espacio</kbd>
+      reproduce y pausa, y <kbd>M</kbd> quita y devuelve el sonido.
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -57,6 +57,7 @@
         <button type="button" id="step-on" class="ghost" title="Fotograma siguiente (flecha derecha)"
           aria-label="Fotograma siguiente">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="Posición en el clip">
@@ -65,6 +66,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">Ir al fotograma</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">Ir</button>
+      </div>
     </div>
   </section>
 

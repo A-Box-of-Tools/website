@@ -703,6 +703,8 @@ visible_offer_encode = "{name} enthält Wiedergabeanweisungen, die meist von ein
 visible_working = "Kopie wird erstellt: {percent} %"
 visible_done = "Es wird mit einer bereinigten Kopie gearbeitet, die nur den sichtbaren Teil enthält. Ihre Originaldatei bleibt unverändert."
 visible_failed = "Die bereinigte Kopie konnte in diesem Browser nicht erstellt werden. Exportieren Sie das Video in einem Videoeditor neu und wählen Sie dann hier die neue Datei."
+sound_mute = "Ton aus"
+sound_unmute = "Ton an"
 
 reading_one = "{count} Datei wird gelesen&hellip;"
 reading_many = "{count} Dateien werden gelesen&hellip;"

@@ -4,6 +4,7 @@ import { phrase, fill } from './shared/phrases.js';
 import { decoderConfig, averageFps } from './shared/webcodecs.js';
 import { sizeText, durationText } from './shared/format.js';
 import { openInPlayer } from './shared/media.js';
+import { wireMuteButton } from './shared/mute-button.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
@@ -46,6 +47,7 @@ const el = {
   transport: $('transport'),
   stepBack: $('step-back'),
   play: $('play'),
+  mute: $('mute'),
   stepOn: $('step-on'),
   scrub: $('scrub'),
   atTime: $('at-time'),
@@ -394,6 +396,7 @@ function setUpTransport() {
   el.scrub.step = String(Math.max(1, Math.round(1000 / (fps || 30))));
   el.scrub.value = '0';
   el.scrub.disabled = !duration;
+  el.mute.disabled = !playable;
   el.play.disabled = !playable;
   el.play.title = playable ? playTitle : phrase('play.cannot');
   el.atLength.textContent = duration ? `/ ${clockTime(duration)}` : '';
@@ -502,6 +505,7 @@ async function drawStill(seconds) {
 }
 
 el.play.addEventListener('click', () => (playing ? pause() : play()));
+wireMuteButton({ button: el.mute, video: el.preview });
 el.stepBack.addEventListener('click', () => step(-1));
 el.stepOn.addEventListener('click', () => step(1));
 

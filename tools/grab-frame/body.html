@@ -36,8 +36,8 @@
     <p class="stage-hint">
       Drag the slider to move through the clip, or play it and stop where you
       want. <kbd>&larr;</kbd> and <kbd>&rarr;</kbd> step one frame at a time,
-      <kbd>Shift</kbd> with them steps ten, and <kbd>Space</kbd> plays and
-      pauses.
+      <kbd>Shift</kbd> with them steps ten, <kbd>Space</kbd> plays and pauses,
+      and <kbd>M</kbd> turns the sound off and on.
     </p>
 
     <!-- The picture you are looking at is the picture that gets saved: on the
@@ -61,6 +61,7 @@
         <button type="button" id="step-on" class="ghost" title="Next frame (right arrow)"
           aria-label="Next frame">|&#9654;</button>
       </div>
+      {% include "partials/mute-button.html" %}
 
       <input type="range" id="scrub" min="0" max="1000" value="0" step="1"
         aria-label="Position in the clip">
@@ -69,6 +70,12 @@
         <span id="at-time">0:00.000</span>
         <span class="readout-dim" id="at-frame"></span>
       </p>
+
+      <div class="jump" id="jump" hidden>
+        <label for="jump-frame">Go to frame</label>
+        <input type="number" id="jump-frame" min="1" step="1" value="1" inputmode="numeric">
+        <button type="button" id="jump-go" class="ghost">Go</button>
+      </div>
     </div>
   </section>
 
