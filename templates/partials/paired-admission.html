@@ -1,0 +1,13 @@
+<fieldset id="admission" class="paired-admission">
+  <legend>{{ ui.tool.admission_legend }}</legend>
+  <label><input type="radio" name="admission" value="ask" checked data-no-remember> <span>{{ ui.tool.admission_ask }}</span></label>
+  <label><input type="radio" name="admission" value="phrase" data-no-remember> <span>{{ ui.tool.admission_phrase }}</span></label>
+  <div id="admission-phrase-field" class="paired-admission-detail" hidden>
+    <label for="admission-phrase">{{ ui.tool.admission_phrase_label }}</label>
+    <input type="text" id="admission-phrase" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="admission-phrase-help" data-no-remember>
+    <p id="admission-phrase-short" class="paired-admission-warning" role="alert" hidden>{{ ui.tool.admission_phrase_short }}</p>
+    <p id="admission-phrase-help">{{ ui.tool.admission_phrase_help }}</p>
+  </div>
+  <label><input type="radio" name="admission" value="all" data-no-remember> <span>{{ ui.tool.admission_all }}</span></label>
+  <p id="admission-all-note" class="paired-admission-detail paired-admission-warning" role="status" hidden>{{ ui.tool.admission_all_warning }}</p>
+</fieldset>

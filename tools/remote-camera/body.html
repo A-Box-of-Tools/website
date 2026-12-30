@@ -37,13 +37,8 @@
     </div>
     <label class="camera-discoverable"><input type="checkbox" id="camera-discoverable" checked> Show in Available connections</label>
     <p class="field-note">The link name is visible in the network or private group selected above. Private group sessions are not also listed in the network list. Turn this off to invite viewers by link only.</p>
-    <div class="camera-help-row">
-      <label class="camera-discoverable"><input type="checkbox" id="camera-require-approval" checked aria-describedby="camera-approval-policy"> Require my approval before viewers can watch</label>
-      <details id="camera-approval-help" class="info-tip">
-        <summary aria-describedby="camera-approval-policy"><span class="visually-hidden">About viewer approval</span></summary>
-        <p id="camera-approval-policy" class="camera-policy" role="tooltip">Approve viewer requests on this device. Changes to this setting apply to new requests.</p>
-      </details>
-    </div>
+    {% include "partials/paired-admission.html" %}
+    <p class="field-note">You can change this while the camera is on. It applies to new requests; accepted viewers stay connected.</p>
     <div class="camera-help-row">
       <label class="camera-discoverable"><input type="checkbox" id="camera-audio" aria-describedby="camera-audio-note">Enable microphone</label>
       <details id="camera-audio-help" class="info-tip">
@@ -81,6 +76,7 @@
     <div role="region" id="camera-approval" class="paired-requests paired-host-requests" aria-labelledby="approval-heading" hidden data-pairing-requests>
       <h3 id="approval-heading">{{ ui.tool.approval_pending }}</h3>
       <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+      {% include "partials/paired-admission-paused.html" %}
       <div id="camera-requests" aria-live="polite"></div>
     </div>
     <div id="camera-preview-panel" class="camera-video-panel" hidden>
@@ -131,6 +127,7 @@
         <input type="text" id="viewer-name" maxlength="80" autocomplete="off" placeholder="For example, my laptop" aria-describedby="viewer-name-note">
       </div>
     </div>
+    {% include "partials/paired-join-phrase.html" %}
     <div class="run-row">
       <div class="paired-start-row" data-pairing-actions="join">
         <button type="button" id="viewer-connect" class="big">Connect to camera</button>
@@ -235,8 +232,6 @@
     <span data-phrase="camera.audio-paused">Microphone interrupted. Resume it when you are ready.</span>
     <span data-phrase="camera.waiting">Camera preview is on. Waiting for a viewer you approve.</span>
     <span data-phrase="camera.open-waiting">Camera preview is on. A viewer can connect without asking you for approval.</span>
-    <span data-phrase="camera.approval-required">Approve viewer requests on this device. Changes to this setting apply to new requests.</span>
-    <span data-phrase="camera.open-access">Approval is off. Anyone who knows your link or finds your listed camera can watch while space is available. Changes apply to new requests; accepted viewers stay connected.</span>
     <span data-phrase="camera.approved">Viewer accepted. Waiting for the video connection.</span>
     <span data-phrase="camera.streaming">Sharing live video with accepted viewers. Your browser may pause video while this device is locked.</span>
     <span data-phrase="camera.viewer-count">Accepted viewers: {count}. New-viewer limit: {limit}.</span>

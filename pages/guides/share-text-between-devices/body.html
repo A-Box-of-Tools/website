@@ -34,8 +34,8 @@
     <h2>Move a note to a phone, or hand over a workshop file</h2>
     <p>
       <strong>From a laptop to a phone.</strong> Put a long address,
-      instructions or a file in the sharing page on the laptop. Keep Private on,
-      open the copied link on the phone, approve the expected reader and copy or
+      instructions or a file in the sharing page on the laptop. Keep <em>Ask me about each
+      device</em>, open the copied link on the phone, approve the expected reader and copy or
       download what you need. Keep the sharing tab visible and awake until the
       phone has it, then end the share. The phone's saved copy remains after the
       link ends.
@@ -115,12 +115,12 @@
     <p>
       Local network is off by default. Before starting the share, choose
       <em>Local network &mdash; no internet
-      relay</em>. Attach the file, leave Private on if you want to approve
-      each reader, and start sharing. Discoverable is checked by default:
+      relay</em>. Attach the file, keep
+      <em>Ask me about each device</em> if you want to approve each reader, and start sharing. Discoverable is checked by default:
       open the tool page on the second device, check the connection type in
       <em>Available connections</em> and choose Join beside the share's name.
-      This opens a reader tab and starts the request. Private shares wait
-      for your approval. Uncheck
+      This opens a reader tab and starts the request. It then waits for your
+      approval, unless the reader knows a passphrase you set. Uncheck
       Discoverable before starting if you want to share only by link.
       Both devices need
       to use the same Wi-Fi or Ethernet. Files still have the same
@@ -130,8 +130,8 @@
       The list groups browsers by the public IPv4 address or IPv6 subnet
       the introduction server sees. Usually that means one router, but a shared VPN or an ISP
       sharing one address can include other networks. Mixed IPv4 and IPv6 connections or different
-      routes can hide a device sitting beside you. Keep Private on on shared
-      networks; a listed name is visible to others in that group, and the
+      routes can hide a device sitting beside you. Keep being asked about
+      each reader on shared networks; a listed name is visible to others in that group, and the
       list does not prove that a device is in the same room or building.
       Internet is required. If discovery is unavailable, the copied link
       still works.
@@ -156,7 +156,7 @@
   </section>
 
   <section>
-    <h2>The name is the address; Private decides who gets in</h2>
+    <h2>The name is the address; you decide who gets in</h2>
     <p>
       A share link differs from every other sharing link in one practical
       way: it survives being spoken. <code>brave-otter-42</code> can be said
@@ -168,18 +168,17 @@
       It cuts both ways: anyone who knows or guesses a live name can open the
       share behind it. A discoverable local share lists that name for
       browsers using the same public IPv4 address or IPv6 subnet, so the name is public
-      within that group. For anything sensitive, keep the default &mdash; shares are
-      <em>private</em> unless you untick the box, which means every arriving
-      reader has to introduce themselves and you decide, message by message,
-      who gets in. The introduction travels the encrypted peer channel, so
+      within that group. For anything sensitive, keep the default &mdash; by default every arriving reader has to introduce themselves and you
+      decide, message by message, who gets in. For people you know, set a
+      passphrase instead: whoever types it is let in at once. The introduction travels the encrypted peer channel, so
       not even the rendezvous learns who asked.
     </p>
 
     <figure class="shot">
       <img src="/screens/share-text-between-devices/name.webp" loading="lazy" decoding="async"
-           alt="The link-name card showing thursday-notes and switches for private and one-off sharing.">
+           alt="The link-name card showing thursday-notes with the choice of who can join and the switch for one-off sharing.">
       <figcaption>
-        The name is the whole of the address. Private means each reader has to ask and you let them in; one-off means the draft is not kept on this device either.
+        The name is the whole of the address. By default each reader has to ask and you let them in; one-off means the draft is not kept on this device either.
       </figcaption>
     </figure>
   </section>
@@ -223,8 +222,8 @@
       &mdash; start the share before the call, and when the moment comes,
       say the name out loud. <code>brave-otter-42</code> crosses a voice
       call intact, which is exactly what the names were shaped for, and the
-      other side has the file before the sentence is finished. Left
-      private, the share also makes the interviewer's arrival something you
+      other side has the file before the sentence is finished. With you
+      asked about each reader, the share also makes the interviewer's arrival something you
       approve mid-call rather than a door standing open; and when the call
       ends, closing the tab ends the share with it &mdash; nothing waits in
       a transcript to be re-read out of context later.

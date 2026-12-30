@@ -10,7 +10,7 @@ another's audio and the host can silence or remove one without affecting the res
 The host opens a named pager, optionally protects it with a password, and listens
 without microphone permission. Participants find it in Available connections or open
 its invitation, enter the password when required, and Join without supplying a
-name. Require approval is on for new hosts; callers wait before microphone access. Their microphone starts disabled until they hold Talk or enable the talking
+name. New hosts are asked about each caller; callers wait before microphone access. Their microphone starts disabled until they hold Talk or enable the talking
 toggle. A physical hold releases on blur or hiding; explicit hands-free speech
 and healthy connections can continue in the background while the browser allows.
 No account, installation, Python helper or recording is involved. Direct is
@@ -145,8 +145,10 @@ continuity; physical phones and Wi-Fi routes need separate acceptance.
 
 ## Host approval
 
-New hosts enable Require approval by default. Turning it off before starting
-allows admission after the existing invitation/password checks. The policy is
+New hosts are asked about each device by default. Letting everyone in instead
+allows admission after the existing invitation/password checks. A passphrase
+keeps the room's approval policy on: the Worker relays the joining device's
+proof to the host, whose page approves a match without asking. The policy is
 pinned to the room and echoed by the Worker; an explicit policy without a
 matching acknowledgement fails closed. Saved legacy hosts retain their previous
 policy. Changing policy requires a new session identity.

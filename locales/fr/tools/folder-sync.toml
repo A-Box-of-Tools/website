@@ -19,7 +19,7 @@ plural = "dossiers et fichiers"
 choose = "un dossier"
 
 [[facts]]
-text = "Approbation requise"
+text = "Vous décidez qui entre"
 
 [[facts]]
 text = "Chiffré, d’appareil à appareil"
@@ -35,7 +35,7 @@ text = "Aucune suppression"
 
 [[privacy]]
 title = "Vous choisissez les dossiers, puis vous approuvez l’appareil."
-body = " Chaque appareil choisit son propre dossier dans le sélecteur du navigateur lui-même, et cette page ne peut rien atteindre en dehors de ce dossier. L’appareil qui démarre la synchronisation approuve l’appareil qui le rejoint avant que quoi que ce soit concernant l’un ou l’autre dossier soit envoyé&nbsp;: la première connexion entre pairs ne transporte qu’un canal de contrôle chiffré et la demande de cet appareil, accompagnée d’une note facultative. Une note est un texte choisi librement, pas une identité vérifiée. Un seul appareil à la fois peut se synchroniser avec l’hôte, et jusqu’à quatre demandes peuvent attendre. Le navigateur qui a rejoint la synchronisation conserve localement une preuve d’approbation aléatoire et ne la présente que par le canal chiffré entre pairs, ce qui lui permet de se reconnecter à la même session sans nouvelle approbation. Arrêter la synchronisation, ou déconnecter cet appareil, révoque cette preuve."
+body = " Chaque appareil choisit son propre dossier dans le sélecteur du navigateur lui-même, et cette page ne peut rien atteindre en dehors de ce dossier. L’appareil qui démarre la synchronisation approuve l’appareil qui le rejoint avant que quoi que ce soit concernant l’un ou l’autre dossier soit envoyé&nbsp;: la première connexion entre pairs ne transporte qu’un canal de contrôle chiffré et la demande de cet appareil, accompagnée d’une note facultative. Une note est un texte choisi librement, pas une identité vérifiée. Un seul appareil à la fois peut se synchroniser avec l’hôte, et jusqu’à quatre demandes peuvent attendre. Vous pouvez aussi laisser entrer sans demande un appareil qui connaît une phrase secrète, ou tous les appareils ; un tel appareil voit la liste des fichiers sans votre approbation et synchronise dans le sens que vous avez choisi. Le navigateur qui a rejoint la synchronisation conserve localement une preuve d’approbation aléatoire et ne la présente que par le canal chiffré entre pairs, ce qui lui permet de se reconnecter à la même session sans nouvelle approbation. Arrêter la synchronisation, ou déconnecter cet appareil, révoque cette preuve."
 
 [[privacy]]
 title = "L’autre appareil voit votre liste de fichiers, et les fichiers que vous synchronisez."
@@ -103,7 +103,7 @@ a = "Oui. Les fichiers passent directement entre les appareils, qui ont donc bes
 
 [[faq]]
 q = "Quelqu’un d’autre peut-il rejoindre ma synchronisation&nbsp;?"
-a = "Seulement avec votre approbation. Un lien de synchronisation ou un code d’invitation publié permet à un appareil de demander à rejoindre votre synchronisation, et vous approuvez ou refusez chaque demande avant que quoi que ce soit concernant votre dossier soit envoyé. Un seul appareil à la fois peut se synchroniser avec le vôtre. La note d’une demande est un texte choisi librement&nbsp;: reconnaissez l’appareil et le moment avant d’approuver."
+a = "Par défaut, seulement avec votre approbation. Un lien de synchronisation ou un code d’invitation publié permet à un appareil de demander à rejoindre votre synchronisation, et vous approuvez ou refusez chaque demande avant que quoi que ce soit concernant votre dossier soit envoyé. Vous pouvez aussi définir une phrase secrète qui fait entrer aussitôt, ou laisser entrer tout le monde ; toute personne ayant le lien ou le code peut alors voir votre liste de fichiers et se synchroniser avec votre dossier. Un seul appareil à la fois peut se synchroniser avec le vôtre. La note d’une demande est un texte choisi librement&nbsp;: reconnaissez l’appareil et le moment avant d’approuver."
 
 [[faq]]
 q = "Puis-je empêcher l’autre appareil de modifier mon dossier&nbsp;?"

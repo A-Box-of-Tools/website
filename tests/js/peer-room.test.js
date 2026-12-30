@@ -18,7 +18,8 @@ test('a control frame of another protocol, type or shape is refused', () => {
   const frame = (value) => controlFrame(JSON.stringify({ protocol: 'scan-v1', ...value }), 'scan-v1');
   assert.equal(frame({ type: 'request', note: 'Phone' }).note, 'Phone');
   assert.deepEqual(frame({ type: 'app', data: { t: 'x' } }).data, { t: 'x' });
-  for (const bad of [{ type: 'request' }, { type: 'request', note: 'x'.repeat(81) }, { type: 'nonsense' },
+  assert.equal(frame({ type: 'request', note: '', proof: 'A'.repeat(43) }).proof.length, 43);
+  for (const bad of [{ type: 'request', note: '', proof: 'short' }, { type: 'approved', proof: 'A'.repeat(43) }, { type: 'request' }, { type: 'request', note: 'x'.repeat(81) }, { type: 'nonsense' },
     { type: 'app', data: null }, { type: 'app', data: [] }, { type: 'app', data: 'text' },
     { type: 'app', data: {}, token: 'x' }, { type: 'app', data: {}, protocol: 'other-v1' }]) assert.equal(frame(bad), null);
   assert.equal(controlFrame('{', 'scan-v1'), null);

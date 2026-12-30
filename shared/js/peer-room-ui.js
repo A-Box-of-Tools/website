@@ -17,6 +17,7 @@ import { createDiscoveryGroupControl, appendConnectionIcons } from './peer-disco
 import { createApprovalList } from './peer-approval-ui.js';
 import { createRequestSignal, KNOCK } from './peer-request-signal.js';
 import { createChime } from './chime.js';
+import { createAdmissionControl, createJoinPhrase } from './peer-admission-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const REJOIN = [1000, 2000, 4000, 8000, 15000];
@@ -55,7 +56,7 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
   const canConnect = globalThis.isSecureContext && typeof globalThis.RTCPeerConnection === 'function';
   let role = null, revision = 0, suspended = false, invitation = '';
   let discovery = null, publication = null, shares = [], discoveryState = 'idle', browsing = false;
-  let comeback = null, arrived = false, joined = { code: '', note: '' }, wake = null;
+  let comeback = null, arrived = false, joined = { code: '', note: '', proof: null }, waiting = false, wake = null;
 
   function status(id, key, values) {
     $(id).textContent = key ? phrase(`room.${key}`, values) : '';
@@ -72,6 +73,10 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
   });
   const group = createDiscoveryGroupControl({ onChange() { closeDiscovery(); browsing = true; watch(); render(); } });
 
+  const admission = createAdmissionControl({ tool, onChange: () => render() });
+  const joinPhrase = createJoinPhrase({ tool, code: () => (role === 'guest' ? joined.code : null),
+    send(proof) { joined.proof = proof; session.prove(proof); } });
+
   const session = new RoomSession({
     tool, prefix, maxGuests, media, onMessage, onLane, onTrack,
     onState(key, which) {
@@ -86,6 +91,8 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
       }
       if (role === 'host' && !session.role) { stop(key); return; }
       roleStatus(key);
+      waiting = key === 'guest.waiting';
+      showJoinPhrase();
     },
     onRequests: (rows) => approvals.update(rows.map(({ id, note }) => ({ id, name: note || phrase('room.unnamed') }))),
     onMembers: renderMembers,
@@ -121,7 +128,7 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
       if (owner !== revision || role !== 'guest' || document.hidden) return;
       comeback.tries += 1;
       comeback.waiting = false;
-      session.connect(joined.code, joined.note).catch(() => {});
+      session.connect(joined.code, joined.note, joined.proof).catch(() => {});
     }, REJOIN[comeback.tries]);
   }
 
@@ -235,6 +242,8 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
     closeDiscovery();
     copy.invalidate();
     session.stop();
+    admission.close();
+    waiting = false;
     void wake?.release().catch(() => {});
     wake = null;
     $('room-link').value = '';
@@ -269,32 +278,42 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
       }
     }
   }
-  const host = () => begin('host', async (owner) => {
+  const host = () => (role || !admission.check() ? undefined : begin('host', async (owner) => {
     const code = session.codes.make();
+    await admission.open(code);
+    if (owner !== revision) return;
     if ($('room-discoverable').checked) status('room-listing-status', 'discovery.not-published');
     await session.startHost(code, { discoverable: $('room-discoverable').checked, discoveryGroup: group.id(),
-      requireApproval: $('room-approval').checked });
+      requireApproval: admission.mode() !== 'all', admits: admission.admits });
     if (owner !== revision) return;
     invitation = session.codes.link(location.href, code);
     $('room-link').value = invitation;
     drawQr($('room-qr'), invitation);
     renderMembers([]);
     render();
-  });
+  }));
   function join() {
     const code = session.codes.parse($('room-code').value);
     if (!code) { status('room-guest-status', 'code.invalid'); $('room-code').focus(); return undefined; }
     if (role) return undefined;
     $('room-code').value = code;
-    joined = { code, note: $('room-note').value.trim() };
-    return begin('guest', () => session.connect(code, joined.note));
+    joined = { code, note: $('room-note').value.trim(), proof: null };
+    return begin('guest', async (owner) => {
+      const proof = await joinPhrase.proof(code);
+      if (owner !== revision) return;
+      joined.proof = proof;
+      await session.connect(code, joined.note, proof);
+    });
   }
+
+  const showJoinPhrase = () => joinPhrase.show({ idle: !role, asking: role === 'guest' && waiting });
 
   function render() {
     const hosting = role === 'host', guest = role === 'guest';
     $('room').dataset.role = role ?? '';
     group.lock(Boolean(role));
-    signal.host(hosting && $('room-approval').checked);
+    signal.host(hosting && admission.mode() !== 'all');
+    showJoinPhrase();
     $('room-find').hidden = browsing;
     $('room-find').disabled = !canConnect;
     $('room-nearby-panel').hidden = !browsing;
@@ -335,8 +354,8 @@ export function createRoom({ tool, prefix, maxGuests, media, prepare = () => {},
   $('room-find').addEventListener('click', () => { browsing = true; watch(); render(); });
   $('room-refresh').addEventListener('click', () => discovery?.refresh());
   $('room-close').addEventListener('click', () => { closeDiscovery(); render(); $('room-find').focus(); });
-  for (const id of ['room-code', 'room-note']) {
-    $(id).addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); void join(); } });
+  for (const id of ['room-code', 'room-note', 'join-phrase']) {
+    $(id).addEventListener('keydown', (event) => { if (event.key === 'Enter' && !role) { event.preventDefault(); void join(); } });
   }
   $('room-show-host').addEventListener('click', () => {
     history.replaceState(null, '', location.pathname + location.search);

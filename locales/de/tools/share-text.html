@@ -24,6 +24,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -54,13 +55,10 @@
           <input id="code" maxlength="64" autocomplete="off" spellcheck="false">
           <button type="button" id="suggest" class="ghost" aria-label="Anderen Namen vorschlagen">&#8635;</button>
         </div>
-        <p class="field-note">Der Name ist die Adresse und kurz genug, um ihn durch einen Raum zu sagen. Auffindbare Freigaben zeigen ihn im ausgewählten lokalen Netzwerk oder in der privaten Gruppe. Lassen Sie Privat für sensible Inhalte eingeschaltet.</p>
+        <p class="field-note">Der Name ist die Adresse und kurz genug, um ihn durch einen Raum zu sagen. Auffindbare Freigaben zeigen ihn im ausgewählten lokalen Netzwerk oder in der privaten Gruppe. Lassen Sie bei sensiblen Inhalten nicht alle ohne Nachfrage hinein.</p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          Privat &mdash; jeder Leser muss anfragen, und Sie lassen ihn ein
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -75,7 +73,7 @@
           </label>
           <details id="discoverable-help" class="info-tip">
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">Über auffindbare Freigaben</span></summary>
-            <p id="discoverable-note" role="tooltip">Eine auffindbare Freigabe zeigt ihren Namen im oben ausgewählten lokalen Netzwerk oder in der privaten Gruppe. Lassen Sie Privat eingeschaltet, besonders in gemeinsam genutzten Netzwerken. Ist Privat aus, kann jeder, der den Namen sieht, ohne Ihre Zustimmung verbinden und lesen. Deaktivieren Sie Auffindbar, um nur per Link zu teilen.</p>
+            <p id="discoverable-note" role="tooltip">Eine auffindbare Freigabe zeigt ihren Namen im oben ausgewählten lokalen Netzwerk oder in der privaten Gruppe. Lassen Sie sich in gemeinsam genutzten Netzwerken bei jedem Leser fragen. Wenn Sie alle hineinlassen, kann jeder, der den Namen sieht, ohne Ihre Zustimmung verbinden und lesen. Deaktivieren Sie Auffindbar, um nur per Link zu teilen.</p>
           </details>
         </div>
         <label class="check" for="oneoff">
@@ -143,6 +141,7 @@
           <button type="button" id="send-knock" class="primary">Um Zugang bitten</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 

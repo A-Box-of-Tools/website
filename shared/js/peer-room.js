@@ -27,7 +27,7 @@ import { PairingSocket } from './peer-pairing.js';
 import { createChannelGreeting } from './peer-greeting.js';
 import { rendezvousEndpoint } from './peer-endpoint.js';
 import { groupUrl } from './discovery-group.js';
-import { AdmissionGrants, createAdmissionCache, validAdmissionToken } from './peer-admission.js';
+import { AdmissionGrants, createAdmissionCache, validAdmissionToken, validProof } from './peer-admission.js';
 import { answerHostProve, createHostClaim, holderUrl } from './peer-host-claim.js';
 
 const ROUTE = 'direct';
@@ -73,6 +73,7 @@ export function controlFrame(text, protocol) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || value.protocol !== protocol || !TYPES.has(value.type)) return null;
   if (value.type === 'request' && (typeof value.note !== 'string' || value.note.length > 80)) return null;
   if (value.token !== undefined && (!['request', 'approved'].includes(value.type) || !validAdmissionToken(value.token))) return null;
+  if (value.proof !== undefined && (value.type !== 'request' || !validProof(value.proof))) return null;
   if (value.type === 'app' && (value.data === null || typeof value.data !== 'object' || Array.isArray(value.data))) return null;
   return value;
 }
@@ -97,6 +98,8 @@ export class RoomSession {
     this.grants = new AdmissionGrants();
     this.requireApproval = true;
     this.revision = 0;
+    this.admits = () => false;
+    this.proof = null;
     this.role = null;
     this.code = null;
     this.note = '';
@@ -124,18 +127,20 @@ export class RoomSession {
     if (this.role === 'host') this.onMembers(this.members.map(({ id, note, admitted }) => ({ id, note, linked: Boolean(admitted) })));
   }
 
-  async startHost(code, { discoverable = false, discoveryGroup = null, requireApproval = true } = {}) {
+  async startHost(code, { discoverable = false, discoveryGroup = null, requireApproval = true, admits = () => false } = {}) {
     this.stop();
     this.role = 'host';
     this.requireApproval = requireApproval !== false;
+    this.admits = admits;
     this.discoverable = discoverable === true;
     this.discoveryGroup = discoveryGroup;
     return this.open(code);
   }
 
-  async connect(code, note) {
+  async connect(code, note, proof = null) {
     this.stop();
     this.role = 'guest';
+    this.proof = proof;
     this.note = String(note ?? '').trim().slice(0, 80);
     return this.open(code);
   }
@@ -432,8 +437,7 @@ export class RoomSession {
       entry.hello = true;
       this.clear(entry, 'connect');
       if (hosting) { this.deadline(entry, 'request', TIMEOUT, () => this.peerFailed(entry)); return; }
-      const token = this.admissions.read(this.tool, this.code, ROUTE);
-      this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}) });
+      this.request(entry);
       this.state('guest.waiting');
       return;
     }
@@ -446,7 +450,12 @@ export class RoomSession {
       if (message.type === 'leave' && hosting) return this.removePeer(entry.id);
     }
     if (hosting && message.type === 'request' && !entry.approved) {
-      if (entry.pending || entry.refused) return;
+      if (entry.refused) return;
+      if (entry.pending) {
+        // The passphrase can be entered while the request is already waiting.
+        if (message.proof && this.admits(message.proof)) this.approve(entry.id);
+        return;
+      }
       this.clear(entry, 'request');
       entry.note = message.note;
       entry.token = message.token;
@@ -455,7 +464,7 @@ export class RoomSession {
       // A device coming back replaces the connection it lost, which this side
       // may not have noticed yet. One that is still connected is another tab.
       if (known) for (const old of this.members) if (old.token === entry.token && old.pc.connectionState !== 'connected') this.removePeer(old.id);
-      if (!known && this.requireApproval) { this.requests(); return; }
+      if (!known && this.requireApproval && !this.admits(message.proof)) { this.requests(); return; }
       if (!this.approve(entry.id)) this.deny(entry.id, 'busy');
     } else if (hosting && message.type === 'approval-ack' && entry.approved) {
       if (entry.admitted) return;
@@ -476,6 +485,18 @@ export class RoomSession {
     else if (!hosting && message.type === 'busy') this.stop('connection.busy');
     else if (!hosting && message.type === 'ended') this.stop('connection.ended');
     else this.peerFailed(entry, 'connection.invalid');
+  }
+
+  request(entry) {
+    const token = this.admissions.read(this.tool, this.code, ROUTE);
+    this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}), ...(this.proof ? { proof: this.proof } : {}) });
+  }
+
+  /** On a device whose request is waiting: ask again, this time with the passphrase. */
+  prove(proof) {
+    if (this.role !== 'guest') return;
+    this.proof = proof;
+    for (const entry of this.peers.values()) if (entry.hello && !entry.approved) this.request(entry);
   }
 
   admit(entry) {

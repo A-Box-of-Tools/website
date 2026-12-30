@@ -166,6 +166,25 @@ test('broadcast approval gates every relay and signaling path before the host ad
   assert.equal(last(listener).type, 'offer');
 });
 
+test('a waiting listener can show the host a proof, which admits nobody by itself', async () => {
+  const s = await system(), host = await s.open(), listener = await s.open();
+  await s.send(host, { type: 'auth', role: 'host', key: HOST_KEY, listenKey: LISTEN_KEY, approval: true });
+  await s.send(listener, { type: 'auth', role: 'listener', key: LISTEN_KEY, clientKey: WRONG_KEY });
+  const proof = 'P'.repeat(43), frame = { type: 'proof', generation: generation(host), proof };
+  await s.send(listener, frame);
+  assert.deepEqual(last(host), { type: 'request', id: id(listener), name: '', generation: generation(host), proof });
+  assert.equal(last(listener).type, 'approval-pending');
+  const heard = host.messages.length;
+  for (const bad of [{ ...frame, proof: 'short' }, { ...frame, extra: 1 }]) await s.send(listener, bad);
+  assert.equal(host.messages.length, heard);
+  assert.equal(last(listener).error, 'invalid');
+  await s.send(host, { type: 'approve', generation: generation(host), to: id(listener) });
+  assert.equal(last(listener).type, 'ready');
+  const joined = host.messages.length;
+  await s.send(listener, frame);
+  assert.equal(host.messages.length, joined);
+});
+
 test('broadcast approval survives host and listener reconnect without admitting another identity', async () => {
   const s = await system();
   const authHost = async approval => {

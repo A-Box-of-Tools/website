@@ -30,7 +30,7 @@ export const shots = [
     },
   },
   {
-    // The name, and the two switches beside it. The guide spends a section on
+    // The name, and the choice of who can join beside it. The guide spends a section on
     // this because the name is the address and the only thing keeping a
     // stranger out.
     name: 'name',

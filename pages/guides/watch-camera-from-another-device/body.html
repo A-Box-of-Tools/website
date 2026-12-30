@@ -26,7 +26,7 @@
 <section>
   <h2>Start on the camera device</h2>
   <ol>
-    <li>Choose a viewer link name or keep the random suggestion. Leave Require my approval on to approve viewers yourself, or turn it off for automatic viewing. Check the Connection choice, then choose Start camera. Your browser chooses the initial camera.</li>
+    <li>Choose a viewer link name or keep the random suggestion. Under Who can join, keep Ask me about each device to approve viewers yourself, set a passphrase for viewers who may start at once, or let everyone in. Check the Connection choice, then choose Start camera. Your browser chooses the initial camera.</li>
     <li>Allow camera access. Audio is off by default; select Enable microphone before starting if you also want to request microphone access. Stop before changing this choice.</li>
   </ol>
   <p>Your local preview appears along with a viewer link, your chosen code and a QR code. No video or audio is sent until a viewer is accepted. Keep this page visible and the device awake for reliable capture. Stop before changing the link name. Turn off listing before starting if you want to invite viewers by link only. If this browser exposes more than one camera, the Camera selector appears after permission. Choose another camera there to keep the same link and viewer connections; a brief pause may occur on devices that must release the old camera first.</p>
@@ -36,9 +36,9 @@
   <ol>
     <li>On the other device, optionally enter a note the source owner will recognise in Watch a camera. Check the route icon under Available connections, then select Join beside the camera to request a view.</li>
     <li>Alternatively, open the viewer link, scan its QR code or enter the code in Watch a camera. These wait for you to choose Connect to camera.</li>
-    <li>If Require my approval is on, approve each expected request on the camera device. With approval off, viewers receive video automatically while space is available.</li>
+    <li>If you are asked about each device, approve each expected request on the camera device. Viewers who know the passphrase, or all viewers if you let everyone in, receive video automatically while space is available.</li>
   </ol>
-  <p>The note is not verified identity. Recognise each person and expected request before approving. Pairing exchanges network addresses even before approval; the source approval setting controls whether an owner action is required before video. With approval off, anyone who knows the link or finds the listed camera can watch while space is available. Changes to the setting apply to new requests; accepted viewers stay connected. If playback pauses, choose Play live video. Shared audio starts automatically when the browser allows it; otherwise choose Unmute audio. Mute and Full screen are on the video frame. Muting playback does not stop sound alerts.</p>
+  <p>The note is not verified identity. Recognise each person and expected request before approving. Pairing exchanges network addresses even before approval; the choice under Who can join controls whether an owner action is required before video. If you let everyone in, anyone who knows the link or finds the listed camera can watch while space is available. Changes to the setting apply to new requests; accepted viewers stay connected. If playback pauses, choose Play live video. Shared audio starts automatically when the browser allows it; otherwise choose Unmute audio. Mute and Full screen are on the video frame. Muting playback does not stop sound alerts.</p>
 </section>
 <section>
   <h2>Share with several viewers</h2>
@@ -53,7 +53,7 @@
 </section>
 <section>
   <h2>Return after a screen lock or interruption</h2>
-  <p>When you return, the page tries to continue with the same viewer link and chosen camera. If it cannot resume, choose Resume camera; your browser may ask for camera permission again. A viewer stays approved while the original direct connection survives. If that direct connection was lost, the viewer must reconnect and receive fresh approval when Require my approval is on. Cloud relay needs signaling for credential renewal; if it is lost, the viewer must reconnect and pass approval again when required. Background capture on a locked phone is not guaranteed.</p>
+  <p>When you return, the page tries to continue with the same viewer link and chosen camera. If it cannot resume, choose Resume camera; your browser may ask for camera permission again. A viewer stays approved while the original direct connection survives. If that direct connection was lost, the viewer must reconnect and be let in again. Cloud relay needs signaling for credential renewal; if it is lost, the viewer must reconnect and pass approval again when required. Background capture on a locked phone is not guaranteed.</p>
 </section>
 <section>
   <h2>Stop when finished</h2>
@@ -68,6 +68,6 @@
 <section>
   <h2>What the introduction service sees</h2>
   <p>Opening the page opens a discovery WebSocket to the rendezvous. Start or Connect adds a room WebSocket. It stays open for invitations, but an already accepted direct view continues if that introduction connection closes. The camera retries its invitation without repeating capture or viewer approval. If the introduction service cannot recover, the existing view continues; stop and start again before inviting another viewer. The service sees the code, IP addresses, times, and WebRTC setup descriptions and candidates. Setup messages are visible to that service; live video, enabled audio and the viewer note travel the encrypted peer connection instead.</p>
-  <p>Discovery lists opted-in camera names grouped by the public IPv4 address or IPv6 /64 seen by the service and this site’s address. This can include strangers behind shared VPNs or carrier networks, and nearby cameras may be missed. Join on a listed camera requests a connection using its displayed route and exchanges network addresses. The source can require owner approval or accept a viewer automatically. Opening a viewer link still waits for Connect. Rooms and listings exist only on open connections. Cloudflare keeps seven-day connection logs containing metadata, never a payload. The usual site advertising scripts can read the page address, including a camera code in its fragment. A code permits a request, so source approval remains essential.</p>
+  <p>Discovery lists opted-in camera names grouped by the public IPv4 address or IPv6 /64 seen by the service and this site’s address. This can include strangers behind shared VPNs or carrier networks, and nearby cameras may be missed. Join on a listed camera requests a connection using its displayed route and exchanges network addresses. The source can require owner approval or accept a viewer automatically. Opening a viewer link still waits for Connect. Rooms and listings exist only on open connections. Cloudflare keeps seven-day connection logs containing metadata, never a payload. The usual site advertising scripts can read the page address, including a camera code in its fragment. A code permits a request, so who you let in remains essential.</p>
   <p>This is a browser camera view: microphone audio is optional and it has no recording feature, and it does not install a system webcam for other applications.</p>
 </section>
