@@ -14,7 +14,7 @@
 
   <section>
     <h2>Pasa una nota al teléfono o un archivo para un taller</h2>
-    <p><strong>Del portátil al teléfono.</strong> Pon una dirección larga, instrucciones o archivo en la página del portátil. Mantén Privado, abre el enlace copiado en el teléfono, aprueba al lector esperado y copia o descarga. Mantén visible y activa la pestaña hasta que llegue y termina. La copia guardada en el teléfono permanece aunque termine el enlace.</p>
+    <p><strong>Del portátil al teléfono.</strong> Pon una dirección larga, instrucciones o archivo en la página del portátil. Deja «Preguntarme por cada dispositivo», abre el enlace copiado en el teléfono, aprueba al lector esperado y copia o descarga. Mantén visible y activa la pestaña hasta que llegue y termina. La copia guardada en el teléfono permanece aunque termine el enlace.</p>
     <p><strong>Un taller o llamada de soporte en directo.</strong> Comparte ejercicio, configuración de ejemplo o fragmento diagnóstico mientras ambos están presentes. Usa datos ficticios si puedes y aprueba lectores uno a uno. La lista del modo Red local visible no demuestra que estén en tu sala. Cada archivo debe respetar el límite de 200 MB.</p>
     <p>Prueba la conexión en la red real antes de la cita. Acuerda una alternativa si bloquea el camino directo. Es una entrega en vivo: dejar algo durante la noche requiere un servicio que almacene deliberadamente.</p>
   </section>
@@ -58,14 +58,14 @@
 
   <section>
     <h2>Compartir en el mismo Wi-Fi o Ethernet</h2>
-    <p>Red local está desactivado por defecto. Antes de empezar, elige <em>Red local — sin relevo de internet</em>. Adjunta el archivo, conserva Privado para aprobar lectores y empieza. Visible está marcado por defecto: en el segundo dispositivo, revisa el tipo de conexión en <em>Conexiones disponibles</em> y pulsa Unirse junto al nombre. Se abre una pestaña de lectura y se inicia la solicitud. Los recursos privados esperan tu aprobación. Desmarca Visible antes de empezar para compartir solo por enlace. Ambos dispositivos necesitan el mismo Wi-Fi o Ethernet. Los archivos conservan el límite de 200&nbsp;MB y cada lector elige qué descargar.</p>
-    <p>La lista agrupa navegadores por IPv4 pública o subred IPv6 vista por el servidor. Suele ser un router, pero VPN compartida o proveedor que comparte dirección pueden incluir otras redes. Rutas distintas o IPv4 e IPv6 pueden ocultar un dispositivo vecino. Mantén Privado en redes compartidas: el nombre aparece al grupo y la lista no prueba estar en la misma sala o edificio. Necesita internet. Si falla descubrir, sigue sirviendo el enlace copiado.</p>
+    <p>Red local está desactivado por defecto. Antes de empezar, elige <em>Red local — sin relevo de internet</em>. Adjunta el archivo, deja «Preguntarme por cada dispositivo» para aprobar lectores y empieza. Visible está marcado por defecto: en el segundo dispositivo, revisa el tipo de conexión en <em>Conexiones disponibles</em> y pulsa Unirse junto al nombre. Se abre una pestaña de lectura y se inicia la solicitud. Los recursos privados esperan tu aprobación. Desmarca Visible antes de empezar para compartir solo por enlace. Ambos dispositivos necesitan el mismo Wi-Fi o Ethernet. Los archivos conservan el límite de 200&nbsp;MB y cada lector elige qué descargar.</p>
+    <p>La lista agrupa navegadores por IPv4 pública o subred IPv6 vista por el servidor. Suele ser un router, pero VPN compartida o proveedor que comparte dirección pueden incluir otras redes. Rutas distintas o IPv4 e IPv6 pueden ocultar un dispositivo vecino. Deja que se te pregunte por cada lector en redes compartidas: el nombre aparece al grupo y la lista no prueba estar en la misma sala o edificio. Necesita internet. Si falla descubrir, sigue sirviendo el enlace copiado.</p>
     <p>El enlace lleva el ajuste <code>?local=1&amp;transport=direct#brave-otter-42</code>. Si dices el nombre, indica también Red local: <code>#brave-otter-42</code> solo pide modo normal. Si el lector usa otro modo, la página explica y le pide elegir antes de probar el del emisor.</p>
     <p>El modo local no usa servidor público de descubrimiento de direcciones ni ofrece relevo de internet. Aún necesita internet para presentar navegadores. Wi-Fi de invitados puede aislar dispositivos; cortafuegos, VPN y políticas del navegador también bloquean o cambian la ruta. Controla cómo se encuentra un camino directo, sin demostrar que permanezca en un edificio físico.</p>
   </section>
 
   <section>
-    <h2>El nombre es la dirección; Privado decide quién entra</h2>
+    <h2>El nombre es la dirección; tú decides quién entra</h2>
     <p>
       Un enlace de compartición se distingue de cualquier otro en algo muy
       práctico: sobrevive a decirse en voz alta. <code>brave-otter-42</code>
@@ -74,13 +74,13 @@
       agoten los pulgares. Para eso exactamente tienen los nombres la pinta
       que tienen.
     </p>
-    <p>Cualquiera que conozca o adivine un nombre activo puede abrirlo. Compartir localmente con visibilidad lista el nombre a navegadores con igual IPv4 pública o subred IPv6: es público dentro del grupo. Para datos delicados, conserva el ajuste: se comparte en <em>privado</em> salvo que lo desmarques. Cada lector se presenta y decides quién entra. La presentación cruza el canal directo cifrado: ni el servidor de encuentro sabe quién preguntó.</p>
+    <p>Cualquiera que conozca o adivine un nombre activo puede abrirlo. Compartir localmente con visibilidad lista el nombre a navegadores con igual IPv4 pública o subred IPv6: es público dentro del grupo. Para datos delicados, conserva el ajuste: se te pregunta por cada lector salvo que elijas otra cosa. Cada lector se presenta y decides quién entra. La presentación cruza el canal directo cifrado: ni el servidor de encuentro sabe quién preguntó.</p>
 
     <figure class="shot">
       <img src="/screens/share-text-between-devices/name.webp" loading="lazy" decoding="async"
-           alt="La tarjeta del nombre muestra thursday-notes y opciones de uso privado y de un solo uso.">
+           alt="La tarjeta del nombre muestra thursday-notes y las opciones de quién puede unirse y de un solo uso.">
       <figcaption>
-        El nombre es toda la dirección. Privado significa que cada lector tiene que pedirlo y tú le abres; de un solo uso significa que el borrador tampoco se queda en este dispositivo.
+        El nombre es toda la dirección. De forma predeterminada, cada lector tiene que pedirlo y tú le abres; de un solo uso significa que el borrador tampoco se queda en este dispositivo.
       </figcaption>
     </figure>
   </section>
@@ -130,8 +130,7 @@
       llegue el momento, di el nombre en voz alta.
       <code>brave-otter-42</code> cruza una llamada de voz intacto, que es
       exactamente para lo que se les dio esa forma a los nombres, y el otro
-      lado tiene el archivo antes de acabar la frase. Dejada en privado, la
-      compartición convierte además la llegada del
+      lado tiene el archivo antes de acabar la frase. Si se te pregunta por cada lector, la compartición convierte además la llegada del
       entrevistador en algo que apruebas en plena llamada, no en una puerta
       abierta; y cuando la llamada termina, cerrar la pestaña
       termina la compartición con ella &mdash; nada queda esperando

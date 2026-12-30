@@ -62,7 +62,7 @@ plural = "pastas e arquivos"
 choose = "uma pasta"
 
 [[facts]]
-text = "Aprovação obrigatória"
+text = "Você decide quem entra"
 [[facts]]
 text = "Criptografado, de dispositivo a dispositivo"
 [[facts]]
@@ -82,8 +82,7 @@ body = """
       navegadores leva só um canal de controle criptografado e a solicitação
       do dispositivo que entra, com uma nota opcional. A nota é um texto
       escolhido por quem entra, não uma identidade verificada. Só um
-      dispositivo por vez pode sincronizar com o anfitrião, com até quatro
-      solicitações esperando. O navegador que entra guarda localmente um
+      dispositivo por vez pode sincronizar com o anfitrião, com até quatro solicitações esperando. Você também pode deixar entrar sem perguntar um dispositivo que saiba uma frase secreta, ou todos; um dispositivo assim vê a lista de arquivos sem sua aprovação e sincroniza no sentido que você escolheu. O navegador que entra guarda localmente um
       comprovante aleatório de aprovação e só o apresenta pelo canal
       criptografado entre os navegadores, para poder se reconectar à mesma
       sessão sem nova aprovação. Parar a sincronização, ou desconectar esse
@@ -202,7 +201,7 @@ q = "Os dois dispositivos precisam estar na mesma rede?"
 a = "Sim. Os arquivos passam direto entre os dispositivos, então eles precisam de uma rede em que consigam se alcançar: o mesmo Wi-Fi, a mesma Ethernet ou o mesmo ponto de acesso do celular. Os dois também precisam de internet para a apresentação entre os navegadores. Redes de convidados, isolamento de clientes, firewalls e VPNs podem bloquear a conexão. Não há retransmissão para dispositivos em redes diferentes."
 [[faq]]
 q = "Outra pessoa pode entrar na minha sincronização?"
-a = "Só com a sua aprovação. Um link de sincronização ou um código de convite listado permite que um dispositivo peça para entrar, e você aprova ou dispensa cada solicitação antes que qualquer coisa sobre a sua pasta seja enviada. Só um dispositivo por vez pode sincronizar com o seu. A nota da solicitação é um texto escolhido por quem pede, então reconheça o dispositivo e o momento antes de aprovar."
+a = "Por padrão, só com a sua aprovação. Um link de sincronização ou um código de convite listado permite que um dispositivo peça para entrar, e você aprova ou dispensa cada solicitação antes que qualquer coisa sobre a sua pasta seja enviada. Você também pode definir uma frase secreta que deixa entrar na hora, ou deixar todos entrarem; então qualquer pessoa com o link ou o código pode ver sua lista de arquivos e sincronizar com a sua pasta. Só um dispositivo por vez pode sincronizar com o seu. A nota da solicitação é um texto escolhido por quem pede, então reconheça o dispositivo e o momento antes de aprovar."
 [[faq]]
 q = "Posso impedir que o outro dispositivo altere a minha pasta?"
 a = "Sim. Coloque este dispositivo no modo Só enviar antes de começar: o outro dispositivo pode copiar arquivos da sua pasta, mas não pode gravar nela, e esta página recusa qualquer plano que faria isso. Só receber funciona ao contrário: os arquivos chegam e nenhum dos seus é enviado, embora a sua lista de arquivos ainda seja comparada."
@@ -221,4 +220,4 @@ a = "Esse serviço de apresentação vê o código do convite, os endereços IP,
 
 [schema]
 description = "Compare uma pasta em dois dispositivos e copie os arquivos que faltam ou são mais recentes direto entre os navegadores, por uma conexão WebRTC criptografada, com aprovação e sem upload."
-features = ["Comparação de duas pastas por caminho, tamanho, data e impressão digital do conteúdo", "Revisão e alteração da ação de cada arquivo antes de sincronizar", "Transferência criptografada direto entre os dois navegadores, sem retransmissão", "Aprovação obrigatória do dispositivo que entra", "Modos Só enviar e Só receber aplicados por cada dispositivo", "Arquivos recebidos só substituem as cópias antigas quando estão completos", "Nunca exclui um arquivo", "Recebimento em ZIP nos navegadores que não conseguem gravar em pastas"]
+features = ["Comparação de duas pastas por caminho, tamanho, data e impressão digital do conteúdo", "Revisão e alteração da ação de cada arquivo antes de sincronizar", "Transferência criptografada direto entre os dois navegadores, sem retransmissão", "Você decide quem entra", "Modos Só enviar e Só receber aplicados por cada dispositivo", "Arquivos recebidos só substituem as cópias antigas quando estão completos", "Nunca exclui um arquivo", "Recebimento em ZIP nos navegadores que não conseguem gravar em pastas"]

@@ -12,7 +12,7 @@
       {% include "partials/paired-network.html" %}
       <p id="discovery-status" role="status" aria-live="polite">Looking for available connections&hellip;</p>
       <div id="discovery-list" class="paired-nearby-list"></div>
-      <p id="discovery-join-help" class="field-note">Join opens a reader tab using the shown connection type. Private shares wait for approval.</p>
+      <p id="discovery-join-help" class="field-note">Join opens a reader tab using the shown connection type. Most shares wait for the sharer&rsquo;s approval.</p>
       <details class="paired-discovery-details">
         <summary>{{ ui.tool.pairing_discovery_help }}</summary>
         <p class="discovery-note">
@@ -21,7 +21,7 @@
           address or IPv6 subnet; shared gateways can include strangers and different
           routes can hide nearby devices. A private group uses its code instead.
           Join starts a connection request in a new tab; browsing alone does not
-          connect. Private shares still need the sharer&rsquo;s approval.
+          connect. The sharer still decides who gets in.
         </p>
       </details>
     </section>
@@ -32,6 +32,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -70,14 +71,11 @@
         <p class="field-note">
           The name is the address, short enough to say across a room.
           Discoverable shares list it in your selected local network or private group.
-          Keep Private on for anything sensitive.
+          Do not let everyone in if the share is sensitive.
         </p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          Private &mdash; each reader must ask, and you let them in
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -100,9 +98,9 @@
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">About discoverable shares</span></summary>
             <p id="discoverable-note" role="tooltip">
               A discoverable share lists its name in the local network or private
-              group selected above. Keep Private on, especially on shared networks.
-              With Private off, anyone who sees the name can connect and read
-              without your approval.
+              group selected above. On shared networks, keep being asked about
+              each reader. If you let everyone in, anyone who sees the name can
+              connect and read without your approval.
               Uncheck Discoverable to share only by link.
             </p>
           </details>
@@ -192,6 +190,7 @@
           <button type="button" id="send-knock" class="primary">Ask to read</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 

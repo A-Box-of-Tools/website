@@ -45,6 +45,8 @@ export class CameraSession {
     this.signalingLost = false;
     this.signalingRetry = null;
     this.revision = 0;
+    this.admits = () => false;
+    this.proof = null;
     this.role = null;
     this.socket = null;
     this.pairing = null;
@@ -112,8 +114,9 @@ export class CameraSession {
     if (this.role === 'camera') this.state(this.hostState());
   }
 
-  async startHost(stream, code, { discoverable = false, requireApproval = true, videoBudget = DEFAULT_VIDEO_BUDGET / 1000000, transport = 'direct', discoveryGroup = null, approvalGrants = null } = {}) {
+  async startHost(stream, code, { discoverable = false, requireApproval = true, videoBudget = DEFAULT_VIDEO_BUDGET / 1000000, transport = 'direct', discoveryGroup = null, approvalGrants = null, admits = () => false } = {}) {
     this.stop();
+    this.admits = admits;
     this.grants = approvalGrants ?? new AdmissionGrants();
     this.ownsGrants = approvalGrants === null;
     this.role = 'camera';
@@ -132,8 +135,9 @@ export class CameraSession {
     return this.open(code, discoverable);
   }
 
-  async connect(code, note, { transport = 'direct' } = {}) {
+  async connect(code, note, { transport = 'direct', proof = null } = {}) {
     this.stop();
+    this.proof = proof;
     this.role = 'viewer';
     this.transport = transportMode(transport);
     if (!this.transport) { this.stop('transport.invalid'); throw new Error('transport.invalid'); }
@@ -663,21 +667,29 @@ export class CameraSession {
         for (const timer of entry.timers) clearTimeout(timer);
         entry.timers.clear();
         if (this.role === 'viewer') {
-          const token = this.admissions.read(TOOL, this.code, this.transport);
-          this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}) });
+          this.request(entry);
           entry.trace?.mark('waiting-approval');
           this.state('viewer.waiting');
         }
       } else if (!entry.hello) {
         this.peerFailed(entry, 'connection.invalid');
       } else if (message.type === 'request' && this.role === 'camera' && !entry.approved) {
-        if (entry.pending || entry.refused) return;
+        if (entry.refused) return;
+        if (entry.pending) {
+          // The passphrase can be entered while the request is already waiting.
+          if (message.proof && !entry.autoAccept && this.admits(message.proof)) {
+            entry.autoAccept = true;
+            if (this.cameraChange) this.requests();
+            else if (!this.approve(entry.id)) this.deny(entry.id, 'busy');
+          }
+          return;
+        }
         entry.pending = true;
         entry.trace?.mark('approval-requested');
         entry.note = message.note;
         entry.admissionToken = message.token;
         entry.openAccess = !this.requireApproval;
-        entry.autoAccept = entry.openAccess || this.grants.has(message.token);
+        entry.autoAccept = entry.openAccess || this.grants.has(message.token) || this.admits(message.proof);
         if (entry.autoAccept && !this.cameraChange) {
           if (!this.approve(entry.id)) this.deny(entry.id, 'busy');
         } else this.requests();
@@ -713,6 +725,18 @@ export class CameraSession {
         this.peerFailed(entry, 'connection.invalid');
       }
     });
+  }
+
+  request(entry) {
+    const token = this.admissions.read(TOOL, this.code, this.transport);
+    this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}), ...(this.proof ? { proof: this.proof } : {}) });
+  }
+
+  /** On a device whose request is waiting: ask again, this time with the passphrase. */
+  prove(proof) {
+    if (this.role !== 'viewer') return;
+    this.proof = proof;
+    for (const entry of this.peers.values()) if (entry.hello && !entry.approved) this.request(entry);
   }
 
   requests() {

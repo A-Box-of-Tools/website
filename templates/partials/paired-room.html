@@ -32,7 +32,7 @@
       <h2 id="room-host-heading">{{ tool.room.host_heading }}</h2>
       <p class="card-lede">{{ tool.room.host_lede }}</p>
       <div id="room-host-options" class="room-options">
-        <label class="check"><input type="checkbox" id="room-approval" checked data-no-remember><span><strong>{{ ui.tool.approval_required }}</strong><span class="check-note">{{ ui.tool.room_approval_help }}</span></span></label>
+        {% include "partials/paired-admission.html" %}
         <label class="check"><input type="checkbox" id="room-discoverable" data-no-remember><span><strong>{{ ui.tool.room_list }}</strong></span></label>
       </div>
       <div class="run-row">
@@ -47,6 +47,7 @@
       <div role="region" id="room-requests" class="paired-requests paired-host-requests" hidden aria-labelledby="room-requests-heading" data-pairing-requests>
         <h3 id="room-requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <ul id="room-request-list" aria-live="polite"></ul>
       </div>
       <div id="room-invitation" class="room-invitation" hidden>
@@ -82,6 +83,7 @@
           <input type="text" id="room-note" maxlength="80" autocomplete="off" placeholder="{{ tool.room.note_example | e }}">
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
       <div class="run-row">
         <div class="paired-start-row" data-pairing-actions="join">
           <button type="button" id="room-guest-start" class="primary big">{{ tool.room.guest_start }}</button>

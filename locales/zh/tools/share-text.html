@@ -26,6 +26,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -56,13 +57,10 @@
           <input id="code" maxlength="64" autocomplete="off" spellcheck="false">
           <button type="button" id="suggest" class="ghost" aria-label="换个建议名">&#8635;</button>
         </div>
-        <p class="field-note">名称就是地址，长度适合口头传达。可发现的分享会在所选本地网络或私密群组中显示名称。敏感内容请保持“私密”开启。</p>
+        <p class="field-note">名称就是地址，长度适合口头传达。可发现的分享会在所选本地网络或私密群组中显示名称。敏感内容请不要选“所有人直接加入”。</p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          私密——每位读者先申请，由你放行
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -77,7 +75,7 @@
           </label>
           <details id="discoverable-help" class="info-tip">
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">关于可被发现的分享</span></summary>
-            <p id="discoverable-note" role="tooltip">可发现的分享会在上方所选本地网络或私密群组中显示名称。请保持“私密”开启，尤其是在共享网络上。关闭“私密”后，任何看到名称的人都能连接和阅读，无需你的批准。取消“可发现”即可仅通过链接分享。</p>
+            <p id="discoverable-note" role="tooltip">可发现的分享会在上方所选本地网络或私密群组中显示名称。在共享网络上，请让每位读者都先问你。如果选了所有人直接加入，任何看到名称的人都能连接和阅读，无需你的批准。取消“可发现”即可仅通过链接分享。</p>
           </details>
         </div>
         <label class="check" for="oneoff">
@@ -137,6 +135,7 @@
           <button type="button" id="send-knock" class="primary">申请阅读</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 

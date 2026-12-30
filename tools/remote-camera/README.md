@@ -170,7 +170,7 @@ devices release that video and retry once; a failed retry attempts to restore th
 device. Stop invalidates both acquisition and replacement, including late
 streams. A failure with no usable camera ends the invitation.
 
-The approval switch applies to new requests. Waiting manual requests never
+The choice of who can join applies to new requests. Waiting manual requests never
 inherit automatic acceptance, and an accepted viewer remains connected when
 the setting changes. Each accepted slot is reserved synchronously before its
 acknowledgement; the separate four-pending cap and busy refusals remain in place.

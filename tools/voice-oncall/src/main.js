@@ -10,6 +10,7 @@ import { bindTransportControl } from './shared/peer-transport-ui.js';
 import { createApprovalList } from './shared/peer-approval-ui.js';
 import { createRequestSignal, KNOCK } from './shared/peer-request-signal.js';
 import { createChime } from './shared/chime.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 import { createVoiceIdentityCache } from './shared/voice-identity.js';
 import { validCode, validKey, makeSenderKey, makeInboxIdentity, codeForKey, derivePasswordProof } from './inbox-credentials.js';
 
@@ -26,7 +27,7 @@ document.getElementById('boot-warning')?.remove();
 function activateOncall() {
   const element = id => document.getElementById(`vi-${id}`);
   const ui = Object.fromEntries([
-    'require-approval', 'requests', 'requests-panel', 'password-dialog', 'password-form', 'password-room', 'password-icons', 'join-password', 'password-cancel', 'tab-join', 'tab-host', 'join-panel', 'host-panel', 'status-text', 'status-dot',
+    'requests', 'requests-panel', 'password-dialog', 'password-form', 'password-room', 'password-icons', 'join-password', 'password-cancel', 'tab-join', 'tab-host', 'join-panel', 'host-panel', 'status-text', 'status-dot',
     'join-form', 'nearby', 'refresh', 'discovery-status', 'rooms', 'empty',
     'sender-password', 'join', 'connection-icons', 'sender', 'sender-room', 'sender-note', 'resume',
     'hold', 'toggle', 'leave', 'host-form', 'room-name', 'password-required',
@@ -141,6 +142,12 @@ function activateOncall() {
     onApprove: id => session?.approve(id), onDeny: id => session?.deny(id),
     focusFallback: () => ui.end,
   });
+  const admission = createAdmissionControl({ tool: 'voice-oncall', onChange: () => updateControls() });
+  let waitingApproval = false;
+  const joinPhrase = createJoinPhrase({ tool: 'voice-oncall', code: () => senderIdentity?.code ?? null, send: proof => {
+    senderIdentity.proof = proof;
+    session?.prove(proof);
+  } });
   const transportControl = bindTransportControl({ onChange: () => {
     transportControl.route(null);
     updateHostPassword();
@@ -149,7 +156,8 @@ function activateOncall() {
   if (hostIdentity) {
     ui['room-name'].value = hostIdentity.roomName;
     ui['password-required'].checked = Boolean(hostIdentity.passwordProof);
-    ui['require-approval'].checked = hostIdentity.requireApproval === true;
+    // A pager saved before there was a choice says only whether it asks.
+    admission.restore(hostIdentity.admission ?? (hostIdentity.requireApproval === true ? 'ask' : 'all'), hostIdentity.admissionPhrase);
   }
   const groupControl = createDiscoveryGroupControl({ root: document, onChange: () => {
     discovery.close();
@@ -218,16 +226,17 @@ function activateOncall() {
     ui['tab-join'].disabled = occupied && view !== 'join';
     ui['tab-host'].disabled = occupied && view !== 'host';
     ui.start.disabled = starting;
-    ui['require-approval'].disabled = hostActive || starting || resumeRoleOnReturn === 'host';
+    admission.lock(hostActive || starting || resumeRoleOnReturn === 'host');
     approvalRequests.refresh();
     // Nobody asks to join a pager that admits without approval, so the switch
     // for the sound is not offered for one.
-    requestSignal.host(activeRole === 'host' && hostActive && ui['require-approval'].checked);
+    requestSignal.host(activeRole === 'host' && hostActive && admission.mode() !== 'all');
     ui.join.disabled = starting;
     ui['host-form'].hidden = hostActive;
     ui['host-live'].hidden = !hostActive;
     ui['join-form'].hidden = !selectedCode || senderActive || senderPaused || senderTerminal;
     ui.sender.hidden = !senderActive && !senderPaused && !senderTerminal;
+    joinPhrase.show({ idle: !ui['join-form'].hidden && !starting, asking: senderActive && waitingApproval });
     const capturePaused = senderActive && captureState !== 'ready';
     ui.resume.hidden = (!senderPaused && !capturePaused) || senderTerminal;
     ui.resume.disabled = starting || microphoneResuming;
@@ -422,6 +431,7 @@ function activateOncall() {
   }
 
   function renderState(key, detail = {}) {
+    waitingApproval = activeRole === 'sender' && key === 'sender-approval';
     if (key === 'error-approval' && !detail.signaling) {
       resumeRoleOnReturn = null;
       senderActive = senderPaused = hostActive = false;
@@ -814,6 +824,8 @@ function activateOncall() {
       roomName: role === 'host' ? identity.roomName : undefined,
       passwordProof: identity.passwordProof,
       requireApproval: role === 'host' ? identity.requireApproval === true : undefined,
+      admits: admission.admits,
+      proof: role === 'sender' ? identity.proof : null,
       onRequests: rows => {
         if (generation === sessionGeneration && role === 'host') approvalRequests.update(rows.map(row => ({ ...row, name: row.name || phrase('participant-anonymous-name', { id: row.id.slice(0, 8) }) })));
       },
@@ -890,6 +902,7 @@ function activateOncall() {
       renderState('error-audio');
       return;
     }
+    if (!admission.check()) return;
     const epoch = ++operationEpoch;
     starting = true;
     activeRole = 'host';
@@ -903,7 +916,7 @@ function activateOncall() {
       // awaited: see arm() in peer-request-signal.js. A pager that reopens
       // itself on the way back from the background has no click, and takes
       // the next one. After the pager's own context, so that one stays first.
-      if (ui['require-approval'].checked) requestSignal.arm();
+      if (admission.mode() !== 'all') requestSignal.arm();
       if (automatic) void playing.catch(() => {
         if (epoch === operationEpoch) updateHostSound();
       });
@@ -914,7 +927,7 @@ function activateOncall() {
       const password = ui['host-password'].value;
       const reusable = hostIdentity && transportMode(hostIdentity.transport) === transportControl.value()
         && (hostIdentity.discoveryGroup || null) === groupControl.id() && hostIdentity.roomName === roomName
-        && (hostIdentity.requireApproval === true) === ui['require-approval'].checked
+        && (hostIdentity.requireApproval === true) === (admission.mode() !== 'all')
         && Boolean(hostIdentity.passwordProof) === locked && !password && await codeForKey(hostIdentity.key) === hostIdentity.code;
       if (locked && !password && !reusable) {
         hostActive = false;
@@ -928,14 +941,16 @@ function activateOncall() {
       if (!reusable) {
         const identity = await makeInboxIdentity();
         identity.roomName = roomName;
-        identity.requireApproval = ui['require-approval'].checked;
+        identity.requireApproval = admission.mode() !== 'all';
         identity.transport = transportControl.value();
         identity.discoveryGroup = groupControl.id();
         identity.passwordProof = locked ? await derivePasswordProof(identity.code, password) : null;
         nextIdentity = identity;
       }
       if (epoch !== operationEpoch || pageSuspended) return;
-      hostIdentity = nextIdentity;
+      hostIdentity = { ...nextIdentity, admission: admission.mode(), admissionPhrase: admission.phrase() };
+      await admission.open(hostIdentity.code);
+      if (epoch !== operationEpoch || pageSuspended) return;
       writeStored(hostStorage, hostIdentity);
       ui['host-password'].value = '';
       updateHostPassword();
@@ -1010,6 +1025,7 @@ function activateOncall() {
         transport: transportControl.value(),
         key: senderIdentities.get('voice-oncall', selectedCode, transportControl.value(), record?.key, makeSenderKey),
         passwordProof: password ? await derivePasswordProof(selectedCode, password) : validKey(record?.passwordProof) ? record.passwordProof : null,
+        proof: await joinPhrase.proof(selectedCode),
       };
       if (epoch !== operationEpoch || pageSuspended || document.hidden) return;
       senderIdentity = identity;

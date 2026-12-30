@@ -16,7 +16,7 @@ glyph = "messages-square"
 category = "connect-devices"
 roadmap_group = "beyond"
 css_parts = ["form", "notes", "checks", "paired-tools", "paired-room"]
-js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "format", "download"]
+js_parts = ["peer-room", "peer-room-ui", "peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "peer-admission-ui", "room-names", "clipboard-feedback", "peer-host-claim", "qr", "qr-encode", "qr-tables", "gf256", "peer-files", "format", "download"]
 lastmod = "2026-12-29"
 
 title = "Local Wi-Fi Chat Room &mdash; Send Messages and Files, No Account"
@@ -104,10 +104,12 @@ title = "You decide which device joins."
 body = """
       The first connection from a joining device carries only its
       request and an optional note. Nothing else crosses until the
-      device that started has approved it. A note is self-chosen text,
+      device that started has let it in. A note is self-chosen text,
       not verified identity. Up to twelve devices can be connected at a
-      time. You can turn approval off before starting, and then anyone
-      who has the link or code joins at once. The joining browser keeps
+      time. You can
+      also set a passphrase, so that a device that knows it joins at
+      once, or let everyone in, and then anyone who has the link or
+      code joins at once. The joining browser keeps
       a random approval receipt so it can come back to the same session
       after a dropped connection. Stopping, or disconnecting that
       device, revokes it."""
@@ -190,7 +192,7 @@ title = "Start and show the QR code."
 body = " Put the code on a projector or pass the device round. People can also open the invitation link."
 [[howto]]
 title = "Let people in."
-body = " Each person types the name others should see and presses Join. Approve them as they ask, or turn approval off before starting if anyone with the code may come in."
+body = " Each person types the name others should see and presses Join. Approve them as they ask, or set a passphrase before starting so that people who know it join at once. You can also let everyone in."
 [[howto]]
 title = "Write and send files."
 body = " Type a message, paste a picture, or drop files onto the room. Each person saves the files they want."

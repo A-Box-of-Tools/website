@@ -646,6 +646,22 @@ test('the host permits one approved viewer and keeps other pending viewers priva
   assert.equal(f.session.approve('v:2'), true);
 });
 
+test('a proof the host accepts admits a viewer, on arrival or while its request waits, and never after a refusal', async (t) => {
+  const f = fixture(t), right = 'A'.repeat(43), wrong = 'B'.repeat(43);
+  await f.session.startHost(source(), CODE, { admits: (proof) => proof === right });
+  const peer = await request(f, 'v:1');
+  assert.equal(f.session.viewerCount, 0);
+  peer.channel.receive('request', { note: 'Again', proof: wrong }); await settle();
+  assert.equal(f.session.viewerCount, 0);
+  peer.channel.receive('request', { note: 'Again', proof: right }); await settle();
+  assert.equal(f.session.viewerCount, 1);
+  assert.equal(f.session.disconnectViewer('v:1'), true);
+  const refused = await request(f, 'v:2');
+  assert.equal(f.session.deny('v:2'), true);
+  refused.channel.receive('request', { note: 'Again', proof: right }); await settle();
+  assert.equal(f.session.viewerCount, 0);
+});
+
 test('denial cannot be undone by another request on the same peer', async (t) => {
   const f = fixture(t); await f.session.startHost(source(), CODE);
   const peer = await request(f); assert.equal(f.session.deny('v:1'), true);

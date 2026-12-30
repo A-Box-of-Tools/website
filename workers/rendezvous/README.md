@@ -652,6 +652,15 @@ request. A pending visitor cannot mint relay credentials, send status, or
 exchange offers, answers or candidates, including through a forged envelope.
 Voice Oncall also waits for `ready` before requesting its caller's microphone.
 
+A host can let in whoever knows a passphrase. A pending visitor then sends
+`{ "type": "proof", "generation", "proof" }`, and the room repeats the host's
+`request` with that `proof` in it. The proof is 43 characters computed in the
+browser from the passphrase, the tool and the room code, never the passphrase.
+The room does not check it or keep it: the host's page compares it and answers
+with the same `approve`, so a proof admits nobody by itself. A Worker without
+this frame answers it as invalid and the request stays an ordinary one. Letting
+everyone in is the older `approval: false` policy.
+
 Approvals remember at most ten 128-bit identity digest prefixes for the host
 session in socket attachments. Voice Oncall uses the caller's existing separate
 key. Walkie-Talkie adds a per-listener `clientKey` to authentication; it is

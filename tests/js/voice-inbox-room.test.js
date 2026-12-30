@@ -73,6 +73,18 @@ const key = (i) => 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWX
 const last = (ws) => ws.messages.at(-1);
 const state = (ws) => ws.deserializeAttachment();
 
+test('a waiting caller can show the host a proof under its own name, and is still not admitted', async () => {
+  const s = await system(), host = await s.open(), sender = await s.open();
+  await s.send(host, { type: 'auth', role: 'host', key: HOST_KEY, roomName: 'Desk', passwordProof: null, approval: true });
+  await s.send(sender, { type: 'auth', role: 'sender', key: key(0), passwordProof: null, name: 'Ann' });
+  const generation = state(host).generation, proof = 'P'.repeat(43);
+  await s.send(sender, { type: 'proof', generation, proof });
+  assert.deepEqual(last(host), { type: 'request', id: state(sender).id, name: 'Ann', generation, proof });
+  assert.equal(last(sender).type, 'approval-pending');
+  await s.send(sender, { type: 'proof', generation, proof: 'short' });
+  assert.equal(last(sender).error, 'invalid');
+});
+
 test('inbox approval protects relay credentials and both signaling directions before admission', async t => {
   const s = await system();
   s.env.TURN_KEY_ID = 'test-key'; s.env.TURN_KEY_TOKEN = 'test-token';

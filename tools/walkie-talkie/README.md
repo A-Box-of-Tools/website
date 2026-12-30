@@ -120,8 +120,10 @@ The guide is /guides/broadcast-voice-on-a-local-network/.
 
 ## Host approval
 
-New hosts enable Require approval by default. Turning it off before starting
-allows admission after the existing invitation/password checks. The policy is
+New hosts are asked about each device by default. Letting everyone in instead
+allows admission after the existing invitation/password checks. A passphrase
+keeps the room's approval policy on: the Worker relays the joining device's
+proof to the host, whose page approves a match without asking. The policy is
 pinned to the room and echoed by the Worker; an explicit policy without a
 matching acknowledgement fails closed. Saved legacy hosts retain their previous
 policy. Changing policy requires a new session identity.

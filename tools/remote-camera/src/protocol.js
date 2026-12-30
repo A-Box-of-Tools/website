@@ -1,6 +1,6 @@
 import { CODE_PATTERN, normalize } from './shared/room-names.js';
 import { transportUrl } from './shared/peer-transport.js';
-import { validAdmissionToken } from './shared/peer-admission.js';
+import { validAdmissionToken, validProof } from './shared/peer-admission.js';
 
 // The worker's tool namespace and this control handshake keep an identically
 // named text share from becoming a camera invitation.
@@ -40,6 +40,7 @@ export function controlMessage(text) {
     if (['hello', 'request', 'approved', 'approval-ack', 'denied', 'busy', 'ended'].includes(value.type)) {
       if (value.type === 'request' && (typeof value.note !== 'string' || value.note.length > 80)) return null;
       if (value.token !== undefined && (!['request', 'approved'].includes(value.type) || !validAdmissionToken(value.token))) return null;
+      if (value.proof !== undefined && (value.type !== 'request' || !validProof(value.proof))) return null;
       return value;
     }
   } catch {}

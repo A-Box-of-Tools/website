@@ -24,6 +24,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -54,13 +55,10 @@
           <input id="code" maxlength="64" autocomplete="off" spellcheck="false">
           <button type="button" id="suggest" class="ghost" aria-label="Suggérer un autre nom">&#8635;</button>
         </div>
-        <p class="field-note">Le nom est l’adresse, assez court pour le dire à travers une pièce. Les partages visibles l’affichent dans le réseau local ou le groupe privé sélectionné. Gardez Privé activé pour tout contenu sensible.</p>
+        <p class="field-note">Le nom est l’adresse, assez court pour le dire à travers une pièce. Les partages visibles l’affichent dans le réseau local ou le groupe privé sélectionné. Ne laissez pas entrer tout le monde si le contenu est sensible.</p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          Privé &mdash; chaque lecteur doit demander, et vous l'admettez
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -75,7 +73,7 @@
           </label>
           <details id="discoverable-help" class="info-tip">
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">À propos des partages visibles</span></summary>
-            <p id="discoverable-note" role="tooltip">Un partage visible affiche son nom dans le réseau local ou le groupe privé sélectionné ci-dessus. Gardez Privé activé, surtout sur les réseaux partagés. Si Privé est désactivé, toute personne voyant le nom peut se connecter et lire sans votre approbation. Décochez Visible pour partager uniquement par lien.</p>
+            <p id="discoverable-note" role="tooltip">Un partage visible affiche son nom dans le réseau local ou le groupe privé sélectionné ci-dessus. Sur les réseaux partagés, faites-vous demander pour chaque lecteur. Si vous laissez entrer tout le monde, toute personne voyant le nom peut se connecter et lire sans votre approbation. Décochez Visible pour partager uniquement par lien.</p>
           </details>
         </div>
         <label class="check" for="oneoff">
@@ -143,6 +141,7 @@
           <button type="button" id="send-knock" class="primary">Demander à lire</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 
