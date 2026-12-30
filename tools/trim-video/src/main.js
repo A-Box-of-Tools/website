@@ -7,6 +7,7 @@ import { messageBox } from './shared/message-box.js';
 import { wireFilePicker, readingLabel } from './shared/file-picker.js';
 import { textImport } from './shared/text-import.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { joinByCopy, estimateJoinCopy, copyRefusal } from './copy.js';
 import { decoderConfig, averageFps } from './shared/webcodecs.js';
 import { joinExact, grabFrame, chooseJoinBitrate } from './transcode.js';
@@ -105,6 +106,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to its resting label and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -211,11 +213,12 @@ async function addFiles(files) {
   discardSelection();
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   picker.busy(readingLabel(files.length));
 
   try {
     for (const file of files) {
-      const added = await addClip(file, generation);
+      const added = await addClip(file, generation, files);
       if (generation !== batch) return;
       if (added && selected < 0) selectClip(clips.length - 1);
     }
@@ -278,7 +281,7 @@ function releaseProbe(probe) {
   probe.load();
 }
 
-async function addClip(file, generation) {
+async function addClip(file, generation, files) {
   const objectUrl = URL.createObjectURL(file);
   const probe = document.createElement('video');
   probe.preload = 'metadata';
@@ -357,6 +360,9 @@ async function addClip(file, generation) {
       name: file.name,
       reason: error?.message ? phrase(error.message) : String(error),
     }));
+    // With everything it was chosen with, because the copy arrives as a new
+    // delivery and a delivery replaces the clips already here.
+    visibleCopy.offer(file, error, files);
     return false;
   } finally {
     if (!retained) URL.revokeObjectURL(objectUrl);

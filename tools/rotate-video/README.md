@@ -159,6 +159,17 @@ a new video with its edits applied before processing it here. This guard does
 not implement those edits, and does not silently send an unknown timeline
 through the playback fallback.
 
+A refused file is not a dead end. Where the list plays the media forwards, once
+and at its own speed, which covers cuts at either end, joined pieces and sound
+that starts late, the page offers one button in place of the error. It makes a
+new MP4 holding only what a player shows and loads that here. The picture is
+copied when the frames shown are one unbroken run from a keyframe, and encoded
+again when they are not, and the page says which before it is pressed. The
+sound is always copied, without any packet the edit hides part of.
+`shared/js/visible-copy.js` is the work and `visible-copy-ui.js` the offer.
+Repeats, reordered pieces and changed speeds keep the plain refusal, as does a
+cut this browser has no encoder for.
+
 `UnsupportedTimeline` is distinct from an ordinary reader failure that can use
 the tool's existing fallback. Independent binary fixtures cover the movie and
 media clocks, version widths, signed fields, malformed lists, hidden samples,

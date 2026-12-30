@@ -7,6 +7,7 @@ import { openInPlayer } from './shared/media.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { timelapseByDecoding, previewFrame } from './decode.js';
 import { timelapseByPlaying } from './playback.js';
 import { TimelapseWriter } from './encode.js';
@@ -84,6 +85,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to its resting label and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput, audio: false });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase, { hours: 'time.hours' });
 
@@ -217,6 +219,7 @@ async function loadFile(picked) {
 
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   releaseFile();
   const mine = loadId;
   const controller = new AbortController();
@@ -338,6 +341,7 @@ async function loadFile(picked) {
     console.error(error);
     showLoadError(error?.message
       ? phrase(error.message, fill(error.values)) : phrase('open.notopened'));
+    visibleCopy.offer(picked, error);
   } finally {
     signal.removeEventListener('abort', dispose);
     dispose();

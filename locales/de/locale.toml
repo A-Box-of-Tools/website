@@ -638,6 +638,13 @@ net_platform_one = "Die eigenen Skripte der Seite für Werbung und Messung kamen
 net_platform_many = "Die eigenen Skripte der Seite für Werbung und Messung kamen von {hosts} Hosts; keines davon hat eine Datei oder ein Byte davon bekommen."
 
 error_broke = "Etwas ist schiefgegangen: {detail}. Laden Sie die Seite neu, um von vorn zu beginnen."
+visible_make = "Bereinigte Kopie erstellen und fortfahren"
+visible_cancel = "Abbrechen"
+visible_offer_copy = "{name} enthält Wiedergabeanweisungen, die meist von einem Schnitt ohne Neukodierung stammen. Player befolgen sie, dieses Werkzeug kann die Datei so aber nicht verwenden. Es kann eine bereinigte Kopie nur mit dem erstellen, was beim Abspielen zu sehen ist, und damit weiterarbeiten. Nichts wird neu kodiert, und nichts verlässt Ihr Gerät."
+visible_offer_encode = "{name} enthält Wiedergabeanweisungen, die meist von einem Schnitt ohne Neukodierung stammen. Player befolgen sie, dieses Werkzeug kann die Datei so aber nicht verwenden. Es kann eine bereinigte Kopie nur mit dem erstellen, was beim Abspielen zu sehen ist, und damit weiterarbeiten. Das Bild wird dabei einmal neu kodiert, auf Ihrem eigenen Gerät."
+visible_working = "Kopie wird erstellt: {percent} %"
+visible_done = "Es wird mit einer bereinigten Kopie gearbeitet, die nur den sichtbaren Teil enthält. Ihre Originaldatei bleibt unverändert."
+visible_failed = "Die bereinigte Kopie konnte in diesem Browser nicht erstellt werden. Exportieren Sie das Video in einem Videoeditor neu und wählen Sie dann hier die neue Datei."
 
 reading_one = "{count} Datei wird gelesen&hellip;"
 reading_many = "{count} Dateien werden gelesen&hellip;"

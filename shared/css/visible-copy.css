@@ -1,0 +1,14 @@
+/* The offer shared/js/visible-copy-ui.js makes in place of an error. It looks
+   like the notes and not like the error line, because nothing has gone wrong:
+   the file is fine and there is one more step. */
+
+.visible-copy {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem;
+}
+
+.visible-copy p { font-size: 0.9rem; margin: 0; overflow-wrap: anywhere; }
+.visible-copy > button { margin-top: 0.7rem; }

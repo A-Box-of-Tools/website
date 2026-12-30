@@ -198,6 +198,13 @@
   <span data-phrase="transport.stopped">{{ ui.tool.transport_stopped }}</span>
   <span data-phrase="transport.failed">{{ ui.tool.transport_failed }}</span>
 {% endif %}
+{% if tool.visible_copy %}
+  <span data-phrase="visible.offer.copy">{{ ui.tool.visible_offer_copy }}</span>
+  <span data-phrase="visible.offer.encode">{{ ui.tool.visible_offer_encode }}</span>
+  <span data-phrase="visible.working">{{ ui.tool.visible_working }}</span>
+  <span data-phrase="visible.done">{{ ui.tool.visible_done }}</span>
+  <span data-phrase="visible.failed">{{ ui.tool.visible_failed }}</span>
+{% endif %}
   <span data-phrase="card.waiting">{{ ui.tool.card_waiting }}</span>
   <span data-phrase="offline.ready">{% if tool.requires_pairing %}{{ ui.tool.pairing_cached }}{% else %}{{ ui.tool.offline_ready }}{% endif %}</span>
   <span data-phrase="offline.none">{{ ui.tool.offline_none }}</span>
@@ -216,6 +223,9 @@
   <span data-phrase="example.busy">{{ ui.tool.example_busy }}</span>
   <span data-phrase="example.failed">{{ ui.tool.example_failed }}</span>
 </div>
+{% if tool.visible_copy %}
+{% include "partials/visible-copy.html" %}
+{% endif %}
 
 <!--
   The source link appears four times on this page: the header button, the

@@ -55,6 +55,10 @@ const STALL_MS = 30_000;
  * @param {{width: number, height: number}} args.frame  the output size
  * @param {number} args.bitrate  bits per second
  * @param {number} args.fps
+ * @param {(timestamp: number) => number|null} [args.placeAt]  where a frame goes
+ *   in the output, both in microseconds, or null for one that is decoded only
+ *   because others need it. Such a frame is closed without being drawn. Left
+ *   out, every frame keeps its own time.
  * @param {(progress: {phase: string, done: number, total: number}) => void} [args.onProgress]
  * @param {AbortSignal} [args.signal]
  * @returns {Promise<{samples: object[], sampleEntry: Uint8Array, codec: string,
@@ -62,7 +66,7 @@ const STALL_MS = 30_000;
  *   VIDEO_TIMESCALE, and the `avc1` entry that describes them
  */
 export async function reencodeVideo({
-  file, video, frame, bitrate, fps, onProgress, signal,
+  file, video, frame, bitrate, fps, placeAt, onProgress, signal,
 }) {
   const framerate = Math.max(1, Math.round(fps));
 
@@ -124,6 +128,8 @@ export async function reencodeVideo({
   const onFrame = (videoFrame) => {
     try {
       if (failure) return;
+      const timestamp = placeAt ? placeAt(videoFrame.timestamp) : videoFrame.timestamp;
+      if (timestamp === null) return;
 
       drawScaled(ctx, videoFrame, {
         rotation: video.rotation,
@@ -133,7 +139,6 @@ export async function reencodeVideo({
         height: frame.height,
       });
 
-      const { timestamp } = videoFrame;
       const keyFrame = timestamp - lastKeyframeUs >= KEYFRAME_SECONDS * 1_000_000;
       if (keyFrame) lastKeyframeUs = timestamp;
 

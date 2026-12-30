@@ -207,7 +207,8 @@ progress and Cancel remain reachable.
   produce the frame in front of the mark and mostly does; on a clip with long
   gaps between keyframes it can be a frame out. The reader path has no such
   looseness, which is why it is preferred whenever it is available.
-- **Unsupported incoming edit lists are refused.** See the incoming timeline
+- **Incoming edit lists are not read directly.** The page offers a clean copy
+  of most such files instead, and refuses the rest. See the incoming timeline
   policy below; hidden media must not become visible in another operation.
 - **Encrypted tracks are refused**, with that as the reason.
 - **AVI, WMV, FLV and most MKVs** are neither readable here nor playable in most
@@ -316,6 +317,17 @@ samples again could show media the file hides. Save the visible edited clip as
 a new video with its edits applied before processing it here. This guard does
 not implement those edits, and does not silently send an unknown timeline
 through the playback fallback.
+
+A refused file is not a dead end. Where the list plays the media forwards, once
+and at its own speed, which covers cuts at either end, joined pieces and sound
+that starts late, the page offers one button in place of the error. It makes a
+new MP4 holding only what a player shows and loads that here. The picture is
+copied when the frames shown are one unbroken run from a keyframe, and encoded
+again when they are not, and the page says which before it is pressed. This tool
+makes no sound, so the copy has none either.
+`shared/js/visible-copy.js` is the work and `visible-copy-ui.js` the offer.
+Repeats, reordered pieces and changed speeds keep the plain refusal, as does a
+cut this browser has no encoder for.
 
 `UnsupportedTimeline` is distinct from an ordinary reader failure that can use
 the tool's existing fallback. Independent binary fixtures cover the movie and
