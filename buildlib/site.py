@@ -572,6 +572,8 @@ def load_tool(path, site):
         if 'peer-room-ui' not in tool.get('js_parts', []):
             raise ConfigError(f'{path}: [room] requires peer-room-ui in js_parts')
     tool['info_tips'] = wants_info_tips(tool)
+    # The module has markup of its own, so asking for one brings the other.
+    tool['visible_copy'] = 'visible-copy-ui' in tool.get('js_parts', [])
 
     for key in ('plural', 'choose'):
         if key not in tool['words']:

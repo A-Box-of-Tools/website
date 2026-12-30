@@ -7,6 +7,7 @@ import { openInPlayer } from './shared/media.js';
 import { messageBox } from './shared/message-box.js';
 import { wireFilePicker } from './shared/file-picker.js';
 import { demux, UnsupportedFile, UnsupportedTimeline } from './shared/mp4-reader.js';
+import { wireVisibleCopy } from './shared/visible-copy-ui.js';
 import { cropExact, grabFrame } from './transcode.js';
 import { cropByRecording } from './record.js';
 import { Cropper } from './shared/cropper.js';
@@ -89,6 +90,7 @@ const { show: showError, clear: clearError } = messageBox(el.error);
 // there was off the bottom of the screen: the visitor saw the drop zone go
 // back to its resting label and nothing else.
 const { show: showLoadError, clear: clearLoadError } = messageBox(el.loadError);
+const visibleCopy = wireVisibleCopy({ error: el.loadError, input: el.fileInput });
 const formatBytes = (n) => sizeText(n, phrase, { kb: 0, mb: 1, gb: 'size.gb' });
 const formatDuration = (seconds) => durationText(seconds, phrase);
 
@@ -154,6 +156,7 @@ async function loadFile(picked) {
 
   clearError();
   clearLoadError();
+  visibleCopy.clear();
   releaseFile();
   const mine = loadId;
   loading = true;
@@ -237,6 +240,7 @@ async function loadFile(picked) {
     // The leaf modules throw keys; browser failures can be their own sentence.
     showLoadError(error?.message
       ? phrase(error.message, fill(error.values)) : phrase('open.notopened'));
+    visibleCopy.offer(picked, error);
     resetView();
   } finally {
     if (mine === loadId) picker.done();

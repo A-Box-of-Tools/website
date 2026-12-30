@@ -145,6 +145,8 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/pdf-tables.js` | `js_parts = ["pdf-tables"]` | which of those lines make a table, where its columns are, and which cell each piece lands in; imports `pdf-layout` and `table-values` |
 | `shared/js/table-values.js` | `js_parts = ["table-values"]` | dates and amounts as a printed table writes them, with the day-or-month and comma-or-point questions settled for a document as a whole |
 | `shared/js/mp4-reader.js` | `js_parts = ["mp4-reader"]` | the MP4/MOV reader: every sample, where it is and when it shows |
+| `shared/js/visible-copy-ui.js` + its CSS | `js_parts = ["visible-copy-ui", "visible-copy", "picture-budget", …]`, `css_parts = ["visible-copy"]` | one button in place of the reader's refusal of an edited file: makes a copy with only what a player shows and hands it to the tool. Brings its own markup and phrases; every tool that calls `demux` on a visitor's file should have it |
+| `shared/js/picture-budget.js` | `js_parts = ["picture-budget"]` | the size and bitrate a re-encoded picture gets |
 | `shared/js/mp4-boxes.js` | `js_parts = ["mp4-boxes"]` | the bytes an MP4 is built out of: big-endian integers, four-character types, a box round a payload; both writers import it |
 | `shared/js/mp4-writer.js` | `js_parts = ["mp4-writer"]` | the MP4 writer for tracks being copied: two tracks, interleaved, sample entries as bytes; imports `mp4-boxes` |
 | `shared/js/mp4-muxer.js` | `js_parts = ["mp4-muxer"]` | the MP4 writer for one H.264 track an encoder just produced; imports `mp4-boxes` |
