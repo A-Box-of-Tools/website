@@ -448,7 +448,7 @@ function closeApprovalDialog({ restoreFocus = false } = {}) {
 
 function showApprovalRequest(request) {
   const dialog = $('camera-request-dialog');
-  if (dialog.open || $('camera-stop-dialog').open || session.role !== 'camera'
+  if (!admission.popup() || dialog.open || $('camera-stop-dialog').open || session.role !== 'camera'
       || document.hidden || pageSuspended || typeof dialog.showModal !== 'function') return;
   approvalDialogRevision += 1;
   approvalDialogPeer = request.id;

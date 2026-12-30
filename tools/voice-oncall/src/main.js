@@ -135,6 +135,7 @@ function activateOncall() {
   });
   const approvalRequests = createApprovalList({
     list: ui.requests, section: ui['requests-panel'], signal: requestSignal,
+    popup: () => admission.popup(),
     template: document.getElementById('pairing-request-row'),
     dialog: document.getElementById('pairing-request-dialog'),
     isActive: () => activeRole === 'host' && hostActive && !pageSuspended,

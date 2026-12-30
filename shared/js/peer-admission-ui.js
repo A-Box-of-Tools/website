@@ -34,6 +34,8 @@ export function createAdmissionControl({ tool, onChange = () => {} }) {
 
   return {
     mode,
+    /** Whether a request may open over the page, or only wait in the list. */
+    popup: () => mode() !== 'phrase',
     phrase: () => (mode() === 'phrase' ? input.value : ''),
     /** False, with the field explaining itself, when a phrase is wanted and is too short. */
     check() {
