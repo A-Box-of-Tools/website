@@ -675,7 +675,7 @@ el.preview.addEventListener('timeupdate', () => {
 
 function updateTransport() {
   const playing = !el.preview.paused && !el.preview.ended;
-  el.play.textContent = playing ? '❚❚' : '▶';
+  el.play.dataset.icon = playing ? 'pause' : 'play';
   el.play.setAttribute('aria-label', phrase(playing ? 'transport.pause' : 'transport.play'));
 }
 

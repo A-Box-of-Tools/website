@@ -39,8 +39,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>Enregistrer cette image en PNG</button>
-        <button type="button" id="copy-header" class="ghost">Copier l'en-tête</button>
-        <button type="button" id="download-header" class="ghost">Le télécharger</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">Copier l'en-tête</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">Le télécharger</button>
       </div>
     </div>
 
@@ -72,7 +72,7 @@
     <p class="hint" id="viewport-keys">Pour une pile d’images ou un fichier à plusieurs images, placez le focus sur l’image avec Tab. Flèche haut ou Page précédente affiche la coupe ou l’image précédente&nbsp;; Flèche bas ou Page suivante affiche la suivante. Tab passe aux autres commandes.</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="Faire défiler les images">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="Faire défiler les images" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="Quelle coupe ou quelle image est affichée">
       <span class="count" id="scrub-label">&mdash;</span>

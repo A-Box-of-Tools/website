@@ -6,7 +6,7 @@
     <section id="discovery" class="card paired-nearby" data-pairing-nearby>
       <div class="paired-nearby-head">
         <h2>Available connections</h2>
-        <button type="button" id="discovery-refresh" class="ghost">Refresh</button>
+        <button type="button" id="discovery-refresh" class="ghost" data-icon="refresh-cw">Refresh</button>
       </div>
       {% include "partials/paired-discovery-group.html" %}
       {% include "partials/paired-network.html" %}
@@ -41,8 +41,8 @@
             <input type="checkbox" id="markdown"> Markdown
           </label>
           <span class="spacer"></span>
-          <button type="button" id="attach" class="ghost">Attach files</button>
-          <button type="button" id="save" class="ghost" data-download>Save as file</button>
+          <button type="button" id="attach" class="ghost" data-icon="paperclip">Attach files</button>
+          <button type="button" id="save" class="ghost" data-download data-icon="download">Save as file</button>
         </div>
         <div id="editbody">
           <textarea id="text" maxlength="50000" aria-label="The text to share"
@@ -129,7 +129,7 @@
       </div>
       <div class="namerow" id="linkrow" hidden>
         <input id="link" readonly aria-label="The share link">
-        <button type="button" id="copylink" class="ghost">Copy link</button>
+        <button type="button" id="copylink" class="ghost" data-icon="copy">Copy link</button>
         <button type="button" id="stop" class="danger">Stop sharing</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
@@ -211,7 +211,7 @@
             <button type="button" id="mode-fmt">Formatted</button>
             <button type="button" id="mode-src">Source</button>
           </div>
-          <button type="button" id="copytext" class="ghost" title="Copies the raw text">Copy</button>
+          <button type="button" id="copytext" class="ghost" title="Copies the raw text" data-icon="copy">Copy</button>
         </div>
         <pre id="received" hidden></pre>
         <div id="rendered" class="md" hidden></div>

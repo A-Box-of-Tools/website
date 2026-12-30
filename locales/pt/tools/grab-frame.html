@@ -51,11 +51,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="Percorrer o vídeo">
         <button type="button" id="step-back" class="ghost" title="Quadro anterior (seta esquerda)"
-          aria-label="Quadro anterior">&#9664;|</button>
+          aria-label="Quadro anterior" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Tocar ou pausar (espaço)"
-          aria-label="Tocar">&#9654;</button>
+          aria-label="Tocar" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Próximo quadro (seta direita)"
-          aria-label="Próximo quadro">|&#9654;</button>
+          aria-label="Próximo quadro" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -137,7 +137,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">Baixar tudo num ZIP</button>
-        <button type="button" id="clear" class="ghost danger">Limpar</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Limpar</button>
       </div>
     </div>
 

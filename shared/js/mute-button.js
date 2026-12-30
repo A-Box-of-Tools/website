@@ -24,6 +24,9 @@
 export function wireMuteButton({ button, video }) {
   const label = () => {
     button.textContent = video.muted ? button.dataset.unmute : button.dataset.mute;
+    // The drawing is the state and the words are the action, as on every
+    // player's speaker.
+    button.dataset.icon = video.muted ? 'volume-x' : 'volume-2';
   };
   const toggle = () => {
     if (button.disabled) return;

@@ -37,3 +37,11 @@ test('a shortcut does nothing while the button is disabled', () => {
   toggle();
   assert.equal(video.muted, false);
 });
+
+test('the drawing is the state of the sound, not the next press', () => {
+  const { button, video } = parts();
+  wireMuteButton({ button, video });
+  assert.equal(button.dataset.icon, 'volume-2');
+  button.dispatchEvent(new Event('click'));
+  assert.equal(button.dataset.icon, 'volume-x');
+});

@@ -998,14 +998,14 @@ el.play.addEventListener('click', () => {
     el.scrub.value = String(next);
     await showPosition(next, false);
   }, 100);
-  el.play.textContent = '❚❚';
+  el.play.dataset.icon = 'pause';
 });
 
 function stopPlaying() {
   if (!playing) return;
   window.clearInterval(playing);
   playing = 0;
-  el.play.textContent = '▶';
+  el.play.dataset.icon = 'play';
 }
 
 /* ---------------------------------------------------------------- the facts */

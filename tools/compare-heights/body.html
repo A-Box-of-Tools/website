@@ -46,7 +46,7 @@
         <button type="button" id="add-person" class="primary">Add a person</button>
         <button type="button" id="add-object" class="ghost">Add an object</button>
         <button type="button" id="add-svg" class="ghost">Add your own picture</button>
-        <button type="button" id="clear" class="ghost danger">Clear the chart</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Clear the chart</button>
         <!-- Driven by the button above rather than shown: the label is here
              because a control a visitor can reach needs a name whether or not
              it is the thing they clicked. `image/*` rather than a list of
@@ -148,7 +148,7 @@
     <div class="run-row">
       <button type="button" id="download-svg" class="primary">Download the SVG</button>
       <button type="button" id="download-png" class="primary">Download the PNG</button>
-      <button type="button" id="copy-png" class="ghost">Copy the image</button>
+      <button type="button" id="copy-png" class="ghost" data-icon="copy">Copy the image</button>
     </div>
 
     <p class="field-summary" id="download-note" role="status"></p>

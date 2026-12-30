@@ -14,7 +14,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span> Vérifier chaque document</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>Tout effacer</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">Tout effacer</button>
     </div>
     <p class="card-lede">Vérifiez le recadrage et la lisibilité de la pièce jointe. L’OCR peut confondre des chiffres ou choisir le mauvais total&nbsp;: comparez chaque suggestion avec la photo, corrigez les champs, choisissez la devise finale du courriel et vérifiez le taux de change, puis cochez «&nbsp;J’ai vérifié les champs et la pièce jointe recadrée&nbsp;». Chaque photo compte pour un document&nbsp;; l’ajouter deux fois revient à la compter deux fois.</p>
     <p class="field-summary">L’OCR, le recadrage et la conversion manuelle restent sur cet appareil. La recherche d’un taux historique est facultative et ne commence que lorsque vous appuyez sur «&nbsp;Obtenir le taux historique&nbsp;». Elle envoie les deux codes de devise et la date du reçu à <a href="https://frankfurter.dev/">Frankfurter</a>, qui voit aussi votre adresse IP. Vos photos, commerçants, montants et numéros de reçus restent sur cet appareil.</p>
@@ -67,7 +67,7 @@
       <button type="button" id="email-report" class="primary" disabled>Courriel avec images</button>
       <button type="button" id="download-email" class="ghost" disabled>Télécharger le courriel (.eml)</button>
       <button type="button" id="download-images" class="ghost" disabled>Télécharger images + CSV (.zip)</button>
-      <button type="button" id="copy-report" class="ghost" disabled>Copier le rapport</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">Copier le rapport</button>
       <button type="button" id="download-csv" class="ghost" disabled>Télécharger le CSV</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -77,14 +77,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">Retirer</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">Retirer</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="Aperçu de la pièce jointe recadrée et compressée" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">Voir l’original</a><button type="button" class="download-picture ghost" disabled>Enregistrer le JPEG</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">Tourner de 90°</button><button type="button" class="reread-document ghost">Relire</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">Tourner de 90°</button><button type="button" class="reread-document ghost">Relire</button></div>
           <details class="crop-editor"><summary>Ajuster le recadrage</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">

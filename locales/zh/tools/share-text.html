@@ -8,7 +8,7 @@
     <section id="discovery" class="card paired-nearby" data-pairing-nearby>
       <div class="paired-nearby-head">
         <h2>可用连接</h2>
-        <button type="button" id="discovery-refresh" class="ghost">刷新</button>
+        <button type="button" id="discovery-refresh" class="ghost" data-icon="refresh-cw">刷新</button>
       </div>
       {% include "partials/paired-discovery-group.html" %}
       {% include "partials/paired-network.html" %}
@@ -35,8 +35,8 @@
             <input type="checkbox" id="markdown"> Markdown
           </label>
           <span class="spacer"></span>
-          <button type="button" id="attach" class="ghost">附上文件</button>
-          <button type="button" id="save" class="ghost" data-download>存为文件</button>
+          <button type="button" id="attach" class="ghost" data-icon="paperclip">附上文件</button>
+          <button type="button" id="save" class="ghost" data-download data-icon="download">存为文件</button>
         </div>
         <div id="editbody">
           <textarea id="text" maxlength="50000" aria-label="要分享的文本"
@@ -97,7 +97,7 @@
       </div>
       <div class="namerow" id="linkrow" hidden>
         <input id="link" readonly aria-label="分享链接">
-        <button type="button" id="copylink" class="ghost">复制链接</button>
+        <button type="button" id="copylink" class="ghost" data-icon="copy">复制链接</button>
         <button type="button" id="stop" class="danger">停止分享</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
@@ -156,7 +156,7 @@
             <button type="button" id="mode-fmt">排版</button>
             <button type="button" id="mode-src">原文</button>
           </div>
-          <button type="button" id="copytext" class="ghost" title="复制未排版的原文">复制</button>
+          <button type="button" id="copytext" class="ghost" title="复制未排版的原文" data-icon="copy">复制</button>
         </div>
         <pre id="received" hidden></pre>
         <div id="rendered" class="md" hidden></div>

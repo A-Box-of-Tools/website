@@ -13,13 +13,13 @@
         <button type="button" id="shoot" class="primary shoot">Take the photo</button>
         <div class="delay-field"><label for="delay">Timer</label>
           <select id="delay"><option value="0">Off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
-        <button type="button" id="flip" class="ghost">Other camera</button>
+        <button type="button" id="flip" class="ghost" data-icon="switch-camera">Other camera</button>
         <label class="check" id="torch-row" hidden><input type="checkbox" id="torch" data-no-remember> Light</label>
       </div>
       <div id="zoom-row" class="field zoom" hidden><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="2" step="0.1" data-no-remember></div>
       <p><label class="check"><input type="checkbox" id="auto-save"> Save every photo on this device as it arrives</label></p>
     </div>
-    <div id="camera-controls" class="run-row"><button type="button" id="flip-here" class="ghost">Other camera</button></div>
+    <div id="camera-controls" class="run-row"><button type="button" id="flip-here" class="ghost" data-icon="switch-camera">Other camera</button></div>
   </section>
 
   <section id="photos-panel" class="work-card" aria-labelledby="photos-heading" hidden>

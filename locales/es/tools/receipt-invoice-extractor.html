@@ -14,7 +14,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span> Revisa cada documento</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>Borrar todo</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">Borrar todo</button>
     </div>
     <p class="card-lede">Revisa el recorte y comprueba que el adjunto se pueda leer. El OCR puede confundir dígitos o elegir un total equivocado. Compara cada sugerencia con la imagen, corrige los campos, elige la moneda final del correo y revisa el tipo de cambio. Después marca la casilla de confirmación. Cada imagen cuenta como un documento; añadirla dos veces la cuenta dos veces.</p>
     <p class="field-summary">El OCR, los recortes y la conversión manual se realizan en este dispositivo. La consulta del tipo de cambio histórico es opcional y solo comienza al pulsar «Obtener tipo histórico». Envía los dos códigos de moneda y la fecha del recibo a <a href="https://frankfurter.dev/">Frankfurter</a>, que también ve tu dirección IP. Las imágenes, los comercios, los importes y los números de recibo permanecen en este dispositivo.</p>
@@ -67,7 +67,7 @@
       <button type="button" id="email-report" class="primary" disabled>Correo con imágenes</button>
       <button type="button" id="download-email" class="ghost" disabled>Descargar archivo de correo (.eml)</button>
       <button type="button" id="download-images" class="ghost" disabled>Descargar imágenes + CSV (.zip)</button>
-      <button type="button" id="copy-report" class="ghost" disabled>Copiar informe</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">Copiar informe</button>
       <button type="button" id="download-csv" class="ghost" disabled>Descargar CSV</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -77,14 +77,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">Eliminar</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">Eliminar</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="Vista previa del adjunto recortado y comprimido" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">Ver original</a><button type="button" class="download-picture ghost" disabled>Guardar JPEG</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">Girar 90°</button><button type="button" class="reread-document ghost">Leer de nuevo</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">Girar 90°</button><button type="button" class="reread-document ghost">Leer de nuevo</button></div>
           <details class="crop-editor"><summary>Ajustar recorte</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">

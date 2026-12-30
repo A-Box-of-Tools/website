@@ -147,9 +147,9 @@ const copying = clipboardFeedback({
   read: () => ({ text: chosen()?.markdown ?? '' }),
   current: (value) => value.text !== '' && value.text === chosen()?.markdown,
   write: (text) => navigator.clipboard.writeText(text),
-  done() { el.copy.textContent = phrase('copy.done'); },
-  selected() { el.result.focus(); el.result.select(); el.copy.textContent = phrase('copy.selected'); },
-  restore() { el.copy.textContent = copyLabel; },
+  done() { el.copy.textContent = phrase('copy.done'); el.copy.dataset.icon = 'check'; },
+  selected() { el.result.focus(); el.result.select(); el.copy.textContent = phrase('copy.selected'); delete el.copy.dataset.icon; },
+  restore() { el.copy.textContent = copyLabel; el.copy.dataset.icon = 'copy'; },
 });
 el.copy.addEventListener('click', () => copying.copy());
 

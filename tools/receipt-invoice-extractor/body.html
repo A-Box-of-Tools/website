@@ -14,7 +14,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span> Check each document</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>Clear all</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">Clear all</button>
     </div>
     <p class="card-lede">Check the crop and make sure the attachment is readable. OCR can misread digits or pick the wrong total: compare each suggestion with the picture, correct the fields, choose the final email currency and review its exchange rate, then tick “I checked this document”. Each picture counts as one document; adding it twice counts it twice.</p>
     <p class="field-summary">OCR, cropping and manual conversion stay on this device. Historical rate lookup is optional and starts only when you press “Get historical rate”. It sends the two currency codes and receipt date to <a href="https://frankfurter.dev/">Frankfurter</a>, which also sees your IP address. Your pictures, merchants, amounts and receipt numbers stay on this device.</p>
@@ -67,7 +67,7 @@
       <button type="button" id="email-report" class="primary" disabled>Email with images</button>
       <button type="button" id="download-email" class="ghost" disabled>Download email file (.eml)</button>
       <button type="button" id="download-images" class="ghost" disabled>Download images + CSV (.zip)</button>
-      <button type="button" id="copy-report" class="ghost" disabled>Copy report</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">Copy report</button>
       <button type="button" id="download-csv" class="ghost" disabled>Download CSV</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -77,14 +77,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">Remove</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">Remove</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="Cropped and compressed attachment preview" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">View original</a><button type="button" class="download-picture ghost" disabled>Save JPEG</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">Rotate 90°</button><button type="button" class="reread-document ghost">Read again</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">Rotate 90°</button><button type="button" class="reread-document ghost">Read again</button></div>
           <details class="crop-editor"><summary>Adjust crop</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">

@@ -330,7 +330,7 @@ function resetView() {
   el.still.hidden = true;
   el.preview.hidden = true;
   el.stageBusy.hidden = true;
-  el.play.textContent = '▶';
+  el.play.dataset.icon = 'play';
   el.play.setAttribute('aria-label', phrase('play.play'));
   el.atTime.textContent = clockTime(0);
   el.atFrame.textContent = '';
@@ -520,7 +520,7 @@ function step(by) {
 function play() {
   if (!ready() || working || !playable || playing) return;
   playing = true;
-  el.play.textContent = '⏸';
+  el.play.dataset.icon = 'pause';
   el.play.setAttribute('aria-label', phrase('play.pause'));
   el.preview.hidden = false;
   el.still.hidden = true;
@@ -532,7 +532,7 @@ function play() {
 function pause() {
   if (!playing) return;
   playing = false;
-  el.play.textContent = '▶';
+  el.play.dataset.icon = 'play';
   el.play.setAttribute('aria-label', phrase('play.play'));
   el.preview.pause();
   // Snap to the frame that was on screen, so what is saved is what was seen.
@@ -720,6 +720,7 @@ function renderShots() {
     remove.type = 'button';
     remove.className = 'ghost danger';
     remove.textContent = phrase('shot.remove');
+    remove.dataset.icon = 'trash';
     remove.addEventListener('click', () => removeShot(shot.id));
     actions.append(save, remove);
 

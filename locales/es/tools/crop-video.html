@@ -58,11 +58,11 @@
     <div class="transport" id="transport" hidden>
       <div class="transport-buttons" role="group" aria-label="Moverse por el clip">
         <button type="button" id="step-back" class="ghost" title="Fotograma anterior"
-          aria-label="Fotograma anterior">&#9664;|</button>
+          aria-label="Fotograma anterior" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Reproducir o pausar"
-          aria-label="Reproducir">&#9654;</button>
+          aria-label="Reproducir" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Fotograma siguiente"
-          aria-label="Fotograma siguiente">|&#9654;</button>
+          aria-label="Fotograma siguiente" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -89,7 +89,7 @@
         <button type="button" class="chip" data-aspect="16:9">16:9</button>
         <button type="button" class="chip" data-aspect="4:3">4:3</button>
         <button type="button" class="chip" data-aspect="3:2">3:2</button>
-        <button type="button" id="swap-aspect" class="chip" title="Poner de lado la forma fijada">
+        <button type="button" id="swap-aspect" class="chip" title="Poner de lado la forma fijada" data-icon="arrow-left-right">
           Girar
         </button>
       </div>

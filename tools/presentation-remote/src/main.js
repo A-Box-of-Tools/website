@@ -157,6 +157,7 @@ function roll(now) {
 function setRolling(on) {
   rolling = on && Boolean($('script').value.trim());
   $('roll').textContent = phrase(rolling ? 'prompt.pause' : 'prompt.start');
+  $('roll').dataset.icon = rolling ? 'pause' : 'play';
   if (rolling) { if (offset >= reach()) offset = 0; last = performance.now(); requestAnimationFrame(roll); }
   broadcast(prompt());
 }
@@ -238,6 +239,7 @@ function face() {
   $('remote-black').setAttribute('aria-pressed', String(remote.black));
   $('remote-black').textContent = phrase(remote.black ? 'remote.show' : 'remote.black');
   $('remote-roll').textContent = phrase(far.rolling ? 'prompt.pause' : 'prompt.start');
+  $('remote-roll').dataset.icon = far.rolling ? 'pause' : 'play';
   $('remote-speed').value = String(far.speed);
   $('remote-part').value = far.part ?? 0;
 }
@@ -275,6 +277,7 @@ function runTimer(on) {
   timer.spent = spent();
   timer.since = on ? Date.now() : 0;
   $('timer-run').textContent = phrase(on ? 'timer.pause' : 'timer.start');
+  $('timer-run').dataset.icon = on ? 'pause' : 'play';
   tick();
 }
 function tick() {
