@@ -796,6 +796,7 @@ function activateOncall() {
       node.status.textContent = phrase(row.pendingRemoval ? 'participant-removing' : muted ? 'participant-muted' : row.talking ? 'participant-speaking' : row.connected ? 'participant-ready' : 'participant-waiting');
       node.item.dataset.speaking = String(Boolean(row.talking && !muted));
       node.mute.textContent = phrase(muted ? 'unmute-label' : 'mute-label');
+      node.mute.dataset.icon = muted ? 'mic-off' : 'mic';
       node.mute.setAttribute('aria-label', phrase(muted ? 'participant-unmute' : 'participant-mute', { name: displayName }));
       node.mute.setAttribute('aria-pressed', String(muted));
       node.mute.disabled = Boolean(row.pendingRemoval);

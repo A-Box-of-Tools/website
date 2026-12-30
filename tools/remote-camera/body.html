@@ -3,7 +3,7 @@
   <section id="camera-discovery" class="card camera-discovery paired-nearby" data-pairing-nearby aria-labelledby="discovery-heading">
     <div class="paired-nearby-head">
       <h2 id="discovery-heading">Available connections</h2>
-      <div class="paired-actions"><button type="button" id="discovery-refresh" class="ghost">Refresh connections</button></div>
+      <div class="paired-actions"><button type="button" id="discovery-refresh" class="ghost" data-icon="refresh-cw">Refresh connections</button></div>
     </div>
     {% include "partials/paired-discovery-group.html" %}
     {% include "partials/paired-network.html" %}
@@ -32,7 +32,7 @@
       </div>
       <div class="camera-name-row">
         <input type="text" id="camera-name" maxlength="64" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="camera-name-note">
-        <button type="button" id="camera-suggest" class="ghost">New random name</button>
+        <button type="button" id="camera-suggest" class="ghost" data-icon="refresh-cw">New random name</button>
       </div>
     </div>
     <label class="camera-discoverable"><input type="checkbox" id="camera-discoverable" checked> Show in Available connections</label>
@@ -93,7 +93,7 @@
       <div class="camera-link-fields">
         <label for="camera-link">Open this link on the viewing device</label>
         <input type="url" id="camera-link" readonly autocomplete="off" spellcheck="false">
-        <button type="button" id="camera-copy" class="ghost">Copy viewer link</button>
+        <button type="button" id="camera-copy" class="ghost" data-icon="copy">Copy viewer link</button>
         <p id="copy-status" class="field-note" role="status"></p>
         <p class="camera-code-line">Or enter this code in Watch a camera on the viewing device: <output id="camera-code" dir="ltr"></output></p>
       </div>
@@ -149,8 +149,8 @@
         <p id="viewer-picture-mark" class="viewer-mark viewer-picture-mark" aria-hidden="true" hidden>Picture paused</p>
         <div class="viewer-video-controls camera-help-row" role="group" aria-label="Live video controls">
           <button type="button" id="viewer-play" hidden>Play live video</button>
-          <button type="button" id="viewer-listen" aria-pressed="false" hidden>Unmute audio</button>
-          <button type="button" id="viewer-fullscreen" aria-pressed="false">Full screen</button>
+          <button type="button" id="viewer-listen" aria-pressed="false" hidden data-icon="volume-x">Unmute audio</button>
+          <button type="button" id="viewer-fullscreen" aria-pressed="false" data-icon="maximize">Full screen</button>
           <details id="viewer-audio-help" class="info-tip">
             <summary aria-describedby="viewer-audio-note"><span class="visually-hidden">About camera audio and video controls</span></summary>
             <div id="viewer-audio-note" role="tooltip">

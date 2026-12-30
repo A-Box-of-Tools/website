@@ -31,6 +31,7 @@ function createTile(link) {
     part('video').muted = !listening;
     part('listen').setAttribute('aria-pressed', String(listening));
     part('listen').textContent = phrase(listening ? 'tile.mute' : 'tile.listen');
+    part('listen').dataset.icon = listening ? 'volume-2' : 'volume-x';
     void part('video').play().catch(() => {});
   });
   part('large').setAttribute('aria-label', phrase('tile.large-name', { name }));

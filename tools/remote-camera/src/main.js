@@ -182,6 +182,7 @@ function idleViewer() {
   $('viewer-listen').hidden = true;
   $('viewer-listen').setAttribute('aria-pressed', 'false');
   $('viewer-listen').textContent = phrase('viewer.listen');
+  $('viewer-listen').dataset.icon = 'volume-x';
   $('viewer-audio-status').textContent = '';
   $('viewer-play').hidden = true;
 }
@@ -637,6 +638,7 @@ function updateViewerAudio() {
   const listening = Boolean(track) && !video.muted;
   $('viewer-listen').setAttribute('aria-pressed', String(listening));
   $('viewer-listen').textContent = phrase(listening ? 'viewer.mute' : 'viewer.listen');
+  $('viewer-listen').dataset.icon = listening ? 'volume-2' : 'volume-x';
   $('viewer-audio-status').textContent = phrase(track ? listening ? 'viewer.audio-listening' : viewerAudioBlocked ? 'viewer.audio-blocked' : 'viewer.audio-available' : 'viewer.audio-none');
   $('viewer-audio-status').classList.toggle('warn', Boolean(track) && viewerAudioBlocked);
   $('viewer-sound-alert').disabled = !viewerSoundSupported || (!track && !$('viewer-sound-alert').checked);
@@ -1198,6 +1200,7 @@ function updateFullscreenControl() {
   const full = document.fullscreenElement === $('viewer-video-frame');
   $('viewer-fullscreen').setAttribute('aria-pressed', String(full));
   $('viewer-fullscreen').textContent = phrase(full ? 'viewer.fullscreen-exit' : 'viewer.fullscreen');
+  $('viewer-fullscreen').dataset.icon = full ? 'minimize' : 'maximize';
 }
 
 $('camera-start').addEventListener('click', startCamera);

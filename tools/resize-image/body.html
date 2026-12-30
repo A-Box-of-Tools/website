@@ -14,7 +14,7 @@
     <div id="list-toolbar" class="toolbar" hidden>
       <span id="count-label" class="count"></span>
       <div class="toolbar-actions">
-        <button type="button" id="clear-all" class="ghost danger">Take all off the list</button>
+        <button type="button" id="clear-all" class="ghost danger" data-icon="trash">Take all off the list</button>
       </div>
     </div>
 
@@ -67,7 +67,7 @@
           <button type="button" class="chip" data-aspect="16:9">16:9</button>
           <button type="button" class="chip" data-aspect="4:3">4:3</button>
           <button type="button" class="chip" data-aspect="3:2">3:2</button>
-          <button type="button" id="swap-aspect" class="chip" title="Turn the locked shape on its side">
+          <button type="button" id="swap-aspect" class="chip" title="Turn the locked shape on its side" data-icon="arrow-left-right">
             Swap
           </button>
         </div>
@@ -116,7 +116,7 @@
         <label>Width<input type="number" id="size-w" min="1" step="1" placeholder="auto" value="1920"></label>
         <label>Height<input type="number" id="size-h" min="1" step="1" placeholder="auto"></label>
         <div class="number-actions">
-          <button type="button" id="swap-size" class="ghost">Swap</button>
+          <button type="button" id="swap-size" class="ghost" data-icon="arrow-left-right">Swap</button>
         </div>
       </div>
 
@@ -262,7 +262,7 @@
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-name">
     <div class="viewer-head">
       <h2 id="viewer-name" class="viewer-name"></h2>
-      <button type="button" id="viewer-close" class="ghost" aria-label="Close">Close</button>
+      <button type="button" id="viewer-close" class="ghost" aria-label="Close" data-icon="x">Close</button>
     </div>
 
     <div class="viewer-stage">

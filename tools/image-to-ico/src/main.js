@@ -897,6 +897,7 @@ el.copySnippet.addEventListener('click', async () => {
     await navigator.clipboard.writeText(headSnippet(phrase));
     globalThis.aboxToolComplete?.();
     el.copySnippet.textContent = phrase('copy.copied');
+    el.copySnippet.dataset.icon = 'check';
   } catch {
     // Clipboard access can be refused outright, and there is nothing to fix.
     // Selecting the block is a route that always works.
@@ -906,8 +907,12 @@ el.copySnippet.addEventListener('click', async () => {
     selection.removeAllRanges();
     selection.addRange(range);
     el.copySnippet.textContent = phrase('copy.selected');
+    delete el.copySnippet.dataset.icon;
   }
-  setTimeout(() => { el.copySnippet.textContent = phrase('copy.copy'); }, 2500);
+  setTimeout(() => {
+    el.copySnippet.textContent = phrase('copy.copy');
+    el.copySnippet.dataset.icon = 'copy';
+  }, 2500);
 });
 
 /* ------------------------------------------------------------- the controls */

@@ -14,7 +14,7 @@
     <div id="list-toolbar" class="toolbar" hidden>
       <span id="count-label" class="count"></span>
       <div class="toolbar-actions">
-        <button type="button" id="clear-all" class="ghost danger">すべてリストから外す</button>
+        <button type="button" id="clear-all" class="ghost danger" data-icon="trash">すべてリストから外す</button>
       </div>
     </div>
 
@@ -60,7 +60,7 @@
           <button type="button" class="chip" data-aspect="16:9">16:9</button>
           <button type="button" class="chip" data-aspect="4:3">4:3</button>
           <button type="button" class="chip" data-aspect="3:2">3:2</button>
-          <button type="button" id="swap-aspect" class="chip" title="固定した形を縦横入れ替える">
+          <button type="button" id="swap-aspect" class="chip" title="固定した形を縦横入れ替える" data-icon="arrow-left-right">
             縦横を入れ替え
           </button>
         </div>
@@ -109,7 +109,7 @@
         <label>幅<input type="number" id="size-w" min="1" step="1" placeholder="自動" value="1920"></label>
         <label>高さ<input type="number" id="size-h" min="1" step="1" placeholder="自動"></label>
         <div class="number-actions">
-          <button type="button" id="swap-size" class="ghost">縦横を入れ替え</button>
+          <button type="button" id="swap-size" class="ghost" data-icon="arrow-left-right">縦横を入れ替え</button>
         </div>
       </div>
 
@@ -248,7 +248,7 @@
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-name">
     <div class="viewer-head">
       <h2 id="viewer-name" class="viewer-name"></h2>
-      <button type="button" id="viewer-close" class="ghost" aria-label="閉じる">閉じる</button>
+      <button type="button" id="viewer-close" class="ghost" aria-label="閉じる" data-icon="x">閉じる</button>
     </div>
 
     <div class="viewer-stage">

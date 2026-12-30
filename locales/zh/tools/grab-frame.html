@@ -50,11 +50,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="在片子里移动">
         <button type="button" id="step-back" class="ghost" title="上一帧（左方向键）"
-          aria-label="上一帧">&#9664;|</button>
+          aria-label="上一帧" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="播放或暂停（空格）"
-          aria-label="播放">&#9654;</button>
+          aria-label="播放" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="下一帧（右方向键）"
-          aria-label="下一帧">|&#9654;</button>
+          aria-label="下一帧" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -134,7 +134,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">全部打包成 ZIP 下载</button>
-        <button type="button" id="clear" class="ghost danger">清空</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">清空</button>
       </div>
     </div>
 

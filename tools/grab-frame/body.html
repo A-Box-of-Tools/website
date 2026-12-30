@@ -55,11 +55,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="Move through the clip">
         <button type="button" id="step-back" class="ghost" title="Previous frame (left arrow)"
-          aria-label="Previous frame">&#9664;|</button>
+          aria-label="Previous frame" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Play or pause (space)"
-          aria-label="Play">&#9654;</button>
+          aria-label="Play" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Next frame (right arrow)"
-          aria-label="Next frame">|&#9654;</button>
+          aria-label="Next frame" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -141,7 +141,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">Download all as a ZIP</button>
-        <button type="button" id="clear" class="ghost danger">Clear</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Clear</button>
       </div>
     </div>
 

@@ -59,11 +59,11 @@
     <div class="transport" id="transport" hidden>
       <div class="transport-buttons" role="group" aria-label="Durch den Clip bewegen">
         <button type="button" id="step-back" class="ghost" title="Vorheriges Einzelbild"
-          aria-label="Vorheriges Einzelbild">&#9664;|</button>
+          aria-label="Vorheriges Einzelbild" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Abspielen oder pausieren"
-          aria-label="Abspielen">&#9654;</button>
+          aria-label="Abspielen" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Nächstes Einzelbild"
-          aria-label="Nächstes Einzelbild">|&#9654;</button>
+          aria-label="Nächstes Einzelbild" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -90,7 +90,7 @@
         <button type="button" class="chip" data-aspect="16:9">16:9</button>
         <button type="button" class="chip" data-aspect="4:3">4:3</button>
         <button type="button" class="chip" data-aspect="3:2">3:2</button>
-        <button type="button" id="swap-aspect" class="chip" title="Das festgelegte Format hochkant kippen">
+        <button type="button" id="swap-aspect" class="chip" title="Das festgelegte Format hochkant kippen" data-icon="arrow-left-right">
           Tauschen
         </button>
       </div>

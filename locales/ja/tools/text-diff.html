@@ -39,8 +39,8 @@
       <p class="count"></p>
       <div class="toolbar-actions">
         <button type="button" id="sample" class="ghost">例を試す</button>
-        <button type="button" id="swap" class="ghost">左右を入れ替える</button>
-        <button type="button" id="clear" class="ghost danger">消去</button>
+        <button type="button" id="swap" class="ghost" data-icon="arrow-left-right">左右を入れ替える</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">消去</button>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
     <div class="toolbar">
       <p class="count" id="result-note">まだ何もありません。</p>
       <div class="toolbar-actions">
-        <button type="button" id="copy" class="ghost" disabled>コピー</button>
+        <button type="button" id="copy" class="ghost" disabled data-icon="copy">コピー</button>
         <a id="download" class="primary as-button" hidden download>ダウンロード</a>
       </div>
     </div>
@@ -99,8 +99,8 @@
       <div class="toolbar">
         <p id="change-position" class="count" role="status" aria-live="polite"></p>
         <div class="toolbar-actions">
-          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled>前の変更</button>
-          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled>次の変更</button>
+          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-up">前の変更</button>
+          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-down">次の変更</button>
         </div>
       </div>
       <p id="change-limit" class="count"></p>

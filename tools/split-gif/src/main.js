@@ -286,6 +286,7 @@ function makeRow(row) {
   save.type = 'button';
   save.className = 'ghost';
   save.textContent = phrase('frame.download');
+  save.dataset.icon = 'download';
   save.addEventListener('click', () => downloadOne(row));
 
   const body = document.createElement('div');

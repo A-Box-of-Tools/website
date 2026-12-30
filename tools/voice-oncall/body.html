@@ -4,7 +4,7 @@
   <section id="vi-nearby" class="paired-nearby" data-pairing-nearby aria-labelledby="vi-nearby-title">
     <div class="paired-nearby-head">
       <h2 id="vi-nearby-title">Available connections</h2>
-      <div class="paired-actions"><button type="button" class="vi-secondary" id="vi-refresh">Refresh</button></div>
+      <div class="paired-actions"><button type="button" class="vi-secondary" id="vi-refresh" data-icon="refresh-cw">Refresh</button></div>
     </div>
     {% include "partials/paired-discovery-group.html" %}
     {% include "partials/paired-network.html" %}
@@ -94,7 +94,7 @@
           <label for="vi-link">Pager link</label>
           <div class="vi-link-row">
             <input id="vi-link" type="text" readonly spellcheck="false" autocomplete="off">
-            <button type="button" id="vi-copy">Copy link</button>
+            <button type="button" id="vi-copy" data-icon="copy">Copy link</button>
           </div>
           <p class="vi-note vi-feedback" id="vi-copy-note" aria-live="polite"></p>
           <p class="vi-note" id="vi-publication-status" aria-live="polite"></p>

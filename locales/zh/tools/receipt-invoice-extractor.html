@@ -14,7 +14,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span> 逐份核对单据</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>全部清除</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">全部清除</button>
     </div>
     <p class="card-lede">先检查裁剪范围，确认附件文字清晰。OCR 可能认错数字，也可能选错总额。对照图片核对每个建议值，修改字段，选择邮件汇总币种并检查汇率，然后勾选核对确认框。每张图片算一份单据，重复添加就会重复计数。</p>
     <p class="field-summary">OCR、裁剪和手动换算都在这台设备上完成。历史汇率查询是可选操作，只有点击“查询历史汇率”才会发起请求。请求把两个币种代码和收据日期发给 <a href="https://frankfurter.dev/">Frankfurter</a>，该服务也会看到你的 IP 地址。图片、商家、金额和收据编号都留在这台设备上。</p>
@@ -67,7 +67,7 @@
       <button type="button" id="email-report" class="primary" disabled>通过邮件分享图片</button>
       <button type="button" id="download-email" class="ghost" disabled>下载邮件文件（.eml）</button>
       <button type="button" id="download-images" class="ghost" disabled>下载图片和 CSV（.zip）</button>
-      <button type="button" id="copy-report" class="ghost" disabled>复制报告</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">复制报告</button>
       <button type="button" id="download-csv" class="ghost" disabled>下载 CSV</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -77,14 +77,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">移除</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">移除</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="裁剪压缩后的附件预览" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">查看原图</a><button type="button" class="download-picture ghost" disabled>保存 JPEG</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">旋转 90°</button><button type="button" class="reread-document ghost">重新识别</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">旋转 90°</button><button type="button" class="reread-document ghost">重新识别</button></div>
           <details class="crop-editor"><summary>调整裁剪</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">

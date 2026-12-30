@@ -38,7 +38,7 @@
         <button type="button" id="add-person" class="primary">人を追加</button>
         <button type="button" id="add-object" class="ghost">ものを追加</button>
         <button type="button" id="add-svg" class="ghost">自分の画像</button>
-        <button type="button" id="clear" class="ghost danger">図表を空にする</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">図表を空にする</button>
         <!-- 表示するのではなく上のボタンから動かします。ラベルをここに置いているのは、訪問者が
              たどり着ける操作要素には、クリックしたものかどうかによらず名前が要るからです。 -->
         <input type="file" id="svg-file" accept="image/*,image/avif,.avif,.svg"
@@ -113,7 +113,7 @@
     <div class="run-row">
       <button type="button" id="download-svg" class="primary">SVGをダウンロード</button>
       <button type="button" id="download-png" class="primary">PNGをダウンロード</button>
-      <button type="button" id="copy-png" class="ghost">画像をコピー</button>
+      <button type="button" id="copy-png" class="ghost" data-icon="copy">画像をコピー</button>
     </div>
 
     <p class="field-summary" id="download-note" role="status"></p>

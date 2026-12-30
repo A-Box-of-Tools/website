@@ -29,6 +29,7 @@ function addPhoto(blob, name) {
   save.type = 'button';
   save.className = 'ghost';
   save.textContent = phrase('photo.save');
+  save.dataset.icon = 'download';
   save.setAttribute('aria-label', phrase('photo.save-name', { name }));
   save.addEventListener('click', () => saveBlob(blob, name));
   item.append(image, save);

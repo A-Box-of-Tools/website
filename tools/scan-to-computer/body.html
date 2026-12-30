@@ -15,7 +15,7 @@
       <div class="stage-wrap"><div id="stage" class="stage"><canvas id="photo" aria-label="The photo, with a handle on each corner of the page"></canvas></div></div>
       <div class="run-row">
         <button type="button" id="send-page" class="primary big">Send this page</button>
-        <button type="button" id="turn-page" class="ghost">Turn the page</button>
+        <button type="button" id="turn-page" class="ghost" data-icon="rotate-cw">Turn the page</button>
         <button type="button" id="skip-page" class="ghost danger">Leave it out</button>
       </div>
     </div>
@@ -41,7 +41,7 @@
     <div class="run-row">
       <button type="button" id="save-pdf" class="primary big" disabled>Save as one PDF</button>
       <button type="button" id="save-images" class="ghost" disabled>Save as images</button>
-      <button type="button" id="clear-pages" class="ghost danger" disabled>Remove all</button>
+      <button type="button" id="clear-pages" class="ghost danger" disabled data-icon="trash">Remove all</button>
       <span id="page-count"></span>
     </div>
     <div class="field page-size">

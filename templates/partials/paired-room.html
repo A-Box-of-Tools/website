@@ -21,7 +21,7 @@
       <p id="room-nearby-status" role="status" aria-live="polite"></p>
       <ul id="room-nearby-list" class="paired-nearby-list"></ul>
       <div class="paired-actions">
-        <button type="button" id="room-refresh" class="ghost">{{ ui.tool.room_refresh }}</button>
+        <button type="button" id="room-refresh" class="ghost" data-icon="refresh-cw">{{ ui.tool.room_refresh }}</button>
         <button type="button" id="room-close" class="ghost">{{ ui.tool.room_close }}</button>
       </div>
     </div>
@@ -59,7 +59,7 @@
             <input type="text" id="room-link" readonly spellcheck="false" dir="ltr" data-no-remember>
           </div>
           <div class="run-row">
-            <button type="button" id="room-copy" class="ghost">{{ ui.tool.room_copy }}</button>
+            <button type="button" id="room-copy" class="ghost" data-icon="copy">{{ ui.tool.room_copy }}</button>
             <span id="room-copy-status" role="status" aria-live="polite"></span>
           </div>
         </div>

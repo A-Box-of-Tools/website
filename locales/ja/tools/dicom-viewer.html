@@ -36,8 +36,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>この画像をPNGで保存</button>
-        <button type="button" id="copy-header" class="ghost">ヘッダーをコピー</button>
-        <button type="button" id="download-header" class="ghost">ダウンロード</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">ヘッダーをコピー</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">ダウンロード</button>
       </div>
     </div>
 
@@ -69,7 +69,7 @@
     <p class="hint" id="viewport-keys">画像のスタックまたは複数フレームのファイルでは、Tabキーで画像にフォーカスします。上矢印またはPage Upで前のスライス・フレーム、下矢印またはPage Downで次を表示します。Tabキーでほかの操作項目へ進みます。</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="画像を再生">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="画像を再生" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="どのスライスまたはどのフレームを表示しているか">
       <span class="count" id="scrub-label">&mdash;</span>

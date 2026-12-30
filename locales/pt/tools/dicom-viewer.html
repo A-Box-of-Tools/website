@@ -39,8 +39,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>Salvar esta imagem como PNG</button>
-        <button type="button" id="copy-header" class="ghost">Copiar o cabeçalho</button>
-        <button type="button" id="download-header" class="ghost">Baixar</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">Copiar o cabeçalho</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">Baixar</button>
       </div>
     </div>
 
@@ -72,7 +72,7 @@
     <p class="hint" id="viewport-keys">Para uma pilha de imagens ou um arquivo com vários quadros, use Tab para focar a imagem. Seta para cima ou Page Up mostra o corte ou quadro anterior; Seta para baixo ou Page Down mostra o próximo. Tab passa para os outros controles.</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="Tocar as imagens">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="Tocar as imagens" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="Qual corte ou qual quadro está sendo mostrado">
       <span class="count" id="scrub-label">&mdash;</span>

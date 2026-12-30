@@ -386,6 +386,7 @@ function renderAttachlist() {
     del.type = 'button';
     del.className = 'ghost';
     del.textContent = phrase('share.remove-file');
+    del.dataset.icon = 'trash';
     del.onclick = () => { attached.delete(id); renderAttachlist(); broadcastFiles(); };
     row.append(name, size, del);
     box.append(row);
@@ -956,12 +957,13 @@ const linkCopy = clipboardFeedback({
   read: () => ({ text: $('link').value, owner: sock }),
   current: value => value.owner === sock && value.text === $('link').value && !$('linkrow').hidden,
   write: text => navigator.clipboard.writeText(text),
-  done: () => { $('copylink').textContent = phrase('copy.done'); },
+  done: () => { $('copylink').textContent = phrase('copy.done'); $('copylink').dataset.icon = 'check'; },
   selected: () => {
     $('link').focus(); $('link').select();
     $('copylink').textContent = phrase('copy.select');
+    delete $('copylink').dataset.icon;
   },
-  restore: () => { $('copylink').textContent = phrase('copy.link'); },
+  restore: () => { $('copylink').textContent = phrase('copy.link'); $('copylink').dataset.icon = 'copy'; },
 });
 $('copylink').addEventListener('click', () => { void linkCopy.copy(); });
 let textVersion = 0;
@@ -969,15 +971,16 @@ const textCopy = clipboardFeedback({
   read: () => ({ text: $('received').textContent, version: textVersion }),
   current: value => value.version === textVersion && value.text === $('received').textContent && !$('panel').hidden,
   write: text => navigator.clipboard.writeText(text),
-  done: () => { $('copytext').textContent = phrase('copy.done'); },
+  done: () => { $('copytext').textContent = phrase('copy.done'); $('copytext').dataset.icon = 'check'; },
   selected: () => {
     $('mode-src').click();
     const source = $('received'); source.tabIndex = -1; source.focus();
     const range = document.createRange(); range.selectNodeContents(source);
     const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
     $('copytext').textContent = phrase('copy.select');
+    delete $('copytext').dataset.icon;
   },
-  restore: () => { $('copytext').textContent = phrase('copy.text'); },
+  restore: () => { $('copytext').textContent = phrase('copy.text'); $('copytext').dataset.icon = 'copy'; },
 });
 function retireTextCopy() { textVersion += 1; textCopy.invalidate(); }
 $('copytext').addEventListener('click', () => { void textCopy.copy(); });

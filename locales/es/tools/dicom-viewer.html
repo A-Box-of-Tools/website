@@ -39,8 +39,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>Guardar este fotograma como PNG</button>
-        <button type="button" id="copy-header" class="ghost">Copiar la cabecera</button>
-        <button type="button" id="download-header" class="ghost">Descargarla</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">Copiar la cabecera</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">Descargarla</button>
       </div>
     </div>
 
@@ -72,7 +72,7 @@
     <p class="hint" id="viewport-keys">En una serie de cortes o un archivo de varios fotogramas, enfoca la imagen con Tab. Flecha arriba o Re Pág muestra el corte o fotograma anterior; Flecha abajo o Av Pág muestra el siguiente. Tab lleva a los otros controles.</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="Reproducir los fotogramas">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="Reproducir los fotogramas" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="Qué corte o fotograma se muestra">
       <span class="count" id="scrub-label">&mdash;</span>

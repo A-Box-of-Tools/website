@@ -12,7 +12,7 @@
   <section class="card" id="review-card">
     <div class="card-head review-head">
       <h2><span class="step">2</span>書類を1つずつ確認</h2>
-      <button type="button" id="clear-all" class="ghost danger" disabled>すべて削除</button>
+      <button type="button" id="clear-all" class="ghost danger" disabled data-icon="trash">すべて削除</button>
     </div>
     <p class="card-lede">切り抜き範囲と添付画像の読みやすさを確認してください。OCRは数字を誤読したり、別の金額を合計と判断したりすることがあります。提案された値を画像と見比べて修正し、メールで使う共通の通貨と為替レートを確認してから、「入力内容と切り抜いた添付画像を確認しました」にチェックを入れてください。画像1枚を1書類として数えるため、同じ画像を2回追加すると2書類になります。</p>
     <p class="field-summary">OCR・切り抜き・手入力のレートによる換算は、手元の端末で行われます。過去のレートの検索は任意で、「過去のレートを取得」を押したときだけ始まります。2つの通貨コードと領収書の日付を<a href="https://frankfurter.dev/">Frankfurter</a>に送信します。サービスにはIPアドレスも伝わります。画像・店舗名・金額・領収書番号は手元の端末にとどまります。</p>
@@ -65,7 +65,7 @@
       <button type="button" id="email-report" class="primary" disabled>画像を添えてメール</button>
       <button type="button" id="download-email" class="ghost" disabled>メールファイルを保存（.eml）</button>
       <button type="button" id="download-images" class="ghost" disabled>画像とCSVを保存（.zip）</button>
-      <button type="button" id="copy-report" class="ghost" disabled>レポートをコピー</button>
+      <button type="button" id="copy-report" class="ghost" disabled data-icon="copy">レポートをコピー</button>
       <button type="button" id="download-csv" class="ghost" disabled>CSVを保存</button>
     </div>
     <p id="export-status" class="field-summary" role="status" aria-live="polite"></p>
@@ -75,14 +75,14 @@
 
   <template id="document-template">
     <article class="document">
-      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger">削除</button></div>
+      <div class="document-head"><h3 class="document-name"></h3><button type="button" class="remove-document ghost danger" data-icon="trash">削除</button></div>
       <p class="duplicate-note field-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <div class="document-content">
         <div class="picture-column">
           <a class="attachment-link" target="_blank" rel="noopener"><img class="document-image" alt="切り抜いて圧縮した添付画像のプレビュー" hidden></a>
           <p class="attachment-status field-note" role="status"></p>
           <div class="export-row"><a class="original-link" target="_blank" rel="noopener">元の画像を見る</a><button type="button" class="download-picture ghost" disabled>JPEGを保存</button></div>
-          <div class="export-row"><button type="button" class="rotate-document ghost">90°回転</button><button type="button" class="reread-document ghost">もう一度読み取る</button></div>
+          <div class="export-row"><button type="button" class="rotate-document ghost" data-icon="rotate-cw">90°回転</button><button type="button" class="reread-document ghost">もう一度読み取る</button></div>
           <details class="crop-editor"><summary>切り抜きを調整</summary>
             <div class="crop-stage"></div>
             <div class="crop-numbers">
