@@ -367,6 +367,13 @@ the bounded retries distinguish it from a temporarily missing host without
 polling forever. A name remains an address, not proof of a particular person;
 Private admission still protects a new share reusing that name.
 
+## Leaving a share
+
+A reader has a Disconnect button from the moment they connect, including while
+they wait to be let in or for a dropped connection to come back. It ends the
+retries, clears what was shared from the page, as Stop sharing does, and keeps
+the sharer's approval so that checking the link again does not ask twice.
+
 ## Limits, deliberate
 
 Sixteen readers, 50k characters, 200 MB a file. Keep the sharer's tab open and

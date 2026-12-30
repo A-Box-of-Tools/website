@@ -986,6 +986,7 @@ $('copytext').addEventListener('click', () => { void textCopy.copy(); });
 /* -------------------------------------------------------------- the reader */
 
 function fail(text) {
+  $('leaverow').hidden = true;
   if ($('received').hidden === false) return;
   $('consent').hidden = true;
   $('relayrow').hidden = true;
@@ -1036,6 +1037,7 @@ function view(code, recovered = null) {
       $('view-status').hidden = false;
       $('view-status').textContent = phrase('view.interrupted');
       $('retryrow').hidden = false;
+      $('leaverow').hidden = true;
     },
   });
   if (session.consent && !recovered) session.retry.start();
@@ -1189,6 +1191,7 @@ function view(code, recovered = null) {
     credentials.close();
     transportControl.route(null);
     pairing.close();
+    $('leaverow').hidden = true;
     for (const button of $('filelist').querySelectorAll('button')) button.disabled = true;
     $('view-status').hidden = false;
     $('view-status').textContent = phrase(key);
@@ -1335,8 +1338,27 @@ function view(code, recovered = null) {
       session.token = null;
       try { sessionStorage.removeItem(`share-text-token:${code}`); } catch {}
     } else if (done) return;
+    closeView(terminal ? 'ended' : 'socket-closed', terminal ? (got ? 'view.ended' : 'view.gone-early')
+      : session.retry.active ? 'view.reconnecting' : 'view.interrupted');
+    // Somebody waiting on a dropped connection can still call it off.
+    $('leaverow').hidden = !session.retry.active;
+    if (!terminal) session.retry.pause();
+  }
+
+  // The reader's own way out. The sharer's approval is kept, as it is in the
+  // other paired tools, so coming back does not mean asking again.
+  function leave() {
+    if (session.generation !== generation) return;
+    session.retry.stop();
+    closeView('stopped', 'view.left');
+    $('retry').focus();
+  }
+  listen('leave', 'click', leave);
+
+  // What the sharer sent leaves the page with the connection, whoever ends it.
+  function closeView(reason, key) {
     done = true;
-    trace.finish(terminal ? 'ended' : 'socket-closed');
+    trace.finish(reason);
     viewerLive = false;
     clearDeadlines();
     clearTimeout(foregroundProbe);
@@ -1352,14 +1374,13 @@ function view(code, recovered = null) {
     $('consent').hidden = true;
     $('relayrow').hidden = true;
     $('view-status').hidden = false;
-    $('view-status').textContent = phrase(terminal ? (got ? 'view.ended' : 'view.gone-early')
-      : session.retry.active ? 'view.reconnecting' : 'view.interrupted');
+    $('view-status').textContent = phrase(key);
     $('retryrow').hidden = false;
+    $('leaverow').hidden = true;
     pc?.close();
     credentials.close();
     transportControl.route(null);
     pairing.close();
-    if (!terminal) session.retry.pause();
   }
 
   resumeViewer = () => {
@@ -1412,6 +1433,7 @@ function view(code, recovered = null) {
     session.consent = true;
     if (!session.retry.active) session.retry.start();
     $('consent').hidden = true;
+    $('leaverow').hidden = false;
     $('view-status').textContent = phrase(localMode ? 'view.local-connecting' : wantRelay ? 'view.relaying' : 'view.connecting');
     try { relay = wantRelay ? await credentials.prepare() : null; }
     finally { preparing = false; }
@@ -1549,6 +1571,7 @@ function view(code, recovered = null) {
         pairing.close();
         pc?.close();
         closeKnock();
+        $('leaverow').hidden = true;
         $('view-status').textContent = phrase('view.denied');
         $('retryrow').hidden = false;
         return;
