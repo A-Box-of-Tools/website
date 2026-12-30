@@ -123,6 +123,7 @@ async function nextPhoto() {
   canvas.width = photo.preview.width;
   canvas.height = photo.preview.height;
   canvas.getContext('2d').drawImage(photo.preview, 0, 0);
+  $('stage').style.setProperty('--shape', photo.width / photo.height);
   corners.setSource(photo.width, photo.height);
   renderPhone();
   corners.render(photo.quad, { unsure: !photo.found });
