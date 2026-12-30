@@ -119,10 +119,14 @@ representative_queries = [
 
 # Chrome shows pages its WebMCP API only while they carry a token for the origin
 # trial, which somebody signed in to Google registers for https://abox.tools.
-# The token is public: it is of no use to any other origin. Empty means no tag on
-# any page. It runs out with the trial, after which Chrome ignores it. See "Tools
-# an agent can call" in docs/deploying.md.
-webmcp_trial_token = ""
+# The token is public: it is of no use to any other origin. Only the pages that
+# offer a tool carry it, which are the front pages and the tools with
+# "agent-tools" in their js_parts. Empty means no tag on any page.
+#
+# THIS ONE EXPIRES ON 2027-05-25. Chrome ignores it from then on, and the pages
+# carry on as they do in a browser that has no WebMCP. See "The token runs out"
+# in docs/deploying.md for what to check when renewing it.
+webmcp_trial_token = "Arw6aoQZKxFvwAeWNOxwPfwfONOhWtIsoSYJ2IHUw4Jf8y1mMXHYygDwYJWZDZXjN1N0ggLUSVxIrCAc+7R/jwUAAABdeyJvcmlnaW4iOiJodHRwczovL2Fib3gudG9vbHM6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgxMTIwMzIwMCwiaXNTdWJkb21haW4iOnRydWV9"
 
 # This service searches public catalogue text, separately from file processing.
 # Deploy and verify the production Worker before releasing these discovery links.

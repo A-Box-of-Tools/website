@@ -1,8 +1,9 @@
 .take-row { align-items: center; display: flex; flex-wrap: wrap; gap: .9rem; }
 .take-row input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 3px; }
 .stage-wrap { background: var(--surface-2); border-radius: var(--radius); display: flex; justify-content: center; overflow: hidden; }
-.stage { display: inline-block; position: relative; touch-action: none; }
-.stage canvas { display: block; height: auto; max-height: 65vh; max-width: 100%; }
+/* The photo's own shape, set by main.js. The height limit is applied through
+   the width, so a tall receipt gets narrower instead of being squashed. */
+.stage { aspect-ratio: var(--shape, 4 / 3); width: min(100%, calc(65vh * var(--shape, 1.333))); }
 .mode-row { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
 .pages { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); list-style: none; margin: 1rem 0; padding: 0; }
 .pages li { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
