@@ -64,7 +64,7 @@ plural = "carpetas y archivos"
 choose = "una carpeta"
 
 [[facts]]
-text = "Aprobación obligatoria"
+text = "Tú decides quién entra"
 [[facts]]
 text = "Cifrado, de dispositivo a dispositivo"
 [[facts]]
@@ -84,8 +84,7 @@ body = """
       primera conexión entre pares solo lleva un canal de control cifrado y la
       solicitud del dispositivo que se une, con una nota opcional. Una nota es
       un texto que elige quien la escribe, no una identidad verificada. Solo
-      un dispositivo a la vez puede sincronizarse con el anfitrión, con hasta
-      cuatro solicitudes en espera. El navegador que se une guarda en local un
+      un dispositivo a la vez puede sincronizarse con el anfitrión, con hasta cuatro solicitudes en espera. También puedes dejar entrar sin preguntar a un dispositivo que sepa una frase de acceso, o a todos; un dispositivo así ve la lista de archivos sin tu aprobación y sincroniza en el sentido que elegiste. El navegador que se une guarda en local un
       comprobante aleatorio de aprobación y solo lo presenta por el canal
       cifrado entre pares, para poder volver a conectarse a la misma sesión
       sin otra aprobación. Detener la sincronización, o desconectar ese
@@ -233,7 +232,7 @@ q = "¿Los dos dispositivos tienen que estar en la misma red?"
 a = "Sí. Los archivos pasan directamente entre los dispositivos, así que necesitan una red en la que puedan comunicarse entre sí: la misma red Wi-Fi o Ethernet, o el mismo punto de acceso del teléfono. Los dos necesitan además internet para la presentación. Las redes de invitados, el aislamiento de clientes, los cortafuegos y las VPN pueden bloquear la conexión. No hay retransmisor para dispositivos en redes distintas."
 [[faq]]
 q = "¿Puede otra persona unirse a mi sincronización?"
-a = "Solo con tu aprobación. Un enlace de sincronización o un código de invitación de la lista permiten que un dispositivo pida unirse, y tú apruebas o rechazas cada solicitud antes de que se envíe nada sobre tu carpeta. Solo un dispositivo a la vez puede sincronizarse con el tuyo. La nota de una solicitud es un texto que elige quien la envía, así que asegúrate de reconocer el dispositivo y el momento antes de aprobarla."
+a = "De forma predeterminada, solo con tu aprobación. Un enlace de sincronización o un código de invitación de la lista permiten que un dispositivo pida unirse, y tú apruebas o rechazas cada solicitud antes de que se envíe nada sobre tu carpeta. También puedes poner una frase de acceso que deje entrar al momento, o dejar entrar a todos; entonces cualquiera con el enlace o el código puede ver tu lista de archivos y sincronizarse con tu carpeta. Solo un dispositivo a la vez puede sincronizarse con el tuyo. La nota de una solicitud es un texto que elige quien la envía, así que asegúrate de reconocer el dispositivo y el momento antes de aprobarla."
 [[faq]]
 q = "¿Puedo impedir que el otro dispositivo cambie mi carpeta?"
 a = "Sí. Elige Solo enviar en este dispositivo antes de empezar: el otro dispositivo puede copiar archivos de tu carpeta, pero no escribir en ella, y esta página rechaza cualquier plan que intente hacerlo. Solo recibir funciona al revés: entran archivos y no se envía ninguno de los tuyos, aunque tu lista de archivos sí se compara."
@@ -252,4 +251,4 @@ a = "El servicio de presentación ve el código de invitación, las direcciones 
 
 [schema]
 description = "Compara una carpeta en dos dispositivos y copia los archivos que faltan o son más recientes directamente entre los navegadores, por una conexión WebRTC cifrada, con aprobación y sin subidas."
-features = ["Compara dos carpetas por ruta, tamaño, fecha y huella del contenido", "Revisa y cambia la acción de cada archivo antes de sincronizar", "Transferencia cifrada directamente entre los dos navegadores, sin retransmisor", "Aprobación obligatoria del dispositivo que se une", "Modos Solo enviar y Solo recibir aplicados en cada dispositivo", "Los archivos recibidos solo reemplazan las copias antiguas cuando están completos", "Nunca borra un archivo", "Recepción en un ZIP en los navegadores que no pueden escribir en carpetas"]
+features = ["Compara dos carpetas por ruta, tamaño, fecha y huella del contenido", "Revisa y cambia la acción de cada archivo antes de sincronizar", "Transferencia cifrada directamente entre los dos navegadores, sin retransmisor", "Tú decides quién entra", "Modos Solo enviar y Solo recibir aplicados en cada dispositivo", "Los archivos recibidos solo reemplazan las copias antiguas cuando están completos", "Nunca borra un archivo", "Recepción en un ZIP en los navegadores que no pueden escribir en carpetas"]

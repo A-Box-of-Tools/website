@@ -40,6 +40,8 @@ export class SyncSession {
     Promise.resolve(hostClaim).then((claim) => { this.hostClaim = claim; }, () => {});
     this.grants = new AdmissionGrants();
     this.revision = 0;
+    this.admits = () => false;
+    this.proof = null;
     this.role = null;
     this.code = null;
     this.note = '';
@@ -63,16 +65,18 @@ export class SyncSession {
     this.onPeer(entry ? { id: entry.id, note: entry.note, linked: Boolean(entry.admitted) } : null);
   }
 
-  async startHost(code, { discoverable = false, discoveryGroup = null } = {}) {
+  async startHost(code, { discoverable = false, discoveryGroup = null, admits = () => false } = {}) {
     this.stop();
     this.role = 'host';
     this.discoverable = discoverable === true;
     this.discoveryGroup = discoveryGroup;
+    this.admits = admits;
     return this.open(code);
   }
 
-  async connect(code, note) {
+  async connect(code, note, proof = null) {
     this.stop();
+    this.proof = proof;
     this.role = 'guest';
     this.note = String(note ?? '').trim().slice(0, 80);
     return this.open(code);
@@ -333,18 +337,20 @@ export class SyncSession {
           entry.hello = true;
           this.clear(entry, 'connect');
           if (this.role === 'guest') {
-            const token = this.admissions.read(TOOL, this.code, ROUTE);
-            this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}) });
+            this.request(entry);
             this.state('guest.waiting');
           } else this.deadline(entry, 'request', TIMEOUT, () => this.peerFailed(entry));
         } else if (!entry.hello) this.peerFailed(entry, 'connection.invalid');
         else if (message.type === 'request' && this.role === 'host' && !entry.approved) {
-          if (!entry.pending && !entry.refused) {
+          if (entry.pending) {
+            // The passphrase can be entered while the request is already waiting.
+            if (message.proof && this.admits(message.proof)) this.approve(entry.id);
+          } else if (!entry.refused) {
             this.clear(entry, 'request');
             entry.note = message.note;
             entry.pending = true;
             entry.admissionToken = message.token;
-            if (this.grants.has(message.token)) {
+            if (this.grants.has(message.token) || this.admits(message.proof)) {
               if (!this.approve(entry.id) && this.current(entry)) {
                 this.control(entry, 'busy');
                 this.removePeer(entry.id);
@@ -384,6 +390,18 @@ export class SyncSession {
       },
       lane: (label) => entry.pc.createDataChannel(label, { ordered: true }),
     });
+  }
+
+  request(entry) {
+    const token = this.admissions.read(TOOL, this.code, ROUTE);
+    this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}), ...(this.proof ? { proof: this.proof } : {}) });
+  }
+
+  /** On a device whose request is waiting: ask again, this time with the passphrase. */
+  prove(proof) {
+    if (this.role !== 'guest') return;
+    this.proof = proof;
+    for (const entry of this.peers.values()) if (entry.hello && !entry.approved) this.request(entry);
   }
 
   approve(id) {

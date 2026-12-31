@@ -217,6 +217,7 @@ function renderSources() {
     remove.type = 'button';
     remove.className = 'ghost danger';
     remove.textContent = phrase('source.remove.button');
+    remove.dataset.icon = 'trash';
     remove.setAttribute('aria-label', phrase('source.remove', { name: item.name }));
     remove.addEventListener('click', () => {
       if (running) return;

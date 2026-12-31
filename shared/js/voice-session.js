@@ -28,7 +28,7 @@ const uuid = () => {
 
 class VoiceSession {
   constructor({ role, code, key, listenKey, clientKey, requireApproval, mode = 'broadcast', transport = 'direct', roomName = '', discover = false, discoveryGroup = null, passwordProof = null, name = '',
-    onState = () => {}, onStream = () => {}, onParticipants = () => {}, onRequests = () => {},
+    onState = () => {}, onStream = () => {}, onParticipants = () => {}, onRequests = () => {}, admits = () => false, proof = null,
     Socket = globalThis.WebSocket, Peer = globalThis.RTCPeerConnection,
     mediaDevices = globalThis.navigator?.mediaDevices, audioSession = globalThis.navigator?.audioSession, clock = realClock,
     origin = rendezvousEndpoint(), endpoint }) {
@@ -39,6 +39,8 @@ class VoiceSession {
     this.clientKey = clientKey;
     this.requireApproval = requireApproval;
     this.onRequests = onRequests;
+    this.admits = admits;
+    this.proof = proof;
     this._requests = new Map();
     this._approval = null;
     this._awaitingApproval = false;
@@ -570,6 +572,7 @@ class VoiceSession {
       this._waiting = this._awaitingApproval = true;
       this.setTalking(false);
       this._settleStart(true);
+      if (this.proof) this.prove(this.proof);
       this._voiceState();
       return;
     }
@@ -616,14 +619,22 @@ class VoiceSession {
     if (this.role === 'host') {
       if (frame.type === 'request' && this._approval === true && this._validId(frame.id)) {
         if (!this._requests.has(frame.id) && this._requests.size >= 10) return;
-        this._requests.set(frame.id, { id: frame.id,
+        // A request the host's own rule lets in is answered here and never
+        // shown, unless the room then turns out to have no place for it.
+        const auto = this._requests.get(frame.id)?.auto || this.admits(frame.proof);
+        this._requests.set(frame.id, { id: frame.id, auto,
           name: typeof frame.name === 'string' && frame.name.length <= 64 ? frame.name : '' });
+        if (auto) this.approve(frame.id);
         this._emitRequests();
         return;
       }
       if (['request-resolved', 'request-error'].includes(frame.type) && this._validId(frame.id)) {
         if (frame.type === 'request-resolved') { this._requests.delete(frame.id); this._emitRequests(); }
-        else this._state(frame.error === 'full' ? 'error-approval-full' : 'error-approval');
+        else {
+          const refused = this._requests.get(frame.id);
+          if (refused) { refused.auto = false; this._emitRequests(); }
+          this._state(frame.error === 'full' ? 'error-approval-full' : 'error-approval');
+        }
         return;
       }
       if (frame.type === 'join' && this._validId(frame.id)) {
@@ -670,9 +681,15 @@ class VoiceSession {
   }
 
   _emitRequests() {
-    if (this.role === 'host') this.onRequests([...this._requests.values()].map(row => ({ ...row })));
+    if (this.role === 'host') this.onRequests([...this._requests.values()].filter(row => !row.auto).map(({ id, name }) => ({ id, name })));
   }
 
+  /** While the request waits: show the host that this device knows its passphrase. */
+  prove(proof) {
+    this.proof = proof;
+    return this._awaitingApproval && this._socket?.auth
+      ? this._send({ type: 'proof', generation: this._generation, proof }) : false;
+  }
   approve(id) { return this._decideRequest('approve', id); }
   deny(id) { return this._decideRequest('deny', id); }
   _decideRequest(type, id) {

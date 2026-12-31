@@ -112,16 +112,14 @@ body = """
       ninguna parte. Por separado, el navegador del lector guarda un comprobante aleatorio de aprobación para poder desconectarse y volver a esta sesión sin otra aprobación. Detener al anfitrión restablece la aprobación. Un solo uso desactiva el guardado del borrador, no este comprobante. Borrar o bloquear los datos del sitio puede exigir otra aprobación; los scripts normales de este sitio pueden leer el comprobante."""
 
 [[privacy]]
-title = "El nombre del enlace es una dirección, y Privado, el cerrojo."
+title = "El nombre del enlace es una dirección, y que se te pregunte, el cerrojo."
 body = """
  Cualquiera que
       conozca o adivine un nombre puede abrir lo que hay detrás. Por eso las
       sugerencias son nombres que se pueden decir en voz alta. Las
       comparticiones locales visibles publican su nombre en la lista de
       esta conexión: queda público para los navegadores que usan la misma
-      dirección IPv4 pública o la misma subred IPv6. Mantén Privado activado para cualquier contenido
-      delicado. Viene activado: cada lector que llega debe presentarse, por el canal
-      directo, y no se envía nada hasta que tú lo dejas entrar."""
+      dirección IPv4 pública o la misma subred IPv6. Para contenido delicado, deja «Preguntarme por cada dispositivo». Es lo predeterminado: cada lector que llega debe presentarse, por el canal directo, y no se envía nada hasta que tú lo dejas entrar. También puedes poner una frase de acceso: quien la sabe entra al momento y por los demás se te sigue preguntando."""
 
 [[privacy]]
 title = "Una conexión directa muestra a cada lado la dirección del otro."
@@ -165,8 +163,7 @@ body = """
  El nombre es la dirección:
       <code>brave-otter-42</code> se puede decir de un lado a otro de una
       sala, leer por teléfono o copiar de una pizarra. Las comparticiones
-      locales visibles enumeran su nombre, así que mantén Privado activado
-      para cualquier contenido delicado. Para una compartición disponible
+      locales visibles enumeran su nombre, así que no dejes entrar a todos si el contenido es delicado. Para una compartición disponible
       solo por enlace, un nombre que nadie adivinaría también es útil. Un nombre bajo el
       que ya comparte otra persona se rechaza, y el tuyo queda libre en
       cuanto paras."""
@@ -174,12 +171,10 @@ body = """
 [[howto]]
 title = "Decide quién entra."
 body = """
- Privado es lo predeterminado: a
-      cada lector se le pide presentarse &mdash; un nombre, una pista,
+ De forma predeterminada, a cada lector se le pide presentarse &mdash; un nombre, una pista,
       cualquier cosa que reconozcas &mdash; y tú ves el mensaje con un botón
       para dejarle leer o rechazarlo. La presentación viaja por el canal
-      directo, así que ni el intermediario sabe quién llamó. Desmárcalo para
-      una compartición abierta que pueda leer cualquiera con el nombre."""
+      directo, así que ni el intermediario sabe quién llamó. También puedes poner una frase de acceso que deje entrar al momento a quien la sepa, o dejar entrar a todos, y entonces puede leer cualquiera que tenga el nombre."""
 
 [[howto]]
 title = "Empieza a compartir, y deja la pestaña abierta."
@@ -309,7 +304,7 @@ a = """
 [[faq]]
 q = "¿Puedo compartir archivos por mi red local?"
 a = """
-Sí. Antes de empezar, elige Red local — sin retransmisor de internet, conecta ambos dispositivos a la misma red Wi-Fi o Ethernet y copia el enlace para el lector. El enlace incluye el modo; un lector con otro modo debe elegir explícitamente antes de reintentar con el modo de quien comparte. La presentación de los navegadores aún necesita internet. Este modo no usa descubrimiento público de direcciones y nunca pasa a un retransmisor de internet. Una VPN o las políticas de red del navegador pueden cambiar la ruta o impedir la conexión; la opción no demuestra que los bytes permanezcan dentro de un edificio. La aprobación privada sigue activada por defecto y el límite sigue siendo de 200&nbsp;MB por archivo. Una sesión puede incluir hasta 256 archivos.
+Sí. Antes de empezar, elige Red local — sin retransmisor de internet, conecta ambos dispositivos a la misma red Wi-Fi o Ethernet y copia el enlace para el lector. El enlace incluye el modo; un lector con otro modo debe elegir explícitamente antes de reintentar con el modo de quien comparte. La presentación de los navegadores aún necesita internet. Este modo no usa descubrimiento público de direcciones y nunca pasa a un retransmisor de internet. Una VPN o las políticas de red del navegador pueden cambiar la ruta o impedir la conexión; la opción no demuestra que los bytes permanezcan dentro de un edificio. Tu aprobación sigue siendo necesaria por defecto y el límite sigue siendo de 200&nbsp;MB por archivo. Una sesión puede incluir hasta 256 archivos.
         Visible en la lista viene activado en este modo: el otro navegador
         puede abrir la página de la herramienta y elegir tu nombre en la
         lista de esta conexión. Desmárcalo para compartir solo por enlace;
@@ -317,8 +312,8 @@ Sí. Antes de empezar, elige Red local — sin retransmisor de internet, conecta
 
 [[faq]]
 q = "¿Cómo encuentra la lista las comparticiones locales?"
-a = "La lista agrupa envíos por dirección IPv4 pública o subred IPv6 y origen de la página, no por proximidad física. Las pasarelas compartidas y las VPN pueden incluir desconocidos u ocultar dispositivos. Se necesita internet. Solo aparecen envíos locales directos o de retransmisión en la nube que activaron la visibilidad. Descubrible está seleccionado por defecto cuando está disponible; desmárcalo para usar solo enlaces y mantén Privado en redes compartidas. Unirse inicia la solicitud con el tipo de conexión indicado en una pestaña de lectura nueva. Consultar la lista no conecta. Los recursos privados esperan aprobación; la solicitud aparece en un diálogo y permanece en la lista al elegir Revisar después."
+a = "La lista agrupa envíos por dirección IPv4 pública o subred IPv6 y origen de la página, no por proximidad física. Las pasarelas compartidas y las VPN pueden incluir desconocidos u ocultar dispositivos. Se necesita internet. Solo aparecen envíos locales directos o de retransmisión en la nube que activaron la visibilidad. Descubrible está seleccionado por defecto cuando está disponible; desmárcalo para usar solo enlaces y deja que se te pregunte por cada lector en redes compartidas. Unirse inicia la solicitud con el tipo de conexión indicado en una pestaña de lectura nueva. Consultar la lista no conecta. Los recursos privados esperan aprobación; la solicitud aparece en un diálogo y permanece en la lista al elegir Revisar después."
 
 [schema]
 description = "Comparte texto y archivos cifrados desde tu navegador abierto. La conexión directa es la predeterminada; la retransmisión en la nube es opcional. Tú apruebas a cada lector."
-features = ["Comparte texto y archivos cifrados desde tu navegador abierto. La conexión directa es la predeterminada; la retransmisión en la nube es opcional. Tú apruebas a cada lector.", "Lo compartido vive en la pestaña abierta: cerrarla lo termina y vacía las páginas de los lectores", "Nombres de enlace pronunciables - brave-otter-42 -, editables, una compartición viva por nombre", "Privado por defecto: cada lector se presenta y quien comparte le abre o lo rechaza", "Los lectores consienten antes de que exista conexión, avisados de que las IP se hacen visibles", "Actualización en vivo: los cambios llegan a los lectores conectados mientras se escribe", "Markdown conmutable en ambos lados, renderizado por un renderizador propio que escapa primero", "Archivos de hasta 200 MB cada uno, descargados a petición y con progreso por archivo", "Un servicio de presentación de código abierto conecta los navegadores; Cloudflare TURN puede reenviar paquetes cifrados.", "Todo el componente de servidor es un intermediario sin almacenamiento, publicado en el repositorio", "Modo opcional de red local sin descubrimiento público de direcciones ni retransmisor de internet", "Los nombres de enlace locales visibles en la lista aparecen para navegadores con la misma dirección IPv4 pública o subred IPv6, respetando el consentimiento y la aprobación privada"]
+features = ["Comparte texto y archivos cifrados desde tu navegador abierto. La conexión directa es la predeterminada; la retransmisión en la nube es opcional. Tú apruebas a cada lector.", "Lo compartido vive en la pestaña abierta: cerrarla lo termina y vacía las páginas de los lectores", "Nombres de enlace pronunciables - brave-otter-42 -, editables, una compartición viva por nombre", "Pregunta por defecto: cada lector se presenta y quien comparte le abre o lo rechaza, o una frase de acceso le abre al momento", "Los lectores consienten antes de que exista conexión, avisados de que las IP se hacen visibles", "Actualización en vivo: los cambios llegan a los lectores conectados mientras se escribe", "Markdown conmutable en ambos lados, renderizado por un renderizador propio que escapa primero", "Archivos de hasta 200 MB cada uno, descargados a petición y con progreso por archivo", "Un servicio de presentación de código abierto conecta los navegadores; Cloudflare TURN puede reenviar paquetes cifrados.", "Todo el componente de servidor es un intermediario sin almacenamiento, publicado en el repositorio", "Modo opcional de red local sin descubrimiento público de direcciones ni retransmisor de internet", "Los nombres de enlace locales visibles en la lista aparecen para navegadores con la misma dirección IPv4 pública o subred IPv6, respetando el consentimiento y la aprobación privada"]

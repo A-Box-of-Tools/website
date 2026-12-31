@@ -51,11 +51,11 @@
     <div class="transport">
       <div class="transport-buttons" role="group" aria-label="Moverse por el clip">
         <button type="button" id="step-back" class="ghost" title="Fotograma anterior (flecha izquierda)"
-          aria-label="Fotograma anterior">&#9664;|</button>
+          aria-label="Fotograma anterior" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="Reproducir o pausar (espacio)"
-          aria-label="Reproducir">&#9654;</button>
+          aria-label="Reproducir" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="Fotograma siguiente (flecha derecha)"
-          aria-label="Fotograma siguiente">|&#9654;</button>
+          aria-label="Fotograma siguiente" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -137,7 +137,7 @@
       <p class="count" id="shots-count" role="status" aria-live="polite"></p>
       <div class="toolbar-actions">
         <button type="button" id="download-all" class="ghost">Descargar todas en un ZIP</button>
-        <button type="button" id="clear" class="ghost danger">Vaciar</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Vaciar</button>
       </div>
     </div>
 

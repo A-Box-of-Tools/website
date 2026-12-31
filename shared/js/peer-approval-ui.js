@@ -5,10 +5,14 @@
 // in another tab finds out. `signal` is the part that says it there: handed
 // the ids still waiting each time the list changes, it keeps the tab's title,
 // the sound and the mark on the list. See peer-request-signal.js.
+//
+// `popup` is asked each time a request arrives. A host who set a passphrase
+// expects guests to let themselves in, so there the list waits to be looked at
+// and nothing opens over the page.
 export function createApprovalPrompt({
   dialog, onApprove, onDeny, isBlocked = () => false,
   isActive = () => true, canApprove = () => true, focusFallback = () => null,
-  signal = null,
+  signal = null, popup = () => true,
 }) {
   let requests = new Map();
   let current = null;
@@ -54,7 +58,7 @@ export function createApprovalPrompt({
     refresh();
     // Requests arriving behind another dialog stay in the list. They must not
     // take focus away from Stop, a password prompt, or a decision in progress.
-    if (!fresh || dialog.open || doc.hidden || !isActive() || isBlocked()
+    if (!fresh || !popup() || dialog.open || doc.hidden || !isActive() || isBlocked()
         || doc.querySelector('dialog[open]') || typeof dialog.showModal !== 'function') return;
     revision++;
     current = fresh.id;
@@ -72,12 +76,12 @@ export function createApprovalPrompt({
 export function createApprovalList({
   list, section, template, dialog, onApprove, onDeny,
   isBlocked = () => false, isActive = () => true, focusFallback = () => null,
-  signal = null,
+  signal = null, popup = () => true,
 }) {
   let rows = new Map();
   const nodes = new Map();
   const prompt = createApprovalPrompt({
-    dialog, onApprove, onDeny, isBlocked, isActive, signal,
+    dialog, onApprove, onDeny, isBlocked, isActive, signal, popup,
     focusFallback: id => nodes.get(id)?.querySelector('[data-action="approve"]') || focusFallback(),
   });
   function refresh() {

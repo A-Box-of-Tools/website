@@ -61,11 +61,11 @@
     <div class="transport" id="transport" hidden>
       <div class="transport-buttons" role="group" aria-label="在片子里移动">
         <button type="button" id="step-back" class="ghost" title="上一帧"
-          aria-label="上一帧">&#9664;|</button>
+          aria-label="上一帧" data-icon="step-back"></button>
         <button type="button" id="play" class="ghost" title="播放或暂停"
-          aria-label="播放">&#9654;</button>
+          aria-label="播放" data-icon="play"></button>
         <button type="button" id="step-on" class="ghost" title="下一帧"
-          aria-label="下一帧">|&#9654;</button>
+          aria-label="下一帧" data-icon="step-forward"></button>
       </div>
       {% include "partials/mute-button.html" %}
 
@@ -92,7 +92,7 @@
         <button type="button" class="chip" data-aspect="16:9">16:9</button>
         <button type="button" class="chip" data-aspect="4:3">4:3</button>
         <button type="button" class="chip" data-aspect="3:2">3:2</button>
-        <button type="button" id="swap-aspect" class="chip" title="把锁定的比例横竖对调">
+        <button type="button" id="swap-aspect" class="chip" title="把锁定的比例横竖对调" data-icon="arrow-left-right">
           横竖对调
         </button>
       </div>

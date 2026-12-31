@@ -217,6 +217,7 @@ function updateManual() {
     remove.className = 'btn small';
     remove.type = 'button';
     remove.textContent = phrase('stitch.remove', { number: index + 1 });
+    remove.dataset.icon = 'trash';
     remove.addEventListener('click', () => {
       pairs.splice(index, 1);
       discardResult();

@@ -13,6 +13,7 @@ import { createDiscoveryGroupControl, appendConnectionIcons } from './shared/pee
 import { createApprovalPrompt } from './shared/peer-approval-ui.js';
 import { createRequestSignal, KNOCK } from './shared/peer-request-signal.js';
 import { createChime } from './shared/chime.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 import { makeZip } from './shared/zip.js';
 import { saveBlob } from './shared/download.js';
 
@@ -187,6 +188,7 @@ const requestSignal = createRequestSignal({
 const approvalPrompt = createApprovalPrompt({
   dialog: $('pairing-request-dialog'),
   signal: requestSignal,
+  popup: () => admission.popup(),
   isActive: () => role === 'host' && !pageSuspended,
   canApprove: () => session.partnerCount === 0,
   onApprove: (id) => session.approve(id),
@@ -330,6 +332,10 @@ function renderPartner(current) {
   renderRequests(waitingRequests);
 }
 
+const admission = createAdmissionControl({ tool: 'folder-sync', onChange: () => updateControls() });
+let joining = null, waiting = false;
+const joinPhrase = createJoinPhrase({ tool: 'folder-sync', code: () => joining, send: (proof) => session.prove(proof) });
+
 const session = new SyncSession({
   onDiscovery(publication) {
     discoveryPublication = publication;
@@ -339,6 +345,8 @@ const session = new SyncSession({
     if (key === 'connection.stopped' || !role || (sessionRole && sessionRole !== role)) return;
     const currentRole = role;
     status(currentRole === 'host' ? 'host-status' : 'guest-status', key, terminal.has(key) || key === 'host.lost');
+    waiting = key === 'guest.waiting';
+    updateControls();
     if (terminal.has(key) && currentRole === 'guest') stopAll(key, 'guest');
     else if (terminal.has(key) && currentRole === 'host' && !session.role) stopAll(key, 'host');
   },
@@ -397,6 +405,9 @@ function stopAll(key = 'connection.stopped', previousRole = role) {
   closeDiscovery();
   linkCopy.invalidate();
   session.stop();
+  admission.close();
+  joining = null;
+  waiting = false;
   closeLink();
   $('share-link').value = '';
   renderRequests([]);
@@ -408,6 +419,7 @@ function stopAll(key = 'connection.stopped', previousRole = role) {
 async function startHost() {
   if (role || !canConnect) return;
   if (!folderReady()) { status('host-status', 'host.need-folder', true); $('folder-choose').focus(); return; }
+  if (!admission.check()) return;
   stopAll();
   const owner = revision;
   role = 'host';
@@ -417,7 +429,10 @@ async function startHost() {
   const code = makeCode();
   try {
     if ($('host-discoverable').checked) status('host-publication-status', 'discovery.not-published');
-    await session.startHost(code, { discoverable: $('host-discoverable').checked, discoveryGroup: groupControl.id() });
+    await admission.open(code);
+    if (owner !== revision || role !== 'host') return;
+    await session.startHost(code, { discoverable: $('host-discoverable').checked, discoveryGroup: groupControl.id(),
+      admits: admission.admits });
     if (owner !== revision || role !== 'host') return;
     invitation = inviteLink(location.href, code);
     $('share-link').value = invitation;
@@ -439,9 +454,12 @@ async function connectGuest() {
   const owner = revision;
   role = 'guest';
   $('guest-code').value = code;
+  joining = code;
   updateControls();
   try {
-    await session.connect(code, note);
+    const proof = await joinPhrase.proof(code);
+    if (owner !== revision || role !== 'guest') return;
+    await session.connect(code, note, proof);
   } catch (error) {
     if (owner !== revision || role !== 'guest') return;
     const key = error.code || error.message;
@@ -474,7 +492,9 @@ function updateControls() {
   $('guest-code').readOnly = busy;
   $('guest-note').readOnly = busy;
   $('host-invitation').hidden = !hosting || !invitation;
-  requestSignal.host(hosting);
+  admission.lock(busy);
+  joinPhrase.show({ idle: !busy, asking: joined && waiting });
+  requestSignal.host(hosting && admission.mode() !== 'all');
   renderDiscovery();
 }
 
@@ -701,7 +721,7 @@ $('discovery-close').addEventListener('click', () => {
   $('discovery-start').focus();
 });
 $('copy-link').addEventListener('click', () => linkCopy.copy());
-for (const id of ['guest-code', 'guest-note']) {
+for (const id of ['guest-code', 'guest-note', 'join-phrase']) {
   $(id).addEventListener('keydown', (event) => {
     if (event.key === 'Enter') { event.preventDefault(); void connectGuest(); }
   });

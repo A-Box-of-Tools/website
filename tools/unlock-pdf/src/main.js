@@ -306,6 +306,7 @@ el.reveal.addEventListener('click', () => {
   el.password.type = showing ? 'password' : 'text';
   el.reveal.setAttribute('aria-pressed', String(!showing));
   el.reveal.textContent = phrase(showing ? 'password.show' : 'password.hide');
+  el.reveal.dataset.icon = showing ? 'eye' : 'eye-off';
   el.password.focus();
 });
 
@@ -557,6 +558,7 @@ function reset() {
   el.password.type = 'password';
   el.reveal.setAttribute('aria-pressed', 'false');
   el.reveal.textContent = phrase('password.show');
+  el.reveal.dataset.icon = 'eye';
   el.verdict.textContent = NOTHING_YET;
   el.schemeList.hidden = true;
   el.restrictions.hidden = true;
@@ -589,6 +591,7 @@ window.addEventListener('unhandledrejection', (event) => {
 });
 
 el.reveal.textContent = phrase('password.show');
+  el.reveal.dataset.icon = 'eye';
 
 // Reached only if every step above ran without throwing.
 document.getElementById('boot-warning')?.remove();

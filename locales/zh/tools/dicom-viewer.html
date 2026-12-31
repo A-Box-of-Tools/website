@@ -38,8 +38,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>把这一帧存成 PNG</button>
-        <button type="button" id="copy-header" class="ghost">复制头信息</button>
-        <button type="button" id="download-header" class="ghost">下载</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">复制头信息</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">下载</button>
       </div>
     </div>
 
@@ -71,7 +71,7 @@
     <p class="hint" id="viewport-keys">对于图像堆栈或多帧文件，先用 Tab 键聚焦图像。上箭头或 Page Up 显示上一张切片或帧；下箭头或 Page Down 显示下一张。Tab 键可移至其他控件。</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="播放画面">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="播放画面" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="正在显示哪一层或者哪一帧">
       <span class="count" id="scrub-label">&mdash;</span>

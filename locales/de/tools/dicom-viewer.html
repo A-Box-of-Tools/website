@@ -39,8 +39,8 @@
       <h2 id="file-name" class="file-name">&mdash;</h2>
       <div class="toolbar-actions">
         <button type="button" id="save-frame" class="ghost" data-download>Dieses Bild als PNG speichern</button>
-        <button type="button" id="copy-header" class="ghost">Header kopieren</button>
-        <button type="button" id="download-header" class="ghost">Herunterladen</button>
+        <button type="button" id="copy-header" class="ghost" data-icon="copy">Header kopieren</button>
+        <button type="button" id="download-header" class="ghost" data-icon="download">Herunterladen</button>
       </div>
     </div>
 
@@ -72,7 +72,7 @@
     <p class="hint" id="viewport-keys">Bei einem Stapel oder einer Datei mit mehreren Bildern gelangen Sie mit Tab zum Bild. Pfeil nach oben oder Bild auf zeigt die vorherige Schicht bzw. das vorherige Bild; Pfeil nach unten oder Bild ab zeigt das nächste. Mit Tab gelangen Sie zu den anderen Bedienelementen.</p>
 
     <div class="scrub" id="scrub-row" hidden>
-      <button type="button" id="play" class="ghost" aria-label="Die Bilder abspielen">▶</button>
+      <button type="button" id="play" class="ghost" aria-label="Die Bilder abspielen" data-icon="play"></button>
       <input type="range" id="scrub" min="0" max="0" value="0" step="1"
              aria-label="Welche Schicht oder welches Bild gezeigt wird">
       <span class="count" id="scrub-label">&mdash;</span>

@@ -510,6 +510,7 @@ el.copy.addEventListener('click', async () => {
     globalThis.aboxToolComplete?.();
     if (result !== copied) return;
     el.copy.textContent = phrase('copy.done');
+    el.copy.dataset.icon = 'check';
   } catch {
     if (result !== copied) return;
     // The view can omit lines or draw both sides beside each other, so it is
@@ -526,16 +527,22 @@ el.copy.addEventListener('click', async () => {
     selection.removeAllRanges();
     selection.addRange(range);
     el.copy.textContent = phrase('copy.select');
+    delete el.copy.dataset.icon;
   }
-  setTimeout(() => { if (result === copied) el.copy.textContent = copyLabel; }, 2500);
+  setTimeout(() => { if (result === copied) restoreCopy(); }, 2500);
 });
+
+function restoreCopy() {
+  el.copy.textContent = copyLabel;
+  el.copy.dataset.icon = 'copy';
+}
 
 function clearResult() {
   pipelineRevision += 1;
   pipelineFiles = null;
   if (pipeline) pipeline.hidden = true;
   if ($('csv-pipeline-error')) $('csv-pipeline-error').hidden = true;
-  el.copy.textContent = copyLabel;
+  restoreCopy();
   el.diffView.replaceChildren();
   el.endingNote.textContent = '';
   clearNavigation();

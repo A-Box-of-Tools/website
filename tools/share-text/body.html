@@ -6,13 +6,13 @@
     <section id="discovery" class="card paired-nearby" data-pairing-nearby>
       <div class="paired-nearby-head">
         <h2>Available connections</h2>
-        <button type="button" id="discovery-refresh" class="ghost">Refresh</button>
+        <button type="button" id="discovery-refresh" class="ghost" data-icon="refresh-cw">Refresh</button>
       </div>
       {% include "partials/paired-discovery-group.html" %}
       {% include "partials/paired-network.html" %}
       <p id="discovery-status" role="status" aria-live="polite">Looking for available connections&hellip;</p>
       <div id="discovery-list" class="paired-nearby-list"></div>
-      <p id="discovery-join-help" class="field-note">Join opens a reader tab using the shown connection type. Private shares wait for approval.</p>
+      <p id="discovery-join-help" class="field-note">Join opens a reader tab using the shown connection type. Most shares wait for the sharer&rsquo;s approval.</p>
       <details class="paired-discovery-details">
         <summary>{{ ui.tool.pairing_discovery_help }}</summary>
         <p class="discovery-note">
@@ -21,7 +21,7 @@
           address or IPv6 subnet; shared gateways can include strangers and different
           routes can hide nearby devices. A private group uses its code instead.
           Join starts a connection request in a new tab; browsing alone does not
-          connect. Private shares still need the sharer&rsquo;s approval.
+          connect. The sharer still decides who gets in.
         </p>
       </details>
     </section>
@@ -32,6 +32,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -40,8 +41,8 @@
             <input type="checkbox" id="markdown"> Markdown
           </label>
           <span class="spacer"></span>
-          <button type="button" id="attach" class="ghost">Attach files</button>
-          <button type="button" id="save" class="ghost" data-download>Save as file</button>
+          <button type="button" id="attach" class="ghost" data-icon="paperclip">Attach files</button>
+          <button type="button" id="save" class="ghost" data-download data-icon="download">Save as file</button>
         </div>
         <div id="editbody">
           <textarea id="text" maxlength="50000" aria-label="The text to share"
@@ -70,14 +71,11 @@
         <p class="field-note">
           The name is the address, short enough to say across a room.
           Discoverable shares list it in your selected local network or private group.
-          Keep Private on for anything sensitive.
+          Do not let everyone in if the share is sensitive.
         </p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          Private &mdash; each reader must ask, and you let them in
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -100,9 +98,9 @@
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">About discoverable shares</span></summary>
             <p id="discoverable-note" role="tooltip">
               A discoverable share lists its name in the local network or private
-              group selected above. Keep Private on, especially on shared networks.
-              With Private off, anyone who sees the name can connect and read
-              without your approval.
+              group selected above. On shared networks, keep being asked about
+              each reader. If you let everyone in, anyone who sees the name can
+              connect and read without your approval.
               Uncheck Discoverable to share only by link.
             </p>
           </details>
@@ -131,7 +129,7 @@
       </div>
       <div class="namerow" id="linkrow" hidden>
         <input id="link" readonly aria-label="The share link">
-        <button type="button" id="copylink" class="ghost">Copy link</button>
+        <button type="button" id="copylink" class="ghost" data-icon="copy">Copy link</button>
         <button type="button" id="stop" class="danger">Stop sharing</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
@@ -192,6 +190,7 @@
           <button type="button" id="send-knock" class="primary">Ask to read</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 
@@ -212,12 +211,15 @@
             <button type="button" id="mode-fmt">Formatted</button>
             <button type="button" id="mode-src">Source</button>
           </div>
-          <button type="button" id="copytext" class="ghost" title="Copies the raw text">Copy</button>
+          <button type="button" id="copytext" class="ghost" title="Copies the raw text" data-icon="copy">Copy</button>
         </div>
         <pre id="received" hidden></pre>
         <div id="rendered" class="md" hidden></div>
       </div>
       <div id="filelist"></div>
+      <div class="result-actions" id="leaverow" hidden>
+        <button type="button" id="leave" class="ghost">{{ ui.tool.room_leave }}</button>
+      </div>
     </section>
   </section>
 
@@ -310,6 +312,7 @@
     <span data-phrase="view.asked">Asked. Waiting for the sharer to let you in&hellip;</span>
     <span data-phrase="view.denied">The sharer didn&rsquo;t let you in.</span>
     <span data-phrase="view.empty">Connected. The sharer hasn&rsquo;t written anything yet &mdash; this page fills in as they type.</span>
+    <span data-phrase="view.left">You disconnected, so nothing more will arrive here. Files you saved are still yours.</span>
     <span data-phrase="view.ended">The sharer has ended the share, and this copy went with it.</span>
     <span data-phrase="view.reconnecting">The connection paused. Waiting to reconnect to the same share while this page is visible&hellip;</span>
     <span data-phrase="view.interrupted">The connection could not be restored. Ask the sharer to keep their page open, then choose Check this link again.</span>

@@ -6,7 +6,7 @@
     <section id="discovery" class="card paired-nearby" data-pairing-nearby>
       <div class="paired-nearby-head">
         <h2>Conexões disponíveis</h2>
-        <button type="button" id="discovery-refresh" class="ghost">Atualizar</button>
+        <button type="button" id="discovery-refresh" class="ghost" data-icon="refresh-cw">Atualizar</button>
       </div>
       {% include "partials/paired-discovery-group.html" %}
       {% include "partials/paired-network.html" %}
@@ -24,6 +24,7 @@
       <div role="region" class="paired-requests paired-host-requests" aria-labelledby="requests-heading" data-pairing-requests>
         <h3 id="requests-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <div id="requests"></div>
       </div>
       <div class="panel" id="editor">
@@ -32,8 +33,8 @@
             <input type="checkbox" id="markdown"> Markdown
           </label>
           <span class="spacer"></span>
-          <button type="button" id="attach" class="ghost">Anexar arquivos</button>
-          <button type="button" id="save" class="ghost" data-download>Salvar como arquivo</button>
+          <button type="button" id="attach" class="ghost" data-icon="paperclip">Anexar arquivos</button>
+          <button type="button" id="save" class="ghost" data-download data-icon="download">Salvar como arquivo</button>
         </div>
         <div id="editbody">
           <textarea id="text" maxlength="50000" aria-label="O texto a compartilhar"
@@ -54,13 +55,10 @@
           <input id="code" maxlength="64" autocomplete="off" spellcheck="false">
           <button type="button" id="suggest" class="ghost" aria-label="Sugerir outro nome">&#8635;</button>
         </div>
-        <p class="field-note">O nome é o endereço, curto o bastante para dizer em voz alta. Compartilhamentos visíveis o mostram na rede local ou no grupo privado selecionado. Mantenha Privado ativado para conteúdos sensíveis.</p>
+        <p class="field-note">O nome é o endereço, curto o bastante para dizer em voz alta. Compartilhamentos visíveis o mostram na rede local ou no grupo privado selecionado. Não deixe todos entrarem se o conteúdo for sensível.</p>
       </div>
       <div class="field checks">
-        <label class="check" for="private">
-          <input type="checkbox" id="private" checked>
-          Privado &mdash; cada leitor precisa pedir, e você deixa entrar
-        </label>
+        {% include "partials/paired-admission.html" %}
         <div id="local-option">
           <label class="check" for="local">
             <input type="checkbox" id="local">
@@ -75,7 +73,7 @@
           </label>
           <details id="discoverable-help" class="info-tip">
             <summary aria-describedby="discoverable-note"><span class="visually-hidden">Sobre os compartilhamentos visíveis na lista</span></summary>
-            <p id="discoverable-note" role="tooltip">Um compartilhamento visível mostra seu nome na rede local ou no grupo privado selecionado acima. Mantenha Privado ativado, especialmente em redes compartilhadas. Com Privado desativado, qualquer pessoa que veja o nome pode conectar e ler sem sua aprovação. Desmarque Visível para compartilhar apenas por link.</p>
+            <p id="discoverable-note" role="tooltip">Um compartilhamento visível mostra seu nome na rede local ou no grupo privado selecionado acima. Em redes compartilhadas, continue decidindo sobre cada leitor. Se você deixar todos entrarem, qualquer pessoa que veja o nome pode conectar e ler sem sua aprovação. Desmarque Visível para compartilhar apenas por link.</p>
           </details>
         </div>
         <label class="check" for="oneoff">
@@ -101,7 +99,7 @@
       </div>
       <div class="namerow" id="linkrow" hidden>
         <input id="link" readonly aria-label="O link de compartilhamento">
-        <button type="button" id="copylink" class="ghost">Copiar link</button>
+        <button type="button" id="copylink" class="ghost" data-icon="copy">Copiar link</button>
         <button type="button" id="stop" class="danger">Parar de compartilhar</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
@@ -143,6 +141,7 @@
           <button type="button" id="send-knock" class="primary">Pedir para ler</button>
         </div>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
 
       <div id="relayrow" hidden></div>
 
@@ -163,12 +162,15 @@
             <button type="button" id="mode-fmt">Formatado</button>
             <button type="button" id="mode-src">Original</button>
           </div>
-          <button type="button" id="copytext" class="ghost" title="Copia o texto bruto">Copiar</button>
+          <button type="button" id="copytext" class="ghost" title="Copia o texto bruto" data-icon="copy">Copiar</button>
         </div>
         <pre id="received" hidden></pre>
         <div id="rendered" class="md" hidden></div>
       </div>
       <div id="filelist"></div>
+      <div class="result-actions" id="leaverow" hidden>
+        <button type="button" id="leave" class="ghost">{{ ui.tool.room_leave }}</button>
+      </div>
     </section>
   </section>
 
@@ -256,6 +258,7 @@
     <span data-phrase="view.asked">Pedido. Esperando que deixem você entrar&hellip;</span>
     <span data-phrase="view.denied">Quem compartilha não deixou você entrar.</span>
     <span data-phrase="view.empty">Conectado. Quem compartilha ainda não escreveu nada &mdash; esta página vai se preenchendo enquanto ele digita.</span>
+    <span data-phrase="view.left">Você se desconectou, e nada mais vai chegar aqui. Os arquivos que você salvou continuam seus.</span>
     <span data-phrase="view.ended">Quem compartilhava encerrou, e esta cópia se foi junto.</span>
     <span data-phrase="view.gone-early">Quem compartilhava saiu antes de qualquer coisa chegar. Foi tudo junto.</span>
     <span data-phrase="view.nobody">Ninguém está compartilhando neste endereço. Talvez a aba tenha sido fechada &mdash; nesse caso, o compartilhamento se foi com ela.</span>

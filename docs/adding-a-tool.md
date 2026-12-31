@@ -183,6 +183,7 @@ A component more than one tool needs, and that no tool should own, lives under
 | `shared/js/info-tip.js` | `js_parts = ["info-tip"]`; a paired tool has it already | the information mark, an i that opens a sentence or two in a bubble over the page; see [An information mark](#an-information-mark) |
 | `shared/js/phrases.js` | nothing — every tool gets it | the words, read off the page |
 | `shared/js/trust.js` | nothing — every tool gets it | the live network check and the offline line |
+| `shared/js/icon-button.js` + its CSS | nothing — every tool gets it; write `data-icon` on the button | a button that shows a drawing and keeps its words; see [An icon button](#an-icon-button) |
 
 `zip` needs `crc32` listed as well — it is a separate part because a PNG writer
 wants the checksum without the archive. The four `pdf-*` parts every PDF tool
@@ -226,10 +227,10 @@ for the whole stack today, for jobs that could hardly be less alike — one
 deletes the words it finds, the other lines them up into columns — which is the
 argument for the parts being shared rather than either tool's.
 
-`phrases` and `trust` are the two parts no tool asks for. Every tool page wears
+`phrases`, `trust` and `icon-button` are the parts no tool asks for. Every tool page wears
 the frame, the frame has sentences its JavaScript puts on screen, and the
 trust panel at the foot of the pledge is the frame's markup filled in by the
-frame's script, so `js_parts()` in `buildlib/site.py` adds both to every tool.
+frame's script, so `js_parts()` in `buildlib/site.py` adds them to every tool.
 Listing them forty times would make them look like a choice, and the first
 tool to leave one out would build clean and then 404 on a module in somebody's
 browser — or ship a live check that says "checking" forever, which is what
@@ -345,6 +346,30 @@ cleanly and 404 in the browser.
 Only *choosing* the files is shared. What a tool does with them afterwards — the
 list, the thumbnails, the reordering, the per-row buttons — differs enough per
 tool that sharing it would cost more than it saved.
+
+### An icon button
+
+Where a drawing says it, a button does not use words. Write the words anyway
+and name the drawing:
+
+```html
+<button type="button" id="copy" class="ghost" data-icon="copy">Copy</button>
+```
+
+The words are drawn at no size. They remain the button's name for a screen
+reader and its tooltip, and a script goes on changing them with `textContent`.
+A script that changes the state changes the drawing with it,
+`button.dataset.icon = 'check'`, always as quoted names on one line, because
+that is how the build finds which drawings a tool needs. Deleting
+`dataset.icon` puts the words back, for a message somebody has to read. The
+name is a file in `shared/icons/`, copied unchanged from Lucide. Give the same
+`data-icon` to the button in every `locales/*/tools/<slug>.html`.
+
+Use one for play, pause, sound, copy, undo, refresh, swap, turn, full screen,
+previous and next, sort, remove. Keep the words on the button that starts the
+work, on a choice between values, wherever two buttons in a row would get the
+same drawing (three formats to download), on consent and on ending a
+connection, and wherever the drawing would have to be learned first.
 
 ### An information mark
 

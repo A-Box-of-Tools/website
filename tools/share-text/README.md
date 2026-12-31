@@ -79,7 +79,7 @@ network policy can change which interfaces are visible and where a host
 address leads. Guest isolation, firewalls and browser policy can prevent the
 connection. The page describes that limitation rather than promising that a
 packet never leaves a building. Internet access is still needed for the
-introduction, private approval remains the default, and the 200 MB cap is
+introduction, asking about each reader remains the default, and the 200 MB cap is
 unchanged.
 
 ## Finding a share on the start page
@@ -88,7 +88,7 @@ The Available connections card is the first step, using the same `paired-tools` 
 translated Wi-Fi/hotspot help as the other Connect Devices tools. Join opens
 a new reader tab and requests access using the displayed connection type,
 preserving the source tab's unsent draft and attached files. Browsing alone
-never starts a peer connection, and Private shares still require approval.
+never starts a peer connection, and the sharer's admission choice still applies.
 An ordinary invitation link keeps the explicit Connect and request controls.
 Hotspot guidance is conditional on devices being able to reach each other and
 does not change the selected Local/ordinary connection policy.
@@ -124,7 +124,7 @@ Stop suppresses its name until a directory snapshot confirms it absent.
 A collision releases that name because it now belongs to another host.
 The share controls show an opening state, then a persistent Sharing badge
 separate from reader counts or connection warnings.
-Keep Private on on shared networks: without it, anyone who sees the name
+Keep asking about each reader on shared networks: if everyone is let in, anyone who sees the name
 can connect and read without an admission decision.
 The information icon beside Discoverable opens that explanation on hover,
 keyboard focus or tap. It is the site's shared
@@ -160,7 +160,7 @@ directory requires the canonical code in its first encrypted message and sends
 no entries before verification. The page checks the returned group identifier
 and tool namespace before publishing or refreshing, so an older Worker cannot
 silently fall back to the network directory. Group membership permits discovery,
-not reader admission; Private approval and an explicit Join or Connect remain required.
+not reader admission; the sharer's admission choice and an explicit Join or Connect remain required.
 The Worker receives the code transiently for verification but never retains it
 in socket attachments or logs. Its request metadata can contain the public digest.
 
@@ -318,7 +318,7 @@ Host availability is checked before the share link and directory listing appear.
 Cloudflare forwards encrypted text, files and control traffic without their
 decryption keys, but sees addresses, timing and traffic volume. Internet is
 required throughout. The rendezvous still carries only setup and credential
-messages. Private approval and reader consent remain separate gates.
+messages. The sharer's admission choice and reader consent remain separate gates.
 
 Credentials normally last one hour and renew before expiry. The worker returns
 issuance and expiry times; the browser derives a bounded lifetime from them and
@@ -366,6 +366,13 @@ If an abrupt closure or older cached host cannot deliver an ended control,
 the bounded retries distinguish it from a temporarily missing host without
 polling forever. A name remains an address, not proof of a particular person;
 Private admission still protects a new share reusing that name.
+
+## Leaving a share
+
+A reader has a Disconnect button from the moment they connect, including while
+they wait to be let in or for a dropped connection to come back. It ends the
+retries, clears what was shared from the page, as Stop sharing does, and keeps
+the sharer's approval so that checking the link again does not ask twice.
 
 ## Limits, deliberate
 

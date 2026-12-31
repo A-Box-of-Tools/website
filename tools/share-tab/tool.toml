@@ -14,7 +14,7 @@ glyph = "app-window"
 category = "connect-devices"
 roadmap_group = "video"
 css_parts = ["form", "notes", "paired-tools"]
-js_parts = ["peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-transport-ui", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim"]
+js_parts = ["peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-transport-ui", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "peer-admission-ui", "room-names", "clipboard-feedback", "peer-host-claim"]
 supports_relay = true
 lastmod = "2026-11-12"
 
@@ -42,8 +42,8 @@ csp_note = """
   after host approval and the viewer's encrypted acknowledgement. There is
   no audio or remote control."""
 pledge = """
-    You choose a browser tab in your browser's own picker and approve the
-    viewer before video is sent. The viewer receives an encrypted live
+    You choose a browser tab in your browser's own picker and decide
+    who can watch before video is sent. The viewer receives an encrypted live
     picture of that tab over Direct on a reachable local network or an explicitly selected Cloud relay,
     without control of your browser. Pairing uses an internet introduction
     service that sees setup metadata, never video or the viewer note. You can
@@ -55,7 +55,7 @@ pledge = """
     capture what they see. Stop sharing, end capture in the browser, or close
     this sharing page to end the session."""
 pledge_line = "Tab video is <strong>encrypted for one viewer you approve</strong>. Direct is the default; Cloud relay is optional. Internet introduces the browsers."
-md_note = "Encrypted live tab video with mandatory approval, Direct by default or explicit Cloud relay. Internet introductions carry setup metadata, never video. The relay forwards encrypted traffic and sees connection metadata. No audio, extension, recording feature or remote control."
+md_note = "Encrypted live tab video with the host deciding who joins, Direct by default or explicit Cloud relay. Internet introductions carry setup metadata, never video. The relay forwards encrypted traffic and sees connection metadata. No audio, extension, recording feature or remote control."
 live_hint = """
       DevTools shows a rendezvous WebSocket for introduction
       messages. Opting into a listing or choosing Find connections
@@ -82,7 +82,7 @@ analytics_extra = ", and the tool does not pass tab video or viewer notes to tho
 
 [[facts]]
 mark = "&#10003;"
-text = "Approval required"
+text = "You decide who watches"
 [[facts]]
 mark = "&#10003;"
 text = "Encrypted video"
@@ -104,7 +104,10 @@ body = """
       refuses capture when the browser cannot confirm that it is a tab.
       The first peer connection contains only an encrypted control channel.
       A viewer can add an introduction, you approve the request, and the viewer
-      acknowledges that approval before a video track is added. Only one
+      acknowledges that approval before a video track is added. You can
+      instead set a passphrase, so that a viewer who knows it is let in at
+      once, or let everyone in, and then anyone with the link can watch
+      while the place is free. Only one
       approved viewer can watch at a time, with up to four waiting requests.
       A note is self-chosen text, not verified identity; recognise the expected
       person and request before approving. The viewer's browser stores a random approval receipt locally and presents it only over the encrypted peer channel. That browser can disconnect and rejoin this host session without another approval. Host removal revokes the receipt; stopping or starting a new session resets approval. Clearing or blocking site storage can require approval again. Normal scripts on this website can read stored receipts."""
@@ -140,7 +143,7 @@ body = """
       fixed until you stop. A viewer chooses Find connections to open a
       discovery connection. The listing includes no captured tab title,
       address, picture or viewer note. Join on a result starts a viewing
-      request using its displayed route; host approval and the viewer's
+      request using its displayed route; being let in and the viewer's
       acknowledgement still come before video. The service groups this tool's
       pages by public IPv4 address or IPv6 /64 subnet and website origin.
       Shared carrier gateways or VPNs can include strangers, while different
@@ -150,7 +153,7 @@ body = """
       receives the code to authenticate that directory; the code is not saved by
       this tool or included in viewer links. Private group listings do not also
       appear in the network list. Anyone with the group code can discover its
-      listed sessions, but viewer approval still applies. Listings live on open connections without stored
+      listed sessions, but your choice of who can join still applies. Listings live on open connections without stored
       history; stopping the host withdraws its listing."""
 [[privacy]]
 title = "Direct is the default; Cloud relay needs both people's consent."
@@ -203,7 +206,7 @@ title = "Choose one browser tab."
 body = "Click Choose a tab to share, then select the website tab in the browser's picker. A window or whole screen is refused. No audio is requested. Check the local preview before inviting anyone."
 [[howto]]
 title = "Exchange the invitation, then approve the viewer."
-body = "Copy the viewer link, or have the viewer choose Find connections and Join beside your code if you opted into discovery. Direct and Cloud relay entries appear together with route and access icons. Join starts the viewing request using the displayed route. A copied invitation still waits for Request to watch, with an optional note. Approve the request you recognise before any video is sent."
+body = "Copy the viewer link, or have the viewer choose Find connections and Join beside your code if you opted into discovery. Direct and Cloud relay entries appear together with route and access icons. Join starts the viewing request using the displayed route. A copied invitation still waits for Request to watch, with an optional note. Approve the request you recognise before any video is sent. If you set a passphrase or let everyone in, those viewers start without a request."
 [[howto]]
 title = "Browse in the selected tab, then end the session."
 body = "The viewer watches your scrolling and navigation as live video, without controlling the page or selecting its text. Keep both host tabs open and the device awake. Stop sharing here or in the browser when finished. If capture ends, starting again requires a new picker choice and a fresh invitation."
@@ -222,10 +225,10 @@ q = "Does the viewer need an account on the website I show?"
 a = "No. They see the pixels your browser can show, including content in your logged-in account, without receiving your cookies or login session. That also means private information visible in the chosen tab becomes visible to the approved viewer. Some protected content may appear black or be unavailable for capture."
 [[faq]]
 q = "Can anyone with the link watch?"
-a = "A viewer link permits a connection request and network-address exchange. You must approve the viewer before video is sent, and their browser must acknowledge the approval. Their introduction is not verified identity. Invitations are fresh for each session. Discovery is off by default; opting in publishes the random invitation code in the selected network or private group, without the tab's title, address or picture. Knowing a group code allows discovery but does not bypass approval."
+a = "A viewer link permits a connection request and network-address exchange. By default you approve the viewer before video is sent, and their browser must acknowledge the approval. You can also set a passphrase that lets a viewer in at once, or let everyone in; then anyone with the link or a listed code can watch while the place is free. Their introduction is not verified identity. Invitations are fresh for each session. Discovery is off by default; opting in publishes the random invitation code in the selected network or private group, without the tab's title, address or picture. Knowing a group code allows discovery but does not bypass your choice of who can join."
 [[faq]]
 q = "Can the other device find my tab without a link?"
-a = "Yes. Check Show in Available connections before choosing the tab. The viewer chooses Find connections, checks the route icon and selects Join beside your random code. Browsing alone does not connect; Join requests access and you still approve before video is sent. Network discovery groups this tool's pages by public IPv4 address or IPv6 /64 subnet and website origin. Private groups instead use the same group code on each device and can discover across networks; choose Cloud relay for a connection across networks. Private sessions are not also published in the network list. Use the copied link if discovery is unavailable."
+a = "Yes. Check Show in Available connections before choosing the tab. The viewer chooses Find connections, checks the route icon and selects Join beside your random code. Browsing alone does not connect; Join requests access and your choice of who can join still applies. Network discovery groups this tool's pages by public IPv4 address or IPv6 /64 subnet and website origin. Private groups instead use the same group code on each device and can discover across networks; choose Cloud relay for a connection across networks. Private sessions are not also published in the network list. Use the copied link if discovery is unavailable."
 [[faq]]
 q = "Can several viewers watch together?"
 a = "One approved viewer can watch at a time, with up to four waiting requests. A waiting or refused viewer receives no video."
@@ -254,4 +257,4 @@ a = "Keep both pages open and keep internet available. For Direct, check local r
 [schema]
 category = "MultimediaApplication"
 description = "Stream one selected browser tab as encrypted live video to an approved viewer using Direct or optional Cloud relay and internet introductions."
-features = ["Browser-tab-only capture through the browser's own picker", "Mandatory viewer approval and acknowledgement before video", "One approved viewer, with up to four waiting requests", "Read-only live video without remote input", "Viewer links with opt-in nearby discovery", "Direct by default with optional Cloud relay and no automatic fallback", "Internet required for discovery and pairing", "No microphone, camera, tab audio or recording feature", "Capture stops when the host stops, the track ends or the sharing page closes"]
+features = ["Browser-tab-only capture through the browser's own picker", "The host decides who watches: approval, a passphrase or everyone", "One approved viewer, with up to four waiting requests", "Read-only live video without remote input", "Viewer links with opt-in nearby discovery", "Direct by default with optional Cloud relay and no automatic fallback", "Internet required for discovery and pairing", "No microphone, camera, tab audio or recording feature", "Capture stops when the host stops, the track ends or the sharing page closes"]

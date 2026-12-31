@@ -1,0 +1,49 @@
+/* ------------------------------------------------------------- icon buttons */
+
+/*
+  A button that shows a drawing instead of its words: <button data-icon="copy">.
+
+  The words stay in the button and are only drawn at no size. They are what a
+  screen reader says, what shared/js/icon-button.js shows under a resting
+  pointer, and what a tool's own script goes on changing - "Copy" to "Copied" -
+  without knowing there is a drawing at all. Taking `data-icon` off again puts
+  the words back on screen, which is how a copy the browser refused can say
+  what to do instead.
+
+  The drawing is a mask over currentColor, so a danger button's is red, a
+  primary's is white and a disabled one fades with its button. The build writes
+  one `--icon` rule after this sheet for each file in shared/icons/ that the
+  tool names: see icon_rules() in buildlib/icons.py.
+
+  !important on the size alone. Tools set a font-size on their own buttons
+  further down the sheet, and any of them would bring the words back.
+*/
+button[data-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 2.4rem;
+  padding: 0.45rem;
+  font-size: 0 !important;
+}
+
+button[data-icon]::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@media (pointer: coarse) {
+  button[data-icon] { min-width: 44px; }
+}
+
+/* Forced colours repaint every background, and would leave a square. */
+@media (forced-colors: active) {
+  button[data-icon]::before { forced-color-adjust: none; background: ButtonText; }
+  button[data-icon]:disabled::before { background: GrayText; }
+}

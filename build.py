@@ -1710,12 +1710,22 @@ def shared_js(tool):
     return chosen
 
 
+def tool_icons(tool):
+    """The drawings this tool's buttons use, wherever the button is written:
+    its own markup, the frame's partials, or a script that swaps one."""
+    sources = [tool['dir'] / 'body.html', *(ROOT / 'templates' / 'partials').glob('*.html'),
+               *shared_js(tool), *(tool['dir'] / 'src').rglob('*.js')]
+    return iconlib.button_icons(path.read_text(encoding='utf-8') for path in sources)
+
+
 def tool_css(tool):
     """The shared frame, then any optional parts this tool asked for, then the
     tool's own rules. Order matters: the tool's own rules come last so that a
     tool can override the frame, and never the other way round."""
     parts = [(SHARED / 'css' / 'tool-frame.css').read_text(encoding='utf-8'),
-             (SHARED / 'css' / 'favorites.css').read_text(encoding='utf-8')]
+             (SHARED / 'css' / 'favorites.css').read_text(encoding='utf-8'),
+             (SHARED / 'css' / 'icon-button.css').read_text(encoding='utf-8'),
+             iconlib.icon_rules(ROOT, tool_icons(tool))]
     for name in sitelib.css_parts(tool):
         path = SHARED / 'css' / f'{name}.css'
         if not path.is_file():

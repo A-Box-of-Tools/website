@@ -25,6 +25,8 @@ export class TabSession {
     Promise.resolve(hostClaim).then((claim) => { this.hostClaim = claim; }, () => {});
     this.grants = new AdmissionGrants();
     this.revision = 0;
+    this.admits = () => false;
+    this.proof = null;
     this.role = null;
     this.code = null;
     this.discoverable = false;
@@ -67,17 +69,19 @@ export class TabSession {
     }, { once: true });
   }
 
-  async startHost(stream, code, { discoverable = false, transport = 'direct', discoveryGroup = null } = {}) {
+  async startHost(stream, code, { discoverable = false, transport = 'direct', discoveryGroup = null, admits = () => false } = {}) {
     this.prepareHost(stream);
     this.transport = transportMode(transport);
     if (!this.transport) { this.stop('transport.invalid'); throw new Error('transport.invalid'); }
     this.discoverable = discoverable === true;
     this.discoveryGroup = discoveryGroup;
+    this.admits = admits;
     return this.open(code);
   }
 
-  async connect(code, note, { transport = 'direct' } = {}) {
+  async connect(code, note, { transport = 'direct', proof = null } = {}) {
     this.stop();
+    this.proof = proof;
     this.role = 'viewer';
     this.transport = transportMode(transport);
     if (!this.transport) { this.stop('transport.invalid'); throw new Error('transport.invalid'); }
@@ -373,16 +377,18 @@ export class TabSession {
           entry.hello = true;
           this.clear(entry, 'connect');
           if (this.role === 'viewer') {
-            const token = this.admissions.read(TOOL, this.code, this.transport);
-            this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}) }); this.state('viewer.waiting');
+            this.request(entry); this.state('viewer.waiting');
           }
           else this.deadline(entry, 'request', TIMEOUT, () => this.peerFailed(entry));
         } else if (!entry.hello) this.peerFailed(entry, 'connection.invalid');
         else if (message.type === 'request' && this.role === 'host' && !entry.approved) {
-          if (!entry.pending && !entry.refused) {
+          if (entry.pending) {
+            // The passphrase can be entered while the request is already waiting.
+            if (message.proof && this.admits(message.proof)) this.approve(entry.id);
+          } else if (!entry.refused) {
             this.clear(entry, 'request'); entry.note = message.note; entry.pending = true;
             entry.admissionToken = message.token;
-            if (this.grants.has(message.token)) {
+            if (this.grants.has(message.token) || this.admits(message.proof)) {
               if (!this.approve(entry.id) && this.current(entry)) {
                 this.control(entry, 'busy');
                 this.removePeer(entry.id);
@@ -413,6 +419,18 @@ export class TabSession {
       } catch { this.peerFailed(entry); }
     });
     if (channel.readyState === 'open') opened();
+  }
+
+  request(entry) {
+    const token = this.admissions.read(TOOL, this.code, this.transport);
+    this.control(entry, 'request', { note: this.note, ...(token ? { token } : {}), ...(this.proof ? { proof: this.proof } : {}) });
+  }
+
+  /** On a device whose request is waiting: ask again, this time with the passphrase. */
+  prove(proof) {
+    if (this.role !== 'viewer') return;
+    this.proof = proof;
+    for (const entry of this.peers.values()) if (entry.hello && !entry.approved) this.request(entry);
   }
 
   approve(id) {

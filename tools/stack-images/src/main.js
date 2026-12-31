@@ -520,6 +520,7 @@ function row(slot, index, isReference) {
   remove.type = 'button';
   remove.className = 'ghost danger';
   remove.textContent = phrase('frame.remove');
+  remove.dataset.icon = 'trash';
   remove.addEventListener('click', () => removeAt(index));
   actions.append(remove);
 
@@ -1021,6 +1022,7 @@ function renderAlignment(result, alignment) {
       remove.type = 'button';
       remove.className = 'ghost danger';
       remove.textContent = phrase('alignment.remove');
+      remove.dataset.icon = 'trash';
       remove.addEventListener('click', () => {
         const at = frames.indexOf(slot);
         if (at >= 0) removeAt(at);

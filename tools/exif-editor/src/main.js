@@ -773,6 +773,7 @@ function textChunkGroup(item) {
       remove.type = 'button';
       remove.className = 'tag-delete';
       remove.textContent = phrase('block.remove');
+  remove.dataset.icon = 'trash';
       remove.setAttribute('aria-label', phrase('editor.removechunk', { keyword: chunk.keyword }));
       remove.addEventListener('click', () => {
         const at = item.textChunks.indexOf(chunk);
@@ -831,6 +832,7 @@ function tagRow(item, group, entry) {
   remove.className = 'tag-delete';
   remove.disabled = item.kind === 'avif';
   remove.textContent = phrase('block.remove');
+  remove.dataset.icon = 'trash';
   remove.setAttribute('aria-label', phrase('editor.removetag', { tag: spec.name }));
   remove.addEventListener('click', () => {
     if (item.kind === 'avif') return;

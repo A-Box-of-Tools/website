@@ -13,8 +13,8 @@
 .camera-name-row input { flex: 1 1 18rem; min-width: 0; }
 .camera-name-row button { flex: 0 0 auto; }
 .camera-discoverable { display: flex; gap: 0.6rem; align-items: baseline; }
-.camera-policy, .camera-switch-status { color: var(--text-dim); line-height: 1.65; max-width: 72ch; }
-.camera-policy.warn, .camera-switch-status.warn { color: var(--danger); }
+.camera-switch-status { color: var(--text-dim); line-height: 1.65; max-width: 72ch; }
+.camera-switch-status.warn { color: var(--danger); }
 .camera-help-row { display: flex; align-items: center; gap: 0.25rem; width: fit-content; max-width: 100%; margin: 0.25rem 0; }
 .camera-help-row > label { margin: 0; min-width: 0; }
 .viewer-fields > .field > .camera-help-row { flex: 1 0 auto; min-height: 2.25rem; }

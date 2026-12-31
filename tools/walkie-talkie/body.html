@@ -4,7 +4,7 @@
   <section id="wt-nearby" class="paired-nearby" data-pairing-nearby aria-labelledby="wt-nearby-title">
     <div class="paired-nearby-head">
       <h2 id="wt-nearby-title">Available connections</h2>
-      <div class="paired-actions"><button type="button" class="wt-secondary" id="wt-refresh">Refresh</button></div>
+      <div class="paired-actions"><button type="button" class="wt-secondary" id="wt-refresh" data-icon="refresh-cw">Refresh</button></div>
     </div>
     {% include "partials/paired-discovery-group.html" %}
     {% include "partials/paired-network.html" %}
@@ -32,7 +32,7 @@
       <input id="wt-room-name" type="text" maxlength="80" value="Voice channel" autocomplete="off" required>
       <label class="wt-discover"><input id="wt-discover" type="checkbox" checked> Make this channel discoverable</label>
       <p class="wt-note">List this channel in your discovery scope, or turn this off to invite only by link.</p>
-      <label class="wt-discover"><input id="wt-require-approval" type="checkbox" checked> {{ ui.tool.approval_required }}</label>
+      {% include "partials/paired-admission.html" %}
     </div>
     <div class="wt-host-summary">
       <p id="wt-listener-count" aria-live="polite">0 listeners connected</p>
@@ -45,6 +45,7 @@
     <div role="region" id="wt-requests-panel" class="paired-requests paired-host-requests" hidden aria-labelledby="wt-requests-title" data-pairing-requests>
       <h3 id="wt-requests-title">{{ ui.tool.approval_pending }}</h3>
       <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+      {% include "partials/paired-admission-paused.html" %}
       <ul id="wt-requests" aria-live="polite"></ul>
     </div>
     <p class="wt-note" id="wt-publication" hidden aria-live="polite"></p>
@@ -59,7 +60,7 @@
         </div>
       </div>
       <div class="wt-host-actions">
-        <button type="button" id="wt-microphone" aria-pressed="false">Mute microphone</button>
+        <button type="button" id="wt-microphone" aria-pressed="false" data-icon="mic">Mute microphone</button>
         <button type="button" class="wt-secondary" id="wt-end">End broadcast</button>
       </div>
       <p class="wt-note" id="wt-microphone-note" hidden>The microphone is muted. Unmute it before talking.</p>
@@ -69,11 +70,11 @@
     <section class="wt-invite" id="wt-invite" hidden aria-labelledby="wt-invite-title">
       <div class="wt-invite-fields">
         <h3 id="wt-invite-title">Invite listeners</h3>
-        <p class="wt-note">Share this link or scan the QR code. It includes the chosen connection route. Listeners wait for your approval unless you turn it off before starting.</p>
+        <p class="wt-note">Share this link or scan the QR code. It includes the chosen connection route. Listeners wait for your approval unless they know your passphrase or you let everyone in.</p>
         <label for="wt-link">Listener link</label>
         <div class="wt-link-row">
           <input id="wt-link" type="text" readonly spellcheck="false" autocomplete="off">
-          <button type="button" id="wt-copy">Copy link</button>
+          <button type="button" id="wt-copy" data-icon="copy">Copy link</button>
         </div>
         <p class="wt-note wt-invite-feedback" id="wt-invite-feedback" aria-live="polite"></p>
       </div>
@@ -86,6 +87,7 @@
   </div>
 
   <div id="wt-listener" hidden>
+    {% include "partials/paired-join-phrase.html" %}
     <div class="paired-start-row" data-pairing-actions="join">
         <button type="button" id="wt-connect-listener" hidden>Join</button>
         <span id="wt-connection-icons"></span>
@@ -95,7 +97,7 @@
     </div>
     <p class="wt-note" id="wt-playback-note" hidden>Your browser paused audio. Choose Unmute to hear the host.</p>
     <div class="wt-listener-actions">
-      <button type="button" id="wt-mute" aria-pressed="false">Mute</button>
+      <button type="button" id="wt-mute" aria-pressed="false" data-icon="volume-2">Mute</button>
       <button type="button" class="wt-secondary" id="wt-leave">Leave</button>
     </div>
     <p class="wt-note" id="wt-listener-help">Direct invitations connect automatically. For Cloud relay, review the route and choose Join. Your microphone is never requested. Keep this page open to hear the host.</p>
