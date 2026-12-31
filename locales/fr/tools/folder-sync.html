@@ -25,7 +25,7 @@
       <p id="discovery-status" role="status" aria-live="polite"></p>
       <ul id="discovery-list" class="paired-nearby-list"></ul>
       <div class="paired-actions">
-        <button type="button" id="discovery-refresh">Actualiser les connexions</button>
+        <button type="button" id="discovery-refresh" data-icon="refresh-cw">Actualiser les connexions</button>
         <button type="button" id="discovery-close">Arrêter la recherche</button>
       </div>
       <p class="field-note">Choisissez d’abord le dossier de cet appareil, puis «&nbsp;Rejoindre&nbsp;». L’autre appareil vous approuve avant que les dossiers soient comparés.</p>
@@ -60,10 +60,12 @@
   <div class="sync-grid" id="sync-grid" data-pairing-setup>
     <section id="host-panel" class="sync-card" aria-labelledby="host-heading">
       <h2 id="host-heading">Démarrer une synchronisation</h2>
-      <p class="card-lede">Ouvrez une synchronisation ici, puis rejoignez-la depuis l’autre appareil. Vous approuvez cet appareil avant que les dossiers soient comparés.</p>
+      <p class="card-lede">Ouvrez une synchronisation ici, puis rejoignez-la depuis l’autre appareil. Par défaut, vous approuvez cet appareil avant que les dossiers soient comparés.</p>
+      {% include "partials/paired-admission.html" %}
+      <p class="sync-help">Un appareil qui entre voit la liste des fichiers de ce dossier et peut le synchroniser dans le sens choisi ci-dessus. Ne laissez entrer que des appareils de confiance.</p>
       <div class="sync-option">
         <label><input type="checkbox" id="host-discoverable" aria-describedby="host-discovery-help" data-no-remember> Afficher dans les connexions disponibles</label>
-        <p id="host-discovery-help" class="field-note">Cochez cette case avant de démarrer pour afficher le code d’invitation dans le réseau ou le groupe privé sélectionné ci-dessus. Aucun nom de dossier ou de fichier n’y figure, et vous approuvez toujours l’appareil qui vous rejoint.</p>
+        <p id="host-discovery-help" class="field-note">Cochez cette case avant de démarrer pour afficher le code d’invitation dans le réseau ou le groupe privé sélectionné ci-dessus. Aucun nom de dossier ou de fichier n’y figure.</p>
       </div>
       <div class="run-row">
         <div class="paired-start-row" data-pairing-actions="host">
@@ -77,6 +79,7 @@
       <div role="region" id="request-panel" class="paired-requests paired-host-requests" hidden aria-labelledby="request-heading" data-pairing-requests>
         <h3 id="request-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <ul id="guest-requests" class="sync-requests" aria-live="polite"></ul>
       </div>
       <div id="host-invitation" class="sync-invite" hidden>
@@ -85,7 +88,7 @@
           <input type="text" id="share-link" readonly spellcheck="false" dir="ltr" data-no-remember>
         </div>
         <div class="run-row">
-          <button type="button" id="copy-link">Copier le lien de synchronisation</button>
+          <button type="button" id="copy-link" data-icon="copy">Copier le lien de synchronisation</button>
           <span id="copy-status" role="status" aria-live="polite"></span>
         </div>
         <p class="sync-help">Ouvrez ce lien sur l’autre appareil et gardez cette page ouverte. Un seul appareil à la fois peut se synchroniser avec celui-ci.</p>
@@ -108,6 +111,7 @@
         <input type="text" id="guest-note" maxlength="80" autocomplete="off" placeholder="Par exemple, mon ordinateur portable" data-no-remember>
         <p class="field-note">Votre note parvient à l’autre appareil par la connexion chiffrée.</p>
       </div>
+      {% include "partials/paired-join-phrase.html" %}
       <div class="run-row">
         <div class="paired-start-row" data-pairing-actions="join">
           <button type="button" id="guest-connect" class="big">Demander à synchroniser</button>

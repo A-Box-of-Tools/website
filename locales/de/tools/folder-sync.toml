@@ -61,7 +61,7 @@ plural = "Ordner und Dateien"
 choose = "einen Ordner"
 
 [[facts]]
-text = "Genehmigung erforderlich"
+text = "Sie entscheiden, wer beitritt"
 [[facts]]
 text = "Verschlüsselt von Gerät zu Gerät"
 [[facts]]
@@ -81,8 +81,7 @@ body = """
       Peer-Verbindung trägt nur einen verschlüsselten Steuerkanal und die
       Anfrage des beitretenden Geräts mit einer optionalen Notiz. Eine Notiz
       ist selbst gewählter Text, keine geprüfte Identität. Jeweils ein Gerät
-      kann mit dem Host synchronisieren, und bis zu vier Anfragen können
-      warten. Der beitretende Browser speichert lokal einen zufälligen
+      kann mit dem Host synchronisieren, und bis zu vier Anfragen können warten. Sie können stattdessen Geräte, die eine Passphrase kennen, oder alle Geräte ohne Nachfrage hineinlassen; ein solches Gerät sieht die Dateiliste ohne Ihre Genehmigung und synchronisiert in der von Ihnen gewählten Richtung. Der beitretende Browser speichert lokal einen zufälligen
       Genehmigungsnachweis und legt ihn nur über den verschlüsselten
       Peer-Kanal vor, damit er sich ohne erneute Genehmigung wieder mit
       derselben Sitzung verbinden kann. Das Beenden der Synchronisierung oder
@@ -234,7 +233,7 @@ q = "Müssen die beiden Geräte im selben Netzwerk sein?"
 a = "Ja. Die Dateien gehen direkt zwischen den Geräten, daher brauchen sie ein Netzwerk, in dem sie einander erreichen, also dasselbe WLAN, dasselbe Ethernet-Netz oder denselben Handy-Hotspot. Beide brauchen außerdem Internetzugang für die Vermittlung. Gastnetze, Client-Isolierung, Firewalls und VPNs können die Verbindung blockieren. Für Geräte in verschiedenen Netzwerken gibt es kein Relais."
 [[faq]]
 q = "Kann jemand anderes meiner Synchronisierung beitreten?"
-a = "Nur mit Ihrer Genehmigung. Mit einem Synchronisierungslink oder einem gelisteten Einladungscode kann ein Gerät um Beitritt bitten, und Sie genehmigen jede Anfrage oder lehnen sie ab, bevor irgendetwas über Ihren Ordner gesendet wird. Jeweils ein Gerät kann mit Ihrem synchronisieren. Eine Notiz in der Anfrage ist selbst gewählter Text. Vergewissern Sie sich daher, dass Sie Gerät und Zeitpunkt wiedererkennen, bevor Sie genehmigen."
+a = "Standardmäßig nur mit Ihrer Genehmigung. Mit einem Synchronisierungslink oder einem gelisteten Einladungscode kann ein Gerät um Beitritt bitten, und Sie genehmigen jede Anfrage oder lehnen sie ab, bevor irgendetwas über Ihren Ordner gesendet wird. Sie können auch eine Passphrase festlegen, mit der ein Gerät sofort beitritt, oder alle hineinlassen; dann kann jeder mit dem Link oder Code Ihre Dateiliste sehen und mit Ihrem Ordner synchronisieren. Jeweils ein Gerät kann mit Ihrem synchronisieren. Eine Notiz in der Anfrage ist selbst gewählter Text. Vergewissern Sie sich daher, dass Sie Gerät und Zeitpunkt wiedererkennen, bevor Sie genehmigen."
 [[faq]]
 q = "Kann ich verhindern, dass das andere Gerät meinen Ordner ändert?"
 a = "Ja. Stellen Sie dieses Gerät vor dem Start auf „Nur senden“. Das andere Gerät kann dann Dateien aus Ihrem Ordner kopieren, aber nicht hineinschreiben, und diese Seite lehnt jeden Plan ab, der das täte. „Nur empfangen“ funktioniert umgekehrt. Dateien kommen herein und keine Ihrer Dateien wird gesendet, Ihre Dateiliste wird aber trotzdem verglichen."

@@ -11,6 +11,7 @@ import { createDiscoveryGroupControl, appendConnectionIcons } from './shared/pee
 import { createApprovalPrompt } from './shared/peer-approval-ui.js';
 import { createRequestSignal, KNOCK } from './shared/peer-request-signal.js';
 import { createChime } from './shared/chime.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 
 const $ = (id) => document.getElementById(id);
 let invalidInvitationTransport = false;
@@ -57,6 +58,7 @@ const requestSignal = createRequestSignal({
 const approvalPrompt = createApprovalPrompt({
   dialog: $('pairing-request-dialog'),
   signal: requestSignal,
+  popup: () => admission.popup(),
   isActive: () => role === 'host' && !pageSuspended,
   canApprove: () => session.viewerCount === 0,
   onApprove: id => session.approve(id),
@@ -246,8 +248,14 @@ function updateControls() {
   $('viewer-code').readOnly = busy;
   $('viewer-name').readOnly = busy;
   $('host-invitation').hidden = !hosting || !invitation;
-  requestSignal.host(hosting);
+  admission.lock(busy);
+  joinPhrase.show({ idle: !busy, asking: viewing && waiting });
+  requestSignal.host(hosting && admission.mode() !== 'all');
 }
+
+const admission = createAdmissionControl({ tool: 'share-tab', onChange: () => updateControls() });
+let joining = null, waiting = false;
+const joinPhrase = createJoinPhrase({ tool: 'share-tab', code: () => joining, send: (proof) => session.prove(proof) });
 
 const session = new TabSession({
   onDiscovery(publication) {
@@ -258,6 +266,8 @@ const session = new TabSession({
     if (key === 'connection.stopped' || !role || (sessionRole && sessionRole !== role)) return;
     const currentRole = role;
     status(currentRole === 'host' ? 'host-status' : 'viewer-status', key, terminal.has(key));
+    waiting = key === 'viewer.waiting';
+    updateControls();
     if (terminal.has(key) && currentRole === 'viewer') {
       stopAll(key, 'viewer');
     } else if (terminal.has(key) && currentRole === 'host' && !session.role) {
@@ -311,6 +321,9 @@ function stopAll(key = 'connection.stopped', previousRole = role) {
   closeDiscovery();
   linkCopy.invalidate();
   session.stop();
+  admission.close();
+  joining = null;
+  waiting = false;
   capture.stop();
   $('local-video').srcObject = null;
   $('host-preview-panel').hidden = true;
@@ -326,6 +339,7 @@ async function startHost() {
   if (role || !canCapture || !canConnect) return;
   const transport = transportControl.value();
   if (!transport || invalidInvitationTransport) { status('host-status', 'transport.invalid', true); return; }
+  if (!admission.check()) return;
   stopAll();
   const owner = revision;
   role = 'host';
@@ -343,7 +357,10 @@ async function startHost() {
     $('local-video').play().catch(() => {});
     const code = makeCode();
     if ($('host-discoverable').checked) status('host-publication-status', 'discovery.not-published');
-    await session.startHost(stream, code, { discoverable: $('host-discoverable').checked, transport, discoveryGroup: groupControl.id() });
+    await admission.open(code);
+    if (owner !== revision || role !== 'host') return;
+    await session.startHost(stream, code, { discoverable: $('host-discoverable').checked, transport, discoveryGroup: groupControl.id(),
+      admits: admission.admits });
     if (owner !== revision || role !== 'host') return;
     invitation = viewerLink(location.href, code, transport);
     $('share-link').value = invitation;
@@ -382,9 +399,12 @@ async function connectViewer() {
   const owner = revision;
   role = 'viewer';
   $('viewer-code').value = code;
+  joining = code;
   updateControls();
   try {
-    await session.connect(code, note, { transport });
+    const proof = await joinPhrase.proof(code);
+    if (owner !== revision || role !== 'viewer') return;
+    await session.connect(code, note, { transport, proof });
     if (owner === revision && role === 'viewer') watchRoute();
   } catch (error) {
     if (owner !== revision || role !== 'viewer') return;
@@ -453,7 +473,7 @@ $('discovery-close').addEventListener('click', () => {
   $('discovery-start').focus();
 });
 $('copy-link').addEventListener('click', () => linkCopy.copy());
-for (const id of ['viewer-code', 'viewer-name']) {
+for (const id of ['viewer-code', 'viewer-name', 'join-phrase']) {
   $(id).addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
       event.preventDefault();

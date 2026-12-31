@@ -24,7 +24,7 @@ glyph = "folder-sync"
 category = "connect-devices"
 roadmap_group = "beyond"
 css_parts = ["form", "notes", "paired-tools"]
-js_parts = ["peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "room-names", "clipboard-feedback", "peer-host-claim", "format", "zip", "crc32", "download"]
+js_parts = ["peer-pairing", "peer-greeting", "peer-endpoint", "peer-network", "peer-transport", "peer-discovery", "discovery-group", "peer-discovery-ui", "peer-approval-ui", "peer-request-signal", "chime", "peer-admission", "peer-admission-ui", "room-names", "clipboard-feedback", "peer-host-claim", "format", "zip", "crc32", "download"]
 lastmod = "2026-11-19"
 
 title = "Sync a Folder Between Two Devices &mdash; Browser to Browser, No Upload"
@@ -84,7 +84,7 @@ analytics_extra = ", and the tool does not pass file names, folder names, listin
 
 [[facts]]
 mark = "&#10003;"
-text = "Approval required"
+text = "You decide who joins"
 [[facts]]
 mark = "&#10003;"
 text = "Encrypted, device to device"
@@ -108,6 +108,9 @@ body = """
       control channel and the joining device's request, with an optional
       note. A note is self-chosen text, not verified identity. One device
       at a time can sync with the host, with up to four requests waiting.
+      You can instead let in without asking a device that knows a
+      passphrase, or every device; such a device sees the file list without
+      your approval, and syncs in the direction you chose.
       The joining browser stores a random approval receipt locally and
       presents it only over the encrypted peer channel, so it can reconnect
       to the same session without another approval. Stopping the sync, or
@@ -161,7 +164,7 @@ body = """
       the same random group code on each device; the service receives the
       code to authenticate that directory, and this tool neither saves it nor
       puts it in sync links. Anyone with the group code can see listed
-      sessions, and approval still applies."""
+      sessions, and your choice of who can join still applies."""
 [[privacy]]
 title = "Writes are whole or not at all, and nothing is deleted."
 body = """
@@ -192,7 +195,7 @@ title = "Choose the folder on each device."
 body = " Choose a folder, and allow the browser to change it if this device should receive files. Pick what each device does: Send and receive, Send only, or Receive only. System files, temporary copies and names one of Windows, macOS or Linux cannot store are left out and listed."
 [[howto]]
 title = "Start on one device, join from the other."
-body = " Choose Start a sync, then open the sync link on the other device, or have it choose Find connections and Join if you showed the sync in Available connections. Approve the request you recognise; nothing about either folder is sent before you do."
+body = " Choose Start a sync, then open the sync link on the other device, or have it choose Find connections and Join if you showed the sync in Available connections. Approve the request you recognise; nothing about either folder is sent before you do, unless you set a passphrase or let everyone in."
 [[howto]]
 title = "Check the comparison."
 body = " Both devices list every difference: files only on one side, files newer on one side, and files that differ but carry the same date. Each row shows the default, which you can change: send it, copy it here, or leave it alone. Nothing is deleted, so a file you removed on purpose should be left alone or removed on both devices."
@@ -217,7 +220,7 @@ q = "Do the two devices need to be on the same network?"
 a = "Yes. Files cross directly between the devices, so they need a network on which they can reach each other: the same Wi-Fi, Ethernet or phone hotspot. Both also need internet access for the introduction. Guest networks, client isolation, firewalls and VPNs can block the connection. There is no relay for devices on different networks."
 [[faq]]
 q = "Can someone else join my sync?"
-a = "Only with your approval. A sync link or a listed invitation code lets a device ask to join, and you approve or turn away each request before anything about your folder is sent. One device at a time can sync with yours. A note in the request is self-chosen text, so recognise the device and the moment before approving."
+a = "By default, only with your approval. A sync link or a listed invitation code lets a device ask to join, and you approve or turn away each request before anything about your folder is sent. You can also set a passphrase that lets a device in at once, or let everyone in; then anyone with the link or code can see your file list and sync with your folder. One device at a time can sync with yours. A note in the request is self-chosen text, so recognise the device and the moment before approving."
 [[faq]]
 q = "Can I stop the other device from changing my folder?"
 a = "Yes. Set this device to Send only before starting: the other device can copy files from your folder but cannot write into it, and this page refuses any plan that would. Receive only works the other way round: files come in and none of yours are sent, though your file list is still compared."
@@ -237,4 +240,4 @@ a = "The rendezvous sees the invitation code, IP addresses, connection times, We
 [schema]
 category = "UtilitiesApplication"
 description = "Compare a folder on two devices and copy missing or newer files directly between the browsers over an encrypted WebRTC connection, with approval and no upload."
-features = ["Compare two folders by path, size, date and content fingerprint", "Review and change every file's action before syncing", "Encrypted transfer directly between the two browsers, with no relay", "Mandatory approval of the joining device", "Send only and Receive only modes enforced on each device", "Received files replace old copies only when complete", "Never deletes a file", "Receive into a ZIP in browsers that cannot write folders"]
+features = ["Compare two folders by path, size, date and content fingerprint", "Review and change every file's action before syncing", "Encrypted transfer directly between the two browsers, with no relay", "You decide which device joins: approve it, set a passphrase or let everyone in", "Send only and Receive only modes enforced on each device", "Received files replace old copies only when complete", "Never deletes a file", "Receive into a ZIP in browsers that cannot write folders"]

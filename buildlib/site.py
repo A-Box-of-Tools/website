@@ -746,8 +746,9 @@ INFO_TIP_MARKUP = re.compile(r'<details\b[^>]*\bclass="(?:[^"]*\s)?info-tip[\s"]
 # first tool to leave one out would build clean and then fail in the browser
 # on a module that is not there - or, for trust.js, ship a panel that says
 # "checking" forever, which is what image-to-svg did while the check still
-# lived in each tool's main.js.
-FRAME_PARTS = ('phrases', 'trust')
+# lived in each tool's main.js. shared/js/icon-button.js names the buttons that
+# show a drawing, and the frame's own partials draw some.
+FRAME_PARTS = ('phrases', 'trust', 'icon-button')
 
 
 def wants_urls(tool):

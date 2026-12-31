@@ -14,6 +14,7 @@ import { bindTransportControl } from './shared/peer-transport-ui.js';
 import { createDiscoveryGroupControl, appendConnectionIcons } from './shared/peer-discovery-ui.js';
 import { AdmissionGrants } from './shared/peer-admission.js';
 import { createChime } from './shared/chime.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 import { createRequestSignal } from './shared/peer-request-signal.js';
 
 const $ = (id) => document.getElementById(id);
@@ -181,6 +182,7 @@ function idleViewer() {
   $('viewer-listen').hidden = true;
   $('viewer-listen').setAttribute('aria-pressed', 'false');
   $('viewer-listen').textContent = phrase('viewer.listen');
+  $('viewer-listen').dataset.icon = 'volume-x';
   $('viewer-audio-status').textContent = '';
   $('viewer-play').hidden = true;
 }
@@ -199,6 +201,18 @@ function releaseWake() {
   lock?.release().catch(() => {});
 }
 
+// The camera stays on for hours, so who may watch can change while it is.
+const admission = createAdmissionControl({ tool: 'remote-camera', onChange() {
+  const requireApproval = admission.mode() !== 'all';
+  if (cameraIntent) {
+    cameraIntent.requireApproval = requireApproval;
+    void admission.open(cameraIntent.code);
+  }
+  session.setApprovalRequired(requireApproval);
+} });
+let joining = null;
+const joinPhrase = createJoinPhrase({ tool: 'remote-camera', code: () => joining, send: (proof) => session.prove(proof) });
+
 const session = new CameraSession({
   diagnostics,
   visible: () => !document.hidden && !pageSuspended,
@@ -211,6 +225,7 @@ const session = new CameraSession({
   },
   onState(key, role) {
     if (!role) return;
+    joinPhrase.show({ idle: activeRole === null, asking: activeRole === 'viewer' && key === 'viewer.waiting' });
     const awaitingPairing = session.signalingLost && ['camera.waiting', 'camera.open-waiting', 'camera.streaming', 'connection.starting'].includes(key);
     showStatus(awaitingPairing ? session.signalingRetry ? 'connection.reconnecting' : 'connection.unavailable' : key, role);
     if (session.role === null) {
@@ -381,6 +396,8 @@ function stop(key = 'connection.stopped') {
   // Explicit Stop and navigation retire recovery before asynchronous cleanup.
   cameraIntent?.approvalGrants.clear();
   cameraIntent = null;
+  admission.close();
+  joining = null;
   resumeOnVisible = false;
   closeStopDialog();
   closeApprovalDialog();
@@ -432,7 +449,7 @@ function closeApprovalDialog({ restoreFocus = false } = {}) {
 
 function showApprovalRequest(request) {
   const dialog = $('camera-request-dialog');
-  if (dialog.open || $('camera-stop-dialog').open || session.role !== 'camera'
+  if (!admission.popup() || dialog.open || $('camera-stop-dialog').open || session.role !== 'camera'
       || document.hidden || pageSuspended || typeof dialog.showModal !== 'function') return;
   approvalDialogRevision += 1;
   approvalDialogPeer = request.id;
@@ -472,6 +489,7 @@ function showActiveRole(role) {
   $('discovery-list').hidden = role !== null;
   $('discovery-refresh').hidden = role !== null;
   $('discovery-status').hidden = role !== null;
+  joinPhrase.show({ idle: role === null });
   if (role) $('camera-workspace').dataset.active = role;
   else delete $('camera-workspace').dataset.active;
 }
@@ -620,6 +638,7 @@ function updateViewerAudio() {
   const listening = Boolean(track) && !video.muted;
   $('viewer-listen').setAttribute('aria-pressed', String(listening));
   $('viewer-listen').textContent = phrase(listening ? 'viewer.mute' : 'viewer.listen');
+  $('viewer-listen').dataset.icon = listening ? 'volume-2' : 'volume-x';
   $('viewer-audio-status').textContent = phrase(track ? listening ? 'viewer.audio-listening' : viewerAudioBlocked ? 'viewer.audio-blocked' : 'viewer.audio-available' : 'viewer.audio-none');
   $('viewer-audio-status').classList.toggle('warn', Boolean(track) && viewerAudioBlocked);
   $('viewer-sound-alert').disabled = !viewerSoundSupported || (!track && !$('viewer-sound-alert').checked);
@@ -749,12 +768,6 @@ function changeViewerAlerts() {
   updateViewerAudio();
   if (!options.motion && !options.sound) viewerAlerts.disable();
   else viewerAlerts.enable(options).catch(() => {});
-}
-
-function showApprovalPolicy() {
-  const required = $('camera-require-approval').checked;
-  $('camera-approval-policy').textContent = phrase(required ? 'camera.approval-required' : 'camera.open-access');
-  $('camera-approval-policy').classList.toggle('warn', !required);
 }
 
 function showCameraStream(stream, current) {
@@ -1060,13 +1073,14 @@ async function startCamera() {
   if (!globalThis.isSecureContext || !navigator.mediaDevices?.getUserMedia) return showStatus('camera.unsupported', 'camera');
   if (!globalThis.RTCPeerConnection) return showStatus('connection.unsupported', 'camera');
   if (!transportControl.value() || invalidInvitationTransport) return showStatus('transport.invalid', 'camera');
+  if (!admission.check()) return;
   stop();
   mode = 'camera';
   cameraIntent = { code, discoverable: $('camera-discoverable').checked,
     approvalGrants: new AdmissionGrants(),
     discoveryGroup: groupControl.id(),
     transport: transportControl.value(),
-    requireApproval: $('camera-require-approval').checked, deviceId: null,
+    requireApproval: admission.mode() !== 'all', admits: admission.admits, deviceId: null,
     audio: $('camera-audio').checked, videoBudget: Number($('camera-bandwidth').value) };
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   showActiveRole('camera');
@@ -1090,6 +1104,8 @@ async function startCamera() {
     hostCode = code;
     if ($('camera-discoverable').checked) $('camera-publication-status').textContent = phrase('discovery.not-published');
     renderDiscovery();
+    await admission.open(code);
+    if (current !== epoch) return;
     await session.startHost(stream, code, cameraIntent);
     if (current !== epoch) return;
     showCameraIdentity(code);
@@ -1136,8 +1152,11 @@ async function connectViewer() {
   $('viewer-stop').hidden = false;
   $('viewer-stop').focus();
   history.replaceState(null, '', viewerLink(location.href, code, transport));
+  joining = code;
   try {
-    await session.connect(code, $('viewer-name').value, { transport });
+    const proof = await joinPhrase.proof(code);
+    if (current !== epoch) return;
+    await session.connect(code, $('viewer-name').value, { transport, proof });
     if (current === epoch) watchDetails();
   } catch (error) {
     if (current === epoch) stop(error?.message ?? 'connection.server-failed');
@@ -1181,6 +1200,7 @@ function updateFullscreenControl() {
   const full = document.fullscreenElement === $('viewer-video-frame');
   $('viewer-fullscreen').setAttribute('aria-pressed', String(full));
   $('viewer-fullscreen').textContent = phrase(full ? 'viewer.fullscreen-exit' : 'viewer.fullscreen');
+  $('viewer-fullscreen').dataset.icon = full ? 'minimize' : 'maximize';
 }
 
 $('camera-start').addEventListener('click', startCamera);
@@ -1188,11 +1208,6 @@ $('camera-device').addEventListener('change', switchCamera);
 $('camera-bandwidth').addEventListener('change', () => {
   if (cameraIntent) cameraIntent.videoBudget = Number($('camera-bandwidth').value);
   if (session.role === 'camera') session.setVideoBudget(Number($('camera-bandwidth').value));
-});
-$('camera-require-approval').addEventListener('change', () => {
-  showApprovalPolicy();
-  if (cameraIntent) cameraIntent.requireApproval = $('camera-require-approval').checked;
-  session.setApprovalRequired($('camera-require-approval').checked);
 });
 navigator.mediaDevices?.addEventListener?.('devicechange', refreshCameras);
 $('camera-suggest').addEventListener('click', () => { $('camera-name').value = makeCode(); });
@@ -1315,7 +1330,6 @@ $('camera-name').value = makeCode();
 showActiveRole(null);
 if (code) { fillViewerCode(code); selectTransport(readTransport(location.href)); }
 startDiscovery();
-showApprovalPolicy();
 renderInvitationType();
 
 // The frame keeps its warning until every control has been initialised.

@@ -145,7 +145,7 @@ browser's encrypted WebRTC transports. Cloudflare connection logs retain
 request metadata for seven days. The page's usual third-party scripts can
 read page addresses and same-page state, so a fragment code is not treated
 as a secret from those scripts.
-Mandatory approval remains the media admission step.
+The host's admission choice (ask, passphrase or everyone) remains the media admission step.
 
 ## Optional connection discovery
 
@@ -201,7 +201,7 @@ automatically resumes a host after reload.
 Private directories are separate from the public-network directory and can
 list compatible sessions across different networks. Direct and Cloud relay
 entries appear together with the shared route, password and approval icons;
-this tool always requires approval and has no password. Discovery grants no
+this tool has no password, and its passphrase is only a way past the approval step. Discovery grants no
 media access. A Direct entry still needs a reachable route, even if it was
 found through a private group; Cloud relay is the choice for separate networks.
 

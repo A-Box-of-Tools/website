@@ -315,7 +315,7 @@ function releaseFile() {
   playing = false;
   playable = false;
   el.preview.pause();
-  el.play.textContent = '▶';
+  el.play.dataset.icon = 'play';
   el.play.setAttribute('aria-label', phrase('play.play'));
   position = 0;
   wantedTime = -1;
@@ -422,7 +422,7 @@ function step(frames) {
 function play() {
   if (!ready || loading || exporting || !playable || playing) return;
   playing = true;
-  el.play.textContent = '⏸';
+  el.play.dataset.icon = 'pause';
   el.play.setAttribute('aria-label', phrase('play.pause'));
   const mine = loadId;
   el.preview.play().catch(() => { if (mine === loadId) pause(); });
@@ -432,7 +432,7 @@ function play() {
 function pause() {
   if (!playing) return;
   playing = false;
-  el.play.textContent = '▶';
+  el.play.dataset.icon = 'play';
   el.play.setAttribute('aria-label', phrase('play.play'));
   el.preview.pause();
   // Snap to where it actually stopped, so the numbers agree with the picture.

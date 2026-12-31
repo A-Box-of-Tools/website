@@ -15,21 +15,22 @@
       <p id="discovery-status" role="status" aria-live="polite"></p>
       <ul id="discovery-list" class="paired-nearby-list"></ul>
       <div class="paired-actions">
-        <button type="button" id="discovery-refresh">Refresh connections</button>
+        <button type="button" id="discovery-refresh" data-icon="refresh-cw">Refresh connections</button>
         <button type="button" id="discovery-close">Stop looking</button>
       </div>
-      <p id="discovery-selection-help" class="field-note">Check the connection type, then Join to request a view. The host must approve you before video starts.</p>
+      <p id="discovery-selection-help" class="field-note">Check the connection type, then Join to request a view. The host lets you in before video starts.</p>
     </section>
   </section>
   <div class="tab-share-grid" id="tab-share-grid" data-pairing-setup>
     <section id="host-panel" class="tab-share-card" aria-labelledby="host-heading">
       <span class="tab-share-badge">No extension needed</span>
       <h2 id="host-heading">Share a browser tab</h2>
-      <p class="card-lede">Choose a tab, invite a viewer, and approve their request. They can watch while you browse.</p>
+      <p class="card-lede">Choose a tab, invite a viewer, and choose who can join. They can watch while you browse.</p>
       <p id="capture-support" class="tab-share-help">Start on a desktop browser that supports tab sharing. Choose a browser tab in the sharing dialog.</p>
+      {% include "partials/paired-admission.html" %}
       <div id="host-discovery-option" class="tab-share-discovery-option">
         <label><input type="checkbox" id="host-discoverable" aria-describedby="host-discovery-help" data-no-remember> Show in Available connections</label>
-        <p id="host-discovery-help" class="field-note">Choose this before sharing to list your invitation in the network or private group selected above. Your tab&rsquo;s title, address and picture are not listed. You still approve each viewer.</p>
+        <p id="host-discovery-help" class="field-note">Choose this before sharing to list your invitation in the network or private group selected above. Your tab&rsquo;s title, address and picture are not listed. Your choice of who can join still applies.</p>
       </div>
       <div class="run-row">
         <div class="paired-start-row" data-pairing-actions="host">
@@ -44,6 +45,7 @@
       <div role="region" id="request-panel" class="paired-requests paired-host-requests" hidden aria-labelledby="request-heading" data-pairing-requests>
         <h3 id="request-heading">{{ ui.tool.approval_pending }}</h3>
         <p class="paired-approval-note">{{ ui.tool.approval_session }}</p>
+        {% include "partials/paired-admission-paused.html" %}
         <ul id="viewer-requests" class="tab-share-requests" aria-live="polite"></ul>
       </div>
       <div id="host-invitation" class="tab-share-invite" hidden>
@@ -52,10 +54,10 @@
           <input type="text" id="share-link" readonly spellcheck="false" dir="ltr" data-no-remember>
         </div>
         <div class="run-row">
-          <button type="button" id="copy-link">Copy viewer link</button>
+          <button type="button" id="copy-link" data-icon="copy">Copy viewer link</button>
           <span id="copy-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="tab-share-help">Keep this page and the selected tab open. Only a viewer you approve receives video. One viewer can watch at a time.</p>
+        <p class="tab-share-help">Keep this page and the selected tab open. Only a viewer you let in receives video. One viewer can watch at a time.</p>
       </div>
       <div id="host-preview-panel" class="tab-share-video" hidden>
         <video id="local-video" autoplay muted playsinline aria-label="Preview of the tab you are sharing"></video>
@@ -69,7 +71,7 @@
     <section id="viewer-panel" class="tab-share-card" aria-labelledby="viewer-heading">
       <span class="tab-share-badge">Read-only live view</span>
       <h2 id="viewer-heading">Watch a shared tab</h2>
-      <p class="card-lede">Use the host&rsquo;s invitation. The host must approve you before video starts.</p>
+      <p class="card-lede">Use the host&rsquo;s invitation. The host lets you in before video starts.</p>
       <div id="viewer-fields">
         <div id="online-viewer-fields" class="field">
           <label for="viewer-code">Viewer link or tab code</label>
@@ -80,6 +82,7 @@
           <input type="text" id="viewer-name" maxlength="80" autocomplete="off" placeholder="For example, my laptop" data-no-remember>
           <p class="field-note">Your note goes to the host over the encrypted connection.</p>
         </div>
+        {% include "partials/paired-join-phrase.html" %}
       </div>
       <p class="tab-share-help">Pairing contacts our introduction service and exchanges network addresses with the other browser. This device does not need screen, camera or microphone permission.</p>
       <div class="run-row">
@@ -96,7 +99,7 @@
         </div>
         <div class="tab-share-video-controls" role="group" aria-label="Live video controls">
           <button type="button" id="viewer-play" hidden>Play live video</button>
-          <button type="button" id="viewer-fullscreen">Full screen</button>
+          <button type="button" id="viewer-fullscreen" data-icon="maximize">Full screen</button>
         </div>
         <p class="tab-share-help">You are watching video. You cannot click, type or scroll in the host&rsquo;s tab, and page text is not selectable. Anything you can see can still be captured or recorded on your device.</p>
       </div>
@@ -107,9 +110,9 @@
   <details class="tab-share-details">
     <summary>What is shared, and how the connection works</summary>
     <p>The browser captures the selected tab&rsquo;s picture, including visible signed-in content. Close private panels before sharing. Tab audio, your microphone and your camera are not requested. Selecting another browser tab does not automatically share it.</p>
-    <p>A control connection carries the viewer&rsquo;s request. Video is attached only after host approval and the viewer&rsquo;s acknowledgement. Viewer actions have no remote-control path to the host.</p>
+    <p>A control connection carries the viewer&rsquo;s request. Video is attached only after the host lets the viewer in, by approval, by passphrase or by letting everyone in, and after the viewer&rsquo;s acknowledgement. Viewer actions have no remote-control path to the host.</p>
     <p>Direct is the default and uses no public STUN server or internet relay. Optional Cloud relay forwards encrypted traffic through the relay service and needs internet throughout. The connection mode never changes automatically. Pairing uses rendezvous.abox.tools for setup messages, never video or viewer notes.</p>
-    <p>Discovery is optional. A host can list their invitation code for the selected network or private group. Network matching uses the public IPv4 address or IPv6 network prefix, page address and tool, not a scan of your Wi-Fi. Private groups use a shared random code and can list devices on different networks; they do not also appear in the network list. A match does not prove that a device is trusted or reachable, and a group code does not replace viewer approval.</p>
+    <p>Discovery is optional. A host can list their invitation code for the selected network or private group. Network matching uses the public IPv4 address or IPv6 network prefix, page address and tool, not a scan of your Wi-Fi. Private groups use a shared random code and can list devices on different networks; they do not also appear in the network list. A match does not prove that a device is trusted or reachable, and a group code does not replace the host&rsquo;s choice of who can join.</p>
     <p>Use the same reachable Wi-Fi, Ethernet or hotspot. This page does not create a hotspot, Wi-Fi Direct or Bluetooth connection. Network isolation, firewalls, VPN routes and browser local-network permissions can block a connection. Local address settings do not prove that traffic stays inside a building.</p>
     <p>Stop sharing, use the browser&rsquo;s Stop sharing control, or close this page to end capture. Hiding this control tab while browsing the selected tab keeps sharing where the browser permits. When capture ends, choosing a tab again always needs a new click and browser permission.</p>
   </details>
@@ -143,10 +146,10 @@
     <span data-phrase="discovery.join-direct">Join {code} via Direct</span>
     <span data-phrase="discovery.join-relay">Join {code} via Cloud relay</span>
     <span data-phrase="discovery.publishing">Listing your invitation in Available connections&hellip;</span>
-    <span data-phrase="discovery.published">Your invitation is listed in the selected network or private group. Video still needs your approval.</span>
+    <span data-phrase="discovery.published">Your invitation is listed in the selected network or private group. Your choice of who can join still applies.</span>
     <span data-phrase="discovery.not-published">Your invitation is not listed yet. You can still share the viewer link.</span>
-    <span data-phrase="viewer.waiting">Your request reached the host. Waiting for approval; no video is being sent yet.</span>
-    <span data-phrase="viewer.approved">The host approved you. Waiting for live tab video.</span>
+    <span data-phrase="viewer.waiting">Your request reached the host. Waiting to be let in; no video is being sent yet.</span>
+    <span data-phrase="viewer.approved">The host let you in. Waiting for live tab video.</span>
     <span data-phrase="viewer.streaming">Watching live video of the host&rsquo;s tab. This view cannot control the host.</span>
     <span data-phrase="viewer.denied">The host turned away your request. Check with them before trying again.</span>
     <span data-phrase="viewer.play">Your browser paused playback. Choose Play live video to continue.</span>

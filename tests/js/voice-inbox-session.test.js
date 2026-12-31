@@ -234,7 +234,7 @@ function microphone() {
   return { track, stream: { getTracks: () => [track], getAudioTracks: () => [track] } };
 }
 
-function harness(t, { role = 'host', mediaDevices, passwordProof = null, remoteGate, audioSession, name = 'Alice', transport = 'direct', requireApproval } = {}) {
+function harness(t, { role = 'host', mediaDevices, passwordProof = null, remoteGate, audioSession, name = 'Alice', transport = 'direct', requireApproval, admits } = {}) {
   const clock = new Clock();
   const sockets = [];
   const peers = [];
@@ -307,7 +307,7 @@ function harness(t, { role = 'host', mediaDevices, passwordProof = null, remoteG
     async getStats() { return this.stats || new Map(); }
   }
   const session = new InboxSession({
-    role, transport, requireApproval, code: CODE, key: role === 'host' ? KEY : SENDER_KEY,
+    role, transport, requireApproval, admits, code: CODE, key: role === 'host' ? KEY : SENDER_KEY,
     roomName: 'Support desk', passwordProof, ...(name === null ? {} : { name }),
     endpoint: 'ws://127.0.0.1:8794', Socket, Peer, clock, audioSession,
     mediaDevices: mediaDevices || { async getUserMedia(options) {
@@ -1323,6 +1323,22 @@ test('hosts fail closed when approval policy is missing or different in the work
     assert.equal(ws.closed, true);
     assert.equal(h.peers.length, 0);
   }
+});
+
+test('a request the host rule lets in is approved unseen, and shown only if the room refuses it', async t => {
+  const right = 'P'.repeat(43);
+  const h = harness(t, { requireApproval: true, admits: proof => proof === right });
+  const ws = await h.begin({ ...hostReady(), approval: true });
+  ws.message({ type: 'request', id: ID_A, name: 'Ann', generation: GEN_A });
+  await flush();
+  assert.deepEqual(h.requests.at(-1), [{ id: ID_A, name: 'Ann' }]);
+  ws.message({ type: 'request', id: ID_A, name: 'Ann', generation: GEN_A, proof: right });
+  await flush();
+  assert.deepEqual(ws.sent.at(-1), { type: 'approve', to: ID_A, generation: GEN_A });
+  assert.deepEqual(h.requests.at(-1), []);
+  ws.message({ type: 'request-error', id: ID_A, error: 'full', generation: GEN_A });
+  await flush();
+  assert.deepEqual(h.requests.at(-1), [{ id: ID_A, name: 'Ann' }]);
 });
 
 test('host request actions wait for acknowledgement and never begin a peer before admitted join', async t => {

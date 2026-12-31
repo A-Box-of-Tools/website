@@ -444,6 +444,8 @@ function drawPreviews(outputs) {
     };
     const previous = button('preview.previous');
     const next = button('preview.next');
+    previous.dataset.icon = 'chevron-left';
+    next.dataset.icon = 'chevron-right';
     const label = document.createElement('label');
     label.textContent = phrase('preview.jump');
     label.htmlFor = `preview-jump-${table.n}`;

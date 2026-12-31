@@ -39,8 +39,8 @@
       <p class="count"></p>
       <div class="toolbar-actions">
         <button type="button" id="sample" class="ghost">Probar un ejemplo</button>
-        <button type="button" id="swap" class="ghost">Cambiar los lados</button>
-        <button type="button" id="clear" class="ghost danger">Vaciar</button>
+        <button type="button" id="swap" class="ghost" data-icon="arrow-left-right">Cambiar los lados</button>
+        <button type="button" id="clear" class="ghost danger" data-icon="trash">Vaciar</button>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
     <div class="toolbar">
       <p class="count" id="result-note">Todavía nada.</p>
       <div class="toolbar-actions">
-        <button type="button" id="copy" class="ghost" disabled>Copiar</button>
+        <button type="button" id="copy" class="ghost" disabled data-icon="copy">Copiar</button>
         <a id="download" class="primary as-button" hidden download>Descargar</a>
       </div>
     </div>
@@ -99,8 +99,8 @@
       <div class="toolbar">
         <p id="change-position" class="count" role="status" aria-live="polite"></p>
         <div class="toolbar-actions">
-          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled>Cambio anterior</button>
-          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled>Cambio siguiente</button>
+          <button type="button" id="previous-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-up">Cambio anterior</button>
+          <button type="button" id="next-change" class="ghost" aria-controls="diff-view" disabled data-icon="chevron-down">Cambio siguiente</button>
         </div>
       </div>
       <p id="change-limit" class="count"></p>

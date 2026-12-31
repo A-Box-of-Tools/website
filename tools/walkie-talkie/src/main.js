@@ -10,6 +10,7 @@ import { bindTransportControl } from './shared/peer-transport-ui.js';
 import { createApprovalList } from './shared/peer-approval-ui.js';
 import { createRequestSignal, KNOCK } from './shared/peer-request-signal.js';
 import { createChime } from './shared/chime.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 import { createVoiceIdentityCache } from './shared/voice-identity.js';
 
 activateChannel();
@@ -30,7 +31,7 @@ function activateChannel() {
     'microphone', 'microphone-note', 'resume-microphone', 'end', 'invite', 'link', 'copy',
     'invite-feedback', 'qr', 'qr-error', 'listener', 'listening', 'playback-note',
     'mute', 'leave', 'audio', 'nearby', 'channels', 'empty', 'refresh',
-    'require-approval', 'requests', 'requests-panel', 'discovery-status', 'connect-listener', 'connection-icons', 'publication', 'setup', 'room-name', 'discover',
+    'requests', 'requests-panel', 'discovery-status', 'connect-listener', 'connection-icons', 'publication', 'setup', 'room-name', 'discover',
   ].map(id => [id, element(id)]));
   const hostStorage = 'walkie-talkie.host';
   const listenerStorage = 'walkie-talkie.listener';
@@ -131,6 +132,7 @@ function activateChannel() {
   });
   const approvalRequests = createApprovalList({
     list: ui.requests, section: ui['requests-panel'], signal: requestSignal,
+    popup: () => admission.popup(),
     template: document.getElementById('pairing-request-row'),
     dialog: document.getElementById('pairing-request-dialog'),
     isActive: () => role === 'host' && hostActive && !pageSuspended,
@@ -138,6 +140,15 @@ function activateChannel() {
     onApprove: id => session?.approve(id), onDeny: id => session?.deny(id),
     focusFallback: () => ui.end,
   });
+  const admission = createAdmissionControl({ tool: 'walkie-talkie', onChange: () => updateHostControls() });
+  // A session saved before there was a choice says only whether it asks.
+  const admissionOf = identity => identity.admission ?? (identity.requireApproval === true ? 'ask' : 'all');
+  let joinProof = null;
+  let waitingApproval = false;
+  const joinPhrase = createJoinPhrase({ tool: 'walkie-talkie', code: () => listenerIdentity?.code ?? null, send: proof => {
+    joinProof = { code: listenerIdentity.code, proof };
+    session?.prove(proof);
+  } });
   const transportControl = bindTransportControl({ onChange: () => {
     transportControl.route(null);
     updateHostControls();
@@ -158,7 +169,7 @@ function activateChannel() {
     if (typeof credentials.roomName === 'string') ui['room-name'].value = credentials.roomName;
     // A channel created before discovery was offered keeps its private link.
     ui.discover.checked = credentials.discover === true;
-    ui['require-approval'].checked = credentials.requireApproval === true;
+    admission.restore(admissionOf(credentials), credentials.admissionPhrase);
   }
 
   function renderRole() {
@@ -274,11 +285,11 @@ function activateChannel() {
     ui.setup.hidden = hostActive;
     ui['room-name'].disabled = starting || preparingCredentials;
     ui.discover.disabled = starting || preparingCredentials;
-    ui['require-approval'].disabled = hostActive || starting || preparingCredentials || Boolean(session) || hostNeedsResume;
+    admission.lock(hostActive || starting || preparingCredentials || Boolean(session) || hostNeedsResume);
     approvalRequests.refresh();
     // Nobody asks to join a channel that admits without approval, so the
     // switch for the sound is not offered for one.
-    requestSignal.host(role === 'host' && (hostActive || starting) && ui['require-approval'].checked);
+    requestSignal.host(role === 'host' && (hostActive || starting) && admission.mode() !== 'all');
     renderRole();
     ui.transmit.hidden = !hostActive;
     ui.invite.hidden = !hostActive || !ui.link.value;
@@ -290,6 +301,7 @@ function activateChannel() {
     ui.toggle.textContent = phrase(handsFree ? 'toggle-stop' : 'toggle-start');
     ui.microphone.setAttribute('aria-pressed', String(microphoneMuted));
     ui.microphone.textContent = phrase(microphoneMuted ? 'microphone-unmute' : 'microphone-mute');
+    ui.microphone.dataset.icon = microphoneMuted ? 'mic-off' : 'mic';
     ui['microphone-note'].hidden = !microphoneMuted;
     ui['resume-microphone'].hidden = !hostActive || captureState === 'ready';
     ui['resume-microphone'].disabled = microphoneResuming;
@@ -305,10 +317,12 @@ function activateChannel() {
     const needsConfirmation = role === 'listener' && transportMode(listenerIdentity?.transport) === 'relay'
       && !listenerIdentity?.confirmed && !listenerLeft && !listenerEnded;
     ui['connect-listener'].hidden = !needsConfirmation;
+    joinPhrase.show({ asking: waitingApproval });
     ui['connect-listener'].disabled = starting || pageSuspended;
     const silent = listenerMuted || playbackBlocked;
     ui.audio.muted = listenerMuted;
     ui.mute.textContent = phrase(silent ? 'listener-unmute' : 'listener-mute');
+    ui.mute.dataset.icon = silent ? 'volume-x' : 'volume-2';
     ui.mute.setAttribute('aria-pressed', String(silent));
     ui.mute.disabled = listenerLeft || listenerEnded;
     ui.leave.disabled = listenerLeft;
@@ -317,6 +331,7 @@ function activateChannel() {
   }
 
   function renderState(key, detail = {}) {
+    waitingApproval = role === 'listener' && key === 'listener-approval';
     if (role === 'listener' && typeof detail.approval === 'boolean' && listenerIdentity) listenerIdentity.approval = detail.approval;
     const connecting = ['host-starting', 'host-reconnecting', 'listener-connecting', 'listener-reconnecting'].includes(key);
     transportControl.route(detail.directReady ? detail.route || 'unknown' : connecting ? 'unknown' : null);
@@ -463,6 +478,8 @@ function activateChannel() {
       transport: transportMode(identity.transport),
       listenKey: role === 'host' ? identity.listenKey : undefined,
       requireApproval: role === 'host' ? identity.requireApproval === true : undefined,
+      admits: admission.admits,
+      proof: role === 'listener' && joinProof?.code === identity.code ? joinProof.proof : null,
       clientKey: role === 'listener' ? identity.clientKey : undefined,
       onRequests: rows => {
         if (generation === sessionGeneration && role === 'host') approvalRequests.update(rows.map(row => ({ ...row, name: row.name || phrase('listener-anonymous-name', { id: row.id.slice(0, 8) }) })));
@@ -544,13 +561,13 @@ function activateChannel() {
 
   async function prepareCredentials() {
     let identity = credentials;
-    if (!identity || (identity.requireApproval === true) !== ui['require-approval'].checked || transportMode(identity.transport) !== transportControl.value()
+    if (!identity || (identity.requireApproval === true) !== (admission.mode() !== 'all') || transportMode(identity.transport) !== transportControl.value()
         || (identity.discoveryGroup || null) !== groupControl.id() || await channelCode(identity.key) !== identity.code) {
       const key = randomKey();
       identity = { code: await channelCode(key), key, listenKey: randomKey() };
     }
     if (!hostWanted && !resumeHostOnReturn) return null;
-    credentials = { ...identity, requireApproval: ui['require-approval'].checked, roomName: ui['room-name'].value.trim(), discover: ui.discover.checked,
+    credentials = { ...identity, requireApproval: admission.mode() !== 'all', admission: admission.mode(), admissionPhrase: admission.phrase(), roomName: ui['room-name'].value.trim(), discover: ui.discover.checked,
       transport: transportControl.value(), discoveryGroup: groupControl.id() };
     writeStored(hostStorage, credentials);
     return credentials;
@@ -592,6 +609,7 @@ function activateChannel() {
       const name = ui['room-name'].value.trim();
       ui['room-name'].setCustomValidity(name && name.length <= 80 && !/[\u0000-\u001f\u007f-\u009f]/.test(name) ? '' : phrase('name-invalid'));
       if (!ui['room-name'].reportValidity()) return;
+      if (!admission.check()) return;
     }
     resumeHostOnReturn = false;
     clearHostResumeTimer();
@@ -610,7 +628,7 @@ function activateChannel() {
     // Inside the click that starts the channel and before anything is awaited:
     // see arm() in peer-request-signal.js. A channel that restarts itself on
     // the way back from the background has no click, and takes the next one.
-    if (ui['require-approval'].checked) requestSignal.arm();
+    if (admission.mode() !== 'all') requestSignal.arm();
     const epoch = ++sourceEpoch;
     releaseTransmission();
     renderState('host-starting');
@@ -621,6 +639,7 @@ function activateChannel() {
         try { identity = await prepareCredentials(); }
         finally { preparingCredentials = false; }
       }
+      if (identity) await admission.open(identity.code);
       if (epoch !== sourceEpoch || pageSuspended || document.hidden) return;
       if (session) {
         sessionGeneration++;

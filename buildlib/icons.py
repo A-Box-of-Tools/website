@@ -26,6 +26,7 @@ on a hub card and the 2rem one beside a tool's heading without a second copy.
 """
 
 import re
+from urllib.parse import quote
 
 from . import site as sitelib
 
@@ -78,3 +79,38 @@ def load_all(root, names):
     eighteen kilobytes of geometry.
     """
     return {name: inner(root, name) for name in sorted(set(names))}
+
+
+# The two ways a source names a button's drawing: in the markup, and in the
+# script that swaps it, `button.dataset.icon = playing ? 'pause' : 'play'`.
+MARKUP_NAME = re.compile(r'\bdata-icon="([^"]*)"')
+SCRIPT_NAME = re.compile(r'\bdataset\.icon = ([^;]+);')
+QUOTED = re.compile(r"'([^']*)'")
+
+
+def button_icons(texts):
+    """The icons a tool's buttons ask for, out of its markup and its scripts."""
+    names = set()
+    for text in texts:
+        names.update(MARKUP_NAME.findall(text))
+        for value in SCRIPT_NAME.findall(text):
+            names.update(QUOTED.findall(value))
+    return names
+
+
+def icon_rules(root, names):
+    """One rule per icon, giving shared/css/icon-button.css its mask.
+
+    In the stylesheet rather than as an <svg> inside the button, because the
+    scripts write their buttons' words with textContent and would write the
+    drawing away with them. Only the names a tool uses, so a page does not
+    carry a drawing it never shows.
+    """
+    rules = []
+    for name in sorted(names):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+               'stroke="#000" stroke-width="2" stroke-linecap="round" '
+               f'stroke-linejoin="round">{inner(root, name)}</svg>')
+        rules.append(f'button[data-icon="{name}"] '
+                     f'{{ --icon: url("data:image/svg+xml,{quote(svg, safe="/:=")}"); }}\n')
+    return ''.join(rules)

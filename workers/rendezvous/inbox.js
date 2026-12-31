@@ -367,6 +367,13 @@ export class Inbox {
     if (value.generation !== owner.generation || who.generation !== owner.generation) {
       this.send(ws, { type: "error", error: "stale" }); return;
     }
+    // Someone waiting can show the host that they know its passphrase. The room
+    // neither checks nor keeps the proof: admission stays the host's decision.
+    if (who.role === "sender" && value.type === "proof" && fields(value, ["type", "generation", "proof"])
+        && validKey(value.proof) && who.verified && !admitted(who)) {
+      this.send(host, { type: "request", id: who.id, name: who.name, generation: owner.generation, proof: value.proof });
+      return;
+    }
     if (who.role === "host" && ["approve", "deny"].includes(value.type)
         && fields(value, ["type", "generation", "to"]) && identity(value.to)) {
       this.decide(ws, owner, value); return;

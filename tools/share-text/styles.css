@@ -193,7 +193,8 @@ button.danger {
    direct attempt; a breath between the primary action and the fallback keeps
    them from reading as one row. */
 #relayrow:not([hidden]) ~ #retryrow,
-#mode-retryrow:not([hidden]) + #retryrow { margin-top: 0.75rem; }
+#mode-retryrow:not([hidden]) + #retryrow,
+#leaverow { margin-top: 0.75rem; }
 
 #received {
   padding: 0.75rem;

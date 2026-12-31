@@ -21,6 +21,7 @@ import { openJoinedPage, consumeJoinedPage } from './shared/peer-join.js';
 import { createApprovalPrompt } from './shared/peer-approval-ui.js';
 import { createRequestSignal } from './shared/peer-request-signal.js';
 import { AdmissionGrants, createAdmissionCache, validAdmissionToken } from './shared/peer-admission.js';
+import { createAdmissionControl, createJoinPhrase } from './shared/peer-admission-ui.js';
 import { shareConfiguration, shareCandidate, shareDescription } from './transport.js';
 
 // The environment's address, named in this page's
@@ -128,6 +129,11 @@ let hostRetry = 0;
 let attempts = 0;
 let suggestion = '';
 let isPrivate = true;        // captured when sharing starts
+const admission = createAdmissionControl({ tool: 'share-text' });
+// One field on the page, whichever connection the reader is on.
+let reading = null;          // { code, offer } while a share is being opened
+const joinPhrase = createJoinPhrase({ tool: 'share-text', code: () => reading?.code ?? null, send: (proof) => reading.offer(proof) });
+joinPhrase.show({});
 let isLocal = isLocalLink(location.href);
 let isDiscoverable = false;
 let discovery = null;
@@ -158,6 +164,7 @@ const requestSignal = createRequestSignal({ panel: document.querySelector('[data
 const approvalPrompt = createApprovalPrompt({
   dialog: $('pairing-request-dialog'),
   signal: requestSignal,
+  popup: () => admission.popup(),
   isActive: () => sharing && isPrivate,
   onApprove: id => decideRequest(id, true),
   onDeny: id => decideRequest(id, false),
@@ -220,7 +227,8 @@ function unlock() {
   renderDiscovery();
   $('code').disabled = false;
   $('suggest').disabled = false;
-  $('private').disabled = false;
+  admission.lock(false);
+  admission.close();
   $('local').disabled = transportControl.value() === 'relay';
   $('discoverable').disabled = transportControl.value() === 'direct' && !$('local').checked && !groupControl.id();
   $('discovery-share-status').textContent = '';
@@ -379,6 +387,7 @@ function renderAttachlist() {
     del.type = 'button';
     del.className = 'ghost';
     del.textContent = phrase('share.remove-file');
+    del.dataset.icon = 'trash';
     del.onclick = () => { attached.delete(id); renderAttachlist(); broadcastFiles(); };
     row.append(name, size, del);
     box.append(row);
@@ -652,6 +661,7 @@ function publish() {
     setStatus(phrase('share.name-first'));
     return;
   }
+  if (!admission.check()) return;
   $('code').value = code;
   transportControl.lock(true);
   groupControl.lock(true);
@@ -662,8 +672,9 @@ function publish() {
   admitTokens.clear();
   $('code').disabled = true;
   $('suggest').disabled = true;
-  isPrivate = $('private').checked;
-  $('private').disabled = true;
+  isPrivate = admission.mode() !== 'all';
+  admission.lock(true);
+  void admission.open(code);
   isLocal = hostTransport === 'direct' && $('local').checked;
   $('local').disabled = true;
   isDiscoverable = (hostGroup || isLocal || hostTransport === 'relay') && $('discoverable').checked;
@@ -784,12 +795,18 @@ async function hostSignal(from, data, servers) {
         }
         if (m.type === 'get') { sender.request(m); return; }
         if (m.type === 'cancel-file') { sender.cancel(m.request); return; }
-        if (m.type === 'knock' && isPrivate && !channels.has(from) && !pending.has(from)) {
+        if (m.type === 'knock' && pending.has(from)) {
+          // The passphrase can be entered while the request is already waiting.
+          if (m.proof && admission.admits(m.proof)) decideRequest(from, true);
+          return;
+        }
+        if (m.type === 'knock' && isPrivate && !channels.has(from)) {
           // A host-issued grant survives a reader leaving, but never a new share.
           if (typeof m.token === 'string' && admitTokens.has(m.token)) {
             admitViewer(from, dc, m.token);
             return;
           }
+          if (admission.admits(m.proof)) { admitViewer(from, dc); return; }
           addRequest(from, dc, String(m.note ?? '').slice(0, 200), validAdmissionToken(m.token) ? m.token : null);
         }
       };
@@ -941,12 +958,13 @@ const linkCopy = clipboardFeedback({
   read: () => ({ text: $('link').value, owner: sock }),
   current: value => value.owner === sock && value.text === $('link').value && !$('linkrow').hidden,
   write: text => navigator.clipboard.writeText(text),
-  done: () => { $('copylink').textContent = phrase('copy.done'); },
+  done: () => { $('copylink').textContent = phrase('copy.done'); $('copylink').dataset.icon = 'check'; },
   selected: () => {
     $('link').focus(); $('link').select();
     $('copylink').textContent = phrase('copy.select');
+    delete $('copylink').dataset.icon;
   },
-  restore: () => { $('copylink').textContent = phrase('copy.link'); },
+  restore: () => { $('copylink').textContent = phrase('copy.link'); $('copylink').dataset.icon = 'copy'; },
 });
 $('copylink').addEventListener('click', () => { void linkCopy.copy(); });
 let textVersion = 0;
@@ -954,15 +972,16 @@ const textCopy = clipboardFeedback({
   read: () => ({ text: $('received').textContent, version: textVersion }),
   current: value => value.version === textVersion && value.text === $('received').textContent && !$('panel').hidden,
   write: text => navigator.clipboard.writeText(text),
-  done: () => { $('copytext').textContent = phrase('copy.done'); },
+  done: () => { $('copytext').textContent = phrase('copy.done'); $('copytext').dataset.icon = 'check'; },
   selected: () => {
     $('mode-src').click();
     const source = $('received'); source.tabIndex = -1; source.focus();
     const range = document.createRange(); range.selectNodeContents(source);
     const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
     $('copytext').textContent = phrase('copy.select');
+    delete $('copytext').dataset.icon;
   },
-  restore: () => { $('copytext').textContent = phrase('copy.text'); },
+  restore: () => { $('copytext').textContent = phrase('copy.text'); $('copytext').dataset.icon = 'copy'; },
 });
 function retireTextCopy() { textVersion += 1; textCopy.invalidate(); }
 $('copytext').addEventListener('click', () => { void textCopy.copy(); });
@@ -970,6 +989,7 @@ $('copytext').addEventListener('click', () => { void textCopy.copy(); });
 /* -------------------------------------------------------------- the reader */
 
 function fail(text) {
+  $('leaverow').hidden = true;
   if ($('received').hidden === false) return;
   $('consent').hidden = true;
   $('relayrow').hidden = true;
@@ -1020,6 +1040,7 @@ function view(code, recovered = null) {
       $('view-status').hidden = false;
       $('view-status').textContent = phrase('view.interrupted');
       $('retryrow').hidden = false;
+      $('leaverow').hidden = true;
     },
   });
   if (session.consent && !recovered) session.retry.start();
@@ -1101,7 +1122,7 @@ function view(code, recovered = null) {
     credentials.close();
     transportControl.route(null);
     pairing.close();
-    $('knockrow').hidden = true;
+    closeKnock();
     $('view-status').hidden = false;
     fail(phrase(key));
     $('view-status').textContent = phrase(key);
@@ -1173,6 +1194,7 @@ function view(code, recovered = null) {
     credentials.close();
     transportControl.route(null);
     pairing.close();
+    $('leaverow').hidden = true;
     for (const button of $('filelist').querySelectorAll('button')) button.disabled = true;
     $('view-status').hidden = false;
     $('view-status').textContent = phrase(key);
@@ -1319,12 +1341,31 @@ function view(code, recovered = null) {
       session.token = null;
       try { sessionStorage.removeItem(`share-text-token:${code}`); } catch {}
     } else if (done) return;
+    closeView(terminal ? 'ended' : 'socket-closed', terminal ? (got ? 'view.ended' : 'view.gone-early')
+      : session.retry.active ? 'view.reconnecting' : 'view.interrupted');
+    // Somebody waiting on a dropped connection can still call it off.
+    $('leaverow').hidden = !session.retry.active;
+    if (!terminal) session.retry.pause();
+  }
+
+  // The reader's own way out. The sharer's approval is kept, as it is in the
+  // other paired tools, so coming back does not mean asking again.
+  function leave() {
+    if (session.generation !== generation) return;
+    session.retry.stop();
+    closeView('stopped', 'view.left');
+    $('retry').focus();
+  }
+  listen('leave', 'click', leave);
+
+  // What the sharer sent leaves the page with the connection, whoever ends it.
+  function closeView(reason, key) {
     done = true;
-    trace.finish(terminal ? 'ended' : 'socket-closed');
+    trace.finish(reason);
     viewerLive = false;
     clearDeadlines();
     clearTimeout(foregroundProbe);
-    $('knockrow').hidden = true;
+    closeKnock();
     if (rx) retireFile(rx);
     offered.clear();
     $('filelist').textContent = '';
@@ -1336,14 +1377,13 @@ function view(code, recovered = null) {
     $('consent').hidden = true;
     $('relayrow').hidden = true;
     $('view-status').hidden = false;
-    $('view-status').textContent = phrase(terminal ? (got ? 'view.ended' : 'view.gone-early')
-      : session.retry.active ? 'view.reconnecting' : 'view.interrupted');
+    $('view-status').textContent = phrase(key);
     $('retryrow').hidden = false;
+    $('leaverow').hidden = true;
     pc?.close();
     credentials.close();
     transportControl.route(null);
     pairing.close();
-    if (!terminal) session.retry.pause();
   }
 
   resumeViewer = () => {
@@ -1363,17 +1403,29 @@ function view(code, recovered = null) {
     }, 8000);
   };
 
-  function sendKnock(note) {
-    try { dcRef.send(JSON.stringify({ type: 'knock', note })); } catch { return; }
+  function closeKnock() {
+    $('knockrow').hidden = true;
+    joinPhrase.show({});
+  }
+
+  async function sendKnock(note) {
+    const proof = await joinPhrase.proof(code);
+    if (done || session.generation !== generation) return;
+    if (proof) session.proof = proof;
+    try { dcRef.send(JSON.stringify({ type: 'knock', note, ...(proof ? { proof } : {}) })); } catch { return; }
     trace.mark('approval-requested');
     $('knock').disabled = true;
     $('send-knock').disabled = true;
     $('view-status').textContent = phrase('view.asked');
   }
   listen('send-knock', 'click', () => sendKnock($('knock').value.trim().slice(0, 200)));
-  listen('knock', 'keydown', (e) => {
-    if (e.key === 'Enter') $('send-knock').click();
+  for (const id of ['knock', 'join-phrase']) listen(id, 'keydown', (e) => {
+    if (e.key === 'Enter' && !$('knockrow').hidden) $('send-knock').click();
   });
+  reading = { code, offer(proof) {
+    session.proof = proof;
+    try { dcRef.send(JSON.stringify({ type: 'knock', note: '', proof })); } catch { /* The lost connection is reported by its own listeners. */ }
+  } };
 
   // Nothing peer-to-peer happens until the reader has read the warning and
   // chosen to connect - before this runs, the sharer has not learned that
@@ -1384,6 +1436,7 @@ function view(code, recovered = null) {
     session.consent = true;
     if (!session.retry.active) session.retry.start();
     $('consent').hidden = true;
+    $('leaverow').hidden = false;
     $('view-status').textContent = phrase(localMode ? 'view.local-connecting' : wantRelay ? 'view.relaying' : 'view.connecting');
     try { relay = wantRelay ? await credentials.prepare() : null; }
     finally { preparing = false; }
@@ -1486,17 +1539,18 @@ function view(code, recovered = null) {
         try { token ??= carried ? sessionStorage.getItem(`share-text-token:${code}`) : null; } catch {}
         if (token !== null) {
           awaitIntroduction();
-          dc.send(JSON.stringify({ type: 'knock', note: '', token }));
+          dc.send(JSON.stringify({ type: 'knock', note: '', token, ...(session.proof ? { proof: session.proof } : {}) }));
           return;
         }
         if (session.discoveryJoin) {
-          sendKnock('');
+          void sendKnock('');
           return;
         }
         $('view-status').textContent = phrase('view.private');
         $('knock').disabled = false;
         $('send-knock').disabled = false;
         $('knockrow').hidden = false;
+        joinPhrase.show({ idle: true });
         $('knock').focus();
         return;
       }
@@ -1504,6 +1558,7 @@ function view(code, recovered = null) {
         trace.mark('approval-requested');
         introduced = true;
         clearDeadlines();
+        joinPhrase.show({ asking: true });
         $('view-status').textContent = phrase('view.asked');
         return;
       }
@@ -1518,7 +1573,8 @@ function view(code, recovered = null) {
         transportControl.route(null);
         pairing.close();
         pc?.close();
-        $('knockrow').hidden = true;
+        closeKnock();
+        $('leaverow').hidden = true;
         $('view-status').textContent = phrase('view.denied');
         $('retryrow').hidden = false;
         return;
@@ -1536,7 +1592,7 @@ function view(code, recovered = null) {
       // touched the view toggle keeps their own choice through live updates.
       if (!mdTouched) asMd = msg.md === true;
       renderView();
-      $('knockrow').hidden = true;
+      closeKnock();
       // Once the panel is up, its toolbar carries the state; the status
       // line earns its place only while there is nothing to show.
       $('view-status').hidden = lastBody !== '';

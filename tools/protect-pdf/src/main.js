@@ -280,6 +280,7 @@ function wireReveal(button, input) {
     input.type = showing ? 'password' : 'text';
     button.setAttribute('aria-pressed', String(!showing));
     button.textContent = phrase(showing ? 'password.show' : 'password.hide');
+    button.dataset.icon = showing ? 'eye' : 'eye-off';
     input.focus();
   });
 }
@@ -597,7 +598,9 @@ window.addEventListener('unhandledrejection', (event) => {
 });
 
 el.reveal.textContent = phrase('password.show');
+  el.reveal.dataset.icon = 'eye';
 el.revealOwner.textContent = phrase('password.show');
+  el.revealOwner.dataset.icon = 'eye';
 refresh();
 
 // Reached only if every step above ran without throwing.

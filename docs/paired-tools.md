@@ -240,7 +240,8 @@ and files are not lost; peer-join.js carries a one-use, short-lived consent reco
 bound to that exact invitation and route. Ordinary links never gain this consent.
 
 peer-approval-ui.js supplies a shared request popup and optional pending list.
-Review later and Escape dismiss the popup without deciding. Callbacks recheck
+Review later and Escape dismiss the popup without deciding. A host who chose the
+passphrase gets no popup at all: requests without it wait in the list. Callbacks recheck
 current requests and active host state; Stop, departure and suspension invalidate
 stale decisions. Camera retains its existing equivalent approval controller.
 The inline list uses `data-pairing-requests` and the shared
@@ -272,6 +273,29 @@ running, Chrome and Edge report the capturing page as visible even from a
 background tab, so Tab's popup does open there, unseen, and is waiting when the
 host returns. The title and the sound are what reach that host meanwhile; the
 mark on return is for the pages a browser really hides.
+
+The host chooses who may join before it starts: be asked about each device, let
+in devices that know a passphrase, or let everyone in. All six paired tools
+use the same two partials, `paired-admission.html` for the host and
+`paired-join-phrase.html` for a joining device, and the same two modules.
+`peer-admission-ui.js` runs the fields. `AdmissionPolicy` in `peer-admission.js`
+answers one question, whether to admit without asking, and a no is never a
+refusal: the request goes to the host as it always did. Asking is the default
+on every visit, because neither the choice nor the phrase is remembered by the
+site. The voice tools keep both in the host tab's session storage, beside the
+channel key, so that a reload brings back the same channel. Camera alone lets
+the choice change while it runs, for new requests.
+
+The passphrase itself is never sent. A joining device sends a proof: 200,000
+rounds of PBKDF2 over the phrase, salted with the tool and the room code. In
+the direct tools it travels inside the `request` on the encrypted channel. The
+voice tools decide on admission before there is such a channel, so there it
+crosses the rendezvous, which passes it to the host and keeps nothing. After
+ten wrong proofs the phrase opens nothing for the rest of the session, and the
+page says so beside the requests. A device can also enter the phrase while its
+request is already waiting, which is what someone does who joined from
+Available connections. A page from before this choice ignores the proof and
+asks its host.
 
 Approval belongs to a host session, not one transport connection. For Text,
 Tab and Camera, `peer-admission.js` issues unguessable receipts from the live
@@ -310,8 +334,8 @@ recovery; remembering an identity does not reconnect by itself.
 | Local Walkie-Talkie | Host/listener credentials, room generations, receive-only listeners, pinned Direct/Cloud relay, default-on host approval and explicit Talk. |
 | Voice Oncall | Host/caller credentials, password checks, default-on host approval before capture, generations, moderation, a receive-only host and explicit Talk. |
 | Remote Camera | Per-viewer approval and acknowledgement, media readiness, viewer limits, same-link recovery, admitted-pong checks and atomic camera/microphone replacement. |
-| Folder Sync | Mandatory approval before either folder is described, Direct only with host candidates, opt-in code-only discovery like Share a Browser Tab, and one partner at a time. Listings, fingerprints and files use the admitted peer connection: a control channel, plus one `folder-sync-files:<run>` lane per run and direction, so a cancelled run's frames die with its lane. Either side may start a run; the other checks every action against its own listing and mode. A lost partner aborts the run, and the host keeps waiting for the next. |
-| Share a Browser Tab | A click and browser-tab-only capture, internet introductions with opt-in code/mode discovery, Direct or explicit Cloud relay, and mandatory approval and acknowledgement before video. Discovery opens only after an opted-in host starts or a viewer chooses Find nearby tabs; Join on a result starts the viewer request without an extra selection. One viewer can watch. An ended track requires a new picker choice; returning cannot recapture. |
+| Folder Sync | Admission before either folder is described, asked for by default, Direct only with host candidates, opt-in code-only discovery like Share a Browser Tab, and one partner at a time. Listings, fingerprints and files use the admitted peer connection: a control channel, plus one `folder-sync-files:<run>` lane per run and direction, so a cancelled run's frames die with its lane. Either side may start a run; the other checks every action against its own listing and mode. A lost partner aborts the run, and the host keeps waiting for the next. |
+| Share a Browser Tab | A click and browser-tab-only capture, internet introductions with opt-in code/mode discovery, Direct or explicit Cloud relay, and admission, asked for by default, and acknowledgement before video. Discovery opens only after an opted-in host starts or a viewer chooses Find nearby tabs; Join on a result starts the viewer request without an extra selection. One viewer can watch. An ended track requires a new picker choice; returning cannot recapture. |
 
 Recovery must not widen a transport policy, re-enable a microphone, lose an
 approval requirement or restore a session the user ended. The socket and

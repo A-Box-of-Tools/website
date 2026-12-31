@@ -1,5 +1,5 @@
 import { CODE_PATTERN as ROOM_CODE_PATTERN } from './shared/room-names.js';
-import { validAdmissionToken } from './shared/peer-admission.js';
+import { validAdmissionToken, validProof } from './shared/peer-admission.js';
 
 // A sync invitation must never join another tool's identically named room.
 export const TOOL = 'folder-sync';
@@ -83,5 +83,6 @@ export function controlMessage(text) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || value.protocol !== PROTOCOL) return null;
   if (typeof value.type !== 'string' || !Object.hasOwn(SHAPES, value.type) || !SHAPES[value.type](value)) return null;
   if (value.token !== undefined && (!['request', 'approved'].includes(value.type) || !validAdmissionToken(value.token))) return null;
+  if (value.proof !== undefined && (value.type !== 'request' || !validProof(value.proof))) return null;
   return value;
 }
